@@ -433,6 +433,9 @@ select, input[type="text"], input[type="number"] {
   border: 1px solid var(--line-2);
   border-radius: 12px;
   appearance: none;
+}
+/* 목록 화살표는 select에만 — 글자 입력칸에는 붙이지 않는다 */
+select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2359503F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
