@@ -83,7 +83,7 @@ body::before {
   position: fixed; inset: 0; z-index: -2;
   background: var(--bg-art) center top / cover no-repeat,
     radial-gradient(120% 80% at 50% 0%, #16233c 0%, #0a1020 55%, #060910 100%);
-  filter: saturate(1.08);
+  filter: brightness(1.04) saturate(1.14);
 }
 
 body::after {
@@ -92,8 +92,8 @@ body::after {
   pointer-events: none;
   background-image:
     var(--sky-stars),
-    radial-gradient(120% 92% at 50% 0%, rgba(5, 8, 15, 0) 40%, rgba(5, 8, 15, .5) 76%, rgba(4, 6, 12, .86) 100%),
-    linear-gradient(180deg, rgba(5, 8, 15, .16) 0%, rgba(5, 8, 15, .34) 36%, rgba(5, 8, 15, .62) 68%, rgba(4, 7, 13, .86) 100%);
+    radial-gradient(120% 92% at 50% 0%, rgba(5, 8, 15, 0) 46%, rgba(5, 8, 15, .32) 78%, rgba(4, 6, 12, .62) 100%),
+    linear-gradient(180deg, rgba(5, 8, 15, .04) 0%, rgba(5, 8, 15, .16) 34%, rgba(5, 8, 15, .38) 68%, rgba(4, 7, 13, .58) 100%);
   background-size: cover, cover, cover;
   background-repeat: no-repeat;
 }
@@ -104,21 +104,23 @@ body::after {
 .ico-relation { background-image: var(--ico-relation); }
 .ico-year { background-image: var(--ico-year); }
 .ico-daewoon { background-image: var(--ico-daewoon); }
+.ico-today { background-image: var(--ico-today); }
+.ico-move { background-image: var(--ico-move); }
 .ico-copy { background-image: var(--ico-copy); }
 .ico-reset { background-image: var(--ico-reset); }
 
 .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 18px; }
 
 /* ---------- 머리말 ---------- */
-.hero { position: relative; isolation: isolate; padding: 46px 0 6px; text-align: center; }
+.hero { position: relative; isolation: isolate; padding: 32px 0 4px; text-align: center; }
 .hero::before {
-  content: ""; position: absolute; z-index: -1; left: -44px; right: -44px; top: -34px;
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -34px;
   height: calc(100% + 44px); pointer-events: none;
-  background: radial-gradient(58% 62% at 50% 44%, rgba(4, 7, 14, .60), rgba(4, 7, 14, .24) 60%, transparent 78%);
+  background: radial-gradient(58% 62% at 50% 44%, rgba(4, 7, 14, .38), rgba(4, 7, 14, .14) 60%, transparent 78%);
 }
 
 .hero-emblem {
-  width: 122px; height: 122px; margin: 0 auto;
+  width: 108px; height: 108px; margin: 0 auto;
   background: var(--ico-emblem) center / contain no-repeat;
   filter: drop-shadow(0 16px 30px rgba(0, 0, 0, .55)) drop-shadow(0 0 24px rgba(232, 200, 126, .32));
   animation: emblem-float 7.5s ease-in-out infinite alternate;
@@ -129,9 +131,9 @@ body::after {
 }
 
 .hero h1 {
-  margin: 16px 0 10px;
+  margin: 12px 0 8px;
   font-family: "Noto Serif KR", "Nanum Myeongjo", serif;
-  font-size: clamp(29px, 8.4vw, 42px);
+  font-size: clamp(27px, 7.8vw, 40px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.24;
@@ -155,7 +157,7 @@ body::after {
 }
 
 .hero-rule {
-  width: 156px; height: 10px; margin: 14px auto 20px;
+  width: 156px; height: 10px; margin: 10px auto 14px;
   background:
     radial-gradient(circle at 50% 50%, rgba(255, 238, 194, .95) 0 2px, rgba(232, 200, 126, .45) 2.6px, transparent 3.2px),
     linear-gradient(90deg, transparent, rgba(232, 200, 126, .55) 24%, rgba(255, 238, 194, .8) 50%, rgba(232, 200, 126, .55) 76%, transparent);
@@ -167,12 +169,12 @@ body::after {
 .privacy {
   display: flex; align-items: flex-start; gap: 10px;
   margin: 0 auto 6px; max-width: 620px;
-  padding: 13px 16px; text-align: left;
+  padding: 11px 15px; text-align: left;
   background: linear-gradient(180deg, rgba(15, 22, 37, .76), rgba(9, 14, 25, .8));
   border: 1px solid rgba(232, 200, 126, .2);
   border-left: 3px solid var(--gold-2);
   border-radius: 12px;
-  font-size: 14.5px; line-height: 1.62; color: #CFD8CE;
+  font-size: 13.6px; line-height: 1.58; color: #CFD8CE;
   box-shadow: 0 20px 38px -28px #000;
   backdrop-filter: blur(7px);
 }
@@ -732,6 +734,21 @@ select:focus, input:focus { outline: 2px solid rgba(46, 106, 86, .38); outline-o
   background: rgba(255, 253, 247, .6); border: 1px dashed var(--line-2); border-radius: 12px;
 }
 
+/* 카드 밖에 놓이는 계산 기준·고지 — 밤 배경 위 자개 판 */
+.result > .rules {
+  background: linear-gradient(180deg, rgba(16, 23, 38, .76), rgba(10, 15, 26, .82));
+  border-color: rgba(232, 200, 126, .2);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 30px -26px #000;
+}
+.result > .rules summary { color: #E4D7BC; }
+.result > .rules li { color: #C6BBA3; }
+.result > .disclaimer {
+  color: #AB9F86;
+  background: rgba(9, 14, 24, .62);
+  border-color: rgba(232, 200, 126, .22);
+}
+
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
 .result-actions .btn { width: auto; flex: 1 1 auto; padding: 13px 18px; font-size: 15.5px; }
 .btn-outline {
@@ -770,6 +787,41 @@ footer {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- 휴대폰 빠른 메뉴 ---------- */
+.dock {
+  position: fixed; left: 50%; bottom: 14px; z-index: 50;
+  display: flex; gap: 5px; padding: 7px 9px;
+  background: rgba(9, 14, 25, .9);
+  border: 1px solid rgba(232, 200, 126, .3);
+  border-radius: 999px;
+  backdrop-filter: blur(10px) saturate(1.1);
+  box-shadow: 0 20px 36px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: translate(-50%, 140%);
+  opacity: 0; pointer-events: none;
+  transition: transform .26s ease, opacity .26s ease;
+}
+.dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.dock-b {
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.dock-b .ico {
+  width: 27px; height: 27px;
+  background-position: center; background-repeat: no-repeat; background-size: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55));
+  transition: transform .18s;
+}
+.dock-b.on { background: rgba(232, 200, 126, .16); box-shadow: inset 0 0 0 1px rgba(232, 200, 126, .42); }
+.dock-b.on .ico { transform: scale(1.06); }
+
+@media (min-width: 980px) { .dock { display: none; } }
+@media (max-width: 979px) {
+  .toast { bottom: 86px; }
+  footer { padding-bottom: 104px; }
+  .dock { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* ---------- 좁은 화면 ---------- */
 @media (min-width: 620px) and (max-width: 979px) {
   .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -782,8 +834,8 @@ footer {
 @media (max-width: 420px) {
   body { font-size: 17.5px; }
   .wrap { padding: 0 14px; }
-  .hero { padding-top: 38px; }
-  .hero-emblem { width: 104px; height: 104px; }
+  .hero { padding-top: 26px; }
+  .hero-emblem { width: 96px; height: 96px; }
   .tabs { margin: 16px 0 0; gap: 7px; }
   .tab { padding: 10px 4px 9px; border-radius: 14px; }
   .tab .ico { width: 30px; height: 30px; }
@@ -992,6 +1044,7 @@ footer {
     <p class="foot-note">이 페이지는 입력한 정보를 저장하지 않습니다 · 양력 1900~2100년 기준</p>
   </footer>
 </div>
+<div class="dock" id="dock" aria-label="빠른 메뉴"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3041,6 +3094,9 @@ if (typeof module !== 'undefined') module.exports = ANALYSIS;
     $$('.panel').forEach(function (p) {
       p.hidden = p.id !== 'panel-' + name;
     });
+    $$('.dock-b').forEach(function (d) {
+      d.classList.toggle('on', d.dataset.tab === name);
+    });
     if (setHash && history.replaceState) history.replaceState(null, '', '#' + name);
   }
 
@@ -3083,6 +3139,35 @@ if (typeof module !== 'undefined') module.exports = ANALYSIS;
     });
     var initial = (location.hash || '').replace('#', '');
     showTab(TAB_ORDER.indexOf(initial) >= 0 ? initial : 'saju', false);
+
+    /* 휴대폰용 빠른 메뉴 — 메뉴 카드가 화면에서 사라지면 아이콘 바가 내려온다 */
+    var dock = $('#dock'), menu = $('#tabs');
+    $$('.tab').forEach(function (b) {
+      var db = document.createElement('button');
+      db.type = 'button';
+      db.className = 'dock-b';
+      db.dataset.tab = b.dataset.tab;
+      var label = b.querySelector('.tab-tx b');
+      db.setAttribute('aria-label', label ? label.textContent : '메뉴');
+      var icon = document.createElement('span');
+      var src = b.querySelector('.ico');
+      icon.className = src ? src.className : 'ico';
+      icon.setAttribute('aria-hidden', 'true');
+      db.appendChild(icon);
+      db.addEventListener('click', function () {
+        showTab(b.dataset.tab, true);
+        window.scrollTo({ top: menu.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' });
+      });
+      dock.appendChild(db);
+    });
+    if (dock.firstChild) dock.firstChild.classList.add('on');
+    function dockCheck() {
+      var r = menu.getBoundingClientRect();
+      dock.classList.toggle('show', window.scrollY > 240 && r.bottom < 0);
+    }
+    window.addEventListener('scroll', dockCheck, { passive: true });
+    window.addEventListener('resize', dockCheck);
+    dockCheck();
 
     /* 이사·좋은 날 — 조회할 달 + 선택 생년월일 */
     var mvY = $('#mv-y'), mvM = $('#mv-m'), mvD = $('#mv-d');
