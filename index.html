@@ -831,7 +831,38 @@ footer {
   .toast { bottom: 86px; }
   footer { padding-bottom: 104px; }
   .dock { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 메뉴를 고르면 목록을 접어 고른 카드 한 장만 남긴다 — 입력 화면이 바로 눈앞에 오도록 */
+  body.menu-collapsed .tabs { gap: 0; margin-top: 10px; }
+  body.menu-collapsed .tab { display: none; }
+  body.menu-collapsed .tab[aria-selected="true"] {
+    display: flex; align-items: center; min-height: 0;
+    padding: 9px 12px 9px 9px; gap: 10px; border-radius: 16px;
+  }
+  body.menu-collapsed .tab[aria-selected="true"] .ico { width: 54px; height: 54px; }
+  body.menu-collapsed .tab[aria-selected="true"] .tab-tx { gap: 0; }
+  body.menu-collapsed .tab[aria-selected="true"] .tab-tx b { font-size: 23px; }
+  body.menu-collapsed .tab[aria-selected="true"] .tab-desc,
+  body.menu-collapsed .tab[aria-selected="true"] .tab-new { display: none; }
+  body.menu-collapsed .tab[aria-selected="true"]::after {
+    content: "메뉴 바꾸기 ▾";
+    position: static; transform: none; margin-left: auto; flex: 0 0 auto;
+    padding: 6px 11px 7px; border-radius: 99px;
+    font-size: 15px; font-weight: 800; letter-spacing: -.015em; line-height: 1.1;
+    color: var(--mt); opacity: 1;
+    background: rgba(255, 255, 255, .80);
+    border: 1px solid rgba(var(--mc), .42);
+  }
+  /* 입력 화면이 열렸다는 것이 한눈에 보이도록 제목이 살짝 떠오른다 */
+  .panel:not([hidden]) .panel-head { animation: panel-open .34s ease-out both; }
+  @keyframes panel-open {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
 }
+
+.panel:focus { outline: none; }
+.panel-head h2 { scroll-margin-top: 12px; }
 @media (max-width: 360px) {
   .dock { gap: 3px; padding: 6px 7px; }
   .dock-b { width: 34px; height: 34px; }
@@ -3123,6 +3154,29 @@ if (typeof module !== 'undefined') module.exports = ANALYSIS;
   }
 
   /* ---------- 탭 ---------- */
+  var narrowQ = window.matchMedia('(max-width: 979px)');
+
+  function menuCollapsed(on) {
+    document.body.classList.toggle('menu-collapsed', on);
+  }
+
+  function scrollToY(y) {
+    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'smooth' });
+  }
+
+  /* 고른 메뉴의 입력 화면을 눈앞으로 — 좁은 화면에서는 메뉴 목록을 접어
+     고른 카드 한 장만 남기고, 그 카드와 입력 화면이 함께 보이도록 올린다. */
+  function openPanel(name) {
+    var panel = document.getElementById('panel-' + name);
+    if (!panel) return;
+    if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+    try { panel.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
+    var head = $('.panel-head', panel) || panel;
+    var anchor = (narrowQ.matches && document.body.classList.contains('menu-collapsed')) ? ($('#tabs') || head) : head;
+    var top = anchor.getBoundingClientRect().top + window.scrollY - 10;
+    if (Math.abs(window.scrollY - top) > 8) scrollToY(top);
+  }
+
   function showTab(name, setHash) {
     $$('.tab').forEach(function (b) {
       var on = b.dataset.tab === name;
@@ -3164,10 +3218,18 @@ if (typeof module !== 'undefined') module.exports = ANALYSIS;
     var TAB_ORDER = ['saju', 'today', 'love', 'relation', 'year', 'daewoon', 'move'];
     $$('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
-        showTab(b.dataset.tab, true);
-        var shell = $('.shell');
-        var top = shell ? shell.getBoundingClientRect().top + window.scrollY - 10 : 0;
-        if (window.scrollY > top + 40) window.scrollTo({ top: top, behavior: 'smooth' });
+        var name = b.dataset.tab;
+        var isSel = b.getAttribute('aria-selected') === 'true';
+        /* 접힌 상태에서 지금 고른 메뉴를 한 번 더 누르면 메뉴 전체를 펼친다 */
+        if (narrowQ.matches && isSel && document.body.classList.contains('menu-collapsed')) {
+          menuCollapsed(false);
+          var menuTop = $('#tabs').getBoundingClientRect().top + window.scrollY - 10;
+          scrollToY(menuTop);
+          return;
+        }
+        showTab(name, true);
+        if (narrowQ.matches) menuCollapsed(true);
+        openPanel(name);
       });
       b.addEventListener('keydown', function (e) {
         var tabs = $$('.tab'), i = tabs.indexOf(b);
@@ -3194,14 +3256,18 @@ if (typeof module !== 'undefined') module.exports = ANALYSIS;
       db.appendChild(icon);
       db.addEventListener('click', function () {
         showTab(b.dataset.tab, true);
-        window.scrollTo({ top: menu.getBoundingClientRect().top + window.scrollY - 10, behavior: 'smooth' });
+        if (narrowQ.matches) menuCollapsed(true);
+        openPanel(b.dataset.tab);
       });
       dock.appendChild(db);
     });
     if (dock.firstChild) dock.firstChild.classList.add('on');
     function dockCheck() {
       var r = menu.getBoundingClientRect();
-      dock.classList.toggle('show', window.scrollY > 240 && r.bottom < 0);
+      var inForm = $('.panel:not([hidden])');
+      var formTop = inForm ? inForm.getBoundingClientRect().top : 0;
+      /* 메뉴가 화면에서 사라졌거나, 입력 화면 안으로 들어와 메뉴가 가려졌을 때 */
+      dock.classList.toggle('show', window.scrollY > 240 && (r.bottom < 0 || formTop < 48));
     }
     window.addEventListener('scroll', dockCheck, { passive: true });
     window.addEventListener('resize', dockCheck);
