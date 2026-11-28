@@ -821,6 +821,17 @@ footer {
   footer { padding-bottom: 104px; }
   .dock { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 360px) {
+  .dock { gap: 3px; padding: 6px 7px; }
+  .dock-b { width: 34px; height: 34px; }
+  .dock-b .ico { width: 23px; height: 23px; }
+  .toast { font-size: 13.5px; padding: 10px 15px; }
+  .cal { gap: 2px; }
+  .cal-cell { border-radius: 7px; }
+  .cal-d { font-size: 12.5px; }
+  .cal-l { font-size: 8.5px; }
+  .cal-legend { font-size: 11.5px; gap: 6px 10px; }
+}
 
 /* ---------- 좁은 화면 ---------- */
 @media (min-width: 620px) and (max-width: 979px) {
