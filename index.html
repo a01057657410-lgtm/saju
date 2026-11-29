@@ -2860,21 +2860,28 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
 .fd-go { padding: 12px 14px; font: inherit; font-size: 15px; font-weight: 800; color: #FFFDF8; background: linear-gradient(180deg, #D9922E, #A9670F); border: 1px solid rgba(232, 200, 126, .55); border-radius: 11px; cursor: pointer; white-space: nowrap; }
 .fd-go-alt { color: #3B2A00; background: linear-gradient(180deg, #F7D774, #E0AE24); border-color: rgba(154, 106, 18, .4); }
 .fd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 760px; margin: 9px auto 0; }
+/* 종류별 묶음 — 맛집 / 카페 / 찜질방을 소제목 아래 가지런히 */
+.fd-groups { display: grid; gap: 8px; max-width: 760px; margin: 11px auto 0; }
+.fd-grp { padding: 8px 9px 9px; background: rgba(255, 255, 255, .66); border: 1px solid rgba(214, 158, 104, .26); border-radius: 13px; }
+.fd-grp .fd-chips { margin: 0 auto; }
+.fd-grp-h { display: block; width: fit-content; max-width: 100%; margin: 0 auto 7px; padding: 4px 12px 5px; font-size: 13px; font-weight: 800; line-height: 1.45; color: #8A4A08; text-align: center; letter-spacing: -.01em; background: linear-gradient(120deg, #FFF3D8, #FFECD8); border: 1px solid rgba(226, 158, 96, .45); border-radius: 999px; }
+.fd-grp-cafe .fd-grp-h { color: #5A3B6E; background: linear-gradient(120deg, #F7EFFC, #F1E6FA); border-color: rgba(174, 142, 205, .5); }
+.fd-grp-sauna .fd-grp-h { color: #7A2F32; background: linear-gradient(120deg, #FFF0EC, #FFE7E3); border-color: rgba(228, 150, 144, .5); }
 .fd-chip { padding: 7px 12px 8px; font: inherit; font-size: 13.5px; font-weight: 700; color: #8A5310; background: #FFFEFA; border: 1px solid rgba(176, 116, 32, .3); border-radius: 999px; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .12s; }
 /* 종류별 파스텔 틴트 — 글씨는 짙게 두어 읽기 쉽게 */
-.fd-chip:nth-child(1) { color: #96351A; background: #FFE9DF; border-color: #F6B79E; }
-.fd-chip:nth-child(2) { color: #8A4A08; background: #FFF1D6; border-color: #EFC97E; }
-.fd-chip:nth-child(3) { color: #7B2130; background: #FFE4E4; border-color: #F2A9B0; }
-.fd-chip:nth-child(4) { color: #14506B; background: #E4F4FB; border-color: #9FCEE4; }
-.fd-chip:nth-child(5) { color: #6B4A00; background: #FFF4CE; border-color: #EBD27A; }
-.fd-chip:nth-child(6) { color: #A33A0C; background: #FFE7D3; border-color: #F4B183; }
-.fd-chip:nth-child(7) { color: #5A3B6E; background: #F2E8FB; border-color: #C9AEDF; }
-.fd-chip:nth-child(8) { color: #1F6048; background: #E4F6EC; border-color: #A2D8BE; }
-.fd-chip:nth-child(9) { color: #8A4C14; background: #FBECDA; border-color: #E7BF95; }
-.fd-chip:nth-child(10) { color: #7A2F32; background: #FFE3E0; border-color: #F2A6A0; }
-.fd-chip:nth-child(11) { color: #26506E; background: #E6F0FA; border-color: #A9C6E2; }
-.fd-chip:hover { transform: translateY(-1px); background: #FFDCC9; border-color: #EE8A55; color: #7F2F06; }
-.fd-chip:hover { background: #FDF3E0; }
+.fd-grp-food .fd-chip:nth-child(1) { color: #96351A; background: #FFE9DF; border-color: #F6B79E; }
+.fd-grp-food .fd-chip:nth-child(2) { color: #8A4A08; background: #FFF1D6; border-color: #EFC97E; }
+.fd-grp-food .fd-chip:nth-child(3) { color: #7B2130; background: #FFE4E4; border-color: #F2A9B0; }
+.fd-grp-food .fd-chip:nth-child(4) { color: #14506B; background: #E4F4FB; border-color: #9FCEE4; }
+.fd-grp-food .fd-chip:nth-child(5) { color: #6B4A00; background: #FFF4CE; border-color: #EBD27A; }
+.fd-grp-food .fd-chip:nth-child(6) { color: #A33A0C; background: #FFE7D3; border-color: #F4B183; }
+.fd-grp-cafe .fd-chip:nth-child(1) { color: #5A3B6E; background: #F2E8FB; border-color: #C9AEDF; }
+.fd-grp-cafe .fd-chip:nth-child(2) { color: #1F6048; background: #E4F6EC; border-color: #A2D8BE; }
+.fd-grp-cafe .fd-chip:nth-child(3) { color: #8A4C14; background: #FBECDA; border-color: #E7BF95; }
+.fd-grp-sauna .fd-chip:nth-child(1) { color: #7A2F32; background: #FFE3E0; border-color: #F2A6A0; }
+.fd-grp-sauna .fd-chip:nth-child(2) { color: #26506E; background: #E6F0FA; border-color: #A9C6E2; }
+.fd-grp .fd-chip:hover { transform: translateY(-1px); background: #FFDCC9; border-color: #EE8A55; color: #7F2F06; }
+.fd-grp .fd-chip:hover { background: #FDF3E0; }
 .fd-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: #6A5643; text-align: center; }
 .fd-note b { color: #7A4A12; }
 @media (max-width: 720px) {
@@ -2884,6 +2891,8 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
 @media (max-width: 420px) {
   .fd-h { font-size: 16.5px; }
   .fd-badge { padding: 6px 13px 7px; border-radius: 16px; }
+  .fd-grp { padding: 7px 7px 8px; border-radius: 12px; }
+  .fd-grp-h { padding: 4px 10px 5px; font-size: 12.5px; }
   .fd-chip { font-size: 13px; padding: 7px 11px 8px; }
 }
 
@@ -3319,7 +3328,7 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
       <p class="hf-note"><b>💚 건강e음</b>(건강보험심사평가원)은 5년 치 내 진료정보와 <b>비급여 진료비</b>, 내가 먹는 약·나의 건강수첩(스케일링·물리치료·신경차단술 이력)을 무료로 확인할 수 있습니다.</p>
     </div>
     <div class="food-finder" id="food-finder" aria-labelledby="fd-h">
-      <h3 class="fd-h" id="fd-h"><span class="fd-badge">🚗 요기 어때? 가볼까? 출발 띠띠빵빵!</span></h3>
+      <h3 class="fd-h" id="fd-h"><span class="fd-badge">🚗 요기 어때? 가볼까? 출발 띠띠빵빵!&nbsp;🍽️</span></h3>
       <p class="fd-sub">내 주변 맛집 · 한옥카페 · 찜질방 찾기</p>
       <p class="fd-lead">지역과 종류를 넣고 지도를 누르면 그 자리에서 바로 찾아 드립니다.</p>
       <form class="fd-search" id="food-search" role="search">
@@ -3329,18 +3338,33 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
           <button type="button" class="fd-go fd-go-alt" data-fd-map="kakao"><span aria-hidden="true">🧭</span> 카카오맵</button>
         </div>
       </form>
-      <div class="fd-chips" role="group" aria-label="맛집·카페·찜질방 원터치 검색">
-        <button type="button" class="fd-chip" data-fd-q="대구 맛집">맛집</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 한식">한식</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 고기집">고기집</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 횟집">횟집</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 국밥 해장국">국밥·해장국</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 중식">중식</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 분위기 좋은 카페">분위기 좋은 카페</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 한옥카페">한옥카페</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 베이커리카페">베이커리카페</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 참숯가마 찜질방">참숯가마 찜질방</button>
-        <button type="button" class="fd-chip" data-fd-q="대구 찜질방 숯가마">찜질방·숯가마</button>
+      <div class="fd-groups">
+        <div class="fd-grp fd-grp-food">
+          <p class="fd-grp-h"><span aria-hidden="true">🍽️</span> 맛있는 한 끼 찾아볼까?</p>
+          <div class="fd-chips" role="group" aria-label="맛집 원터치 검색">
+            <button type="button" class="fd-chip" data-fd-q="대구 맛집">맛집</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 한식">한식</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 고기집">고기집</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 횟집">횟집</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 국밥 해장국">국밥·해장국</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 중식">중식</button>
+          </div>
+        </div>
+        <div class="fd-grp fd-grp-cafe">
+          <p class="fd-grp-h"><span aria-hidden="true">☕</span> 오늘 커피 한잔 어때? 바람 쐬러 가는 카페 나들이</p>
+          <div class="fd-chips" role="group" aria-label="카페 원터치 검색">
+            <button type="button" class="fd-chip" data-fd-q="대구 분위기 좋은 카페">분위기 좋은 카페</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 한옥카페">한옥카페</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 베이커리카페">베이커리카페</button>
+          </div>
+        </div>
+        <div class="fd-grp fd-grp-sauna">
+          <p class="fd-grp-h"><span aria-hidden="true">♨️</span> 뜨끈하게 몸 풀고 갈까? 찜질방·참숯가마</p>
+          <div class="fd-chips" role="group" aria-label="찜질방 원터치 검색">
+            <button type="button" class="fd-chip" data-fd-q="대구 참숯가마 찜질방">참숯가마 찜질방</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 찜질방 숯가마">찜질방·숯가마</button>
+          </div>
+        </div>
       </div>
       <p class="fd-note">버튼을 누르면 검색창에 채워지고 <b>네이버 지도</b>가 새 창에서 열립니다. 영업시간·주차·메뉴는 지도 앱의 최신 정보를 확인하세요.</p>
     </div>
@@ -8918,7 +8942,7 @@ var KARAOKE = (function () {
     return '<section class="card karaoke-card" id="karaoke" aria-labelledby="kr-h">' +
       '<div class="kr-head">' +
       '<span class="kr-mic" aria-hidden="true">🎤</span>' +
-      '<div><h3 class="kr-title" id="kr-h">한곡 불러 보까? 오늘은 신나게 노래 부르는 날!</h3>' +
+      '<div><h3 class="kr-title" id="kr-h">한곡 불러 보까? 오늘은 신나게 노래 부르는 날!\u00a0🎶</h3>' +
       '<p class="kr-title-sub">무료 노래방 · 가사 나오는 반주</p>' +
       '<p class="kr-sub">노래 제목이나 가수만 넣으면 유튜브에서 가사 반주를 바로 찾아 드립니다.</p></div>' +
       '</div>' +
@@ -9054,7 +9078,7 @@ var FREEMEDIA = (function () {
     return '<section class="card freemedia-card" id="freemedia" aria-labelledby="fm-h">' +
       '<div class="kr-head fm-head">' +
       '<span class="kr-mic fm-mic" aria-hidden="true">🎬</span>' +
-      '<div><h3 class="kr-title fm-title" id="fm-h">무료 영화·명작 드라마·만화</h3>' +
+      '<div><h3 class="kr-title fm-title" id="fm-h">무료 영화 · 명작 드라마 · 만화\u00a0🍿</h3>' +
       '<p class="kr-sub">공식 무료 채널과 무료관으로만 이어 드립니다. 누르면 새 창에서 열립니다.</p></div>' +
       '</div>' +
       '<form class="fm-search" data-fm-form role="search">' +
