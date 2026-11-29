@@ -7139,6 +7139,7 @@ var PLAY = (function () {
       slip.classList.remove('slip-in');
       void slip.offsetWidth;
       slip.classList.add('slip-in');
+      try { slip.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* 무시 */ }
     }, 380);
   }
 
@@ -7166,6 +7167,7 @@ var PLAY = (function () {
         '<div class="play-meta"><span class="kw">행운의 숫자 ' + s.num + '</span><span class="kw">' + s.label + ' 기운</span></div>' +
         '</div></div>';
       out.classList.remove('fade-up'); void out.offsetWidth; out.classList.add('fade-up');
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* 무시 */ }
       btn.disabled = false;
       spinning = false;
     }, 4100);
@@ -7204,6 +7206,7 @@ var PLAY = (function () {
         '<div class="play-meta"><span class="kw">행운의 숫자 ' + res.num + '</span><span class="kw">' + res.key + '의 기운</span></div>' +
         '</div></div>';
       out.classList.remove('fade-up'); void out.offsetWidth; out.classList.add('fade-up');
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* 무시 */ }
       btn.disabled = false;
       throwing = false;
     }, 1100);
