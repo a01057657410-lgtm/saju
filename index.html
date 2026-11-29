@@ -10808,6 +10808,14 @@ var DIET = (function () {
     });
   }
 
+  /* 받침에 따라 '로/으로'를 골라 자연스러운 문장으로 만든다. */
+  function josaRo(word) {
+    var t = String(word).trim();
+    var c = t.charCodeAt(t.length - 1);
+    if (!(c >= 0xAC00 && c <= 0xD7A3)) return '로';
+    return ((c - 0xAC00) % 28) === 0 ? '로' : '으로';
+  }
+
   /* 백과에 없는 검색어일 때 — 방금 넣은 검색어로 외부 건강 백과를 바로 찾아준다.
      검색어는 textContent로만 넣고, 주소는 encodeURIComponent로 인코딩한다. */
   function paintWikiExtra(root, items) {
@@ -10832,7 +10840,7 @@ var DIET = (function () {
     em.className = 'dt-miss-q';
     em.textContent = q;
     sub.appendChild(em);
-    sub.appendChild(document.createTextNode('”' + (items.length ? '로 더 찾아보기' : '로 바로 찾아보세요')));
+    sub.appendChild(document.createTextNode('”' + josaRo(q) + (items.length ? ' 더 찾아보기' : ' 바로 찾아보세요')));
     box.appendChild(sub);
 
     var row = document.createElement('div');
