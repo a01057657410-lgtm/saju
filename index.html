@@ -2359,9 +2359,9 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .dt-tab.on { background: linear-gradient(120deg, #EAF8EE, #FBFEF9); border-color: rgba(58, 130, 90, .75); box-shadow: 0 8px 18px -14px rgba(40, 90, 60, .5); }
 @media (max-width: 640px) {
   .dt-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dt-tab { flex-direction: row; align-items: baseline; gap: 7px; padding: 10px 9px; }
+  .dt-tab { align-items: flex-start; gap: 1px; padding: 10px 9px; }
   .dt-tab b { font-size: 14.5px; }
-  .dt-tab small { font-size: 11px; }
+  .dt-tab small { font-size: 11px; line-height: 1.35; }
 }
 .dt-card { margin-top: 0; }
 .dt-card + .dt-card { margin-top: 16px; }
