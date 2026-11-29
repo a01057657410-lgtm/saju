@@ -2062,6 +2062,65 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
   .breath-orb { width: 150px; height: 150px; }
 }
 
+/* ---------- 🎤 무료 노래방 (힐링 패널 하단) ---------- */
+.karaoke-card { margin-top: 4px; background: linear-gradient(180deg, #FFFAFC 0%, #FDF4F8 62%, #F9EDF4 100%); border-color: rgba(217, 139, 168, .3); }
+.karaoke-card::before { background: linear-gradient(90deg, #E7A8C0, #C9B6E4 55%, #F3C9A0); }
+.kr-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.kr-head > div { min-width: 0; }
+.kr-mic { flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px; font-size: 24px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #FFF2F7, #F7D2E2 60%, #E7A8C0); border: 1px solid rgba(217, 139, 168, .55); box-shadow: 0 10px 18px -14px rgba(150, 40, 90, .7); }
+.kr-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; word-break: keep-all; margin: 0; font-family: "Gowun Batang", serif; font-size: 20px; font-weight: 700; color: #7A3550; }
+.kr-title small { font-family: inherit; font-size: 14px; font-weight: 700; color: #A34466; }
+.kr-sub { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.kr-search { display: flex; flex-wrap: wrap; gap: 7px; }
+.kr-search input { flex: 1 1 190px; min-width: 0; padding: 12px 14px; font: inherit; font-size: 16.5px; color: var(--ink); background: #FFFDF8; border: 1px solid rgba(217, 139, 168, .45); border-radius: 12px; }
+.kr-search input:focus { outline: 2px solid rgba(217, 139, 168, .45); outline-offset: 1px; }
+.kr-go { flex: 1 1 210px; padding: 13px 16px; font: inherit; font-size: 16px; font-weight: 800; color: #FFFDF8; cursor: pointer; background: linear-gradient(135deg, #C2608A, #8E4A86); border: 1px solid rgba(122, 53, 80, .45); border-radius: 12px; box-shadow: 0 12px 22px -16px rgba(120, 40, 80, .9); }
+.kr-go:hover { filter: brightness(1.06); }
+.kr-hint { margin: 8px 2px 0; font-size: 13.5px; font-weight: 700; color: #A34466; }
+.kr-row-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 14px 0 7px; }
+.kr-row-h b { font-size: 14.5px; font-weight: 800; color: #7A3550; }
+.kr-row-h span { font-size: 12.5px; color: var(--ink-3); }
+.kr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kr-chip { display: inline-flex; align-items: center; gap: 5px; padding: 9px 13px 10px; font-size: 14px; font-weight: 700; color: #7A3550; text-decoration: none; background: rgba(255, 255, 255, .94); border: 1px solid rgba(217, 139, 168, .42); border-radius: 999px; }
+.kr-chip:hover { background: #FDEBF3; border-color: rgba(217, 139, 168, .85); }
+.kr-artists .kr-chip { background: linear-gradient(120deg, #FFFDF8, #FBF0F6); }
+.kr-ico { font-size: 14px; }
+.kr-note { margin: 16px 0 0; padding-top: 11px; font-size: 13px; line-height: 1.65; color: var(--ink-3); border-top: 1px dashed rgba(217, 139, 168, .45); }
+@media (max-width: 520px) {
+  .kr-search input, .kr-go { flex-basis: 100%; }
+  .kr-go { padding: 13px 12px; font-size: 15.5px; }
+  .kr-chip { padding: 9px 11px 10px; font-size: 13.5px; }
+}
+
+/* ---------- 🎬 무료 영화·명작 드라마·만화 ---------- */
+.freemedia-card { margin-top: 4px; background: linear-gradient(180deg, #FBFDFF 0%, #F2F8FC 62%, #EAF3F9 100%); border-color: rgba(90, 140, 170, .28); }
+.freemedia-card::before { background: linear-gradient(90deg, #9CC3D8, #A9B6DE 55%, #C3D9AC); }
+.fm-mic { background: radial-gradient(circle at 34% 28%, #F4FBFF, #D7EAF4 60%, #A9CDDF); border-color: rgba(90, 140, 170, .5); box-shadow: 0 10px 18px -14px rgba(30, 90, 120, .7); }
+.fm-title { color: #1F4A5E; }
+.fm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fm-tile { display: flex; align-items: flex-start; gap: 9px; padding: 12px 12px 13px; color: #23414F; text-decoration: none; background: rgba(255, 255, 255, .95); border: 1px solid rgba(80, 140, 170, .28); border-radius: 13px; transition: transform .16s, border-color .16s, background .16s; }
+.fm-tile:hover { transform: translateY(-1px); background: #F5FAFD; border-color: rgba(80, 140, 170, .62); }
+.fm-ico { font-size: 22px; line-height: 1.25; }
+.fm-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fm-tx b { font-size: 15px; font-weight: 800; line-height: 1.35; color: #1F4356; word-break: keep-all; }
+.fm-tx small { font-size: 12.5px; line-height: 1.5; color: var(--ink-3); word-break: keep-all; }
+.fm-tag { flex: 0 0 auto; margin-left: auto; padding: 3px 8px 4px; font-size: 11px; font-weight: 800; color: #2E6A56; white-space: nowrap; background: #EAF6EF; border: 1px solid rgba(46, 106, 86, .25); border-radius: 999px; }
+.fm-safe { margin: 12px 0 0; font-size: 13px; line-height: 1.65; color: #2E6A56; }
+.fm-row-h { margin: 16px 0 8px; }
+.ott-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.ott-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 11px 8px 12px; text-align: center; text-decoration: none; color: #23414F; background: linear-gradient(180deg, #FFFFFF, #F2F8FC); border: 1px solid rgba(80, 140, 170, .3); border-radius: 13px; transition: transform .16s, border-color .16s, background .16s; }
+.ott-tile:hover { transform: translateY(-1px); background: #F5FAFD; border-color: rgba(80, 140, 170, .65); }
+.ott-ico { font-size: 20px; line-height: 1.3; }
+.ott-tile b { font-size: 14.5px; font-weight: 800; color: #1F4356; white-space: nowrap; }
+.ott-tile small { font-size: 11px; color: var(--ink-3); }
+.fm-ott-note { margin: 9px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.freemedia-card .kr-note { border-top-color: rgba(90, 140, 170, .42); }
+@media (max-width: 560px) {
+  .fm-grid { grid-template-columns: 1fr; }
+  .fm-tx b { font-size: 15.5px; }
+  .ott-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ==========================================================
    🧰 생활 도구함
    ========================================================== */
@@ -3095,7 +3154,7 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
       <section class="panel" id="panel-heal" role="tabpanel" aria-labelledby="tab-heal" data-accent="heal" hidden>
         <div class="panel-head">
           <h2><span class="ph-ico ico-heal" aria-hidden="true"></span>스트레스 해소·힐링</h2>
-          <p>고민을 날려 보내고, 뽁뽁이를 터뜨리고, 목탁 소리와 함께 숨을 고릅니다. 입력한 고민은 저장되지 않습니다.</p>
+          <p>고민을 날려 보내고, 뽁뽁이를 터뜨리고, 목탁 소리와 함께 숨을 고릅니다. 🎤 무료 노래방에서 가사 반주로 한 곡 뽑고, 🎬 공식 무료 영화·드라마·웹툰도 함께 즐겨 보세요. 입력한 고민은 저장되지 않습니다.</p>
         </div>
         <div class="result heal-result" id="out-heal"></div>
       </section>
@@ -8280,6 +8339,200 @@ if (typeof module !== 'undefined') module.exports = HEAL;
 
 
 
+/* ---- karaoke.js ---- */
+/* ============================================================
+   🎤 무료 노래방 — 노래 제목·가수·장르로 유튜브 가사 반주를 바로 연다
+   입력한 검색어는 어디에도 저장하지 않고, 유튜브 검색 주소로만 넘깁니다.
+   ============================================================ */
+var KARAOKE = (function () {
+  'use strict';
+
+  var YT = 'https://www.youtube.com/results?search_query=';
+
+  /* 장르·애창곡 원터치 칩 — 누르면 바로 반주 목록이 열린다 */
+  var GENRES = [
+    { ico: '🎷', label: '트로트 노래방' },
+    { ico: '📻', label: '7080 애창곡' },
+    { ico: '🎹', label: '발라드 노래방' },
+    { ico: '👫', label: '듀엣 노래방' },
+    { ico: '✨', label: '최신 인기곡' },
+    { ico: '🕺', label: '신나는 댄스곡' }
+  ];
+
+  var ARTISTS = [
+    { ico: '🎤', label: '임영웅 노래방' },
+    { ico: '🎤', label: '나훈아 노래방' },
+    { ico: '🎤', label: '장윤정 노래방' },
+    { ico: '🎤', label: '영탁 노래방' },
+    { ico: '🌟', label: '김연자 아모르파티' },
+    { ico: '🌅', label: '이문세 붉은노을' }
+  ];
+
+  var NOTE = '※ 유튜브 무료 노래방 반주 검색으로 연결되며, 저작권 걱정 없이 무료로 부르실 수 있습니다. (스마트폰·TV 블루투스 마이크 연결 시 더 재밌어요!)';
+
+  /* 공백은 +로, 한글·기호는 그대로 인코딩해 읽기 쉬운 검색 주소를 만든다. */
+  function enc(s) {
+    return encodeURIComponent(s).replace(/%20/g, '+');
+  }
+
+  /* '나훈아 테스형' → …?search_query=%EB%82%98…+%ED%85%8C…+노래방+반주+가사
+     이미 '노래방'이 들어 있으면 한 번 더 붙이지 않고 '반주 가사'만 더한다. */
+  function searchUrl(q) {
+    var t = String(q || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var tail = t.indexOf('노래방') >= 0 || t.indexOf('반주') >= 0 ? ' 반주 가사' : ' 노래방 반주 가사';
+    return YT + enc(t + tail);
+  }
+
+  function chipsHTML(list) {
+    return list.map(function (x) {
+      return '<a class="kr-chip" data-kr-chip data-kr-label="' + x.label + '" href="' + searchUrl(x.label) + '" target="_blank" rel="noopener">' +
+        '<span class="kr-ico" aria-hidden="true">' + x.ico + '</span>' + x.label + '</a>';
+    }).join('');
+  }
+
+  function shell() {
+    return '<section class="card karaoke-card" id="karaoke" aria-labelledby="kr-h">' +
+      '<div class="kr-head">' +
+      '<span class="kr-mic" aria-hidden="true">🎤</span>' +
+      '<div><h3 class="kr-title" id="kr-h">무료 노래방 <small>(가사 나오는 반주)</small></h3>' +
+      '<p class="kr-sub">노래 제목이나 가수만 넣으면 유튜브에서 가사 반주를 바로 찾아 드립니다.</p></div>' +
+      '</div>' +
+      '<form class="kr-search" data-kr-form role="search">' +
+      '<input type="search" data-kr-q maxlength="60" autocomplete="off" ' +
+      'placeholder="예: 나훈아 테스형, 임영웅 사랑은 늘 도망가, 아모르파티" aria-label="노래 제목·가수 검색">' +
+      '<button type="submit" class="kr-go" data-kr-go>🎤 TJ·금영 스타일 가사 반주 검색</button>' +
+      '</form>' +
+      '<p class="kr-hint" data-kr-hint hidden></p>' +
+      '<p class="kr-row-h"><b>장르별 한 번에</b><span>누르면 반주 목록이 바로 열립니다</span></p>' +
+      '<div class="kr-chips kr-genres" data-kr-genres>' + chipsHTML(GENRES) + '</div>' +
+      '<p class="kr-row-h"><b>인기 가수·애창곡</b><span>노래방 단골곡 모음</span></p>' +
+      '<div class="kr-chips kr-artists" data-kr-artists>' + chipsHTML(ARTISTS) + '</div>' +
+      '<p class="kr-note">' + NOTE + '</p>' +
+      '</section>';
+  }
+
+  function bind(root) {
+    if (!root || root.dataset.krBound) return;
+    root.dataset.krBound = '1';
+
+    root.addEventListener('submit', function (e) {
+      var form = e.target.closest ? e.target.closest('[data-kr-form]') : null;
+      if (!form) return;
+      e.preventDefault();
+      var input = form.querySelector('[data-kr-q]');
+      var hint = root.querySelector('[data-kr-hint]');
+      var url = searchUrl(input ? input.value : '');
+      if (!url) {
+        if (hint) {
+          hint.textContent = '노래 제목이나 가수를 먼저 넣어 주세요.';
+          hint.hidden = false;
+        }
+        if (input) input.focus();
+        return;
+      }
+      if (hint) hint.hidden = true;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    root.addEventListener('input', function (e) {
+      if (!e.target.matches('[data-kr-q]')) return;
+      var hint = root.querySelector('[data-kr-hint]');
+      if (hint) hint.hidden = true;
+    });
+  }
+
+  return { shell: shell, bind: bind, searchUrl: searchUrl, GENRES: GENRES, ARTISTS: ARTISTS, NOTE: NOTE };
+})();
+
+if (typeof module !== 'undefined') module.exports = KARAOKE;
+
+
+
+/* ---- freemedia.js ---- */
+/* ============================================================
+   🎬 무료 영화·명작 드라마·만화 — 공식 무료 채널·무료관 바로가기
+   합법적으로 무료 공개된 공식 채널과 플랫폼 무료관, 그리고 공식 OTT로만 연결합니다.
+   ============================================================ */
+var FREEMEDIA = (function () {
+  'use strict';
+
+  var NOTE = '※ 공식 무료 제공 채널·플랫폼으로만 연결되어 안심하고 보실 수 있습니다.';
+  var SAFE = '성인물·불법 스트리밍은 넣지 않고, 누구나 안심하고 볼 수 있는 공식 무료관만 모았습니다.';
+  var OTT_NOTE = '※ 공식 OTT는 로그인·이용권·성인인증 후 각 플랫폼에서 안전하게 이용할 수 있습니다.';
+
+  var ITEMS = [
+    {
+      ico: '🎞️',
+      title: '한국영상자료원 고전·명작 영화',
+      desc: '1920~2000년대 한국 영화를 공식 채널에서 무료로',
+      tag: '공식 채널',
+      href: 'https://www.youtube.com/@KoreanFilm/playlists'
+    },
+    {
+      ico: '📺',
+      title: 'KBS·MBC·SBS 옛 명작 드라마 몰아보기',
+      desc: '그 시절 인기 드라마를 방송사 채널에서 이어 보기',
+      tag: '방송사 공식',
+      href: 'https://www.youtube.com/results?search_query=MBC+KBS+무료+명작드라마+몰아보기'
+    },
+    {
+      ico: '📚',
+      title: '네이버 웹툰 무협·드라마·스릴러',
+      desc: '장르별 웹툰을 무료 회차부터 골라 보기',
+      tag: '무료관',
+      href: 'https://comic.naver.com/webtoon?tab=genre'
+    },
+    {
+      ico: '💬',
+      title: '카카오웹툰 무료관',
+      desc: '기다리면 무료·무료 회차로 인기 웹툰 보기',
+      tag: '무료관',
+      href: 'https://webtoon.kakao.com'
+    }
+  ];
+
+  var OTT = [
+    { ico: '📡', name: '티빙', sub: 'TVING', href: 'https://www.tving.com' },
+    { ico: '🌊', name: '웨이브', sub: 'Wavve', href: 'https://www.wavve.com' },
+    { ico: '🎬', name: '넷플릭스', sub: 'Netflix', href: 'https://www.netflix.com' },
+    { ico: '🛒', name: '쿠팡플레이', sub: 'Coupang Play', href: 'https://www.coupangplay.com' }
+  ];
+
+  function shell() {
+    return '<section class="card freemedia-card" id="freemedia" aria-labelledby="fm-h">' +
+      '<div class="kr-head fm-head">' +
+      '<span class="kr-mic fm-mic" aria-hidden="true">🎬</span>' +
+      '<div><h3 class="kr-title fm-title" id="fm-h">무료 영화·명작 드라마·만화</h3>' +
+      '<p class="kr-sub">공식 무료 채널과 무료관으로만 이어 드립니다. 누르면 새 창에서 열립니다.</p></div>' +
+      '</div>' +
+      '<div class="fm-grid">' + ITEMS.map(function (x) {
+        return '<a class="fm-tile" href="' + x.href + '" target="_blank" rel="noopener">' +
+          '<span class="fm-ico" aria-hidden="true">' + x.ico + '</span>' +
+          '<span class="fm-tx"><b>' + x.title + '</b><small>' + x.desc + '</small></span>' +
+          '<span class="fm-tag">' + x.tag + '</span></a>';
+      }).join('') + '</div>' +
+      '<p class="kr-row-h fm-row-h"><b>📺 공식 OTT 바로가기</b><span>로그인·이용권·성인인증 후 이용</span></p>' +
+      '<div class="ott-grid">' + OTT.map(function (x) {
+        return '<a class="ott-tile" href="' + x.href + '" target="_blank" rel="noopener">' +
+          '<span class="ott-ico" aria-hidden="true">' + x.ico + '</span>' +
+          '<b>' + x.name + '</b><small>' + x.sub + '</small></a>';
+      }).join('') + '</div>' +
+      '<p class="fm-ott-note">' + OTT_NOTE + '</p>' +
+      '<p class="fm-safe">' + SAFE + '</p>' +
+      '<p class="kr-note">' + NOTE + '</p>' +
+      '</section>';
+  }
+
+  function bind() { /* 모두 링크라 따로 자바스크립트가 필요 없습니다. */ }
+
+  return { shell: shell, bind: bind, ITEMS: ITEMS, OTT: OTT, NOTE: NOTE, SAFE: SAFE, OTT_NOTE: OTT_NOTE };
+})();
+
+if (typeof module !== 'undefined') module.exports = FREEMEDIA;
+
+
+
 /* ---- tools.js ---- */
 /* ============================================================
    🧰 생활 만능 도구함 — 만능 계산기 · 생활 계산기 · 실비 서류 체크
@@ -13059,8 +13312,10 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       if (!newReady.heal) {
         newReady.heal = 1;
         var h = document.getElementById('out-heal');
-        h.innerHTML = HEAL.shell('worry');
+        h.innerHTML = HEAL.shell('worry') + KARAOKE.shell() + FREEMEDIA.shell();
         HEAL.bind(h);
+        KARAOKE.bind(h);
+        FREEMEDIA.bind(h);
       }
       return;
     }
