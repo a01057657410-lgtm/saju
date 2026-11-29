@@ -433,6 +433,21 @@ form.card { scroll-margin-top: 74px; }
 }
 .date-row input.year-input.is-ok { border-color: rgba(46, 106, 86, .5); background: #FCFDFA; }
 .date-row input.year-input.is-bad { border-color: #D08F88; background: #FFF8F7; }
+/* 출생 월·일 — 스크롤 드롭다운 대신 두 자리 숫자 직접 입력 */
+.date-row input.md-input {
+  padding: 13px 30px 13px 12px;
+  font-size: 21px; font-weight: 700; letter-spacing: .04em;
+  text-align: center;
+  background-image: none;
+}
+.date-row input.md-input::placeholder { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.date-row input.md-input.is-ok { border-color: rgba(46, 106, 86, .5); background: #FCFDFA; }
+.date-row input.md-input.is-bad { border-color: #D08F88; background: #FFF8F7; }
+.md-unit {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; font-weight: 700; color: var(--ink-2); pointer-events: none;
+}
+.md-hint { margin-top: 4px; }
 .year-unit {
   position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
   font-size: 17px; font-weight: 700; color: var(--ink-2); pointer-events: none;
@@ -2128,11 +2143,45 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .hub-search select, .hub-search input { padding: 12px; font-size: 16px; border-radius: 11px; }
 .hub-search input { border: 1px solid var(--line-2); background: #FFFDF8; }
 .hub-go { padding: 12px 18px; font: inherit; font-size: 15.5px; font-weight: 800; color: #FFFDF8; background: linear-gradient(180deg, #2F856B, #1C5E4C); border: 1px solid rgba(232, 200, 126, .5); border-radius: 11px; cursor: pointer; }
-.hub-links { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
-.hub-link { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px; text-decoration: none; color: #2B3B34; background: linear-gradient(180deg, #FFFEFA, #F4F8F2); border: 1px solid rgba(46, 106, 86, .2); border-radius: 12px; transition: .16s; }
+.hub-links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.hub-link { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px; position: relative; text-decoration: none; color: #2B3B34; background: linear-gradient(180deg, #FFFEFA, #F4F8F2); border: 1px solid rgba(46, 106, 86, .2); border-radius: 12px; transition: .16s; }
+.hub-tag {
+  position: absolute; top: 4px; right: 4px;
+  padding: 1px 5px 2px; font-style: normal; font-size: 9.5px; font-weight: 900; letter-spacing: .02em;
+  color: #FFFDF8; background: linear-gradient(180deg, #2AA771, #127A4E);
+  border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 60, 35, .25);
+}
 .hub-link span { font-size: 20px; line-height: 1.2; }
 .hub-link b { font-size: 12.5px; font-weight: 800; text-align: center; }
 .hub-link:hover { border-color: rgba(46, 106, 86, .55); transform: translateY(-1px); box-shadow: 0 10px 18px -16px rgba(30, 80, 60, .6); }
+.hub-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.hub-note { padding: 12px 14px 13px; text-align: left; background: linear-gradient(150deg, #FBFDFA, #F1F8F4); border: 1px solid rgba(46, 106, 86, .2); border-radius: 13px; }
+.hub-note > b { display: block; margin-bottom: 5px; font-size: 13.5px; font-weight: 800; color: #1D5C4B; }
+.hub-note p { margin: 0 0 4px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.hub-note p:last-child { margin-bottom: 0; }
+.hub-note strong { color: #174F41; font-weight: 800; }
+.hub-note .hub-note-sub { font-size: 12.5px; color: #4A5F57; }
+.hub-note a { color: #1B6B57; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.hub-note a:hover { color: #0F4E3E; }
+@media (min-width: 621px) { .hub-free .hub-free-from { margin-left: auto; } }
+@media (max-width: 620px) { .hub-free .hub-free-from { display: none; } .hub-free { font-size: 13.5px !important; gap: 5px; padding: 6px 9px; } }
+.hub-note-main { background: linear-gradient(150deg, #FFFDF0, #F4FAF2); border-color: rgba(196, 168, 40, .4); }
+.hub-free {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  margin: 0 0 7px !important; padding: 7px 10px;
+  font-size: 14px !important; line-height: 1.4 !important; color: #3B2F00 !important;
+  background: linear-gradient(180deg, #FFFCE0, #FFE95C);
+  border: 1.5px solid #E0C520; border-radius: 9px;
+  box-shadow: inset 0 -2px 0 rgba(214, 186, 0, .3);
+}
+.hub-free strong { color: #2A2000; font-weight: 900; }
+.hub-free .free-pill {
+  display: inline-block; padding: 1px 9px 2px;
+  font-style: normal; font-size: 12.5px; font-weight: 900; letter-spacing: .02em;
+  color: #FFFDF8; background: linear-gradient(180deg, #2AA771, #127A4E);
+  border-radius: 999px; box-shadow: 0 1px 0 rgba(0, 60, 35, .25);
+}
+.hub-free .hub-free-from { margin-left: 0; padding: 2px 8px; font-size: 11.5px; font-weight: 800; color: #FFFDF1; background: #9A6A12; border-radius: 999px; white-space: nowrap; }
 .shop-sec { padding: 4px 0 0; }
 .shop-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .shop-chip {
@@ -2172,9 +2221,30 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .phone-item b { font-size: 13.5px; font-weight: 700; }
 .phone-item span { font-size: 14px; font-weight: 800; color: #0F5A45; letter-spacing: .01em; }
 .phone-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+.hub-mag {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px;
+  text-decoration: none; color: #2B3B34;
+  background: linear-gradient(120deg, #FFFDF6, #F3F7FF);
+  border: 1px solid rgba(120, 132, 196, .32); border-radius: 13px;
+  transition: .16s;
+}
+.hub-mag:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -18px rgba(50, 50, 110, .6); border-color: rgba(90, 100, 180, .55); }
+.hub-mag-ico { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; font-size: 20px; border-radius: 10px; background: #FFF; border: 1px solid rgba(120, 132, 196, .28); }
+.hub-mag-tx { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.hub-mag-tx b { font-size: 15.5px; font-weight: 800; color: #24334E; }
+.hub-mag-tx small { font-size: 12.5px; color: var(--ink-3); }
+.hub-mag-go { flex: 0 0 auto; padding: 5px 11px; font-size: 12.5px; font-weight: 800; color: #FFFDF8; background: linear-gradient(180deg, #5567B6, #384A95); border-radius: 999px; }
+@media (max-width: 420px) {
+  .hub-mag { gap: 9px; padding: 11px 12px; }
+  .hub-mag-ico { width: 32px; height: 32px; font-size: 17px; }
+  .hub-mag-tx b { font-size: 14.5px; }
+  .hub-mag-tx small { font-size: 11.5px; }
+  .hub-mag-go { padding: 4px 9px; font-size: 11.5px; }
+}
 @media (max-width: 979px) {
   .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hub-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hub-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hub-notes { grid-template-columns: 1fr; }
   .phone-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
@@ -2183,7 +2253,11 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
   .hub-search { grid-template-columns: 1fr auto; }
   .hub-search select { grid-column: 1 / -1; }
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hub-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hub-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hub-notes { gap: 7px; margin-top: 10px; }
+  .hub-note { padding: 11px 12px 12px; }
+  .hub-note > b { font-size: 13px; }
+  .hub-note p { font-size: 12.5px; }
   .phone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phone-dir > summary { padding: 13px 13px; gap: 9px; }
   .phone-sum-tx b { font-size: 16.5px; }
@@ -2194,6 +2268,13 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 @media (max-width: 380px) {
   .shop-grid { grid-template-columns: 1fr; }
   .hub-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* 태블릿(621~979px)은 3열 3줄로 떨어지므로 칸 안 글자·아이콘을 조금 키워 채웁니다 */
+@media (min-width: 621px) and (max-width: 979px) {
+  .hub-links { gap: 9px; }
+  .hub-link { padding: 15px 10px; gap: 5px; }
+  .hub-link span { font-size: 25px; }
+  .hub-link b { font-size: 15px; }
 }
 
 /* 인쇄에서는 생활 허브·놀이·글씨 버튼을 숨깁니다 */
@@ -2513,13 +2594,17 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .dt-cats { display: flex; flex-wrap: wrap; gap: 6px; }
 .dt-cat { padding: 7px 12px 8px; font: inherit; font-size: 14.5px; font-weight: 700; color: #3E5C4A; background: #FFFDF8; border: 1px solid rgba(111, 163, 130, .35); border-radius: 999px; cursor: pointer; }
 .dt-cat.on { color: #fff; background: linear-gradient(180deg, #68B485, #43895F); border-color: #3A7A54; }
+@media (max-width: 620px) {
+  .dt-cats { gap: 5px; }
+  .dt-cat { padding: 6px 10px 7px; font-size: 13px; }
+}
 .dt-count { margin: 10px 0 6px; font-size: 14.5px; font-weight: 700; color: #6A7A70; }
-.dt-wiki-list { display: grid; gap: 7px; }
-.dt-wiki-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 13px; font: inherit; text-align: left; background: rgba(255, 255, 255, .94); border: 1px solid rgba(111, 163, 130, .3); border-radius: 12px; cursor: pointer; }
+.dt-wiki-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.dt-wiki-item { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 11px 13px; font: inherit; text-align: left; background: rgba(255, 255, 255, .94); border: 1px solid rgba(111, 163, 130, .3); border-radius: 12px; cursor: pointer; }
 .dt-wiki-item:hover { border-color: rgba(58, 130, 90, .6); background: #F8FDF9; }
 .dt-wiki-emo { font-size: 24px; line-height: 1; }
 .dt-wiki-name { display: flex; flex-direction: column; min-width: 0; }
-.dt-wiki-name b { font-size: 17px; color: #24402F; }
+.dt-wiki-name b { font-size: 17px; color: #24402F; overflow-wrap: anywhere; }
 .dt-wiki-name small { overflow: hidden; font-size: 13.5px; color: #6A7A70; text-overflow: ellipsis; white-space: nowrap; }
 .dt-wiki-go { margin-left: auto; flex: 0 0 auto; padding: 4px 10px 5px; font-size: 13.5px; font-weight: 800; color: #2E6B46; background: #EAF6EE; border-radius: 999px; }
 .dt-wiki-head { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(111, 163, 130, .3); font-size: 20px; }
@@ -2871,10 +2956,17 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
                 <input type="text" id="mv-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 1972" aria-label="출생 연도 (숫자 4자리)" aria-describedby="mv-yhint" enterkeyhint="next" autocomplete="off">
                 <span class="year-unit" aria-hidden="true">년</span>
               </span>
-              <select id="mv-m" aria-label="출생 월"><option value="">월</option></select>
-              <select id="mv-d" aria-label="출생 일"><option value="">일</option></select>
+              <span class="year-wrap">
+                <input type="text" id="mv-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="2" aria-label="출생 월 (숫자 1~12)" aria-describedby="mv-mdhint" enterkeyhint="next" autocomplete="off">
+                <span class="md-unit" aria-hidden="true">월</span>
+              </span>
+              <span class="year-wrap">
+                <input type="text" id="mv-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="11" aria-label="출생 일 (숫자 1~31)" aria-describedby="mv-mdhint" enterkeyhint="done" autocomplete="off">
+                <span class="md-unit" aria-hidden="true">일</span>
+              </span>
             </div>
             <p class="year-hint" id="mv-yhint">숫자 4자리로 입력해 주세요 (예: 1972)</p>
+            <p class="year-hint md-hint" id="mv-mdhint" hidden></p>
           </div>
           <p class="error" id="err-move" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-move" aria-hidden="true"></span>좋은 날 보기</button></div>
@@ -2980,7 +3072,7 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
       <section class="panel" id="panel-diet" role="tabpanel" aria-labelledby="tab-diet" data-accent="diet" hidden>
         <div class="panel-head">
           <h2><span class="ph-ico ico-diet" aria-hidden="true"></span>건강·다이어트·백과</h2>
-          <p>키·몸무게로 BMI와 하루 칼로리를 계산하고, 음식 칼로리·연령·질환별 식단·건강 백과 28가지를 한곳에서 봅니다.</p>
+          <p>키·몸무게로 BMI와 하루 칼로리를 계산하고, 음식 칼로리·연령·질환별 식단과 150가지 건강 백과를 한곳에서 봅니다.</p>
         </div>
         <div class="result diet-result" id="out-diet"></div>
       </section>
@@ -3019,7 +3111,36 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
       <a class="hub-link" href="https://www.weather.go.kr" target="_blank" rel="noopener"><span aria-hidden="true">🌤️</span><b>기상청 날씨</b></a>
       <a class="hub-link" href="https://service.epost.go.kr/trace.RetrieveDomesticTrace.postal" target="_blank" rel="noopener"><span aria-hidden="true">📦</span><b>우체국 택배조회</b></a>
       <a class="hub-link" href="https://www.juso.go.kr" target="_blank" rel="noopener"><span aria-hidden="true">📍</span><b>도로명주소</b></a>
+      <a class="hub-link hub-link-free" href="https://www.efine.go.kr" target="_blank" rel="noopener" title="경찰청 교통민원24 (이파인) — 내 교통사고 사실확인원 조회·발급 무료, 착한운전 마일리지 신청"><span aria-hidden="true">🚓</span><b>교통민원24</b><i class="hub-tag">무료</i></a>
+      <a class="hub-link" href="https://www.safedriving.or.kr" target="_blank" rel="noopener" title="한국도로교통공단 — 음주운전 방지장치 부착 조건부 운전면허 대상자 확인"><span aria-hidden="true">🚦</span><b>도로교통공단</b></a>
+      <a class="hub-link hub-link-free" href="https://www.car365.go.kr" target="_blank" rel="noopener" title="자동차365 — 국토교통부 무료 자동차 이력조회"><span aria-hidden="true">🚙</span><b>자동차365</b><i class="hub-tag">무료</i></a>
+      <a class="hub-link hub-link-free" href="https://www.carhistory.or.kr" target="_blank" rel="noopener" title="카히스토리 — 보험개발원 자동차 사고·침수 이력조회"><span aria-hidden="true">🔎</span><b>카히스토리</b><i class="hub-tag">무료</i></a>
     </div>
+    <div class="hub-notes">
+      <div class="hub-note hub-note-main">
+        <p class="hub-free"><span aria-hidden="true">📄</span> 내 <strong>교통사고 사실확인원</strong> 조회·발급 <em class="free-pill">무료</em><span class="hub-free-from">교통민원24</span></p>
+        <b>🚓 교통민원24 · 착한운전 마일리지</b>
+        <p>교통민원24에서 <strong>착한운전 마일리지 신청</strong>이 가능합니다. 서약일부터 <strong>1년간 무위반·무사고</strong>를 지키면 10점이 쌓이고, <strong>서약 기간 중 인적 피해 교통사고나 면허정지·취소·범칙금·과태료 처분</strong>을 받으면 서약이 해지되어 <strong>다시 신청</strong>해야 합니다(기존 누적 마일리지는 유지). 서약 횟수 제한은 없어 해마다 새로 서약하면 계속 쌓입니다.</p>
+        <p class="hub-note-sub">최근 단속내역 · 미납 과태료 · 미납 범칙금 · 교통법규 위반 조회, 운전면허 조회, 교통사고 확인원 발급, 교통사고 조사예약도 같은 곳에서 할 수 있습니다.</p>
+      </div>
+      <div class="hub-note">
+        <b>🚦 음주운전 방지장치 부착 조건부 운전면허 (’26. 10. 25. 시행)</b>
+        <p><strong>’26. 10. 25.부터</strong> 음주운전 방지장치 부착 조건부 운전면허가 발급됩니다. 호흡으로 알코올을 측정해 <strong>기준치 이상이면 시동이 제한</strong>되는 장치입니다.</p>
+        <p class="hub-note-sub"><strong>대상자 여부 확인</strong> — ① <a href="https://www.safedriving.or.kr" target="_blank" rel="noopener">한국도로교통공단 홈페이지</a>(본인인증) ② 경찰청 민원콜센터 <a href="tel:182">☎ 182</a>(평일 09~18시) ③ 각 경찰서 교통민원실(신분증 지참)</p>
+        <p class="hub-note-sub">제도 일반 문의는 교통안전교육센터 <a href="tel:15771120">☎ 1577-1120</a>(평일 09~18시, 대상자 확인은 불가)로 하시면 됩니다.</p>
+      </div>
+      <div class="hub-note">
+        <p class="hub-free"><span aria-hidden="true">🚙</span> <strong>자동차365</strong> 내 차 이력·매매용 조회 <em class="free-pill">무료</em><span class="hub-free-from">국토교통부</span></p>
+        <p><a href="https://www.car365.go.kr" target="_blank" rel="noopener"><strong>자동차365</strong></a>(국토교통부·한국교통안전공단) — 본인 차량의 통합이력(검사·정비·주행거리·압류·저당·자동차세 체납·의무보험)과 매매용 차량 이력을 조회할 수 있습니다.</p>
+        <p class="hub-free"><span aria-hidden="true">🌊</span> <strong>카히스토리</strong> 침수·폐차 조회 <em class="free-pill">무료</em><span class="hub-free-from">보험개발원</span></p>
+        <p class="hub-note-sub"><a href="https://www.carhistory.or.kr" target="_blank" rel="noopener"><strong>카히스토리</strong></a>(보험개발원) — 보험사고 이력 <strong>상세</strong> 조회는 유료입니다(회원 연 5건까지 건당 770원, 비회원 2,200원 · 2026년 기준).</p>
+      </div>
+    </div>
+    <a class="hub-mag" href="https://www.bocare.co.kr/w/01057657410" target="_blank" rel="noopener" title="보케어 보험 웹매거진 — 보험 소식과 상품 자료">
+      <span class="hub-mag-ico" aria-hidden="true">📰</span>
+      <span class="hub-mag-tx"><b>보케어 보험 웹매거진</b><small>보험 소식·상품·상담 자료를 한곳에서 보세요</small></span>
+      <span class="hub-mag-go">바로가기 ↗</span>
+    </a>
   </section>
 
   <section class="shop-sec" aria-labelledby="shop-h">
@@ -3059,6 +3180,8 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
             <a class="phone-item" href="tel:1339"><b>질병관리청</b><span>1339</span></a>
             <a class="phone-item" href="tel:1372"><b>소비자상담</b><span>1372</span></a>
             <a class="phone-item" href="tel:123"><b>한전 고장신고</b><span>123</span></a>
+            <a class="phone-item" href="tel:182"><b>경찰 민원콜센터</b><span>182</span></a>
+            <a class="phone-item" href="tel:15771120"><b>교통안전교육센터</b><span>1577-1120</span></a>
             <a class="phone-item" href="tel:15444500"><b>가스안전</b><span>1544-4500</span></a>
           </div>
         </div>
@@ -8676,6 +8799,1111 @@ if (typeof module !== 'undefined') module.exports = TOOLS;
 
 
 
+/* ---- health-wiki.js ---- */
+/* ============================================================
+   🩺 건강 백과 데이터 (150가지)
+   한국인이 자주 찾는 질환·증상·검진·응급 정보를 카테고리로 나눕니다.
+   모든 항목은 이름·검색어·증상·관리법으로 바로 찾을 수 있습니다.
+   일반 건강 상식이며 의학적 진단·처방을 대신하지 않습니다.
+   ============================================================ */
+var HEALTH_WIKI = (function () {
+  'use strict';
+
+  var CATS = [
+    { id: 'all', name: '전체' },
+    { id: 'meta', name: '심혈관·대사' },
+    { id: 'bone', name: '뼈·관절·근육' },
+    { id: 'eye', name: '눈' },
+    { id: 'ent', name: '귀·코·목' },
+    { id: 'gut', name: '소화·간·담낭' },
+    { id: 'lung', name: '호흡기' },
+    { id: 'urine', name: '비뇨·신장·부인과' },
+    { id: 'skin', name: '피부·알레르기' },
+    { id: 'brain', name: '신경·정신·수면' },
+    { id: 'cancer', name: '암·중증·응급' },
+    { id: 'check', name: '검진·수치표' }
+  ];
+
+  var WIKI = [
+    /* ================= 심혈관·대사 ================= */
+    {
+      id: 'dm', cat: 'meta', name: '당뇨병', emo: '🩸', key: '혈당 당화혈색소 공복혈당 소변 갈증',
+      sym: ['물을 많이 마시고 소변이 잦아집니다.', '먹어도 살이 빠지거나 피로가 오래갑니다.', '상처가 잘 아물지 않고 손발이 저립니다.'],
+      care: ['규칙적인 식사와 거꾸로 식사법(채소→단백질→밥)', '식후 20분 걷기, 주 3회 근력운동', '혈당 기록과 3~6개월마다 당화혈색소 검사'],
+      avoid: ['단 음료·과자·야식', '흡연', '약 임의 중단'],
+      go: '공복혈당 126mg/dL 이상이 반복되거나, 저혈당(식은땀·손떨림)이 생기면 진료를 받으세요.'
+    },
+    {
+      id: 'htn', cat: 'meta', name: '고혈압', emo: '💓', key: '혈압 두통 뒷목 어지럼 나트륨',
+      sym: ['대개 증상이 없어 모르고 지내는 경우가 많습니다.', '두통·뒷목 뻣뻣함·어지럼이 생기기도 합니다.', '눈이 침침하거나 코피가 잦은 경우도 있습니다.'],
+      care: ['나트륨 하루 2,000mg 이하, 채소·과일로 칼륨 보충', '주 5회 30분 유산소 운동', '가정혈압을 아침·저녁 같은 시간에 기록'],
+      avoid: ['국물·젓갈·라면 같은 짠 음식', '흡연과 과음', '수면 부족'],
+      go: '140/90mmHg 이상이 계속되거나 180/120mmHg 이상이면 즉시 진료. 가슴 통증·말 어눌함은 119.'
+    },
+    {
+      id: 'lipid', cat: 'meta', name: '고지혈증(이상지질혈증)', emo: '🧈', key: '콜레스테롤 LDL 중성지방 지방간',
+      sym: ['대부분 증상이 없어 혈액검사로 발견합니다.', '눈꺼풀·팔꿈치에 노란 반점이 생기기도 합니다.', '가슴 답답함이 동반되면 혈관이 좁아진 신호일 수 있습니다.'],
+      care: ['포화지방을 줄이고 등푸른 생선·견과·식이섬유를 늘립니다.', '주 5회 유산소 운동, 체중 감량', '3개월 뒤 혈액검사로 재확인'],
+      avoid: ['삼겹살·튀김·가공육', '과당 음료', '흡연'],
+      go: 'LDL이 위험도에 비해 높거나 가족력이 있으면 진료. 심혈관질환이 있으면 목표치가 더 낮습니다.'
+    },
+    {
+      id: 'stroke', cat: 'meta', name: '뇌졸중 전조증상 (골든타임)', emo: '🧠', key: '마비 말어눌 구급 119 골든타임 중풍',
+      sym: ['한쪽 얼굴이 처지고 웃어도 입이 비뚤어집니다.', '한쪽 팔·다리에 힘이 빠져 든 팔이 내려갑니다.', '말이 어눌하거나 잘 안 나옵니다.'],
+      care: ['증상이 생기면 시간을 확인하고 즉시 119에 신고합니다.', '발생 시각을 적어 의료진에게 알리면 치료 선택에 도움이 됩니다.', '평소 혈압·혈당·금연 관리가 가장 중요합니다.'],
+      avoid: ['증상이 잠깐 좋아졌다고 기다리는 것', '혼자 운전해 병원 가는 것', '피를 묽게 하는 약을 임의로 먹이는 것'],
+      go: '위 증상 중 하나라도 있으면 즉시 119. 골든타임은 발생 후 3시간 안팎으로 알려져 있습니다.'
+    },
+    {
+      id: 'mi', cat: 'meta', name: '심근경색 전조증상 (골든타임)', emo: '❤️', key: '가슴통증 식은땀 방사통 심장 119',
+      sym: ['가슴이 쥐어짜듯 30분 이상 아픕니다.', '식은땀·호흡곤란·울렁거림이 함께 옵니다.', '왼팔·턱·등으로 통증이 번집니다.'],
+      care: ['즉시 119에 신고하고 안정합니다.', '가능하면 아스피린 1정을 씹어 먹는 것이 도움이 되지만, 출혈 위험이 있으면 의료진 지시를 따릅니다.', '평소 혈압·콜레스테롤·금연 관리'],
+      avoid: ['소화제만 먹고 버티기', '혼자 차를 운전해 이동', '가슴 통증 중 운동 계속'],
+      go: '가슴 통증이 30분 이상 지속되면 즉시 119. 골든타임은 2시간 이내 재관류로 알려져 있습니다.'
+    },
+    {
+      id: 'predm', cat: 'meta', name: '전당뇨(공복혈당장애)', emo: '🍚', key: '공복혈당 100 125 당화혈색소 5.7 6.4 혈당 경계',
+      sym: ['공복혈당이 100~125mg/dL 사이로 나옵니다.', '당화혈색소가 5.7~6.4%로 나옵니다.', '특별한 증상이 없어 검사로만 알 수 있습니다.'],
+      care: ['밥 양을 반 공기로 줄이고 잡곡·콩을 섞습니다.', '식후 20분 걷기를 하루 두 번, 주 3회 근력운동', '체중을 5~7%만 줄여도 당뇨로 넘어갈 위험이 크게 줄어듭니다.'],
+      avoid: ['단 음료·과일주스·야식', '밤늦게 먹고 바로 자기', '검진을 미루는 것'],
+      go: '공복혈당 126mg/dL 이상이 반복되거나 당화혈색소 6.5% 이상이면 당뇨병으로 진단되므로 진료를 받으세요.'
+    },
+    {
+      id: 'af', cat: 'meta', name: '심방세동', emo: '💫', key: '맥 불규칙 두근거림 부정맥 뇌졸중 항응고제',
+      sym: ['맥이 일정하지 않고 들쭉날쭉합니다.', '가슴이 두근거리거나 답답하고 쉽게 지칩니다.', '어지럽거나 숨이 차며, 아무 증상이 없는 경우도 많습니다.'],
+      care: ['손목 맥을 1분간 짚어 규칙적인지 확인해 봅니다.', '혈압·체중·수면무호흡을 함께 관리합니다.', '항응고제를 처방대로 빠짐없이 복용합니다.'],
+      avoid: ['과음(술은 심방세동을 잘 일으킵니다)', '카페인 과다', '항응고제 임의 중단'],
+      go: '맥이 불규칙하거나 두근거림이 반복되면 진료. 심방세동은 뇌졸중 위험을 크게 올립니다.'
+    },
+    {
+      id: 'arrhythmia', cat: 'meta', name: '부정맥(두근거림)', emo: '💗', key: '두근거림 맥박 빠름 느림 어지럼 실신',
+      sym: ['심장이 빨리 뛰거나 한 번씩 걸리는 느낌이 듭니다.', '어지럽고 힘이 빠지거나 잠깐 정신이 아득해집니다.', '가슴이 답답하고 숨이 찹니다.'],
+      care: ['카페인·술·흡연을 줄이고 수면을 지킵니다.', '두근거릴 때 시각과 지속 시간을 메모해 진료에 활용합니다.', '빈혈·갑상선 이상이 원인인지 검사합니다.'],
+      avoid: ['에너지음료·과도한 커피', '수면 부족 상태의 과격한 운동', '증상 중 운전'],
+      go: '가슴 통증·실신·호흡곤란이 동반되면 즉시 119. 두근거림이 반복되면 순환기 진료.'
+    },
+    {
+      id: 'hf', cat: 'meta', name: '심부전', emo: '🫁', key: '숨참 부종 체중증가 누우면 숨차 심장',
+      sym: ['누우면 숨이 차고 베개를 높여야 잠이 듭니다.', '발목·다리가 붓고 신발이 조여집니다.', '마른기침과 피로가 이어지고 체중이 갑자기 늘어납니다.'],
+      care: ['염분을 하루 2,000mg 이하로 줄입니다.', '매일 같은 시간에 체중을 재어 기록합니다(2~3kg 증가 시 병원 연락).', '처방약을 임의로 끊지 않고 정해진 시간에 복용합니다.'],
+      avoid: ['국물·젓갈·가공식품', '과도한 수분 섭취', '감기·폐렴을 방치하는 것'],
+      go: '숨참이 심해지거나 체중이 2~3kg 갑자기 늘고 부종이 심해지면 즉시 진료.'
+    },
+    {
+      id: 'angina', cat: 'meta', name: '협심증', emo: '🫀', key: '가슴 조임 계단 운동 통증 방사통 심장',
+      sym: ['계단·언덕에서 가슴이 조이듯 아프고 쉬면 5~10분에 가라앉습니다.', '왼팔·어깨·턱으로 통증이 번집니다.', '추운 날·과식 후·화날 때 증상이 잘 생깁니다.'],
+      care: ['처방받은 니트로글리세린을 가슴에 두고 쓰는 법을 익힙니다.', '운동 전 준비운동과 강도 조절', '혈압·콜레스테롤·금연 관리'],
+      avoid: ['새벽 추위에 갑자기 무리한 운동', '과식·과음', '증상이 15분 넘게 계속되는데 버티기'],
+      go: '가슴 통증이 15분 이상 지속되거나 안정 시에도 아프면 심근경색 의심으로 즉시 119.'
+    },
+    {
+      id: 'hypo', cat: 'meta', name: '저혈압', emo: '🩹', key: '어지럼 기립성 눕다 일어나면 핑 혈압 낮음',
+      sym: ['앉았다 일어날 때 눈앞이 캄캄하고 핑 돕니다.', '아침에 일어나기 힘들고 쉽게 피로합니다.', '더울 때 어지럽거나 손발이 차갑습니다.'],
+      care: ['일어날 때 30초씩 나누어 천천히 일어납니다.', '물을 충분히 마시고 국물로 염분을 조금 보충합니다.', '필요하면 압박스타킹을 신고, 식사는 소량씩 자주 합니다.'],
+      avoid: ['장시간 서 있기', '뜨거운 목욕 후 갑자기 일어나기', '탈수 상태의 과격한 운동'],
+      go: '어지럼으로 쓰러지거나 90/60mmHg 이하가 반복되면 진료. 약 때문인 경우가 많습니다.'
+    },
+    {
+      id: 'mets', cat: 'meta', name: '대사증후군', emo: '📏', key: '배둘레 복부비만 중성지방 혈압 혈당 HDL',
+      sym: ['허리둘레가 남 90cm·여 85cm 이상입니다.', '혈압·혈당·중성지방이 조금씩 높은 상태가 겹칩니다.', 'HDL 콜레스테롤이 남 40·여 50mg/dL 미만입니다.'],
+      care: ['다섯 항목 중 3개 이상이면 대사증후군입니다.', '허리둘레를 한 달에 한 번 재어 기록합니다.', '식사량 20% 줄이기와 주 5회 30분 걷기부터 시작합니다.'],
+      avoid: ['야식·단 음료', '장시간 앉아 있기', '술자리 잦은 주'],
+      go: '혈압·혈당·지질이 함께 높으면 심혈관 위험이 커지므로 진료로 약 복용 여부를 상담하세요.'
+    },
+    {
+      id: 'athero', cat: 'meta', name: '동맥경화', emo: '🩶', key: '혈관 막힘 플라크 콜레스테롤 경화',
+      sym: ['대개 증상 없이 서서히 진행합니다.', '머리로 가는 혈관이 좁아지면 어지럼·건망증이 생깁니다.', '다리 혈관이 좁아지면 걸을 때 다리가 아픕니다.'],
+      care: ['혈압·혈당·콜레스테롤을 정상 범위로 유지합니다.', '등푸른 생선·채소·통곡물 위주의 식사', '금연과 주 5회 유산소 운동'],
+      avoid: ['흡연(가장 큰 위험)', '고지방·고염 식사', '혈압약 임의 중단'],
+      go: '가슴 통증·걸을 때 다리 통증·갑작스러운 말 어눌함이 있으면 즉시 진료.'
+    },
+    {
+      id: 'pad', cat: 'meta', name: '말초혈관질환(다리 혈관)', emo: '🦵', key: '다리 파행 걸으면 아픔 발 시림 상처 안 아묾',
+      sym: ['조금 걸으면 장딴지가 아프고 쉬면 나아집니다.', '발이 차갑고 감각이 둔하며 털이 적어집니다.', '발가락 상처가 잘 아물지 않습니다.'],
+      care: ['금연이 가장 중요합니다.', '하루 30분 걷기를 통증이 오면 쉬며 반복합니다(간헐적 걷기).', '발을 매일 씻고 상처가 없는지 확인합니다.'],
+      avoid: ['흡연', '맨발로 다니기', '발톱을 깊게 깎기'],
+      go: '걷기 통증이 점점 짧아지거나 발가락이 검게 변하면 즉시 혈관외과 진료.'
+    },
+    {
+      id: 'hyperthy', cat: 'meta', name: '갑상선기능항진증', emo: '🔥', key: '갑상선 두근거림 체중감소 손떨림 더위 불안',
+      sym: ['더위를 타고 땀이 많아지며 살이 빠집니다.', '손이 떨리고 가슴이 두근거리며 불안합니다.', '목이 커지거나 눈이 튀어나오는 경우가 있습니다.'],
+      care: ['카페인을 줄이고 규칙적으로 식사합니다.', '심한 운동보다 가벼운 걷기로 체력을 유지합니다.', '정해진 시기에 갑상선 기능 검사를 받습니다.'],
+      avoid: ['카페인·에너지음료', '과로와 수면 부족', '약 임의 중단'],
+      go: '두근거림·체중감소·고열이 함께 오면 갑상선 위기일 수 있어 즉시 진료.'
+    },
+    {
+      id: 'hypothy', cat: 'meta', name: '갑상선기능저하증', emo: '🐢', key: '갑상선 피로 추위 체중증가 부종 변비',
+      sym: ['피곤하고 졸리며 추위를 많이 탑니다.', '살이 찌고 얼굴·다리가 붓습니다.', '변비가 생기고 피부·머리카락이 건조해집니다.'],
+      care: ['약은 아침 공복에 물과 함께 일정하게 복용합니다.', '단백질·식이섬유·철분을 골고루 챙깁니다.', '6~12개월마다 혈액검사로 용량을 조정합니다.'],
+      avoid: ['약을 임의로 끊기', '칼슘·철분제를 같은 시간에 먹기', '과도한 무리한 다이어트'],
+      go: '심하게 붓거나 무기력·기억력 저하가 심해지면 진료. 임신을 준비 중이면 미리 상담하세요.'
+    },
+    {
+      id: 'thyroidnodule', cat: 'meta', name: '갑상선 결절(혹)', emo: '🦋', key: '갑상선 혹 멍울 목 초음파 결절',
+      sym: ['목 앞쪽에 멍울이 만져집니다.', '대개 통증이 없어 초음파에서 우연히 발견됩니다.', '크면 목이 답답하거나 삼키기 불편합니다.'],
+      care: ['초음파로 크기와 모양을 정기적으로 확인합니다.', '결절 크기와 검사 날짜를 기록해 둡니다.', '대부분 양성이라 경과 관찰로 충분합니다.'],
+      avoid: ['목을 세게 누르거나 주무르기', '검사 미루기', '민간 요법으로 크기를 줄이려는 시도'],
+      go: '목소리 변화·삼킴 곤란·빠르게 커지는 멍울·단단하고 붙어 있는 혹은 진료가 필요합니다.'
+    },
+    {
+      id: 'thyroid', cat: 'meta', name: '갑상선 이상 소견(개요)', emo: '🦋', key: '갑상선 TSH 호르몬 검사 목',
+      sym: ['건강검진에서 TSH 수치가 높거나 낮게 나옵니다.', '피로·체중 변화·두근거림 등이 서로 반대 양상으로 나타납니다.', '목이 커 보이거나 누르면 불편합니다.'],
+      care: ['TSH·T3·T4와 항체 검사를 함께 확인합니다.', '약 복용 중이면 아침 공복 복용을 지킵니다.', '임신·폐경·수술력이 있으면 진료 때 꼭 알립니다.'],
+      avoid: ['검사 결과 한 번으로 단정하기', '약 임의 조절', '과도한 요오드 보충제'],
+      go: '수치 이상이 반복되거나 증상이 생활을 방해하면 내분비내과 진료를 받으세요.'
+    },
+    {
+      id: 'anemia', cat: 'meta', name: '빈혈·어지럼증', emo: '😵', key: '어지럼 창백 피로 철분 혈색소 헤모글로빈',
+      sym: ['얼굴이 창백하고 쉽게 피로합니다.', '일어설 때 어지럽고 두근거립니다.', '손톱이 잘 부러지고 숨이 찹니다.'],
+      care: ['철분이 많은 붉은 살코기·간·시금치·콩을 챙깁니다.', '철분제는 비타민C와 함께, 커피·차와는 시간을 띄웁니다.', '원인(생리 과다·위장 출혈)을 확인하는 검사를 받습니다.'],
+      avoid: ['식사 대신 커피·차만 마시기', '철분제 임의 중단', '변비를 방치'],
+      go: '혈색소 남 13·여 12g/dL 미만이거나, 검은 변·생리 과다가 있으면 진료.'
+    },
+    {
+      id: 'dmfoot', cat: 'meta', name: '당뇨발(당뇨 합병증)', emo: '🦶', key: '당뇨 발 상처 감각 저림 궤양',
+      sym: ['발이 저리고 감각이 둔해 뜨거운 물도 잘 못 느낍니다.', '작은 상처가 잘 아물지 않고 곪습니다.', '발이 붓고 색이 변하거나 굳은살이 두꺼워집니다.'],
+      care: ['매일 발을 씻고 거울로 바닥까지 확인합니다.', '맨발로 다니지 않고 발에 맞는 신발을 신습니다.', '혈당을 조절하고 3~6개월마다 발 검진을 받습니다.'],
+      avoid: ['맨발·슬리퍼로 외출', '뜨거운 찜질·발 난로', '스스로 굳은살·발톱 깎기'],
+      go: '상처가 2주 이상 낫지 않거나 붓고 열·고름이 있으면 즉시 진료. 당뇨발은 절단 위험과 이어집니다.'
+    },
+
+    /* ================= 뼈·관절·근육 ================= */
+    {
+      id: 'oa', cat: 'bone', name: '퇴행성 관절염', emo: '🦴', key: '무릎 관절 통증 계단 계단내려갈때',
+      sym: ['무릎을 굽혔다 펼 때 통증이 있고 계단 내려갈 때 심합니다.', '아침에 뻣뻣하다가 움직이면 조금 풀립니다.', '관절에서 소리가 나고 붓거나 변형됩니다.'],
+      care: ['체중을 줄이면 무릎 부담이 크게 줄어듭니다.', '의자에 앉아 무릎 펴기·수영·자전거로 근육을 지킵니다.', '통증이 오르면 냉찜질, 만성 통증은 온찜질이 도움이 됩니다.'],
+      avoid: ['쪼그려 앉기·양반다리·계단 반복', '무리한 등산·달리기', '통증 참고 계속 걷기'],
+      go: '무릎이 붓고 열이 나거나 다리가 휘어 통증이 심하면 정형외과 진료를 받으세요.'
+    },
+    {
+      id: 'osteo', cat: 'bone', name: '골다공증', emo: '🦴', key: '골밀도 골절 칼슘 비타민D 폐경 허리 숙임',
+      sym: ['대개 증상이 없어 골절 후에 알게 됩니다.', '키가 3cm 이상 줄거나 등이 굽습니다.', '가벼운 충격에도 손목·척추·엉덩이뼈가 부러집니다.'],
+      care: ['칼슘 하루 800~1,000mg(우유·멸치·두부)과 비타민D를 챙깁니다.', '가벼운 충격에도 부러질 수 있으니 넘어짐 예방 운동을 합니다.', '골밀도 검사를 정해진 주기로 받습니다.'],
+      avoid: ['흡연·과음', '카페인·짠 음식 과다', '실내에서만 지내 햇빛을 전혀 안 쬐는 생활'],
+      go: '허리·등이 갑자기 아프고 누우면 심하면 압박골절일 수 있어 진료. 65세 이상은 골밀도 검사 권장.'
+    },
+    {
+      id: 'hivd', cat: 'bone', name: '허리디스크(추간판 탈출증)', emo: '🪑', key: '허리 통증 다리 저림 디스크 엉치',
+      sym: ['허리 통증과 함께 다리·발이 저리거나 당깁니다.', '기침·재채기·앉았다 일어날 때 통증이 심해집니다.', '발에 힘이 빠지거나 감각이 둔해집니다.'],
+      care: ['급성기에는 무리한 운동을 피하고 통증 없는 범위에서 움직입니다.', '허리 받침 쿠션과 바른 자세, 오래 앉으면 30분마다 일어납니다.', '복부·허리 코어 운동을 꾸준히 합니다.'],
+      avoid: ['무거운 물건을 허리로 들기', '소파에 깊이 파묻혀 오래 앉기', '통증 중 스트레칭 강행'],
+      go: '대소변 조절이 안 되거나 발목 힘이 빠지고 안쪽이 저리면 즉시 응급 진료.'
+    },
+    {
+      id: 'stenosis', cat: 'bone', name: '척추관 협착증', emo: '🚶', key: '걷기 다리 저림 허리 협착 5분',
+      sym: ['조금 걸으면 다리가 저리고 아파 앉아야 합니다.', '허리를 굽히면 편해지고 펴면 아픕니다.', '서 있기 힘들고 자전거는 편하게 탈 수 있습니다.'],
+      care: ['허리를 약간 굽힌 자세로 걷기·자전거 운동이 도움이 됩니다.', '허리·엉덩이·허벅지 근육을 강화합니다.', '보행 거리를 기록해 치료 효과를 확인합니다.'],
+      avoid: ['허리를 젖힌 채 오래 서 있기', '무거운 짐 들어 올리기', '통증 참고 억지로 오래 걷기'],
+      go: '걸을 수 있는 거리가 계속 줄거나 발 힘이 빠지면 정형외과·신경외과 진료.'
+    },
+    {
+      id: 'frozen', cat: 'bone', name: '오십견(동결견)', emo: '🧊', key: '어깨 통증 팔 안올라감 동결견 어깨 굳음 밤에 아픔',
+      sym: ['어깨가 아프고 팔을 위로 들거나 등 뒤로 돌리기 어렵습니다.', '밤에 아파서 잠을 깨고 옆으로 눕기 힘듭니다.', '머리 빗기·브래지어 채우기 같은 일상 동작이 불편합니다.'],
+      care: ['급성 통증기에는 무리한 스트레칭을 피하고 진자 운동부터 합니다.', '온찜질 후 통증 없는 범위에서 조금씩 범위를 넓힙니다.', '6~24개월에 걸쳐 대개 좋아지므로 꾸준함이 중요합니다.'],
+      avoid: ['통증 참고 팔을 세게 들기', '움직이지 않고 굳게 두기', '갑자기 무거운 물건 들기'],
+      go: '3개월 이상 팔을 들기 어렵거나 통증이 심하면 정형외과 진료(초음파·주사 치료 고려).'
+    },
+    {
+      id: 'rotatorcuff', cat: 'bone', name: '회전근개 파열', emo: '💪', key: '어깨 힘 빠짐 회전근개 팔 들기 통증 야간통',
+      sym: ['팔을 옆으로 들 때 어깨 앞·바깥이 아픕니다.', '물건을 들다 힘이 빠지고 팔이 툭 떨어집니다.', '밤에 어깨가 아파 옆으로 눕기 어렵습니다.'],
+      care: ['팔을 머리 위로 드는 동작은 통증이 없을 때까지 줄입니다.', '어깨 뒤·날개뼈 운동으로 안정성을 높입니다.', '통증 초기에는 냉찜질과 안정이 도움이 됩니다.'],
+      avoid: ['팔을 갑자기 위로 확 젖히기', '무거운 물건 반복 들기', '통증 중 수영 접영·오버헤드 운동'],
+      go: '팔을 들지 못하는 힘 빠짐이 있으면 파열을 확인해야 하므로 정형외과 진료를 받으세요.'
+    },
+    {
+      id: 'carpal', cat: 'bone', name: '손목터널증후군', emo: '🖐️', key: '손 저림 밤에 저림 엄지 검지 손목 저림',
+      sym: ['밤에 손이 저려 흔들어야 풀립니다.', '엄지·검지·중지가 저리고 감각이 둔합니다.', '물건을 자주 떨어뜨리거나 손 힘이 약해집니다.'],
+      care: ['밤에 손목을 중립으로 잡아 주는 보조기를 착용합니다.', '타자·마우스 자세를 손목이 꺾이지 않게 조정합니다.', '손목을 뒤로 젖히는 스트레칭을 하루 두 번 합니다.'],
+      avoid: ['손목을 꺾은 채 오래 일하기', '베개를 팔로 베고 자기', '증상 방치'],
+      go: '저림이 낮에도 계속되거나 엄지 힘이 빠지면 신경전도 검사와 진료가 필요합니다.'
+    },
+    {
+      id: 'plantar', cat: 'bone', name: '족저근막염', emo: '🦶', key: '발바닥 통증 아침 첫발 뒤꿈치 발바닥',
+      sym: ['아침에 첫발을 디딜 때 발바닥이 찢어질 듯 아픕니다.', '오래 앉았다 일어날 때 다시 아픕니다.', '발뒤꿈치 안쪽을 누르면 통증이 있습니다.'],
+      care: ['발바닥으로 테니스공을 굴려 근막을 풉니다.', '장딴지·아킬레스건 스트레칭을 매일 합니다.', '쿠션 좋은 신발과 뒤꿈치 패드를 사용합니다.'],
+      avoid: ['맨발로 딱딱한 바닥 걷기', '플립플랍·낡은 신발', '체중 증가 방치'],
+      go: '6주 이상 자가 관리에도 아프면 정형외과 진료(체외충격파·주사 치료 고려).'
+    },
+    {
+      id: 'gout', cat: 'bone', name: '통풍', emo: '🔥', key: '요산 엄지발가락 통증 붓기 맥주',
+      sym: ['엄지발가락 관절이 갑자기 붓고 불에 타는 듯 아픕니다.', '밤이나 새벽에 시작해 하루 만에 심해집니다.', '발목·무릎에도 통증이 생길 수 있습니다.'],
+      care: ['물을 하루 2L 이상 마십니다.', '체중을 천천히 줄이고 규칙적으로 식사합니다.', '급성 통증에는 안정·냉찜질, 약은 처방대로 복용합니다.'],
+      avoid: ['맥주·과당 음료', '내장·새우·조개·육수 과다', '급성기에 무리한 다이어트·금식'],
+      go: '요산 수치가 높고 발작이 반복되면 류마티스내과 진료로 요산 저하제를 상담하세요.'
+    },
+    {
+      id: 'ra', cat: 'bone', name: '류마티스 관절염', emo: '🤲', key: '손가락 붓기 대칭 아침 뻣뻣 류마티스',
+      sym: ['양손 손가락 관절이 대칭으로 붓고 아픕니다.', '아침에 1시간 이상 손이 뻣뻣합니다.', '피로·미열이 있고 오래 두면 관절이 변형됩니다.'],
+      care: ['초기 3~6개월 안에 치료를 시작해야 관절 손상이 줄어듭니다.', '온찜질과 가벼운 관절 범위 운동을 합니다.', '금연하고 치아 건강(잇몸병)을 관리합니다.'],
+      avoid: ['통증을 참고 관절을 과하게 쓰기', '흡연', '약 임의 중단'],
+      go: '손가락이 대칭으로 붓고 아침 뻣뻣함이 6주 이상 이어지면 류마티스내과 진료.'
+    },
+    {
+      id: 'neckdisc', cat: 'bone', name: '목디스크(경추간판 탈출증)', emo: '📱', key: '목 통증 팔 저림 목디스크 고개',
+      sym: ['목이 아프고 어깨·팔로 저림이 내려갑니다.', '고개를 숙이거나 뒤로 젖히면 통증이 심해집니다.', '손에 힘이 빠지고 물건이 자꾸 떨어집니다.'],
+      care: ['화면을 눈높이에 맞추고 30분마다 목을 뒤로 살짝 당깁니다.', '베개는 목이 꺾이지 않게 낮고 적당히 받쳐 줍니다.', '날개뼈·목 뒤 근육을 부드럽게 강화합니다.'],
+      avoid: ['목을 꺾은 채 휴대폰 오래 보기', '엎드려 팔 베고 자기', '갑자기 고개를 크게 돌리기'],
+      go: '팔 저림이 심하거나 손 힘이 빠지고 걷기가 어색하면 신경외과 진료.'
+    },
+    {
+      id: 'tennis', cat: 'bone', name: '테니스 엘보(외상과염)', emo: '🎾', key: '팔꿈치 바깥 통증 악수 물건 들기',
+      sym: ['팔꿈치 바깥쪽을 누르면 아픕니다.', '물건을 들거나 악수할 때 팔꿈치가 아픕니다.', '주방일·공구질·테니스를 하고 나서 심해집니다.'],
+      care: ['팔꿈치를 쉬게 하고 무거운 물건은 팔 전체로 듭니다.', '팔뚝 근육 스트레칭과 가벼운 강화운동을 합니다.', '필요하면 팔꿈치 밴드로 힘을 분산합니다.'],
+      avoid: ['손목을 꺾어 반복적으로 힘주기', '통증 중 운동 계속', '갑자기 강도를 높이기'],
+      go: '3개월 이상 통증이 지속되고 힘이 약해지면 정형외과 진료.'
+    },
+    {
+      id: 'golfer', cat: 'bone', name: '골프 엘보(내상과염)', emo: '⛳', key: '팔꿈치 안쪽 통증 골프 엘보 그립',
+      sym: ['팔꿈치 안쪽이 아프고 팔을 굽힐 때 통증이 생깁니다.', '주먹을 쥐거나 손목을 접을 때 아픕니다.', '골프·주방일·무거운 양동이 들기 후 심해집니다.'],
+      care: ['팔꿈치를 쉬고 손목 굽히기 스트레칭을 부드럽게 합니다.', '덤벨 대신 수건을 말아 쥐는 정도의 가벼운 운동부터 합니다.', '운동 전 팔뚝 워밍업을 충분히 합니다.'],
+      avoid: ['통증 난 그립·자세 유지', '통증 중 무게 들기', '반복적 손목 굽힘'],
+      go: '통증이 6주 이상 이어지거나 손가락 저림이 동반되면 진료.'
+    },
+    {
+      id: 'sarcopenia', cat: 'bone', name: '근감소증', emo: '🏋️', key: '근육 감소 악력 노년 계단 힘들',
+      sym: ['계단 오르기·의자에서 일어나기가 벅찹니다.', '악력이 줄고 걸음이 느려집니다.', '체중은 그대로여도 살이 빠지고 힘이 없습니다.'],
+      care: ['한 끼 단백질 20~25g(달걀·두부·생선·닭가슴살)을 챙깁니다.', '의자 일어나기·벽 푸시업·한 발 서기를 주 3회 합니다.', '단백질을 한 번에 몰아 먹기보다 세 끼에 나눠 먹습니다.'],
+      avoid: ['죽·국물 위주의 식사', '누워 지내는 시간이 긴 생활', '무리한 단식 다이어트'],
+      go: '계단이 힘들고 자꾸 넘어지면 근력 평가를 받아 보세요. 낙상 예방이 우선입니다.'
+    },
+    {
+      id: 'trigger', cat: 'bone', name: '방아쇠수지', emo: '👆', key: '손가락 걸림 딸깍 엄지 구부러짐',
+      sym: ['손가락을 폈다가 굽힐 때 딸깍 걸립니다.', '아침에 손가락이 굽은 채 펴지지 않습니다.', '손바닥 뿌리를 누르면 아픕니다.'],
+      care: ['손을 많이 쓰는 일을 줄이고 손가락을 자주 폅니다.', '통증 부위를 온찜질하고 가볍게 마사지합니다.', '보조기로 손가락을 쉬게 합니다.'],
+      avoid: ['손가락을 세게 반복적으로 쥐기', '통증 중 무리한 힘', '방치해 굳은 상태로 두기'],
+      go: '손가락이 펴지지 않거나 잠기는 일이 잦으면 정형외과 진료(주사·수술 치료).'
+    },
+    {
+      id: 'achilles', cat: 'bone', name: '아킬레스건염', emo: '🦿', key: '아킬레스 발뒤꿈치 뻣뻣 운동 후 통증',
+      sym: ['아킬레스건이 뻣뻣하고 아침에 심합니다.', '발뒤꿈치 위를 누르면 아프고 붓습니다.', '운동을 시작할 때 통증이 있다가 풀리는 양상이 반복됩니다.'],
+      care: ['급성기에는 냉찜질과 안정, 힐컵으로 부담을 줄입니다.', '장딴지 스트레칭과 발뒤꿈치 들기를 통증 없는 범위에서 합니다.', '신발 뒤꿈치가 아픈 것을 피하고 쿠션을 확인합니다.'],
+      avoid: ['갑자기 운동 강도를 늘리기', '통증 참고 달리기', '딱딱한 신발'],
+      go: '걸을 때 통증이 계속되거나 건이 끊어지는 느낌(툭)이 들면 즉시 진료.'
+    },
+    {
+      id: 'meniscus', cat: 'bone', name: '반월상연골 손상', emo: '🦵', key: '무릎 쪼그려 앉을때 통증 잠김 붓기 연골',
+      sym: ['쪼그려 앉거나 돌아설 때 무릎이 아픕니다.', '무릎이 잠기거나 뻣뻣하고 붓습니다.', '계단·관절을 비틀 때 통증이 심합니다.'],
+      care: ['급성기에는 안정·냉찜질·압박·거상(RICE)을 합니다.', '붓기가 빠진 뒤 무릎 주변 근육을 강화합니다.', '쪼그려 앉기·비틀기 동작을 피합니다.'],
+      avoid: ['무릎 비트는 자세로 일어나기', '계단·등산 반복', '붓기 있는데 운동 강행'],
+      go: '무릎이 잠겨 펴지지 않거나 붓기가 반복되면 정형외과 진료(MRI 확인).'
+    },
+    {
+      id: 'ankle', cat: 'bone', name: '발목 염좌(삐었을 때)', emo: '🩹', key: '발목 접질림 붓기 멍 RICE 응급',
+      sym: ['발목을 접질린 뒤 붓고 멍이 듭니다.', '디디면 아프고 체중을 못 싣습니다.', '발목이 불안정하게 느껴집니다.'],
+      care: ['안정·냉찜질(15~20분)·압박·거상을 48시간 합니다.', '얼음은 피부에 직접 대지 말고 수건으로 감쌉니다.', '붓기가 빠지면 발목 근력·균형 운동을 시작합니다.'],
+      avoid: ['붓기 있는 발목에 온찜질·마사지', '통증 참고 걷기', '얼음 얼린 채 오래 대기'],
+      go: '체중을 전혀 못 싣거나 뼈가 아프고 변형되었으면 골절 확인을 위해 진료.'
+    },
+    {
+      id: 'fibro', cat: 'bone', name: '섬유근육통', emo: '🌫️', key: '전신 통증 피로 잠 피곤 만성 통증',
+      sym: ['온몸이 아프고 뻐근한 상태가 3개월 이상 이어집니다.', '자도 개운하지 않고 피로가 심합니다.', '목·어깨·엉덩이를 누르면 심하게 아픕니다.'],
+      care: ['가벼운 유산소 운동과 스트레칭을 규칙적으로 합니다.', '수면 시간과 리듬을 일정하게 유지합니다.', '스트레스 관리와 이완 요법이 도움이 됩니다.'],
+      avoid: ['무리한 고강도 운동', '수면 부족·야근 반복', '증상을 참고 활동을 몰아서 하기'],
+      go: '통증과 피로가 일상을 방해하면 통증클리닉·류마티스내과에서 평가를 받으세요.'
+    },
+
+    /* ================= 눈 ================= */
+    {
+      id: 'cataract', cat: 'eye', name: '백내장', emo: '👁️', key: '눈 뿌옇 시력 빛번짐 노안 수정체',
+      sym: ['사물이 뿌옇게 보이고 색이 흐려집니다.', '밤에 빛이 번져 보입니다.', '안경을 자주 바꿔도 잘 안 보입니다.'],
+      care: ['자외선 차단 안경·모자', '혈당·혈압 관리, 금연', '정기 안과 검진'],
+      avoid: ['강한 자외선 노출', '흡연', '혈당 방치'],
+      go: '시력 저하로 일상이 불편하면 수술 상담. 급격한 시력 저하·통증은 즉시 진료.'
+    },
+    {
+      id: 'glaucoma', cat: 'eye', name: '녹내장', emo: '👀', key: '안압 시야 시신경 눈 통증',
+      sym: ['가장자리 시야부터 서서히 좁아집니다.', '급성 발작 때는 눈 통증·두통·구토가 생깁니다.', '안약을 써도 시야가 계속 좁아지는 느낌이 듭니다.'],
+      care: ['40세 이상 정기 안압·시야 검사', '안약은 정해진 시간에 빠짐없이', '스테로이드 점안은 의사 지시 없이 쓰지 않습니다.'],
+      avoid: ['안약 임의 중단', '장시간 어두운 곳에서 화면 보기(발작 위험)', '과도한 카페인'],
+      go: '급성 발작(심한 눈 통증·시야 흐림·구토)은 즉시 응급 진료.'
+    },
+    {
+      id: 'amd', cat: 'eye', name: '황반변성', emo: '🔍', key: '중심시야 왜곡 노인 눈 시력 가운데',
+      sym: ['시야 가운데가 흐리거나 검게 보입니다.', '직선이 휘어 보이고 글씨 읽기가 어려워집니다.', '한쪽 눈을 가리면 차이를 더 잘 알 수 있습니다.'],
+      care: ['한쪽 눈씩 가리고 격자(암슬러)를 확인합니다.', '자외선 차단, 금연, 혈압 관리', '노화 관련이면 정기 안과 검진을 받습니다.'],
+      avoid: ['흡연', '강한 자외선', '시력 변화 방치'],
+      go: '직선이 휘어 보이거나 중심 시야가 갑자기 흐려지면 즉시 안과 진료. 치료 시기가 중요합니다.'
+    },
+    {
+      id: 'dryeye', cat: 'eye', name: '안구건조증', emo: '💧', key: '눈 뻑뻑 이물감 건조 눈물 침침 눈',
+      sym: ['눈이 뻑뻑하고 모래가 들어간 느낌이 납니다.', '저녁이나 화면을 오래 보면 침침해집니다.', '반대로 눈물이 줄줄 흐르기도 합니다.'],
+      care: ['방부제 없는 인공눈물을 하루 3~4회 넣습니다.', '20분마다 먼 곳을 20초 바라보고 깜빡입니다.', '실내 습도를 높이고 바람을 눈에 직접 쐬지 않습니다.'],
+      avoid: ['선풍기·에어컨 바람 직접 쐬기', '렌즈 착용한 채 장시간 화면 보기', '안약을 습관처럼 아무거나 넣기'],
+      go: '눈 통증·심한 충혈·시력 저하가 동반되면 안과 진료. 3개월 이상 지속되면 정밀 검사가 필요합니다.'
+    },
+    {
+      id: 'floater', cat: 'eye', name: '비문증(날파리증)', emo: '🪰', key: '날파리 눈 앞 검은 점 부유물 섬광 눈',
+      sym: ['눈 앞에 검은 점·거미줄이 떠다닙니다.', '밝은 하늘이나 흰 벽을 볼 때 잘 보입니다.', '눈을 움직이면 따라 움직이고 시선을 고정하면 가라앉습니다.'],
+      care: ['대개 노화로 생기며 시간이 지나면 옅어집니다.', '갑자기 늘거나 섬광이 보이면 바로 검사합니다.', '눈을 비비지 말고 정기 안과 검진을 받습니다.'],
+      avoid: ['눈을 세게 비비기', '머리를 세게 흔드는 운동', '증상 변화를 그냥 넘기기'],
+      go: '갑자기 개수가 확 늘거나 번쩍이는 섬광과 시야 가림이 생기면 망막박리 의심으로 즉시 안과.'
+    },
+    {
+      id: 'conjunctivitis', cat: 'eye', name: '결막염(눈병)', emo: '🔴', key: '눈 충혈 눈곱 가려움 눈병 전염',
+      sym: ['눈이 빨갛고 눈곱이 끼며 가렵습니다.', '한쪽 눈에서 시작해 다른 쪽으로 옮기기도 합니다.', '빛이 부시고 이물감이 있습니다.'],
+      care: ['손을 자주 씻고 수건·베개를 따로 씁니다.', '인공눈물로 씻어 내고 렌즈는 빼 둡니다.', '전염성 결막염은 안과 처방 안약을 씁니다.'],
+      avoid: ['눈 비비기', '수건·화장품 돌려 쓰기', '렌즈 착용 계속'],
+      go: '눈곱이 심하고 통증·시력 저하가 있거나 일주일 넘게 지속되면 안과 진료.'
+    },
+    {
+      id: 'stye', cat: 'eye', name: '다래끼', emo: '👁️', key: '눈꺼풀 붓기 콩알 눈 통증 다래끼',
+      sym: ['눈꺼풀 가장자리에 콩알 같은 혹이 생기고 아픕니다.', '눈꺼풀이 붓고 눌리면 통증이 있습니다.', '눈곱이 끼거나 이물감이 있습니다.'],
+      care: ['하루 3~4회 따뜻한 수건으로 10분간 찜질합니다.', '화장·렌즈는 낫을 때까지 피합니다.', '눈을 만지지 않고 손을 씻습니다.'],
+      avoid: ['혹을 짜거나 찌르기', '렌즈·아이섀도 사용', '눈 비비기'],
+      go: '붓기가 얼굴 전체로 퍼지거나 열이 나고 시력이 떨어지면 즉시 안과 진료.'
+    },
+    {
+      id: 'presbyopia', cat: 'eye', name: '노안', emo: '👓', key: '가까운 글씨 안보임 돋보기 40대 눈',
+      sym: ['40대 중반부터 가까운 글씨가 흐려집니다.', '팔을 멀리 뻗어야 책이 보입니다.', '밝은 곳에서는 덜 불편합니다.'],
+      care: ['돋보기 안경은 눈에 맞게 처방받아 씁니다.', '조명을 밝게 하고 글씨를 크게 봅니다.', '한 번에 오래 보기보다 20분마다 쉬어 눈을 움직입니다.'],
+      avoid: ['맞지 않는 돋보기 오래 쓰기', '어두운 곳에서 작은 글씨 보기', '두통·어지럼을 참고 버티기'],
+      go: '한쪽 눈만 갑자기 안 보이거나 사물이 휘어 보이면 노안이 아니라 다른 질환이므로 안과 검진.'
+    },
+
+    /* ================= 귀·코·목 ================= */
+    {
+      id: 'tinnitus', cat: 'ent', name: '이명·난청', emo: '👂', key: '귀울림 난청 이명 삐 소리 귀',
+      sym: ['귀에서 삐- 하는 소리가 들립니다.', '조용한 밤에 더 크게 들리고 잠을 방해합니다.', 'TV 소리가 점점 커지고 말귀가 잘 안 들립니다.'],
+      care: ['큰 소리·이어폰 장시간 사용을 피합니다.', '혈압·혈당·수면을 관리하고 카페인을 줄입니다.', '난청이 있으면 보청기 평가를 받습니다.'],
+      avoid: ['이어폰으로 큰 소리 오래 듣기', '공연장·공사장 근처 장시간', '증상 방치'],
+      go: '소리가 갑자기 생겼거나 한쪽 귀만 안 들리면 72시간 안에 이비인후과 진료. 돌발성 난청은 빠른 치료가 중요합니다.'
+    },
+    {
+      id: 'otitis', cat: 'ent', name: '중이염', emo: '👂', key: '귀 통증 먹먹 감기 후 귀 아픔 아이 귀',
+      sym: ['귀가 아프고 먹먹하며 잘 안 들립니다.', '감기나 비염을 앓고 난 뒤 생깁니다.', '아이는 귀를 잡아당기고 열이 나며 보챕니다.'],
+      care: ['감기·비염을 제때 치료해 이어지지 않게 합니다.', '코를 세게 풀지 않고 한쪽씩 부드럽게 풉니다.', '통증 초기에는 이비인후과 진료를 받습니다.'],
+      avoid: ['귀에 물·면봉 넣기', '비행기·수영을 통증 중에 하기', '항생제 임의 중단'],
+      go: '고열·심한 귀 통증·귀 뒤 붓기가 있으면 즉시 진료. 유아는 진료 기준이 더 낮습니다.'
+    },
+    {
+      id: 'suddenhearing', cat: 'ent', name: '돌발성 난청', emo: '🔇', key: '갑자기 한쪽 귀 안들림 난청 이명 응급',
+      sym: ['어느 날 갑자기 한쪽 귀가 잘 안 들립니다.', '이명과 귀 먹먹함이 함께 옵니다.', '전화 통화에서 한쪽으로만 듣게 됩니다.'],
+      care: ['증상이 생기면 되도록 빨리 이비인후과를 찾습니다.', '72시간 안에 치료를 시작하면 회복 가능성이 높아집니다.', '안정하며 혈압·혈당을 관리합니다.'],
+      avoid: ['며칠 지켜보기', '이어폰으로 반대편 귀만 쓰기', '스트레스·수면 부족 방치'],
+      go: '갑자기 한쪽 귀가 안 들리면 2주 안에, 가능하면 72시간 안에 이비인후과 진료. 응급 질환입니다.'
+    },
+    {
+      id: 'meniere', cat: 'ent', name: '메니에르병', emo: '🌀', key: '어지럼 이명 난청 귀 먹먹 발작',
+      sym: ['어지럼 발작이 20분에서 몇 시간 이어집니다.', '한쪽 귀가 먹먹하고 이명이 들립니다.', '발작 때 구역·구토와 함께 난청이 심해집니다.'],
+      care: ['염분과 카페인을 줄이고 규칙적으로 잠을 잡니다.', '발작이 오면 조용하고 어두운 곳에서 눕습니다.', '어지럼 일지를 써서 빈도와 유발 요인을 확인합니다.'],
+      avoid: ['짠 음식·과음·카페인', '수면 부족과 과로', '발작 중 운전·계단 이용'],
+      go: '어지럼 발작이 반복되고 난청이 진행하면 이비인후과 진료로 청력 검사를 받으세요.'
+    },
+    {
+      id: 'bppv', cat: 'ent', name: '이석증(어지럼)', emo: '💫', key: '어지럼 빙글 눕을때 고개 돌릴때 구역',
+      sym: ['누우면서 고개를 돌릴 때 1분 이내로 빙글빙글 돕니다.', '구역이 나고 눈이 떨립니다.', '가만히 있으면 금방 가라앉습니다.'],
+      care: ['갑자기 일어나지 말고 천천히 움직입니다.', '이비인후과에서 이석 정복술을 받으면 대개 좋아집니다.', '발작 시 넘어짐을 막기 위해 벽을 짚고 이동합니다.'],
+      avoid: ['발작 중 운전·계단', '고개를 크게 젖히는 동작', '어지럼을 빈혈로만 생각하기'],
+      go: '어지럼이 수일 이상 반복되거나 말 어눌함·한쪽 마비가 동반되면 즉시 진료(뇌졸중 감별).'
+    },
+    {
+      id: 'rhinitis', cat: 'ent', name: '알레르기 비염', emo: '🌾', key: '재채기 콧물 코막힘 알레르기 꽃가루 비염',
+      sym: ['재채기가 연달아 나고 맑은 콧물이 흐릅니다.', '코가 막히고 눈·목이 가렵습니다.', '아침이나 계절이 바뀔 때 심해집니다.'],
+      care: ['알레르기 유발 물질(꽃가루·집먼지진드기)을 피합니다.', '생리식염수로 코를 씻고 침구를 자주 세탁합니다.', '증상 시즌 2주 전부터 진료를 받아 약을 준비합니다.'],
+      avoid: ['침구 청소 미루기', '꽃가루 많은 날 창문 열어 두기', '약을 증상 생긴 뒤에야 찾기'],
+      go: '1년 내내 코가 막혀 입으로 숨 쉬거나 코막힘이 약으로도 안 풀리면 이비인후과 진료.'
+    },
+    {
+      id: 'sinusitis', cat: 'ent', name: '축농증(부비동염)', emo: '🤧', key: '노란 콧물 얼굴 통증 냄새 못맡음 코막힘',
+      sym: ['누렇고 진한 콧물이 10일 이상 이어집니다.', '얼굴·이마가 아프고 눌리면 통증이 있습니다.', '냄새를 잘 못 맡고 입 냄새가 납니다.'],
+      care: ['생리식염수 세척과 충분한 수분 섭취', '증기가 코막힘을 덜어 줍니다(샤워·가습).', '필요하면 처방 항생제를 끝까지 복용합니다.'],
+      avoid: ['감기 방치', '코를 세게 풀기', '흡연·실내 건조'],
+      go: '10일 이상 노란 콧물이 계속되거나 눈 주위가 붓고 열·두통이 심하면 진료.'
+    },
+    {
+      id: 'tonsillitis', cat: 'ent', name: '편도염', emo: '😮', key: '목 통증 고열 침 삼킬때 편도 목감기',
+      sym: ['목이 칼칼하다가 심하게 아프고 침 삼키기 힘듭니다.', '38도 이상 열이 나고 오한이 옵니다.', '편도에 하얀 막이 끼고 목소리가 변합니다.'],
+      care: ['물을 자주 마시고 목을 쉬게 합니다.', '미지근한 물·꿀로 목을 적십니다.', '세균성은 항생제를 처방대로 끝까지 복용합니다.'],
+      avoid: ['찬 음료·매운 음식·술', '항생제 중간에 끊기', '말 많이 하기'],
+      go: '한쪽 목만 심하게 붓고 입이 잘 안 벌어지거나 숨쉬기 힘들면 즉시 응급 진료.'
+    },
+    {
+      id: 'vocalnodule', cat: 'ent', name: '성대결절·쉰 목소리', emo: '🗣️', key: '쉰 목소리 성대 결절 목소리 갈라짐',
+      sym: ['목소리가 2주 이상 쉬고 갈라집니다.', '말할 때 목이 아프고 금방 피곤합니다.', '노래·강의 후 목소리가 잘 안 돌아옵니다.'],
+      care: ['목을 쉬게 하고 말할 때 힘을 빼고 천천히 합니다.', '물을 자주 마시고 습도를 유지합니다.', '속삭임은 오히려 성대에 부담이 되므로 피합니다.'],
+      avoid: ['흡연·과음', '목을 긁거나 헛기침', '카페인·건조한 환경에서 장시간 말하기'],
+      go: '쉰 목소리가 3주 이상 지속되면 성대 검사가 필요합니다. 흡연자는 반드시 진료.'
+    },
+    {
+      id: 'lpr', cat: 'ent', name: '인후두 역류(목 이물감)', emo: '😶', key: '목 이물감 쉰목소리 마른기침 역류 신물',
+      sym: ['목에 뭔가 걸린 느낌이 계속됩니다.', '아침에 목이 쉬고 자주 목을 가다듬게 됩니다.', '속쓰림은 별로 없는데 마른기침이 납니다.'],
+      care: ['취침 3시간 전 식사를 마칩니다.', '상체를 높여 자고 카페인·탄산·기름진 음식을 줄입니다.', '식후 바로 눕지 않고 30분은 앉아 있습니다.'],
+      avoid: ['야식·과음', '커피·초콜릿·탄산 과다', '배를 조이는 옷'],
+      go: '목 이물감이 수개월 이어지거나 쉰 목소리가 지속되면 이비인후과·소화기내과 진료.'
+    },
+    {
+      id: 'epistaxis', cat: 'ent', name: '코피', emo: '🩸', key: '코피 코 출혈 응급 지혈',
+      sym: ['코에서 피가 흐르고 마시면 목 뒤로 넘어갑니다.', '건조한 계절·긁은 뒤에 잘 생깁니다.', '혈압이 높을 때 반복되기도 합니다.'],
+      care: ['고개를 살짝 숙이고 코 아래 물렁한 부분을 10분간 꾹 누릅니다.', '입으로 숨 쉬고 목 뒤로 넘어온 피는 삼키지 않고 뱉습니다.', '코 안을 촉촉하게 유지합니다.'],
+      avoid: ['목을 뒤로 젖히기(피가 기도로 넘어감)', '코를 풀거나 후비기', '지혈 후 바로 뜨거운 목욕·운동'],
+      go: '10~15분 눌러도 멈추지 않거나, 머리를 다친 뒤 코피가 나거나, 어지럼·창백하면 즉시 진료.'
+    },
+    {
+      id: 'otitisexterna', cat: 'ent', name: '외이도염', emo: '👂', key: '귀 통증 가려움 귀 분비물 물 들어간 후 면봉',
+      sym: ['귀를 당기거나 씹으면 아픕니다.', '귀가 가렵고 분비물이 나며 냄새가 납니다.', '수영·샤워 후 귀에 물이 들어간 뒤 생깁니다.'],
+      care: ['귀에 물이 들어가면 한쪽으로 기울여 물기를 뺍니다.', '이비인후과에서 처방 점안액을 씁니다.', '수영 시 귀마개를 사용합니다.'],
+      avoid: ['면봉으로 귀 긁기', '귀에 물 오래 머무르게 하기', '비행기·수영 계속'],
+      go: '귀 통증이 심하거나 귀 주위가 붓고 열이 나면 진료. 당뇨가 있으면 더 서둘러야 합니다.'
+    },
+
+    /* ================= 소화·간·담낭 ================= */
+    {
+      id: 'gastritis', cat: 'gut', name: '위염', emo: '🫃', key: '속쓰림 명치 소화불량 위 통증',
+      sym: ['명치가 쓰리고 아픕니다.', '공복에 불편하고 먹으면 잠시 나아집니다.', '메스꺼움이나 더부룩함이 이어집니다.'],
+      care: ['자극적인 음식과 빈속 커피를 피합니다.', '규칙적으로 조금씩 먹고 저녁은 일찍 마칩니다.', '헬리코박터 검사를 한 번 확인합니다.'],
+      avoid: ['매운 음식·술·담배', '진통제(NSAIDs) 장기 복용', '공복에 커피'],
+      go: '검은 변·토혈·체중감소·삼킴 통증이 있으면 바로 내시경. 40세 이후 첫 검진을 권합니다.'
+    },
+    {
+      id: 'gerd', cat: 'gut', name: '역류성 식도염', emo: '🔥', key: '가슴쓰림 신물 역류 목이물감 위산',
+      sym: ['가슴이 쓰리고 신물이 올라옵니다.', '누우면 증상이 심해집니다.', '목에 이물감이 있고 마른기침이 납니다.'],
+      care: ['취침 3시간 전 식사를 마치고 상체를 높여 잡니다.', '한 번에 많이 먹지 않고 천천히 먹습니다.', '필요하면 처방 약을 정해진 기간 복용합니다.'],
+      avoid: ['야식·기름진 음식·커피·탄산', '식후 바로 눕기', '배를 조이는 옷과 과체중'],
+      go: '삼킴 곤란·체중감소·검은 변이 있으면 내시경. 증상이 3개월 이상 지속되면 진료.'
+    },
+    {
+      id: 'polyp', cat: 'gut', name: '대장용종 관리', emo: '🩺', key: '대장내시경 용종 혈변 검진 대장',
+      sym: ['대개 증상이 없어 내시경에서 발견됩니다.', '혈변이나 변비·설사가 반복되기도 합니다.', '용종이 크면 대변 굵기가 가늘어집니다.'],
+      care: ['45세부터 대장내시경을 정해진 주기로 받습니다.', '용종을 제거하면 크기·조직 결과에 따라 추적 주기를 정합니다.', '붉은 고기·가공육을 줄이고 식이섬유를 늘립니다.'],
+      avoid: ['가공육·탄 음식 과다', '흡연·과음', '검진 주기 넘기기'],
+      go: '혈변이 있거나 빈혈이 동반되면 대장내시경을 받으세요. 가족력이 있으면 더 이르게 시작합니다.'
+    },
+    {
+      id: 'fatty', cat: 'gut', name: '지방간', emo: '🫀', key: '지방간 간수치 피로 복부 초음파',
+      sym: ['대개 증상이 없어 초음파에서 발견됩니다.', '피로하고 오른쪽 윗배가 묵직합니다.', '간수치(AST·ALT)가 조금 높게 나옵니다.'],
+      care: ['체중을 5~10% 줄이면 지방간이 크게 좋아집니다.', '술을 끊고 단 음료·과당을 줄입니다.', '주 3회 이상 유산소 운동을 합니다.'],
+      avoid: ['술', '단 음료·야식', '무리한 단식 후 폭식'],
+      go: '간수치가 계속 높거나 초음파에서 섬유화가 의심되면 소화기내과 진료.'
+    },
+    {
+      id: 'gallstone', cat: 'gut', name: '담석증', emo: '🪨', key: '담석 오른쪽 윗배 통증 기름진 음식 등 통증',
+      sym: ['기름진 식사 후 오른쪽 윗배가 심하게 아픕니다.', '통증이 등·오른쪽 어깨로 번집니다.', '구역·구토와 열이 동반되기도 합니다.'],
+      care: ['기름진 음식을 줄이고 식사는 규칙적으로 합니다.', '급성 통증에는 안정하고 진료를 받습니다.', '담석 크기와 증상을 초음파로 추적합니다.'],
+      avoid: ['기름진 음식 폭식', '장시간 공복 후 과식', '통증 참고 기다리기'],
+      go: '오른쪽 윗배 통증이 6시간 이상 지속되거나 열·황달이 동반되면 즉시 응급 진료.'
+    },
+    {
+      id: 'gallbladderpolyp', cat: 'gut', name: '담낭용종', emo: '🫧', key: '담낭 용종 혹 초음파 콜레스테롤 용종',
+      sym: ['대부분 증상이 없어 초음파에서 발견됩니다.', '소화가 안 되거나 오른쪽 옆구리가 묵직합니다.', '크기가 커지면 담낭염 증상이 생깁니다.'],
+      care: ['6~12개월 간격으로 초음파로 크기를 확인합니다.', '1cm 이상이거나 빠르게 자라면 수술을 상담합니다.', '기름진 음식과 과식을 줄입니다.'],
+      avoid: ['추적 검사 미루기', '기름진 음식 과다', '증상 변화 무시'],
+      go: '용종이 1cm 이상이거나 커지고, 통증·황달이 있으면 외과 상담을 받으세요.'
+    },
+    {
+      id: 'pancreatitis', cat: 'gut', name: '췌장염', emo: '🌀', key: '췌장 명치 통증 등 통증 구토 술',
+      sym: ['명치에서 등으로 뻗치는 심한 통증이 계속됩니다.', '구역·구토가 있고 누워서 더 아픕니다.', '술이나 담석을 앓은 뒤에 잘 생깁니다.'],
+      care: ['급성기에는 금식과 수액 치료가 필요해 입원합니다.', '회복 후 술을 끊고 기름진 음식을 줄입니다.', '담석이 원인이면 담석 치료를 함께 합니다.'],
+      avoid: ['술(재발의 가장 큰 원인)', '기름진 과식', '통증을 소화제로 넘기기'],
+      go: '명치에서 등으로 뻗는 심한 통증과 구토가 있으면 즉시 응급실로 가세요.'
+    },
+    {
+      id: 'cirrhosis', cat: 'gut', name: '간경화', emo: '🫁', key: '간경화 복수 황달 간 수치 간염',
+      sym: ['피로하고 배가 부풀며 다리가 붓습니다.', '눈·피부가 노랗게 되고 손바닥이 붉어집니다.', '쉽게 멍들고 잇몸에서 피가 납니다.'],
+      care: ['술을 완전히 끊고 저염식으로 복수를 관리합니다.', '처방약을 지키고 간독성 약·건강기능식품을 조심합니다.', '6개월마다 초음파와 혈액검사로 간암 검진을 받습니다.'],
+      avoid: ['술', '생굴·날것(감염 위험)', '진통제·한약 임의 복용'],
+      go: '배가 갑자기 부풀거나 열·의식 변화가 있으면 즉시 진료. 정기 간암 검진을 거르지 마세요.'
+    },
+    {
+      id: 'hepb', cat: 'gut', name: 'B형 간염', emo: '🅱️', key: 'B형간염 간염 보균자 백신 항바이러스',
+      sym: ['대개 증상이 없어 검사로 알게 됩니다.', '피로·식욕 저하·황달이 생기기도 합니다.', '만성으로 이어지면 간경화·간암 위험이 커집니다.'],
+      care: ['정해진 주기로 간수치·바이러스 검사를 받습니다.', '항바이러스제는 임의로 끊지 않습니다.', '가족은 예방접종과 항체 확인을 합니다.'],
+      avoid: ['술', '면도기·칫솔 돌려 쓰기', '검사 미루기'],
+      go: '간수치가 오르거나 바이러스 수치가 높으면 소화기내과에서 치료 시기를 상담하세요.'
+    },
+    {
+      id: 'hepc', cat: 'gut', name: 'C형 간염', emo: '🅲', key: 'C형간염 간염 완치 치료 혈액 감염',
+      sym: ['오랜 기간 증상이 없습니다.', '피로·식욕 저하가 서서히 나타납니다.', '진행하면 간경화·간암으로 이어집니다.'],
+      care: ['항체·바이러스 검사를 한 번 받아 봅니다.', '최근에는 경구약으로 완치가 가능합니다.', '완치 후에도 정기 간 검진을 이어 갑니다.'],
+      avoid: ['술', '주사기·문신 등 혈액 접촉 위험', '치료 미루기'],
+      go: 'C형 간염 항체가 양성이면 바이러스 검사와 치료 상담을 위해 소화기내과 진료.'
+    },
+    {
+      id: 'ibs', cat: 'gut', name: '과민성대장증후군', emo: '🌀', key: '설사 변비 복통 과민성 대장 스트레스',
+      sym: ['배가 아프고 설사와 변비가 번갈아 옵니다.', '변을 보고 나면 통증이 줄어듭니다.', '스트레스·급할 때 증상이 심해집니다.'],
+      care: ['규칙적인 식사와 식이섬유 조절로 변을 일정하게 합니다.', '스트레스 관리와 충분한 수면이 큰 도움이 됩니다.', '유당·카페인·탄산 등 나를 힘들게 하는 음식을 찾아 줄입니다.'],
+      avoid: ['과식·야식·기름진 음식', '스트레스 방치', '증상마다 약만 바꾸기'],
+      go: '혈변·체중감소·야간 설사·빈혈이 있으면 과민성대장이 아닐 수 있어 대장내시경이 필요합니다.'
+    },
+    {
+      id: 'ibd', cat: 'gut', name: '염증성 장질환(크론병·궤양성 대장염)', emo: '🧡', key: '크론병 궤양성 대장염 혈변 설사 체중감소',
+      sym: ['만성 설사와 혈변이 이어집니다.', '복통·체중감소·피로가 함께 옵니다.', '20~30대에 처음 진단되는 경우가 많습니다.'],
+      care: ['소화기내과에서 정확한 진단과 정기 추적을 받습니다.', '약은 임의로 끊지 않고 관해 유지에 집중합니다.', '단백질·칼슘·비타민을 챙기고 금연합니다.'],
+      avoid: ['흡연(크론병에 특히 나쁨)', '진통제(NSAIDs) 남용', '스트레스·과로'],
+      go: '혈변·체중감소·복통이 2주 이상 이어지면 대장내시경과 진료가 필요합니다.'
+    },
+    {
+      id: 'hemorrhoid', cat: 'gut', name: '치질(치핵)', emo: '🔴', key: '치질 치핵 항문 출혈 통증 변비',
+      sym: ['변을 볼 때 선홍색 피가 묻어납니다.', '항문에 혹이 나오거나 통증·가려움이 있습니다.', '오래 앉아 있으면 불편합니다.'],
+      care: ['변비를 막기 위해 물·식이섬유를 충분히 먹습니다.', '화장실에 오래 앉아 있지 않고 5분 안에 끝냅니다.', '따뜻한 좌욕을 하루 2~3회 합니다.'],
+      avoid: ['화장실에서 휴대폰 오래 보기', '변비·설사 방치', '매운 음식·과음'],
+      go: '출혈이 반복되거나 검붉은 피·체중감소가 있으면 대장내시경이 필요합니다.'
+    },
+    {
+      id: 'fissure', cat: 'gut', name: '치열', emo: '🔪', key: '항문 통증 배변 찢어짐 소량 출혈',
+      sym: ['변을 볼 때 찢어지는 듯 아픕니다.', '휴지에 소량의 선홍색 피가 묻습니다.', '배변 후 통증이 몇 시간 이어집니다.'],
+      care: ['변을 부드럽게 유지하는 것이 가장 중요합니다.', '따뜻한 좌욕으로 항문 근육을 이완합니다.', '배변 후 물로 씻고 부드럽게 닦습니다.'],
+      avoid: ['변비·딱딱한 변', '배변 참기', '짜고 매운 음식'],
+      go: '통증이 6주 이상 지속되거나 출혈이 계속되면 항문외과 진료.'
+    },
+    {
+      id: 'constipation', cat: 'gut', name: '변비', emo: '🚽', key: '변비 배변 안됨 딱딱 잔변감',
+      sym: ['일주일에 3회 미만으로 변을 봅니다.', '변이 딱딱하고 볼 때 힘이 듭니다.', '본 뒤에도 남은 느낌이 있습니다.'],
+      care: ['물 하루 1.5~2L와 채소·통곡물을 챙깁니다.', '아침 식후 20분 안에 화장실에 가는 습관을 만듭니다.', '걷기·복부 마사지로 장운동을 돕습니다.'],
+      avoid: ['변비약 장기 남용', '수분 부족·과도한 다이어트', '배변 참기'],
+      go: '변비가 3개월 이상 이어지거나 체중감소·혈변이 동반되면 검사가 필요합니다.'
+    },
+    {
+      id: 'hpylori', cat: 'gut', name: '헬리코박터균', emo: '🦠', key: '헬리코박터 위균 제균 위염 검사',
+      sym: ['대개 증상이 없습니다.', '속쓰림·더부룩함·입 냄새가 이어집니다.', '위궤양·위염이 반복되면 원인일 수 있습니다.'],
+      care: ['요소호기검사·내시경으로 감염을 확인합니다.', '제균 치료는 2주간 약을 빠짐없이 복용합니다.', '치료 후 제균 확인 검사를 반드시 받습니다.'],
+      avoid: ['약 중간에 끊기', '불결한 식기 공유(가족 간 감염 가능)', '흡연'],
+      go: '위궤양·위염이 반복되거나 가족력이 있으면 검사와 제균 상담을 받으세요.'
+    },
+    {
+      id: 'ulcer', cat: 'gut', name: '위궤양·십이지장궤양', emo: '🕳️', key: '위궤양 공복 통증 명치 야간통 검은변',
+      sym: ['공복이나 새벽에 명치가 아픕니다.', '먹으면 잠시 나아지거나 도리어 아픕니다.', '속이 쓰리고 메스꺼우며 검은 변이 나올 수 있습니다.'],
+      care: ['자극적인 음식·술·담배를 끊습니다.', '진통제·아스피린 복용은 의사와 상의합니다.', '헬리코박터 검사와 치료를 함께 합니다.'],
+      avoid: ['공복 커피·매운 음식', '진통제 남용', '야식'],
+      go: '검은 변·토혈·어지럼은 출혈 응급입니다. 즉시 응급실로 가세요.'
+    },
+    {
+      id: 'dyspepsia', cat: 'gut', name: '기능성 소화불량', emo: '🥴', key: '소화불량 더부룩 명치 답답 체함',
+      sym: ['조금만 먹어도 배가 부르고 더부룩합니다.', '명치가 답답하고 트림이 잦습니다.', '내시경에서는 큰 이상이 없다고 나옵니다.'],
+      care: ['한 번에 많이 먹지 말고 천천히 20분 이상 먹습니다.', '식후 바로 눕지 않고 30분은 움직입니다.', '스트레스와 수면을 함께 관리합니다.'],
+      avoid: ['야식·과식·기름진 음식', '식사 중 물 많이 마시기', '스트레스 방치'],
+      go: '체중감소·삼킴 곤란·빈혈·검은 변이 있으면 내시경을 받아야 합니다.'
+    },
+
+    /* ================= 호흡기 ================= */
+    {
+      id: 'pneumonia', cat: 'lung', name: '폐렴', emo: '🫁', key: '폐렴 기침 가래 열 숨참 폐',
+      sym: ['열이 나고 기침·가래가 심하며 숨이 찹니다.', '가슴을 깊게 숨 쉬면 아픕니다.', '고령자는 열 없이 식욕 저하·기력 저하·혼동만 나타나기도 합니다.'],
+      care: ['38도 이상 열과 가래가 3일 이상 이어지면 진료를 받습니다.', '수분을 충분히 마시고 안정합니다.', '폐렴구균·인플루엔자 예방접종을 챙깁니다.'],
+      avoid: ['감기 방치', '흡연·실내 환기 부족', '고령자의 기력 저하를 그냥 넘기기'],
+      go: '숨이 차고 입술이 파래지거나 의식이 흐려지면 즉시 119. 고령자는 빨리 악화됩니다.'
+    },
+    {
+      id: 'asthma', cat: 'lung', name: '천식', emo: '🌬️', key: '천식 쌕쌕 기침 밤에 숨참 찬공기',
+      sym: ['밤이나 새벽에 기침과 쌕쌕거림이 심합니다.', '찬 공기·운동·먼지에 숨이 차고 가슴이 조입니다.', '기침이 3주 이상 이어집니다.'],
+      care: ['처방 흡입기를 휴대하고 쓰는 법을 익힙니다.', '침구를 자주 세탁하고 곰팡이·집먼지진드기를 줄입니다.', '겨울 외출 시 마스크로 찬 공기를 막습니다.'],
+      avoid: ['흡연·간접흡연', '향수·방향제·실내 분무', '증상 없을 때 약 임의 중단'],
+      go: '말하기 어려울 만큼 숨이 차거나 흡입기가 듣지 않으면 즉시 119.'
+    },
+    {
+      id: 'copd', cat: 'lung', name: '만성폐쇄성폐질환(COPD)', emo: '🚬', key: 'COPD 만성기침 가래 숨참 흡연 계단',
+      sym: ['오랜 흡연 뒤 만성 기침과 가래가 이어집니다.', '계단·오르막에서 숨이 차고 회복이 느립니다.', '겨울마다 기침이 심해지고 가래가 늘어납니다.'],
+      care: ['금연이 가장 중요합니다. 폐 기능 저하 속도를 늦춥니다.', '폐 기능 검사를 받고 흡입기를 처방대로 사용합니다.', '독감·폐렴 예방접종과 가벼운 걷기 운동을 합니다.'],
+      avoid: ['흡연·간접흡연', '미세먼지 심한 날 야외 운동', '감기 방치'],
+      go: '숨참이 갑자기 심해지거나 가래 색이 변하고 열이 나면 즉시 진료(급성 악화).'
+    },
+    {
+      id: 'bronchiectasis', cat: 'lung', name: '기관지확장증', emo: '💨', key: '기관지 확장 가래 객혈 만성 기침',
+      sym: ['아침마다 진한 가래가 많이 나옵니다.', '기침이 오래가고 가끔 피가 섞입니다.', '폐렴을 반복합니다.'],
+      care: ['가래 배출 운동(숨 내쉬며 기침)을 규칙적으로 합니다.', '수분을 충분히 마시고 가습을 유지합니다.', '정기적으로 폐 기능과 균 검사를 확인합니다.'],
+      avoid: ['흡연', '가래를 참고 기침 안 하기', '감기·폐렴 방치'],
+      go: '객혈이 있거나 가래가 늘고 열이 나면 진료. 객혈이 많으면 즉시 응급 진료.'
+    },
+    {
+      id: 'tb', cat: 'lung', name: '결핵', emo: '🦠', key: '결핵 기침 2주 미열 식은땀 체중감소',
+      sym: ['기침이 2주 이상 계속됩니다.', '오후에 미열이 오르고 밤에 식은땀이 납니다.', '식욕이 줄고 체중이 빠집니다.'],
+      care: ['기침이 2주 이상이면 보건소에서 무료 검사를 받습니다.', '약은 6개월 이상 정해진 기간 꼭 복용합니다.', '가족·동거인도 함께 검사합니다.'],
+      avoid: ['약 중간에 끊기(내성 결핵 위험)', '기침 예절 없이 생활', '검사 미루기'],
+      go: '2주 이상 기침·객혈·체중감소가 있으면 보건소나 호흡기내과에서 검사하세요.'
+    },
+    {
+      id: 'flu', cat: 'lung', name: '감기와 독감 구분', emo: '🤒', key: '감기 독감 콧물 목아픔 고열 몸살',
+      sym: ['감기는 콧물·목 통증이 중심이고 열이 낮습니다.', '독감은 갑자기 38도 이상 고열과 근육통이 옵니다.', '독감은 1~2주 피로가 오래갑니다.'],
+      care: ['물·휴식·따뜻한 음료로 회복을 돕습니다.', '해열제는 체온과 몸 상태를 보며 사용합니다.', '매년 가을 독감 예방접종을 받습니다.'],
+      avoid: ['항생제 임의 복용(바이러스에는 효과 없음)', '열이 나는데 운동·출근', '해열제 과다 복용'],
+      go: '호흡곤란·가슴 통증·고열이 3일 이상 지속되면 진료. 고령·만성질환자는 더 서두릅니다.'
+    },
+    {
+      id: 'chroniccough', cat: 'lung', name: '만성기침(8주 이상)', emo: '😷', key: '기침 오래 마른기침 원인 8주',
+      sym: ['기침이 8주 이상 계속됩니다.', '누우면 심해지거나 아침에 목이 간질거립니다.', '가래가 거의 없이 마른기침만 나기도 합니다.'],
+      care: ['원인은 코(비염)·역류·천식 순으로 흔합니다.', '물을 자주 마시고 실내 습도를 40~50%로 유지합니다.', '원인에 맞는 검사(폐 기능·엑스레이)를 받습니다.'],
+      avoid: ['흡연·간접흡연', '건조한 실내 공기', '기침약으로만 버티기'],
+      go: '3주 이상 기침이 이어지면 흉부 엑스레이를, 8주 이상이면 원인 검사를 받으세요.'
+    },
+
+    /* ================= 비뇨·신장·부인과 ================= */
+    {
+      id: 'meno', cat: 'urine', name: '여성 갱년기·폐경 이후', emo: '🌷', key: '홍조 식은땀 폐경 골밀도 여성 갱년기',
+      sym: ['얼굴·가슴이 화끈거리고 식은땀이 납니다.', '잠이 얕고 짜증·우울감이 생깁니다.', '질 건조·요실금·골밀도 저하가 나타납니다.'],
+      care: ['규칙적인 운동과 단백질·칼슘·비타민D 섭취', '카페인·술을 줄이고 수면을 일정하게 유지합니다.', '증상이 심하면 호르몬 치료를 상담합니다.'],
+      avoid: ['과음·카페인', '무리한 다이어트', '골밀도 검사 미루기'],
+      go: '홍조·불면이 일상을 크게 방해하면 산부인과에서 치료를 상담하세요.'
+    },
+    {
+      id: 'androp', cat: 'urine', name: '남성 갱년기', emo: '🌾', key: '테스토스테론 피로 의욕 근육 남성 갱년기',
+      sym: ['의욕이 줄고 쉽게 피로합니다.', '근육이 줄고 배에 살이 붙습니다.', '잠이 얕고 우울하거나 성욕이 줄어듭니다.'],
+      care: ['근력운동과 단백질 섭취로 근육을 지킵니다.', '술·흡연을 줄이고 수면을 규칙적으로 합니다.', '필요하면 호르몬 검사를 받아 봅니다.'],
+      avoid: ['과음·야식', '운동 부족', '증상을 나이 탓으로만 넘기기'],
+      go: '의욕 저하·피로·근육 감소가 6개월 이상 이어지면 비뇨의학과·내분비내과 진료.'
+    },
+    {
+      id: 'bph', cat: 'urine', name: '전립선 비대증', emo: '🚻', key: '소변 빈뇨 야간뇨 전립선 남성 잔뇨',
+      sym: ['소변이 자주 마렵고 밤에 2회 이상 일어납니다.', '소변 줄기가 가늘고 시원하지 않습니다.', '소변을 본 뒤에도 남은 느낌이 있습니다.'],
+      care: ['저녁 이후 물·카페인·술을 줄입니다.', '소변을 참지 말고 규칙적으로 봅니다.', '50세 이후 정기 검진과 PSA 검사를 상담합니다.'],
+      avoid: ['밤늦게 물 많이 마시기', '감기약·항히스타민제 임의 복용(소변 정체)', '소변 오래 참기'],
+      go: '소변을 전혀 못 보거나 아랫배가 아프면 즉시 응급 진료. 혈뇨도 진료가 필요합니다.'
+    },
+    {
+      id: 'stone', cat: 'urine', name: '요로결석', emo: '🪨', key: '옆구리 통증 혈뇨 결석 소변 구역',
+      sym: ['옆구리에서 아랫배로 콕콕 찌르는 통증이 옵니다.', '소변에 피가 섞이고 구역이 납니다.', '통증이 파도처럼 왔다 갔다 합니다.'],
+      care: ['물을 하루 2L 이상 마셔 결석을 밀어냅니다.', '통증이 심하면 진통제와 함께 비뇨의학과 진료를 받습니다.', '결석 성분에 따라 음식을 조절합니다.'],
+      avoid: ['물 부족', '짠 음식·과다한 동물성 단백질', '통증 참고 버티기'],
+      go: '통증이 심하거나 열이 동반되면 즉시 진료(감염 동반 시 응급). 결석 크기에 따라 치료가 달라집니다.'
+    },
+    {
+      id: 'cystitis', cat: 'urine', name: '방광염', emo: '💦', key: '방광염 소변 따가움 빈뇨 잔뇨감 여성',
+      sym: ['소변 볼 때 따갑고 자주 마렵습니다.', '소변을 봐도 시원하지 않고 아랫배가 묵직합니다.', '소변이 뿌옇거나 냄새가 심해집니다.'],
+      care: ['물을 충분히 마셔 소변으로 씻어 냅니다.', '소변을 오래 참지 않고 성관계 후에는 바로 소변을 봅니다.', '처방 항생제는 끝까지 복용합니다.'],
+      avoid: ['물 부족·소변 참기', '과도한 카페인·술', '항생제 중간에 끊기'],
+      go: '열·옆구리 통증·혈뇨가 동반되면 신우신염일 수 있어 즉시 진료.'
+    },
+    {
+      id: 'oab', cat: 'urine', name: '과민성방광', emo: '🚽', key: '과민성방광 빈뇨 절박뇨 야간뇨 요실금',
+      sym: ['갑자기 소변이 마려워 참기 어렵습니다.', '하루 8회 이상 소변이 마렵고 밤에도 일어납니다.', '화장실에 가기 전에 새는 경우가 있습니다.'],
+      care: ['카페인·탄산·술을 줄이고 물은 나눠 마십니다.', '골반저근 운동(케겔)을 하루 3세트 합니다.', '배뇨 일지를 써서 횟수와 양을 기록합니다.'],
+      avoid: ['소변을 미리 참아 두려고 물을 안 마시기', '카페인 과다', '방치'],
+      go: '생활 조절로도 증상이 계속되면 비뇨의학과에서 약물 치료를 상담하세요.'
+    },
+    {
+      id: 'ckd', cat: 'urine', name: '만성콩팥병(신부전)', emo: '🫘', key: '콩팥 신장 신부전 사구체 여과율 단백뇨 부종',
+      sym: ['초기에는 증상이 거의 없습니다.', '눈꺼풀·다리가 붓고 소변에 거품이 많습니다.', '피로하고 혈압이 잘 조절되지 않습니다.'],
+      care: ['혈압·혈당을 조절하는 것이 신장을 지키는 핵심입니다.', '소금을 줄이고 진통제·건강기능식품을 조심합니다.', '정기적으로 혈액·소변 검사로 여과율을 확인합니다.'],
+      avoid: ['진통제(NSAIDs) 상습 복용', '짠 음식·과도한 단백질', '탈수 방치'],
+      go: '소변 거품이 계속되거나 여과율이 낮아지면 신장내과 진료. 당뇨·고혈압이 있으면 매년 검사하세요.'
+    },
+    {
+      id: 'pyelo', cat: 'urine', name: '신우신염', emo: '🌡️', key: '신우신염 발열 옆구리 통증 오한 방광염',
+      sym: ['방광염 증상에 열과 오한이 더해집니다.', '옆구리가 아프고 두드리면 통증이 심합니다.', '구역·구토와 함께 몸이 처집니다.'],
+      care: ['열과 옆구리 통증이 있으면 바로 진료를 받습니다.', '수분을 충분히 마시고 처방 항생제를 끝까지 복용합니다.', '재발을 막기 위해 소변을 오래 참지 않습니다.'],
+      avoid: ['방광염을 방치', '항생제 중간에 끊기', '탈수'],
+      go: '고열·오한·옆구리 통증은 신우신염 신호입니다. 임신부·고령자는 즉시 진료.'
+    },
+    {
+      id: 'fibroid', cat: 'urine', name: '자궁근종', emo: '🌺', key: '자궁근종 생리 과다 덩어리 빈혈 아랫배',
+      sym: ['생리량이 많고 덩어리가 나와 빈혈이 생깁니다.', '아랫배가 묵직하고 만져지는 덩어리가 있습니다.', '소변이 자주 마렵거나 변비가 생깁니다.'],
+      care: ['증상과 크기에 따라 3~6개월 간격으로 초음파 추적합니다.', '생리 과다로 빈혈이 오면 철분을 챙깁니다.', '증상이 심하면 약물·시술·수술을 상담합니다.'],
+      avoid: ['빈혈 방치', '검진 미루기', '과도한 호르몬 제품'],
+      go: '생리량이 갑자기 늘거나 출혈이 계속되고 어지럼이 심하면 산부인과 진료.'
+    },
+    {
+      id: 'endometriosis', cat: 'urine', name: '자궁내막증', emo: '💗', key: '자궁내막증 생리통 골반통 성교통 난임',
+      sym: ['생리통이 심해지고 진통제가 잘 듣지 않습니다.', '골반이 아프고 성관계 시 통증이 있습니다.', '배변·배뇨 시 통증이 있거나 임신이 어렵습니다.'],
+      care: ['생리통이 일상을 방해하면 참지 말고 진료를 받습니다.', '통증 일지를 써서 주기와 양상을 기록합니다.', '치료 목표(통증·임신)에 따라 약물·수술을 상담합니다.'],
+      avoid: ['진통제만 먹고 버티기', '생리통을 당연하게 여기기', '과로와 스트레스'],
+      go: '생리통이 점점 심해지거나 골반통이 지속되면 산부인과 진료를 받으세요.'
+    },
+    {
+      id: 'pcos', cat: 'urine', name: '다낭성난소증후군', emo: '🫧', key: '다낭성 생리불규칙 여드름 털 체중 증가',
+      sym: ['생리 주기가 불규칙하거나 몇 달씩 건너뜁니다.', '얼굴·털이 많아지고 여드름이 생깁니다.', '살이 찌고 피로하며 임신이 어려울 수 있습니다.'],
+      care: ['체중을 5~10% 줄이면 배란과 생리가 좋아집니다.', '정제 탄수화물·단 음료를 줄이고 근력운동을 합니다.', '정기 검사로 혈당·혈압·지질을 확인합니다.'],
+      avoid: ['단 음료·야식', '운동 부족', '생리 불규칙 방치'],
+      go: '생리가 3개월 이상 없거나 임신을 준비 중이면 산부인과·내분비내과 진료.'
+    },
+    {
+      id: 'incontinence', cat: 'urine', name: '요실금', emo: '💧', key: '요실금 기침 웃을때 소변 새는',
+      sym: ['기침·재채기·웃을 때 소변이 샙니다.', '소변이 마렵다 싶으면 참기 어렵습니다.', '밤에 자다가 소변을 보게 됩니다.'],
+      care: ['골반저근 운동(케겔)을 하루 3세트 꾸준히 합니다.', '카페인·탄산·술을 줄이고 물은 나눠 마십니다.', '변비와 기침을 관리해 배에 힘이 자주 들어가지 않게 합니다.'],
+      avoid: ['무거운 물건 들기·과격한 점프', '카페인 과다', '수분 섭취를 꺼리기'],
+      go: '패드가 매일 필요하거나 밤에 여러 번 새면 비뇨의학과 진료로 치료를 상담하세요.'
+    },
+    {
+      id: 'breastfibroadenoma', cat: 'urine', name: '유방 양성결절(섬유선종)', emo: '🎀', key: '유방 멍울 섬유선종 혹 양성 유방',
+      sym: ['유방에 딱딱하고 잘 움직이는 멍울이 만져집니다.', '대개 통증이 없고 경계가 분명합니다.', '20~30대에 흔하고 생리 주기에 따라 크기가 변합니다.'],
+      care: ['멍울은 정기 초음파로 크기와 모양을 확인합니다.', '생리 시작 후 7~10일 사이에 자가 검진을 합니다.', '가족력이 있으면 검진 주기를 앞당깁니다.'],
+      avoid: ['자가 검진 미루기', '멍울을 자주 주무르기', '카페인 과다(통증 악화 가능)'],
+      go: '멍울이 딱딱하게 붙어 있고 빠르게 커지거나 피가 섞인 분비물이 있으면 즉시 진료.'
+    },
+    {
+      id: 'vaginitis', cat: 'urine', name: '질염', emo: '🌸', key: '질염 분비물 가려움 냄새 냉대하',
+      sym: ['분비물이 늘고 가렵거나 냄새가 납니다.', '소변 볼 때 따갑고 붓는 느낌이 있습니다.', '분비물 색과 양상이 평소와 다릅니다.'],
+      care: ['면 소재 속옷을 입고 통풍이 잘되게 합니다.', '질 세정제로 안쪽을 씻지 않습니다(자가정화를 방해).', '증상에 따라 원인균 치료를 받습니다.'],
+      avoid: ['향이 강한 세정제·방향제', '젖은 속옷 오래 입기', '약국 약으로만 반복 치료'],
+      go: '분비물이 반복되거나 냄새·통증이 심하면 산부인과 진료로 원인균을 확인하세요.'
+    },
+    {
+      id: 'dysmenorrhea', cat: 'urine', name: '생리통·생리불순', emo: '🌡️', key: '생리통 생리불순 아랫배 주기',
+      sym: ['생리 첫날 아랫배가 쥐어짜듯 아픕니다.', '허리와 허벅지까지 아프고 구역이 납니다.', '생리 주기가 21일 미만이거나 35일을 넘습니다.'],
+      care: ['따뜻한 찜질과 가벼운 스트레칭이 도움이 됩니다.', '진통제는 통증이 시작될 때 일찍 복용합니다.', '주기를 앱이나 달력에 기록합니다.'],
+      avoid: ['찬 음료·과로', '진통제를 참다가 늦게 먹기', '생리 중 무리한 운동'],
+      go: '진통제로도 안 되는 통증이 3개월 이상 이어지거나 출혈량이 갑자기 늘면 산부인과 진료.'
+    },
+
+    /* ================= 피부·알레르기 ================= */
+    {
+      id: 'shingles', cat: 'skin', name: '대상포진·예방접종', emo: '⚡', key: '물집 신경통 대상포진 예방접종 띠',
+      sym: ['한쪽 몸에 띠 모양으로 물집이 생깁니다.', '찌르고 타는 듯한 통증이 먼저 옵니다.', '50대 이후, 면역이 떨어졌을 때 잘 생깁니다.'],
+      care: ['물집이 생기면 72시간 안에 항바이러스제를 시작합니다.', '물집은 터뜨리지 말고 청결하게 유지합니다.', '50세 이상은 예방접종을 상담합니다.'],
+      avoid: ['물집 터뜨리기', '과로·수면 부족', '항바이러스제 늦게 시작'],
+      go: '눈 주위에 물집이 생기거나 통증이 심하면 즉시 진료. 후유 신경통이 오래 갈 수 있습니다.'
+    },
+    {
+      id: 'atopic', cat: 'skin', name: '아토피 피부염', emo: '🌿', key: '아토피 가려움 습진 팔꿈치 무릎',
+      sym: ['팔꿈치·무릎 안쪽이 붉고 가렵습니다.', '밤에 가려움이 심해 긁게 됩니다.', '피부가 건조하고 각질이 일어납니다.'],
+      care: ['보습제를 하루 2~3회 충분히 바릅니다.', '미지근한 물로 짧게 씻고 바로 보습합니다.', '면 소재 옷과 20도 안팎 실내 온도를 유지합니다.'],
+      avoid: ['뜨거운 목욕·때밀이', '향 강한 세제·섬유유연제', '긁기'],
+      go: '진물이 나거나 열·통증이 동반되면 감염일 수 있어 진료. 증상이 심하면 피부과 치료를 받으세요.'
+    },
+    {
+      id: 'urticaria', cat: 'skin', name: '두드러기', emo: '🔴', key: '두드러기 팽진 가려움 붉은 반점',
+      sym: ['갑자기 붉은 팽진이 올라오고 가렵습니다.', '몇 시간 안에 자리를 옮기며 나타납니다.', '입술·눈 주위가 부을 수 있습니다.'],
+      care: ['유발 요인(음식·약·온도 변화)을 기록해 피합니다.', '시원하게 하고 긁지 않습니다.', '항히스타민제를 복용하고 필요하면 진료를 받습니다.'],
+      avoid: ['뜨거운 목욕·술·과격한 운동', '원인 음식 계속 먹기', '긁기'],
+      go: '입술·목이 붓고 숨쉬기 어려우면 아나필락시스로 즉시 119.'
+    },
+    {
+      id: 'tinea', cat: 'skin', name: '무좀(백선)', emo: '🦶', key: '무좀 발가락 가려움 각질 발톱 곰팡이',
+      sym: ['발가락 사이가 가렵고 각질이 벗겨집니다.', '발톱이 두꺼워지고 색이 변합니다.', '여름·장마철에 심해집니다.'],
+      care: ['발을 잘 씻고 완전히 말립니다.', '양말·신발을 매일 갈아 신고 번갈아 신습니다.', '항진균제를 증상이 나은 뒤에도 2주 더 바릅니다.'],
+      avoid: ['발을 축축하게 두기', '남의 슬리퍼·수건 사용', '증상 좋아지면 약 중단'],
+      go: '발톱무좀이나 2주 이상 지속되면 피부과 진료로 경구약 상담.'
+    },
+    {
+      id: 'psoriasis', cat: 'skin', name: '건선', emo: '🩹', key: '건선 각질 붉은 반점 팔꿈치 무릎 두피',
+      sym: ['팔꿈치·무릎에 은백색 각질이 덮인 붉은 반점이 생깁니다.', '두피에 각질이 많고 긁으면 떨어집니다.', '겨울에 심해지고 여름에 좋아지는 경향이 있습니다.'],
+      care: ['보습제를 충분히 바르고 피부를 긁지 않습니다.', '금연·절주하고 스트레스를 관리합니다.', '증상 범위에 따라 피부과 치료(연고·광선)를 받습니다.'],
+      avoid: ['긁기·문지르기', '흡연·과음', '갑작스러운 약 중단'],
+      go: '관절 통증이 동반되거나 전신으로 번지면 피부과·류마티스내과 진료.'
+    },
+    {
+      id: 'alopecia', cat: 'skin', name: '원형탈모', emo: '💇', key: '탈모 원형 동전 머리카락 빠짐',
+      sym: ['머리에 동전 모양으로 머리카락이 빠집니다.', '경계가 뚜렷하고 피부는 매끈합니다.', '갑자기 생기고 스트레스 후에 흔합니다.'],
+      care: ['대개 1년 안에 다시 자라므로 조급해하지 않습니다.', '수면과 스트레스 관리가 중요합니다.', '범위가 넓어지면 피부과 치료를 받습니다.'],
+      avoid: ['머리를 세게 묶기', '과로·수면 부족', '민간 요법 남용'],
+      go: '탈모 범위가 빠르게 넓어지거나 눈썹·속눈썹까지 빠지면 피부과 진료.'
+    },
+    {
+      id: 'sebderm', cat: 'skin', name: '지루성 피부염', emo: '🫧', key: '지루성 두피 각질 눈썹 코 옆 비듬',
+      sym: ['두피·눈썹·코 옆이 붉고 기름진 각질이 생깁니다.', '가렵고 비듬이 많아집니다.', '스트레스·피로·겨울에 심해집니다.'],
+      care: ['약용 샴푸를 주 2~3회 사용하고 충분히 헹굽니다.', '규칙적인 수면과 스트레스 관리를 합니다.', '세안 후 보습으로 피부 장벽을 지킵니다.'],
+      avoid: ['기름진 음식·과음', '뜨거운 물로 세수·샴푸', '손으로 각질 뜯기'],
+      go: '얼굴 전체로 번지거나 진물·열감이 있으면 피부과 진료.'
+    },
+    {
+      id: 'burn', cat: 'skin', name: '화상 응급처치', emo: '🔥', key: '화상 데임 응급 물집 뜨거운물',
+      sym: ['피부가 빨갛고 아프며 물집이 생깁니다.', '심하면 하얗게 변하거나 감각이 없어집니다.', '넓은 부위면 쇼크 위험이 있습니다.'],
+      care: ['흐르는 서늘한 물에 15~20분 식힙니다.', '물집은 터뜨리지 말고 젖은 거즈로 덮습니다.', '옷이 달라붙었으면 억지로 벗기지 않습니다.'],
+      avoid: ['얼음·된장·기름 바르기', '물집 터뜨리기', '심한 화상에 연고 임의 도포'],
+      go: '넓은 화상·얼굴·손·관절 화상, 하얗게 변한 화상은 즉시 119. 2도 이상은 병원 치료가 필요합니다.'
+    },
+    {
+      id: 'drugallergy', cat: 'skin', name: '약물 알레르기', emo: '💊', key: '약물 알레르기 발진 부종 약 복용 후',
+      sym: ['약을 먹은 뒤 피부에 발진이 올라옵니다.', '입술·눈이 붓고 가렵습니다.', '심하면 숨이 차고 어지럽습니다.'],
+      care: ['의심 약을 중단하고 의사·약사에게 알립니다.', '복용한 약 이름과 증상 시작 시간을 기록합니다.', '알레르기 약 이름을 메모해 진료마다 알립니다.'],
+      avoid: ['증상 있는데 같은 약 계속 복용', '임의로 다른 약 추가', '기록 없이 넘기기'],
+      go: '입술·목 부종, 숨참, 어지럼이 있으면 즉시 119(아나필락시스).'
+    },
+    {
+      id: 'foodallergy', cat: 'skin', name: '음식 알레르기', emo: '🥜', key: '음식 알레르기 두드러기 견과 새우 입 가려움',
+      sym: ['먹은 뒤 입이 가렵고 두드러기가 올라옵니다.', '배가 아프고 구토·설사가 생깁니다.', '심하면 목이 붓고 숨쉬기 어렵습니다.'],
+      care: ['원인 음식과 성분 표시를 확인합니다.', '외식 시 알레르기를 미리 알립니다.', '아나필락시스 경험이 있으면 처방 에피펜을 휴대합니다.'],
+      avoid: ['원인 음식 소량 시도', '성분 표시 확인 없이 먹기', '에피펜 없이 외출'],
+      go: '목 부종·숨참·어지럼이 있으면 즉시 119. 증상이 가라앉아도 재발할 수 있어 진료.'
+    },
+    {
+      id: 'contactderm', cat: 'skin', name: '접촉성 피부염', emo: '🧴', key: '접촉 피부염 금속 고무 화장품 발진',
+      sym: ['금속·고무·화장품이 닿은 부위가 붉고 가렵습니다.', '경계가 접촉 부위와 비슷하게 나타납니다.', '물집이나 진물이 생기기도 합니다.'],
+      care: ['원인 물질을 찾아 닿지 않게 합니다.', '미지근한 물로 씻고 보습제를 바릅니다.', '필요하면 피부과에서 첩포 검사를 받습니다.'],
+      avoid: ['원인 물질 반복 접촉', '긁기', '향 강한 제품 계속 사용'],
+      go: '진물·열감이 있거나 범위가 넓어지면 피부과 진료.'
+    },
+    {
+      id: 'acne', cat: 'skin', name: '여드름', emo: '😊', key: '여드름 뾰루지 턱 이마 성인 여드름',
+      sym: ['얼굴·등에 뾰루지가 생기고 붓습니다.', '턱·입가에 반복해서 올라옵니다.', '짜면 흉터가 남습니다.'],
+      care: ['하루 두 번 순한 세안제로 씻습니다.', '손으로 짜지 않고 자외선 차단을 합니다.', '성인 여드름은 생리 주기·스트레스와 관련되므로 진료를 받습니다.'],
+      avoid: ['손으로 짜기', '기름진 화장품·과도한 각질 제거', '야식·단 음료'],
+      go: '흉터가 생기거나 3개월 이상 반복되면 피부과 치료를 받으세요.'
+    },
+
+    /* ================= 신경·정신·수면 ================= */
+    {
+      id: 'dementia', cat: 'brain', name: '치매·경도인지장애', emo: '🧩', key: '기억 건망증 인지 치매 깜빡',
+      sym: ['같은 말을 반복하고 약속을 잊습니다.', '돈 계산·길 찾기가 예전 같지 않습니다.', '성격이 변하거나 의욕이 줄어듭니다.'],
+      care: ['규칙적인 운동·수면·식사가 가장 좋은 예방입니다.', '혈압·혈당·청력을 관리하고 사회 활동을 이어 갑니다.', '초기에는 약으로 진행을 늦출 수 있어 조기 검사가 중요합니다.'],
+      avoid: ['술·수면 부족', '사회 활동 단절', '증상을 나이 탓으로만 넘기기'],
+      go: '기억 문제로 일상이 불편해지면 신경과에서 인지 검사를 받으세요. 급격한 변화는 즉시 진료.'
+    },
+    {
+      id: 'insomnia', cat: 'brain', name: '불면증', emo: '🌙', key: '잠 수면 불면 카페인 뒤척',
+      sym: ['잠들기까지 30분 이상 걸립니다.', '자다가 자주 깨고 다시 잠들기 어렵습니다.', '자고 나도 개운하지 않고 낮에 졸립니다.'],
+      care: ['기상 시간을 일정하게 하고 주말에도 크게 늦지 않습니다.', '잠자리에서는 휴대폰을 보지 않고 침대는 잠만 자는 곳으로 씁니다.', '오후 2시 이후 카페인을 피하고 낮잠은 20분 이내로 합니다.'],
+      avoid: ['잠들려고 술 마시기', '누워서 오래 뒤척이기', '늦은 밤 격렬한 운동'],
+      go: '불면이 3주 이상 이어지고 낮 생활이 힘들면 수면클리닉·정신건강의학과 진료.'
+    },
+    {
+      id: 'apnea', cat: 'brain', name: '수면무호흡', emo: '😮‍💨', key: '코골이 무호흡 피로 두통 수면',
+      sym: ['코를 심하게 골고 숨이 멈춘다는 말을 듣습니다.', '자고 나도 피곤하고 아침 두통이 있습니다.', '낮에 졸리고 집중이 어렵습니다.'],
+      care: ['옆으로 자고 체중을 줄입니다.', '잠들기 3시간 전 술·수면제를 피합니다.', '수면다원검사로 중증도를 확인합니다.'],
+      avoid: ['술·수면제(무호흡 악화)', '과체중 방치', '등 대고 자기'],
+      go: '운전 중 졸음·아침 두통·혈압 상승이 있으면 수면클리닉 검사를 받으세요.'
+    },
+    {
+      id: 'migraine', cat: 'brain', name: '편두통', emo: '🤕', key: '편두통 한쪽 머리 욱신 구역 빛 소리',
+      sym: ['머리 한쪽이 욱신거리고 4~72시간 지속됩니다.', '빛·소리가 싫고 구역이 납니다.', '전조로 눈앞이 반짝이는 경우가 있습니다.'],
+      care: ['발작 전조가 오면 조용하고 어두운 곳에서 쉽니다.', '진통제는 초기에 복용해야 효과가 좋습니다.', '수면·식사 시간을 일정하게 하고 유발 음식을 찾아 피합니다.'],
+      avoid: ['수면 부족·과로', '적포도주·숙성 치즈·카페인 과다', '진통제 매일 복용(약물 과용 두통)'],
+      go: '한 달에 4회 이상이거나 진통제가 달라붙으면 신경과 진료로 예방약을 상담하세요.'
+    },
+    {
+      id: 'tension', cat: 'brain', name: '긴장성 두통', emo: '😣', key: '긴장 두통 머리 조임 목 어깨',
+      sym: ['머리가 띠로 조이는 듯 아프고 양쪽이 아픕니다.', '오후에 심해지고 목·어깨가 뻣뻣합니다.', '누우면 조금 나아집니다.'],
+      care: ['목·어깨 스트레칭을 하루 두 번 합니다.', '화면 높이와 자세를 조정하고 1시간마다 일어납니다.', '스트레스와 수면을 관리합니다.'],
+      avoid: ['고개 숙인 자세 오래 유지', '카페인 과다', '스트레스 방치'],
+      go: '두통이 갑자기 심해지거나 말 어눌·마비·발열이 동반되면 즉시 진료.'
+    },
+    {
+      id: 'trigeminal', cat: 'brain', name: '삼차신경통', emo: '⚡', key: '얼굴 통증 찌릿 삼차신경 양치 씹기',
+      sym: ['얼굴 한쪽에 전기 찌릿한 통증이 순간적으로 옵니다.', '양치·씹기·바람 맞을 때 유발됩니다.', '통증 사이에는 거의 정상입니다.'],
+      care: ['찬 바람을 피하고 부드럽게 씻습니다.', '신경과에서 약물 치료를 시작하면 통증이 크게 줄 수 있습니다.', '발작을 유발하는 동작을 기록합니다.'],
+      avoid: ['찬 바람·찬 음식 직접 노출', '통증 참고 버티기', '약 임의 중단'],
+      go: '얼굴 통증이 반복되면 신경과 진료. 원인이 다른 질환일 수 있어 영상 검사가 필요합니다.'
+    },
+    {
+      id: 'bellspalsy', cat: 'brain', name: '안면마비(구안와사)', emo: '😐', key: '얼굴 마비 입 비뚤 눈 안감김 구완와사',
+      sym: ['한쪽 얼굴이 마비되어 입이 비뚤어집니다.', '그쪽 눈이 감기지 않고 눈물이 흐릅니다.', '이마에 주름이 잡히지 않습니다.'],
+      care: ['증상이 생기면 72시간 안에 진료를 받는 것이 중요합니다.', '스테로이드 치료를 처방대로 받습니다.', '눈이 감기지 않으면 안약·인공눈물로 각막을 보호합니다.'],
+      avoid: ['며칠 지켜보기', '눈을 방치해 각막 손상', '과로·수면 부족'],
+      go: '안면마비가 갑자기 생기면 즉시 진료. 팔·다리 마비나 말 어눌함이 동반되면 119(뇌졸중).'
+    },
+    {
+      id: 'parkinson', cat: 'brain', name: '파킨슨병', emo: '🕺', key: '파킨슨 손떨림 걸음 느림 자세 굽음',
+      sym: ['가만히 있을 때 손이 떨립니다.', '걸음이 느리고 발을 끌며 팔 흔들기가 줄어듭니다.', '자세가 앞으로 굽고 변비·후각 저하가 먼저 옵니다.'],
+      care: ['약 복용 시간을 정확히 지키는 것이 가장 중요합니다.', '넘어지지 않도록 균형·보폭 운동을 합니다.', '정기 진료로 약 용량과 증상을 조정합니다.'],
+      avoid: ['약 시간 늦추기·임의 중단', '넘어짐 위험한 환경', '운동 부족'],
+      go: '손떨림·걸음 느림이 6개월 이상 이어지면 신경과 진료.'
+    },
+    {
+      id: 'depression', cat: 'brain', name: '우울증', emo: '🌧️', key: '우울 의욕 상실 무기력 잠 못 잠',
+      sym: ['2주 이상 기분이 가라앉고 흥미가 없습니다.', '잠이 안 오거나 너무 많이 자고 식욕이 변합니다.', '집중이 안 되고 스스로를 책망합니다.'],
+      care: ['가벼운 산책과 규칙적인 수면·식사를 지킵니다.', '가까운 사람에게 마음을 말하고 혼자 견디지 않습니다.', '필요하면 상담·약물 치료를 받습니다.'],
+      avoid: ['술로 기분 달래기', '혼자 단절되어 지내기', '증상을 의지 문제로 여기기'],
+      go: '2주 이상 지속되거나 죽고 싶은 생각이 들면 정신건강의학과 진료. 위급하면 109·1577-0199 상담.'
+    },
+    {
+      id: 'panic', cat: 'brain', name: '공황장애', emo: '😰', key: '공황 두근거림 숨참 죽을것 같은 불안',
+      sym: ['갑자기 심장이 빨리 뛰고 숨이 막힙니다.', '죽을 것 같은 두려움이 10여 분 이어집니다.', '지하철·운전 같은 상황을 피하게 됩니다.'],
+      care: ['발작 때는 호흡을 길게 내쉬며 5분을 버팁니다.', '카페인·술을 줄이고 수면을 규칙적으로 합니다.', '인지행동치료와 약물 치료가 효과적입니다.'],
+      avoid: ['카페인·에너지음료', '피하는 장소를 계속 늘려 가기', '혼자 견디기'],
+      go: '발작이 반복되고 일상이 제한되면 정신건강의학과 진료. 가슴 통증은 심장 검사도 필요합니다.'
+    },
+    {
+      id: 'rls', cat: 'brain', name: '하지불안증후군', emo: '🦵', key: '다리 불편 저녁 움직이고 싶음 잠',
+      sym: ['저녁·밤에 다리가 불편해 움직이고 싶습니다.', '움직이면 잠시 나아지고 가만두면 다시 불편합니다.', '잠들기 어렵고 낮에는 괜찮습니다.'],
+      care: ['규칙적인 취침과 가벼운 스트레칭이 도움이 됩니다.', '철분 결핍을 확인합니다(특히 여성).', '카페인·알코올을 저녁에 피합니다.'],
+      avoid: ['늦은 카페인·술', '밤늦은 격렬한 운동', '항히스타민제·우울증 약 복용 시 악화 여부 확인'],
+      go: '증상이 매일 밤 잠을 방해하면 신경과·수면클리닉 진료로 약물 치료를 상담하세요.'
+    },
+    {
+      id: 'tremor', cat: 'brain', name: '본태성 진전(손떨림)', emo: '✋', key: '손떨림 진전 글씨 젓가락 가족력',
+      sym: ['두 손이 떨려 글씨·젓가락 사용이 불편합니다.', '긴장하면 심해지고 술을 마시면 줄어듭니다.', '가족 중에 손 떨림이 있는 경우가 많습니다.'],
+      care: ['카페인을 줄이고 긴장을 낮추는 이완을 합니다.', '무거운 컵·그립이 넓은 식기를 쓰면 편합니다.', '일상이 불편하면 신경과에서 약물 치료를 상담합니다.'],
+      avoid: ['카페인 과다', '수면 부족', '파킨슨병과 스스로 혼동해 방치하기'],
+      go: '한쪽만 떨리거나 걸음이 느려지고 굳는 느낌이 있으면 신경과 진료.'
+    },
+    {
+      id: 'epilepsy', cat: 'brain', name: '뇌전증(간질)', emo: '⚡', key: '발작 경련 뇌전증 간질 멍허니',
+      sym: ['팔다리가 굳고 떨리는 발작이 있습니다.', '잠깐 멍하니 있다가 대답을 못 하기도 합니다.', '발작 후 피곤하고 기억이 나지 않습니다.'],
+      care: ['규칙적으로 약을 복용하고 수면 부족을 피합니다.', '발작 시 옆으로 눕히고 주변 위험물을 치웁니다.', '발작 시간과 양상을 기록해 진료에 활용합니다.'],
+      avoid: ['입에 숟가락·손가락 넣기', '약 임의 중단', '수면 부족·과음'],
+      go: '발작이 5분 이상 이어지거나 반복되면 즉시 119. 첫 발작은 신경과 진료가 필요합니다.'
+    },
+    {
+      id: 'burnout', cat: 'brain', name: '번아웃·스트레스', emo: '🕯️', key: '번아웃 스트레스 무기력 소진 과로',
+      sym: ['일에 흥미가 없고 무기력합니다.', '쉬어도 피로가 풀리지 않고 잠이 얕습니다.', '사소한 일에 짜증·냉소가 늘어납니다.'],
+      care: ['하루 20분이라도 혼자 회복하는 시간을 만듭니다.', '일과 휴식의 경계를 정하고 주 1회는 완전히 쉽니다.', '지속되면 상담·검진으로 몸과 마음을 점검합니다.'],
+      avoid: ['쉬는 시간 없이 몰아서 일하기', '술·카페인으로 버티기', '증상을 의지 문제로 여기기'],
+      go: '3개월 이상 무기력과 불면이 이어지면 정신건강의학과·직장 상담 프로그램을 이용해 보세요.'
+    },
+
+    /* ================= 암·중증·응급 ================= */
+    {
+      id: 'stomachc', cat: 'cancer', name: '위암 검진·초기신호', emo: '🎗️', key: '위암 위내시경 속쓰림 체중감소 40대',
+      sym: ['초기는 거의 증상이 없습니다.', '속쓰림·소화불량이 오래 이어지고 체중이 줍니다.', '검은 변이나 토혈이 있으면 진행된 경우가 많습니다.'],
+      care: ['40세 이상은 2년마다 위내시경을 받습니다.', '헬리코박터 검사와 제균, 짠 음식·가공육을 줄입니다.', '금연하고 신선한 채소·과일을 챙깁니다.'],
+      avoid: ['짠 음식·훈제·가공육', '흡연·과음', '검진 미루기'],
+      go: '40세 이상에서 소화불량이 2주 이상 지속되거나 체중이 줄면 내시경을 받으세요.'
+    },
+    {
+      id: 'colonc', cat: 'cancer', name: '대장암 검진·초기신호', emo: '🎗️', key: '대장암 혈변 변비 설사 변 굵기 대장내시경',
+      sym: ['혈변이나 변 굵기 변화가 생깁니다.', '변비와 설사가 번갈아 오고 잔변감이 있습니다.', '이유 없이 체중이 줄고 피로합니다.'],
+      care: ['45세부터 매년 분변잠혈검사, 10년마다 대장내시경(국가 기준).', '붉은 고기·가공육을 줄이고 식이섬유를 늘립니다.', '가족력이 있으면 더 이르게 검사합니다.'],
+      avoid: ['가공육·탄 음식 과다', '흡연·과음', '혈변을 치질로만 여기기'],
+      go: '혈변이 반복되거나 체중감소·빈혈이 있으면 대장내시경을 받으세요.'
+    },
+    {
+      id: 'lungc', cat: 'cancer', name: '폐암 검진·초기신호', emo: '🎗️', key: '폐암 기침 객혈 흉통 흡연 저선량CT',
+      sym: ['기침이 2주 이상 낫지 않고 가래에 피가 섞입니다.', '가슴 통증·쉰 목소리·숨참이 생깁니다.', '초기는 증상이 없어 검진으로 발견됩니다.'],
+      care: ['54~74세 30갑년 흡연력이면 2년마다 저선량 CT 검진.', '금연이 가장 중요합니다.', '기침이 오래가면 흉부 엑스레이를 찍습니다.'],
+      avoid: ['흡연·간접흡연', '석면·라돈 노출', '기침 방치'],
+      go: '객혈·2주 이상 기침·체중감소가 있으면 호흡기내과 진료.'
+    },
+    {
+      id: 'breastc', cat: 'cancer', name: '유방암 검진·초기신호', emo: '🎗️', key: '유방암 멍울 유두 분비 맘모그래피',
+      sym: ['통증 없는 딱딱한 멍울이 만져집니다.', '유두에서 분비물이 나거나 함몰됩니다.', '피부가 오렌지 껍질처럼 변합니다.'],
+      care: ['40세 이상은 2년마다 유방촬영(국가검진).', '생리 후 7~10일 사이 자가 검진을 합니다.', '가족력이 있으면 더 이르게 검사합니다.'],
+      avoid: ['멍울을 통증 없다고 넘기기', '검진 미루기', '과음'],
+      go: '멍울·유두 분비·피부 변화가 있으면 유방외과 진료. 가족력이 있으면 상담하세요.'
+    },
+    {
+      id: 'thyroidc', cat: 'cancer', name: '갑상선암 검진·초기신호', emo: '🎗️', key: '갑상선암 목 멍울 초음파 결절',
+      sym: ['목 앞쪽에 단단한 멍울이 만져집니다.', '목소리가 쉬거나 삼키기 불편합니다.', '대개 무증상이라 초음파에서 발견됩니다.'],
+      care: ['목 멍울은 초음파로 확인합니다.', '진단 후에는 정해진 추적 검사를 꾸준히 받습니다.', '수술 후에는 호르몬 약을 처방대로 복용합니다.'],
+      avoid: ['멍울 방치', '약 임의 중단', '검사 주기 넘기기'],
+      go: '목 멍울이 단단하고 커지거나 목소리가 변하면 이비인후과·내분비내과 진료.'
+    },
+    {
+      id: 'prostatec', cat: 'cancer', name: '전립선암 검진·초기신호', emo: '🎗️', key: '전립선암 PSA 소변 남성 배뇨',
+      sym: ['초기에는 증상이 거의 없습니다.', '소변이 잦고 줄기가 약해지며 통증이 있습니다.', '진행하면 뼈 통증이 생깁니다.'],
+      care: ['50세 이상은 PSA 검사를 의사와 상의해 받습니다.', '가족력이 있으면 45세부터 상담합니다.', '배뇨 증상 변화를 기록합니다.'],
+      avoid: ['검사 미루기', '소변 문제를 나이 탓으로만 넘기기', '과도한 육류·지방'],
+      go: 'PSA가 높거나 배뇨 통증·혈뇨가 있으면 비뇨의학과 진료.'
+    },
+    {
+      id: 'liverc', cat: 'cancer', name: '간암 검진·초기신호', emo: '🎗️', key: '간암 간경화 B형 C형 간염 초음파 AFP',
+      sym: ['초기에는 증상이 없습니다.', '피로·식욕 저하·오른쪽 윗배 통증이 생깁니다.', '황달·복수가 생기면 진행된 상태입니다.'],
+      care: ['B·C형 간염이나 간경화가 있으면 6개월마다 초음파+혈액검사.', '술을 끊고 간에 나쁜 약·건강식품을 피합니다.', '간염 치료를 꾸준히 받습니다.'],
+      avoid: ['술', '생굴·날것', '검진 주기 넘기기'],
+      go: '만성 간질환이 있으면 6개월마다 간암 검진을 받으세요. 복부 팽만·황달은 즉시 진료.'
+    },
+    {
+      id: 'pancreasc', cat: 'cancer', name: '췌장암 초기신호', emo: '🎗️', key: '췌장암 등 통증 황달 체중감소 소화',
+      sym: ['등으로 뻗치는 통증이 지속됩니다.', '눈·피부가 노래지고 소변이 진해집니다.', '식욕이 줄고 체중이 빠르게 줍니다.'],
+      care: ['흡연·음주·비만·당뇨를 관리합니다.', '가족력이 있으면 전문의와 검진 계획을 세웁니다.', '원인 모를 체중감소·황달은 바로 검사합니다.'],
+      avoid: ['흡연·과음', '원인 모를 체중감소 방치', '황달을 소화 문제로만 보기'],
+      go: '황달·등 통증·체중감소가 함께 오면 즉시 소화기내과 진료. 조기 발견이 어려운 암입니다.'
+    },
+    {
+      id: 'cervicalc', cat: 'cancer', name: '자궁경부암 검진·HPV', emo: '🎗️', key: '자궁경부암 HPV 세포검사 백신 여성',
+      sym: ['초기에는 증상이 거의 없습니다.', '성관계 후 출혈이나 냄새 나는 분비물이 생깁니다.', '생리 사이 출혈이 있습니다.'],
+      care: ['20세 이상은 2년마다 자궁경부 세포검사(국가검진).', 'HPV 예방접종을 가능하면 20대 초반까지 맞습니다.', '흡연을 피하고 정기 검진을 이어 갑니다.'],
+      avoid: ['검진 미루기', '흡연', '이상 소견 방치'],
+      go: '검진에서 이상 소견이 나오면 산부인과에서 추적 검사를 받으세요.'
+    },
+    {
+      id: 'sepsis', cat: 'cancer', name: '패혈증', emo: '🚨', key: '패혈증 고열 저체온 의식 저하 감염 응급',
+      sym: ['감염 후 고열이나 반대로 체온이 낮습니다.', '맥이 빠르고 숨이 차며 의식이 흐려집니다.', '소변이 줄고 피부가 얼룩덜룩해집니다.'],
+      care: ['감염 증상이 있으면 빠르게 진료를 받습니다.', '의심되면 1시간 안에 항생제와 수액 치료가 필요합니다.', '고령·면역 저하자는 증상이 약해도 서둡니다.'],
+      avoid: ['감염을 집에서 버티기', '해열제만 먹고 지켜보기', '탈수 방치'],
+      go: '고열·의식 저하·빠른 맥·숨참이 있으면 즉시 119. 패혈증은 시간이 생사를 가릅니다.'
+    },
+    {
+      id: 'heatill', cat: 'cancer', name: '온열질환(열사병)', emo: '☀️', key: '열사병 온열 폭염 탈수 어지럼 의식',
+      sym: ['체온이 40도에 가깝고 피부가 뜨겁습니다.', '땀이 멈추고 의식이 흐려지거나 경련합니다.', '두통·구역·근육 경련이 먼저 옵니다.'],
+      care: ['시원한 곳으로 옮기고 옷을 느슨하게 합니다.', '목·겨드랑이·사타구니를 젖은 수건으로 식힙니다.', '의식이 있으면 물을 조금씩 먹입니다.'],
+      avoid: ['더운 시간대 야외 활동', '술·카페인으로 수분 대체', '열사병 의심에 물 억지로 먹이기'],
+      go: '의식이 흐리거나 경련하면 즉시 119. 열사병은 사망 위험이 있는 응급입니다.'
+    },
+    {
+      id: 'hypothermia', cat: 'cancer', name: '저체온증', emo: '🥶', key: '저체온 겨울 떨림 한파 체온 35',
+      sym: ['몸이 떨리고 손발이 굳으며 말이 어눌해집니다.', '체온이 35도 이하로 내려갑니다.', '심하면 떨림이 멈추고 의식이 흐려집니다.'],
+      care: ['젖은 옷을 벗기고 담요로 감싸 서서히 데웁니다.', '따뜻한 음료를 먹이되 의식이 흐리면 먹이지 않습니다.', '겨울 산행·낚시 시 방수·방한 복장을 챙깁니다.'],
+      avoid: ['뜨거운 물·난로로 급히 데우기', '젖은 옷 그대로 두기', '술로 몸을 녹이기'],
+      go: '의식이 흐리거나 떨림이 멈추면 즉시 119. 서서히 데우며 체온을 지켜야 합니다.'
+    },
+    {
+      id: 'foodpoisoning', cat: 'cancer', name: '식중독', emo: '🍽️', key: '식중독 구토 설사 복통 상한 음식',
+      sym: ['먹은 뒤 몇 시간 안에 구토·설사가 시작됩니다.', '배가 아프고 열이 나며 탈수됩니다.', '여럿이 같은 음식을 먹고 함께 앓습니다.'],
+      care: ['물·이온음료를 조금씩 자주 마셔 탈수를 막습니다.', '설사약은 열·혈변이 있으면 임의로 쓰지 않습니다.', '조리 전 손 씻기, 음식은 충분히 익혀 먹습니다.'],
+      avoid: ['탈수 방치', '날것·상온에 오래 둔 음식', '설사·구토에 기름진 음식'],
+      go: '혈변·고열·심한 탈수(소변 거의 없음)·의식 저하가 있으면 진료. 고령·어린이는 서두릅니다.'
+    },
+    {
+      id: 'fracture', cat: 'cancer', name: '골절 응급처치', emo: '🦴', key: '골절 부러짐 부목 응급 변형 붓기',
+      sym: ['다친 부위가 붓고 변형되며 움직이기 어렵습니다.', '누르면 심하게 아프고 소리가 났다는 말을 듣습니다.', '팔다리가 저리거나 힘이 빠집니다.'],
+      care: ['움직이지 말고 다친 부위를 부목으로 고정합니다.', '냉찜질하고 부상 부위를 심장보다 높게 듭니다.', '가능하면 다친 모양 그대로 고정해 이동합니다.'],
+      avoid: ['뼈를 억지로 맞추기', '부상 부위 계속 움직이기', '허리·목 골절 의심 시 혼자 일으키기'],
+      go: '변형·체중 부하 불가·감각 저하가 있으면 정형외과 진료. 목·허리 손상 의심 시 119.'
+    },
+    {
+      id: 'cpr', cat: 'cancer', name: '심폐소생술(CPR)', emo: '🫀', key: '심폐소생술 CPR 심정지 응급 가슴압박',
+      sym: ['쓰러지고 반응이 없습니다.', '정상적인 호흡이 없거나 헐떡입니다.', '맥이 만져지지 않습니다.'],
+      care: ['주변 사람을 불러 119 신고와 자동제세동기(AED)를 요청합니다.', '가슴 중앙을 깊이 5cm, 분당 100~120회로 압박합니다.', 'AED가 오면 음성 안내를 따라 패드를 붙이고 충격을 줍니다.'],
+      avoid: ['반응 확인 없이 물 먹이기', '압박 멈추고 구급차만 기다리기', '호흡만 확인하고 압박을 미루기'],
+      go: '반응과 호흡이 없으면 즉시 119 신고 후 가슴압박을 시작하세요. 멈추지 않는 것이 가장 중요합니다.'
+    },
+    {
+      id: 'choking', cat: 'cancer', name: '기도폐쇄(하임리히법)', emo: '😧', key: '하임리히 기도폐쇄 목에 걸림 숨 못쉼',
+      sym: ['갑자기 말을 못 하고 목을 움켜잡습니다.', '기침이 안 나오고 얼굴이 붉어집니다.', '숨소리가 없거나 쌕쌕거립니다.'],
+      care: ['기침이 가능하면 계속 기침하게 합니다.', '말을 못 하면 등 두드리기 5회, 복부 밀어내기 5회를 반복합니다.', '의식이 없어지면 즉시 119 후 가슴압박을 시작합니다.'],
+      avoid: ['손가락을 무리하게 넣어 빼내기', '물 마시게 하기', '기도폐쇄인데 등을 눕히기'],
+      go: '기도폐쇄가 풀리지 않으면 즉시 119. 임신부·비만은 가슴 압박으로 대체합니다.'
+    },
+
+    /* ================= 검진·수치표 ================= */
+    {
+      id: 'checkup', cat: 'check', name: '국가건강검진 (짝수·홀수 해)', emo: '🗓️', key: '건강검진 무료 짝수 홀수 국가 대상',
+      sym: ['출생연도에 따라 짝수 해·홀수 해에 받습니다.', '직장가입자는 매년, 지역가입자는 2년마다입니다.', '40세 이상은 위내시경·유방·자궁경부 검진이 더해집니다.'],
+      care: ['국민건강보험공단에서 대상 여부와 기간을 확인합니다.', '예약은 검진기관에 직접 하고 신분증을 챙깁니다.', '결과는 등기·앱으로 확인하고 이상 소견은 추적 검사합니다.'],
+      avoid: ['검진 기간 놓치기', '결과 안 열어 보기', '이상 소견 방치'],
+      go: '이상 소견이 나오면 안내된 추적 검사를 기한 안에 받으세요. 비용이 지원되는 경우가 많습니다.'
+    },
+    {
+      id: 'numbers', cat: 'check', name: '혈압·혈당·콜레스테롤 정상 수치표', emo: '📊', key: '정상 수치 혈압 혈당 콜레스테롤 허리둘레 중성지방',
+      sym: ['혈압은 120/80 미만이 정상, 140/90 이상은 고혈압입니다.', '공복혈당은 100 미만 정상, 126 이상은 당뇨입니다.', 'LDL 콜레스테롤은 130 미만이 일반적 목표입니다.'],
+      care: ['허리둘레는 남 90cm·여 85cm 미만을 목표로 합니다.', '중성지방 150 미만, HDL은 남 40·여 50 이상이 좋습니다.', '수치는 한 번이 아니라 같은 조건에서 반복 측정해 봅니다.'],
+      avoid: ['한 번의 수치로 단정하기', '검진 전날 과음·야식', '약 복용 중 임의 중단'],
+      go: '수치가 경계 이상이면 3개월 뒤 재검하고, 위험도에 따라 약물 치료를 상담하세요.'
+    },
+    {
+      id: 'cancerscreen', cat: 'check', name: '국가암검진 일정', emo: '🎗️', key: '국가암검진 위암 대장암 폐암 유방암 자궁경부 간암 주기',
+      sym: ['위암은 40세 이상 2년마다 위내시경입니다.', '대장암은 45세 이상 매년 분변잠혈검사입니다.', '폐암은 54~74세 30갑년 흡연력에서 2년마다 저선량 CT입니다.'],
+      care: ['유방암은 40세 이상 2년마다 유방촬영입니다.', '자궁경부암은 20세 이상 2년마다 세포검사입니다.', '간암은 40세 이상 고위험군에서 6개월마다 초음파입니다.'],
+      avoid: ['검진 주기 넘기기', '분변잠혈검사 미제출', '가족력 있는데 일반 주기만 따르기'],
+      go: '국민건강보험공단 앱·홈페이지에서 대상과 기간을 확인하고 검진기관에 예약하세요.'
+    },
+    {
+      id: 'homebp', cat: 'check', name: '가정혈압 재는 법', emo: '🩺', key: '가정혈압 혈압 측정 아침 저녁 올바른',
+      sym: ['아침 기상 후 1시간 안, 저녁 취침 전에 잽니다.', '측정 전 5분 안정하고 앉아서 팔을 심장 높이에 둡니다.', '2회 측정해 평균을 기록합니다.'],
+      care: ['같은 시간·같은 팔로 재고 기록지를 남깁니다.', '측정 30분 전 커피·담배·운동을 피합니다.', '수축기 135·이완기 85 이상이 반복되면 진료합니다.'],
+      avoid: ['말하면서 재기', '팔을 아래로 늘어뜨린 채 재기', '한 번 재고 판단하기'],
+      go: '가정혈압이 135/85 이상으로 반복되면 진료해 약 조절을 상담하세요.'
+    },
+    {
+      id: 'checkprep', cat: 'check', name: '건강검진 전날 준비', emo: '🍽️', key: '건강검진 금식 전날 준비 물',
+      sym: ['전날 밤 9시 이후 금식합니다.', '물은 소량 마셔도 되지만 음식은 먹지 않습니다.', '술·과격한 운동·야식은 피합니다.'],
+      care: ['아침 약 복용은 검진기관에 미리 물어봅니다.', '소변·대변 검사 용기를 챙깁니다.', '신분증과 안경(시력검사)을 가져갑니다.'],
+      avoid: ['검진 당일 아침 커피·담배', '전날 과음', '복용약 임의 중단'],
+      go: '당뇨약·인슐린·혈압약은 검진 전날 기관 안내를 꼭 확인하세요.'
+    },
+    {
+      id: 'colonoscopy', cat: 'check', name: '대장내시경 준비', emo: '🧻', key: '대장내시경 장세정 전날 식이 준비',
+      sym: ['전날 저녁부터 저잔사 식이를 합니다.', '검사 당일 장세정액을 정해진 시간에 나눠 마십니다.', '변이 맑은 물처럼 나와야 검사가 잘 됩니다.'],
+      care: ['검사 전날 씨앗·해조류·견과류·채소를 피합니다.', '물을 충분히 마시고 장세정액은 천천히 나눠 마십니다.', '탈수·어지럼이 있으면 기관에 알립니다.'],
+      avoid: ['우유·붉은 음식(전날)', '장세정액 한 번에 몰아 마시기', '준비 불충분한 채 검사 받기'],
+      go: '항응고제·당뇨약 복용자는 검사 전 반드시 기관과 상의하세요.'
+    },
+    {
+      id: 'vaccine', cat: 'check', name: '성인 예방접종', emo: '💉', key: '예방접종 독감 대상포진 폐렴 Td 백신 성인',
+      sym: ['독감은 매년 가을 접종합니다.', '대상포진은 50세 이상에서 접종을 권합니다.', '폐렴구균은 65세 이상에서 권장됩니다.'],
+      care: ['파상풍·디프테리아(Td)는 10년마다 접종합니다.', 'B형 간염은 항체가 없으면 접종합니다.', '접종 기록을 한곳에 모아 두면 진료에 도움이 됩니다.'],
+      avoid: ['접종 시기 놓치기', '발열·급성 질환 중 접종', '기록 없이 지나가기'],
+      go: '만성질환·면역 저하·임신 중이면 접종 전 의사와 상의하세요.'
+    },
+    {
+      id: 'bonedensity', cat: 'check', name: '골밀도 검사', emo: '🦴', key: '골밀도 검사 T 점수 골감소증 골다공증',
+      sym: ['65세 이상 여성, 70세 이상 남성에 권장됩니다.', '폐경 전 여성도 위험 요인이 있으면 검사합니다.', 'T 점수 -1.0~-2.5는 골감소증, -2.5 이하는 골다공증입니다.'],
+      care: ['결과에 따라 칼슘·비타민D·약물 치료를 상담합니다.', '넘어짐 예방 운동과 집 안 안전을 점검합니다.', '흡연·과음을 줄입니다.'],
+      avoid: ['검사 미루기', '약 임의 중단', '실내 생활만 하기'],
+      go: 'T 점수가 -2.5 이하이거나 가벼운 충격에 골절이 있었다면 골다공증 치료를 상담하세요.'
+    },
+    {
+      id: 'livernum', cat: 'check', name: '간수치(AST·ALT) 읽기', emo: '🧪', key: '간수치 AST ALT 감마지티피 간 검사',
+      sym: ['AST·ALT가 40 IU/L을 넘으면 간세포 손상을 의심합니다.', '술을 많이 마시면 감마지티피(GGT)가 오릅니다.', '지방간·약·간염이 흔한 원인입니다.'],
+      care: ['2~4주 뒤 재검해 오르는지 확인합니다.', '원인을 찾기 위해 B·C형 간염, 지방간 초음파를 봅니다.', '금주하고 간독성 약·건강기능식품을 줄입니다.'],
+      avoid: ['술·과로', '한 번 높은 수치로 단정하기', '건강기능식품 여러 가지 동시 복용'],
+      go: '수치가 3배 이상 높거나 황달·피로가 동반되면 소화기내과 진료.'
+    }
+
+  ];
+
+  return { CATS: CATS, WIKI: WIKI };
+})();
+
+
+
 /* ---- diet.js ---- */
 /* ============================================================
    🥗 건강·다이어트·백과 (diet)
@@ -8813,217 +10041,10 @@ var DIET = (function () {
     }
   ];
 
-  /* ---------- 건강 백과 ---------- */
-  var CATS = [
-    { id: 'all', name: '전체' },
-    { id: 'meta', name: '대사·혈관' },
-    { id: 'eye', name: '눈' },
-    { id: 'sex', name: '여성·남성' },
-    { id: 'bone', name: '뼈·관절·허리' },
-    { id: 'brain', name: '뇌·신경·수면' },
-    { id: 'gut', name: '소화·간' },
-    { id: 'etc', name: '갑상선·기타' },
-    { id: 'check', name: '검진·수치표' }
-  ];
-
-  var WIKI = [
-    {
-      id: 'dm', cat: 'meta', name: '당뇨병', emo: '🩸', key: '혈당 당화혈색소 공복혈당 소변 갈증',
-      sym: ['물을 많이 마시고 소변이 잦아집니다.', '먹어도 살이 빠지거나 피로가 오래갑니다.', '상처가 잘 아물지 않고 손발이 저립니다.'],
-      care: ['규칙적인 식사와 거꾸로 식사법(채소→단백질→밥)', '식후 20분 걷기, 주 3회 근력운동', '혈당 기록과 3~6개월마다 당화혈색소 검사'],
-      avoid: ['단 음료·과자·야식', '흡연', '약 임의 중단'],
-      go: '공복혈당 126mg/dL 이상이 반복되거나, 저혈당(식은땀·손떨림)이 생기면 진료를 받으세요.'
-    },
-    {
-      id: 'htn', cat: 'meta', name: '고혈압', emo: '💓', key: '혈압 두통 뒷목 어지럼 나트륨',
-      sym: ['대개 증상이 없어 모르고 지내는 경우가 많습니다.', '두통·뒷목 뻣뻣함·어지럼이 생기기도 합니다.'],
-      care: ['나트륨 하루 2,000mg 이하, 채소·과일로 칼륨 보충', '주 5회 30분 유산소 운동', '가정혈압을 아침·저녁 같은 시간에 기록'],
-      avoid: ['국물·젓갈·라면 같은 짠 음식', '흡연과 과음', '수면 부족'],
-      go: '140/90mmHg 이상이 계속되거나 180/120mmHg 이상이면 즉시 진료. 가슴 통증·말 어눌함은 119.'
-    },
-    {
-      id: 'lipid', cat: 'meta', name: '고지혈증(이상지질혈증)', emo: '🧈', key: '콜레스테롤 LDL 중성지방 지방간',
-      sym: ['대부분 증상이 없어 혈액검사로 발견합니다.', '눈꺼풀·팔꿈치에 노란 반점이 생기기도 합니다.'],
-      care: ['포화지방을 줄이고 등푸른 생선·견과·식이섬유를 늘립니다.', '주 5회 유산소 운동, 체중 감량', '3개월 뒤 혈액검사로 재확인'],
-      avoid: ['삼겹살·튀김·가공육', '과당 음료', '흡연'],
-      go: 'LDL이 위험도에 비해 높거나 가족력이 있으면 진료. 심혈관질환이 있으면 목표치가 더 낮습니다.'
-    },
-    {
-      id: 'stroke', cat: 'meta', name: '뇌졸중 전조증상 (골든타임)', emo: '🧠', key: '마비 말어눌 구급 119 골든타임',
-      sym: ['한쪽 얼굴이 처지고 웃어도 입이 비뚤어집니다.', '한쪽 팔·다리에 힘이 빠져 든 팔이 내려갑니다.', '말이 어눌하거나 잘 안 나옵니다.'],
-      care: ['증상이 생기면 시간을 확인하고 즉시 119에 신고합니다.', '발생 시각을 적어 의료진에게 알리면 치료 선택에 도움이 됩니다.', '평소 혈압·혈당·금연 관리가 가장 중요합니다.'],
-      avoid: ['증상이 잠깐 좋아졌다고 기다리는 것', '혼자 운전해 병원 가는 것', '피를 묽게 하는 약을 임의로 먹이는 것'],
-      go: '위 증상 중 하나라도 있으면 즉시 119. 골든타임은 발생 후 3시간 안팎으로 알려져 있습니다.'
-    },
-    {
-      id: 'mi', cat: 'meta', name: '심근경색 전조증상 (골든타임)', emo: '❤️', key: '가슴통증 식은땀 방사통 심장 119',
-      sym: ['가슴이 쥐어짜듯 30분 이상 아픕니다.', '식은땀·호흡곤란·울렁거림이 함께 옵니다.', '왼팔·턱·등으로 통증이 번집니다.'],
-      care: ['즉시 119에 신고하고 안정합니다.', '가능하면 아스피린 1정을 씹어 먹는 것이 도움이 되지만, 출혈 위험이 있으면 의료진 지시를 따릅니다.', '평소 혈압·콜레스테롤·금연 관리'],
-      avoid: ['소화제만 먹고 버티기', '혼자 차를 운전해 이동', '가슴 통증 중 운동 계속'],
-      go: '가슴 통증이 30분 이상 지속되면 즉시 119. 골든타임은 2시간 이내 재관류로 알려져 있습니다.'
-    },
-    {
-      id: 'cataract', cat: 'eye', name: '백내장', emo: '👁️', key: '눈 뿌옇 시력 빛번짐 노안',
-      sym: ['사물이 뿌옇게 보이고 색이 흐려집니다.', '밤에 빛이 번져 보입니다.', '안경을 자주 바꿔도 잘 안 보입니다.'],
-      care: ['자외선 차단 안경·모자', '혈당·혈압 관리, 금연', '정기 안과 검진'],
-      avoid: ['강한 자외선 노출', '흡연', '혈당 방치'],
-      go: '시력 저하로 일상이 불편하면 수술 상담. 급격한 시력 저하·통증은 즉시 진료.'
-    },
-    {
-      id: 'glaucoma', cat: 'eye', name: '녹내장', emo: '👀', key: '안압 시야 시신경',
-      sym: ['가장자리 시야부터 서서히 좁아집니다.', '급성 발작 때는 눈 통증·두통·구토가 생깁니다.'],
-      care: ['40세 이상 정기 안압·시야 검사', '안약은 정해진 시간에 빠짐없이', '스테로이드 점안은 의사 지시 없이 쓰지 않습니다.'],
-      avoid: ['안약 임의 중단', '장시간 어두운 곳에서 화면 보기(발작 위험)', '과도한 카페인'],
-      go: '급성 발작(심한 눈 통증·시야 흐림·구토)은 즉시 응급 진료.'
-    },
-    {
-      id: 'amd', cat: 'eye', name: '황반변성', emo: '🔍', key: '중심시야 왜곡 시력 노인 눈',
-      sym: ['중심이 흐리거나 검게 보입니다.', '직선이 굽어 보입니다.'],
-      care: ['금연, 자외선 차단', '루테인·지엑산틴이 든 채소(시금치·케일)', '암슬러 격자로 한 달에 한 번 자가 점검'],
-      avoid: ['흡연', '혈압·혈당 방치', '증상 방치'],
-      go: '선이 굽어 보이거나 중심 시야가 어두워지면 안과 진료.'
-    },
-    {
-      id: 'meno', cat: 'sex', name: '여성 갱년기·폐경 이후', emo: '🌷', key: '홍조 식은땀 폐경 골밀도 여성',
-      sym: ['얼굴이 화끈거리고 식은땀이 납니다.', '잠이 얕고 기분 변화가 심해집니다.', '질 건조·요실금, 골밀도 감소가 옵니다.'],
-      care: ['유산소+근력운동 주 3~4회', '칼슘 700~800mg·비타민D, 콩·두부 섭취', '증상이 심하면 호르몬 치료 상담'],
-      avoid: ['흡연·과음', '카페인 과다', '운동 없는 다이어트'],
-      go: '증상이 일상생활을 방해하면 산부인과 상담. 골절 위험이 높으면 골밀도 검사.'
-    },
-    {
-      id: 'androp', cat: 'sex', name: '남성 갱년기', emo: '🌾', key: '테스토스테론 피로 의욕 근육 남성',
-      sym: ['의욕 저하·피로·우울감이 이어집니다.', '근육이 줄고 배에 살이 붙습니다.', '성욕·수면의 질이 떨어집니다.'],
-      care: ['근력운동 주 2~3회, 단백질 충분히', '7시간 수면, 금주·금연', '필요하면 테스토스테론 검사 상담'],
-      avoid: ['과음', '수면 부족', '운동 없는 식이조절만'],
-      go: '증상이 3개월 이상 이어지면 비뇨의학과·내분비과 상담.'
-    },
-    {
-      id: 'bph', cat: 'sex', name: '전립선 비대증', emo: '🚻', key: '소변 빈뇨 야간뇨 전립선 남성',
-      sym: ['소변이 자주 마렵고 밤에 일어납니다.', '줄기가 가늘고 잔뇨감이 있습니다.'],
-      care: ['저녁 수분·카페인·술을 줄입니다.', '규칙적으로 배뇨하고 오래 참지 않습니다.', '50세 이상은 PSA 검사 상담'],
-      avoid: ['밤늦게 물 많이 마시기', '과음·카페인', '감기약 속 항히스타민 남용'],
-      go: '소변이 전혀 안 나오면 응급. 혈뇨·발열이 동반되면 진료.'
-    },
-    {
-      id: 'oa', cat: 'bone', name: '퇴행성 관절염', emo: '🦴', key: '무릎 관절 통증 계단',
-      sym: ['계단 오르내릴 때 무릎이 아프고 시립니다.', '아침에 뻣뻣함이 30분 이내로 있다 풀립니다.', '무릎이 붓거나 소리가 납니다.'],
-      care: ['체중 감량이 가장 중요합니다(1kg 감량 = 무릎 부담 3~4kg 감소).', '대퇴사두근 강화·수중 걷기·자전거', '관절 건강 식단(단백질·칼슘·비타민D)'],
-      avoid: ['쪼그려 앉기·양반다리', '계단 반복', '통증 있는데 무리한 등산'],
-      go: '붓고 열이 나거나 통증으로 잠을 못 자면 진료.'
-    },
-    {
-      id: 'osteo', cat: 'bone', name: '골다공증', emo: '🦴', key: '골밀도 골절 칼슘 비타민D 폐경',
-      sym: ['증상이 거의 없어 골절로 알게 되는 경우가 많습니다.', '키가 줄거나 허리가 굽습니다.'],
-      care: ['칼슘·비타민D, 체중 부하 운동(걷기·계단)', '금연·금주, 낙상 예방(욕실 미끄럼 방지)', '54·66세 여성 골밀도 검사'],
-      avoid: ['넘어지기 쉬운 환경', '과음·흡연', '지나친 다이어트'],
-      go: '키가 4cm 이상 줄거나 허리·등이 아프면 압박골절 확인.'
-    },
-    {
-      id: 'hivd', cat: 'bone', name: '허리디스크(추간판 탈출증)', emo: '🪑', key: '허리 통증 다리 저림 디스크',
-      sym: ['허리가 아프고 다리로 저림이 내려갑니다.', '기침·재채기 때 통증이 심해집니다.'],
-      care: ['급성기 2~3일 안정 후 가볍게 걷기', '복부·허리 강화(플랭크·브리지)', '무거운 물건은 무릎 굽혀 들기'],
-      avoid: ['오래 앉아 있기', '갑자기 무거운 것 들기', '허리 비틀기 운동'],
-      go: '다리 힘이 빠지거나 대소변 조절이 안 되면 즉시 응급 진료.'
-    },
-    {
-      id: 'stenosis', cat: 'bone', name: '척추관 협착증', emo: '🚶', key: '걷기 다리 저림 허리 협착',
-      sym: ['서 있거나 걸으면 다리가 저리고 아픕니다.', '앉거나 허리를 굽히면 편해집니다.'],
-      care: ['앉은 자세 자전거·허리 굽힌 운동', '체중 감량, 보행 거리 기록', '복부 비만 줄이기'],
-      avoid: ['허리 젖힌 운동·과신전', '장시간 서 있기', '무리한 계단 운동'],
-      go: '500m도 못 걸을 정도이거나 대소변 조절 이상은 즉시 진료.'
-    },
-    {
-      id: 'dementia', cat: 'brain', name: '치매·경도인지장애', emo: '🧩', key: '기억 건망증 인지 치매',
-      sym: ['같은 질문을 반복하고 약속을 잊습니다.', '돈 계산·길 찾기가 어려워집니다.', '성격·감정 변화가 생깁니다.'],
-      care: ['유산소+근력 운동, 사회활동·독서·퍼즐', '혈압·혈당·청력 관리, 금연', '60세 이상 치매안심센터 무료 검진'],
-      avoid: ['운동·사회활동 단절', '음주·수면 부족', '증상을 나이 탓으로만 넘기기'],
-      go: '일상생활에 지장이 생기면 신경과·정신건강의학과 상담.'
-    },
-    {
-      id: 'insomnia', cat: 'brain', name: '불면증', emo: '🌙', key: '잠 수면 불면 카페인',
-      sym: ['잠드는데 30분 이상 걸립니다.', '자다 자주 깨고 낮에 졸립니다.'],
-      care: ['일정한 기상 시간, 침대는 잠만', '낮잠 20분 이내, 취침 전 화면 줄이기', '카페인은 오후 2시 이후 금지'],
-      avoid: ['잠들려고 술 마시기', '수면제 임의 복용', '늦은 밤 과식·운동'],
-      go: '3주 이상 이어져 낮 생활이 힘들면 수면클리닉 상담.'
-    },
-    {
-      id: 'apnea', cat: 'brain', name: '수면무호흡', emo: '😮‍💨', key: '코골이 무호흡 피로 두통',
-      sym: ['코골이가 크고 숨이 멈춘다는 말을 듣습니다.', '아침 두통·피로, 낮 졸림이 심합니다.'],
-      care: ['체중 감량, 옆으로 자기', '음주·수면제 금지', '수면다원검사 상담'],
-      avoid: ['취침 전 음주', '비만 방치', '졸린 채 운전'],
-      go: '주간 졸림으로 운전이 위험하거나 혈압이 조절되지 않으면 검사.'
-    },
-    {
-      id: 'gastritis', cat: 'gut', name: '위염', emo: '🫃', key: '속쓰림 명치 소화불량 위',
-      sym: ['명치가 쓰리고 아픕니다.', '공복에 통증, 식후 더부룩함이 있습니다.'],
-      care: ['규칙적 식사, 천천히 먹기', '자극적 음식 줄이기', '헬리코박터 검사·제균 상담'],
-      avoid: ['공복 커피·술·담배', '진통제 남용', '야식'],
-      go: '검은 변·체중 감소·통증이 심해지면 위내시경.'
-    },
-    {
-      id: 'gerd', cat: 'gut', name: '역류성 식도염', emo: '🔥', key: '가슴쓰림 신물 역류 목이물감',
-      sym: ['가슴이 쓰리고 신물이 올라옵니다.', '목 이물감·마른기침이 있습니다.'],
-      care: ['취침 3시간 전 식사 마치기', '상체를 높여 자기, 소량씩 자주', '체중 감량'],
-      avoid: ['커피·탄산·기름진 음식', '야식·과음', '식후 바로 눕기'],
-      go: '증상이 2주 이상 지속되거나 삼킴이 어려우면 진료.'
-    },
-    {
-      id: 'polyp', cat: 'gut', name: '대장용종 관리', emo: '🩺', key: '대장내시경 용종 혈변 검진',
-      sym: ['대개 증상이 없어 검진에서 발견됩니다.', '혈변이나 배변 습관 변화가 있을 수 있습니다.'],
-      care: ['50세 이상 1년마다 분변잠혈검사, 5~10년마다 대장내시경', '식이섬유·칼슘 충분히', '용종 제거 후 추적 검사 일정 지키기'],
-      avoid: ['붉은 고기·가공육 과다', '음주·흡연', '검진 미루기'],
-      go: '혈변이 있거나 용종 제거 후 추적 시기가 되면 검사.'
-    },
-    {
-      id: 'fatty', cat: 'gut', name: '지방간', emo: '🫀', key: '지방간 간수치 피로',
-      sym: ['대개 증상이 없습니다.', '피로·우상복부 불편이 있기도 합니다.'],
-      care: ['체중 5~10% 감량이 가장 효과적입니다.', '당·과당 줄이기, 유산소+근력', '금주'],
-      avoid: ['음주', '과당 음료·야식', '운동 없는 감량'],
-      go: '간수치가 오르거나 초음파에서 지방간이 심하면 간 전문 진료.'
-    },
-    {
-      id: 'thyroid', cat: 'etc', name: '갑상선 질환', emo: '🦋', key: '갑상선 TSH 피로 두근거림',
-      sym: ['기능저하: 피로·체중 증가·추위·변비', '기능항진: 두근거림·체중 감소·더위·손 떨림'],
-      care: ['정기 혈액검사(TSH·유리T4)', '약은 정해진 시간에 꾸준히', '목의 혹을 거울로 확인'],
-      avoid: ['약 임의 중단', '요오드 과다 섭취', '검사 미루기'],
-      go: '목이 붓거나 혹이 만져지거나, 두근거림·체중 급변이 있으면 진료.'
-    },
-    {
-      id: 'shingles', cat: 'etc', name: '대상포진·예방접종', emo: '⚡', key: '물집 신경통 대상포진 예방접종',
-      sym: ['한쪽에 띠 모양으로 물집이 생깁니다.', '물집 전부터 심한 신경통이 있습니다.'],
-      care: ['물집 발생 후 72시간 안에 항바이러스제', '50세 이상 예방접종 상담(2회)', '수면·영양으로 면역 관리'],
-      avoid: ['물집 터뜨리기', '발진 부위 긁기', '치료 늦추기'],
-      go: '눈 주위 발진은 즉시 안과·피부과. 통증이 오래 남으면 신경통 치료.'
-    },
-    {
-      id: 'anemia', cat: 'etc', name: '빈혈·어지럼증', emo: '😵', key: '어지럼 창백 피로 철분',
-      sym: ['얼굴이 창백하고 쉽게 지칩니다.', '일어설 때 핑 돌고 숨이 찹니다.'],
-      care: ['철분 식품(살코기·콩·시금치)+비타민C', '원인 검사(위장 출혈·월경 과다)', '갑자기 일어나지 않기'],
-      avoid: ['철분 흡수를 막는 차·커피를 식후 바로', '무리한 다이어트', '출혈 방치'],
-      go: '검은 변·혈변, 심한 두근거림·숨참은 진료.'
-    },
-    {
-      id: 'tinnitus', cat: 'etc', name: '이명·난청', emo: '👂', key: '귀울림 난청 이명',
-      sym: ['귀에서 삐 소리·웅웅 소리가 납니다.', '말소리가 잘 안 들리고 소리가 왜곡됩니다.'],
-      care: ['소음 차단, 이어폰 60%·60분 이내', '혈압·혈당 관리', '카페인·소금 줄이기'],
-      avoid: ['큰 소리 자주 듣기', '귀 청소 면봉 깊이 넣기', '난청 방치'],
-      go: '갑작스러운 난청은 72시간 안에 이비인후과. 돌발성 난청은 초기 치료가 중요합니다.'
-    },
-    {
-      id: 'checkup', cat: 'check', name: '국가건강검진 (짝수·홀수 해)', emo: '🗓️', key: '건강검진 무료 짝수 홀수 국가',
-      sym: ['20세 이상은 출생연도에 맞춰 무료 일반검진을 받습니다.', '짝수 해 출생은 짝수 해, 홀수 해 출생은 홀수 해가 검진 대상입니다.'],
-      care: ['40세 이상 위암 2년, 50세 이상 대장암 1년', '40세 이상 여성 유방암 2년, 20세 이상 여성 자궁경부암 2년', '54·66세 여성 골밀도, 40세 이상 간질환자 간암 6개월', '54~74세 흡연자 폐암 2년(국가 기준에 따라 변경될 수 있음)'],
-      avoid: ['검진 예약 미루기', '검진 전 금식·금연 안내 무시', '결과 방치'],
-      go: '검진 결과 ' + '재검' + ' 통보를 받으면 안내된 기간 안에 재검사.'
-    },
-    {
-      id: 'numbers', cat: 'check', name: '혈압·혈당·콜레스테롤 정상 수치표', emo: '📊', key: '정상 수치 혈압 혈당 콜레스테롤 허리둘레',
-      sym: ['혈압: 정상 120/80 미만, 고혈압 140/90 이상(진료실 기준)', '공복혈당: 정상 100 미만, 당뇨병 126 이상', '당화혈색소: 정상 5.7% 미만, 당뇨병 6.5% 이상', '총콜레스테롤 200 미만, LDL 130 미만(위험도에 따라 목표 조정), HDL 60 이상, 중성지방 150 미만'],
-      care: ['허리둘레: 남 90cm·여 85cm 미만', 'BMI 18.5~22.9 정상, 23~24.9 과체중, 25 이상 비만(대한비만학회 기준)', '측정은 같은 시간·같은 조건에서'],
-      avoid: ['한 번의 측정으로 단정하기', '검진 수치를 기억에만 두기', '약 임의 중단'],
-      go: '수치가 기준을 넘으면 가까운 의원·보건소에서 상담하세요.'
-    }
-  ];
+  /* ---------- 건강 백과 (데이터는 src/health-wiki.js) ---------- */
+  var CATS = HEALTH_WIKI.CATS;
+  var WIKI = HEALTH_WIKI.WIKI;
+  MODES[3].desc = '질환·증상 ' + WIKI.length + '가지';
 
   var S = {
     mode: 'calc', water: 0, food: 0, age: 'a40', calc: null,
@@ -9332,7 +10353,7 @@ var DIET = (function () {
     return '<section class="card dt-card">' +
       '<h4 class="dt-h">🩺 건강 백과 — 실시간 검색</h4>' +
       '<p class="card-p soft">질환 이름이나 증상을 넣으면 바로 찾아 드립니다. 카테고리 버튼으로도 볼 수 있습니다.</p>' +
-      '<input type="search" class="dt-search" data-dt-q placeholder="예: 혈압, 무릎, 갱년기, 어지럼" aria-label="건강 백과 검색" autocomplete="off">' +
+      '<input type="search" class="dt-search" data-dt-q placeholder="예: 혈압, 어깨, 소변, 피부, 어지럼" aria-label="건강 백과 검색" autocomplete="off">' +
       '<div class="dt-cats">' + CATS.map(function (c) {
         return '<button type="button" class="dt-cat' + (c.id === S.wiki.cat ? ' on' : '') + '" data-dt-cat="' + c.id + '">' + c.name + '</button>';
       }).join('') + '</div>' +
@@ -11027,6 +12048,35 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     return d > cd;
   }
 
+  /* ---------- 출생 월·일 직접 입력 ----------
+     월·일도 스크롤 목록 대신 두 자리 숫자를 그대로 칩니다.
+     '02'와 '2'는 같은 값으로 읽고, 그 달에 없는 날(2월 30일 등)은 안내합니다. */
+  function mdDigits(el) {
+    return (el.value || '').replace(/[^0-9]/g, '');
+  }
+
+  function lastDayOf(y, m) {
+    if (!m) return 31;
+    return new Date(y || 2000, m, 0).getDate();
+  }
+
+  function monthProblem(m) {
+    if (m < 1 || m > 12) return '월은 1~12 사이 숫자로 입력해 주세요';
+    return '';
+  }
+
+  function dayProblem(d, y, m) {
+    if (d < 1) return '일은 1부터 입력해 주세요';
+    var last = lastDayOf(y, m);
+    if (d > last) return (m ? m + '월은 ' : '이 달은 ') + last + '일까지 입력할 수 있습니다';
+    return '';
+  }
+
+  function focusField(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+
   /* 입력칸과 아래 안내줄을 함께 관리합니다. 4자리를 채우면 다음 칸(월)으로 넘깁니다. */
   function wireYearField(prefix, next, onYear) {
     var el = $('#' + prefix + '-y');
@@ -11062,6 +12112,68 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     paint(false);
   }
 
+  /* 입력칸과 안내줄을 함께 관리합니다. 월은 두 자리를 채우면 일로 넘어갑니다. */
+  function wireDateParts(prefix) {
+    var y = $('#' + prefix + '-y'), m = $('#' + prefix + '-m'), d = $('#' + prefix + '-d');
+    var hint = $('#' + prefix + '-mdhint');
+
+    function readParts() {
+      var yd = yearDigits(y);
+      return {
+        y: yd.length === 4 && !yearProblem(yd) ? +yd : 0,
+        m: +mdDigits(m) || 0,
+        d: +mdDigits(d) || 0
+      };
+    }
+
+    function paint() {
+      var mv = mdDigits(m).slice(0, 2), dv = mdDigits(d).slice(0, 2);
+      if (mv !== m.value) m.value = mv;
+      if (dv !== d.value) d.value = dv;
+
+      var st = readParts();
+      var hasM = !!mdDigits(m), hasD = !!mdDigits(d);
+      var mp = hasM ? monthProblem(st.m) : '';
+      var dp = !hasM || mp ? '' : (hasD ? dayProblem(st.d, st.y, st.m) : '');
+
+      m.classList.toggle('is-ok', hasM && !mp);
+      m.classList.toggle('is-bad', hasM && !!mp);
+      d.classList.toggle('is-ok', hasD && !dp);
+      d.classList.toggle('is-bad', hasD && !!dp);
+
+      if (hint) {
+        hint.textContent = mp || dp;
+        hint.hidden = !(mp || dp);
+        hint.classList.toggle('is-bad', !!(mp || dp));
+      }
+      return st;
+    }
+
+    function normalize(el) {
+      var v = mdDigits(el);
+      if (v) el.value = String(+v);
+      paint();
+    }
+
+    m.addEventListener('focus', function () { m.select(); });
+    d.addEventListener('focus', function () { d.select(); });
+    m.addEventListener('input', function () {
+      paint();
+      var v = mdDigits(m);
+      if (v.length >= 2 || (v.length === 1 && +v >= 2)) focusField(d);
+    });
+    d.addEventListener('input', function () { paint(); });
+    m.addEventListener('blur', function () { normalize(m); });
+    d.addEventListener('blur', function () { normalize(d); });
+    [m, d].forEach(function (el) {
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); paint(); }
+      });
+    });
+    paint();
+    return { paint: paint };
+  }
+
   /* ---------- 인물 입력 폼 ---------- */
   function personHTML(prefix, title, defaults) {
     var d = defaults || {};
@@ -11074,10 +12186,17 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       '      <input type="text" id="' + prefix + '-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 1972" aria-label="출생 연도 (숫자 4자리)" aria-describedby="' + prefix + '-yhint" enterkeyhint="next" autocomplete="off">' +
       '      <span class="year-unit" aria-hidden="true">년</span>' +
       '    </span>' +
-      '    <select id="' + prefix + '-m" aria-label="출생 월"><option value="">월</option></select>' +
-      '    <select id="' + prefix + '-d" aria-label="출생 일"><option value="">일</option></select>' +
+      '    <span class="year-wrap">' +
+      '      <input type="text" id="' + prefix + '-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="2" aria-label="출생 월 (숫자 1~12)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="next" autocomplete="off">' +
+      '      <span class="md-unit" aria-hidden="true">월</span>' +
+      '    </span>' +
+      '    <span class="year-wrap">' +
+      '      <input type="text" id="' + prefix + '-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="11" aria-label="출생 일 (숫자 1~31)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="done" autocomplete="off">' +
+      '      <span class="md-unit" aria-hidden="true">일</span>' +
+      '    </span>' +
       '  </div>' +
       '  <p class="year-hint" id="' + prefix + '-yhint">숫자 4자리로 입력해 주세요 (예: 1972)</p>' +
+      '  <p class="year-hint md-hint" id="' + prefix + '-mdhint" hidden></p>' +
       '</div>' +
       '<div class="form-row">' +
       '  <label class="field-label">태어난 시간 <span style="font-weight:400;color:var(--ink-3)">(모르면 체크)</span></label>' +
@@ -11098,15 +12217,9 @@ if (typeof module !== 'undefined') module.exports = REPORT;
   }
 
   function wirePerson(prefix) {
-    var y = $('#' + prefix + '-y'), m = $('#' + prefix + '-m'), d = $('#' + prefix + '-d');
+    var m = $('#' + prefix + '-m');
     var h = $('#' + prefix + '-h'), mi = $('#' + prefix + '-mi'), nt = $('#' + prefix + '-notime');
 
-    y.innerHTML = '<option value="">연도</option>' + range(1900, 2100).map(function (v) {
-      return '<option value="' + v + '">' + v + '년</option>';
-    }).join('');
-    m.innerHTML = '<option value="">월</option>' + range(1, 12).map(function (v) {
-      return '<option value="' + v + '">' + v + '월</option>';
-    }).join('');
     h.innerHTML = '<option value="">시</option>' + range(0, 23).map(function (v) {
       return '<option value="' + v + '">' + hourLabel(v) + '</option>';
     }).join('');
@@ -11114,20 +12227,9 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       return '<option value="' + v + '">' + v + '분</option>';
     }).join('');
 
-    function fillDays() {
-      var digits = yearDigits(y);
-      var yy = digits.length === 4 && !yearProblem(digits) ? +digits : 2000;
-      var mm = +m.value || 1;
-      var last = new Date(yy, mm, 0).getDate();
-      var cur = +d.value;
-      d.innerHTML = '<option value="">일</option>' + range(1, last).map(function (v) {
-        return '<option value="' + v + '">' + v + '일</option>';
-      }).join('');
-      if (cur && cur <= last) d.value = String(cur);
-    }
-    fillDays();
-    m.addEventListener('change', fillDays);
-    wireYearField(prefix, m, function () { fillDays(); });
+    var parts = wireDateParts(prefix);
+    /* 연도가 바뀌면 윤년(2월 29일) 여부가 달라지므로 일을 다시 살핍니다. */
+    wireYearField(prefix, m, function () { parts.paint(); });
 
     nt.addEventListener('change', function () {
       var off = nt.checked;
@@ -11142,8 +12244,13 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     var problem = yearProblem(digits);
     if (problem) throw new Error(problem);
     var y = +digits;
-    var m = +$('#' + prefix + '-m').value, d = +$('#' + prefix + '-d').value;
-    if (!m || !d) throw new Error('생년월일의 월과 일을 모두 선택해 주세요.');
+    var m = +mdDigits($('#' + prefix + '-m')), d = +mdDigits($('#' + prefix + '-d'));
+    if (!m) throw new Error('월을 숫자로 입력해 주세요 (1~12)');
+    var mp = monthProblem(m);
+    if (mp) throw new Error(mp);
+    if (!d) throw new Error('일을 숫자로 입력해 주세요 (1~31)');
+    var dp = dayProblem(d, y, m);
+    if (dp) throw new Error(dp);
     if (isFutureDate(y, m, d)) throw new Error('태어난 날이 아직 오지 않았습니다. 연·월·일을 다시 확인해 주세요.');
     var noTime = $('#' + prefix + '-notime').checked;
     var hv = $('#' + prefix + '-h').value;
@@ -11749,24 +12856,9 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     }
 
     /* 이사·좋은 날 — 조회할 달 + 선택 생년월일 */
-    var mvY = $('#mv-y'), mvM = $('#mv-m'), mvD = $('#mv-d');
-    mvM.innerHTML = '<option value="">월</option>' + range(1, 12).map(function (v) {
-      return '<option value="' + v + '">' + v + '월</option>';
-    }).join('');
-    function mvFillDays() {
-      var digits = yearDigits(mvY);
-      var yy = digits.length === 4 && !yearProblem(digits) ? +digits : 2000;
-      var mm = +mvM.value || 1;
-      var lastD = new Date(yy, mm, 0).getDate();
-      var cur = +mvD.value;
-      mvD.innerHTML = '<option value="">일</option>' + range(1, lastD).map(function (v) {
-        return '<option value="' + v + '">' + v + '일</option>';
-      }).join('');
-      if (cur && cur <= lastD) mvD.value = String(cur);
-    }
-    mvFillDays();
-    mvM.addEventListener('change', mvFillDays);
-    wireYearField('mv', mvM, function () { mvFillDays(); });
+    var mvM = $('#mv-m');
+    var mvParts = wireDateParts('mv');
+    wireYearField('mv', mvM, function () { mvParts.paint(); });
 
     var mvPick = $('#mv-month');
     var monthOpts = [];
@@ -11939,12 +13031,16 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       clearError('err-move');
       try {
         var sp = $('#mv-month').value.split('-');
-        var by = yearDigits(mvY), bm = mvM.value, bd = mvD.value;
+        var by = yearDigits($('#mv-y')), bm = mdDigits($('#mv-m')), bd = mdDigits($('#mv-d'));
         var person = null;
         if (by || bm || bd) {
           if (!by || !bm || !bd) throw new Error('생년월일을 연도·월·일 모두 입력하거나, 비워 두고 조회해 주세요.');
           var bp = yearProblem(by);
           if (bp) throw new Error(bp);
+          var mp = monthProblem(+bm);
+          if (mp) throw new Error(mp);
+          var dp = dayProblem(+bd, +by, +bm);
+          if (dp) throw new Error(dp);
           if (isFutureDate(+by, +bm, +bd)) throw new Error('태어난 날이 아직 오지 않았습니다. 연·월·일을 다시 확인해 주세요.');
           person = SAJU.compute({ y: +by, m: +bm, d: +bd, h: 12, mi: 0, hasTime: true });
         }
