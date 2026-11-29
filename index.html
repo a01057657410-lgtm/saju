@@ -3061,6 +3061,88 @@ html::before { opacity: .34; }
   .foot-actions .foot-kakao { flex: 0 0 auto; width: 100%; max-width: none; padding: 15px 12px; font-size: 19px; }
 }
 
+/* ==========================================================
+   📱 상단 메뉴 그리드 (2026-11-30)
+   화면 위에 떠 있던 하단 22개 메뉴 도크를 없애고, 22개 메뉴를
+   제목(머리말) 바로 아래 본문 흐름 안에 컴팩트 그리드로 놓았다.
+   메뉴가 어떤 입력칸도 가리지 않고, 키보드가 올라와도 따라오지 않는다.
+   ========================================================== */
+@media (max-width: 979px) {
+  /* 머리말을 조금 compact하게 — 첫 화면에서 메뉴 22개가 한눈에 들어오도록 */
+  .hero { margin-top: 12px; padding: 24px 16px 16px; border-radius: 22px; }
+  .hero-emblem { width: 76px; height: 76px; }
+  .hero h1 { margin: 6px 0 2px; font-size: clamp(30px, 8.6vw, 46px); }
+  .hero-sub { font-size: 17.5px; }
+  .hero-tag { margin-top: 4px; font-size: 12.5px; letter-spacing: .2em; }
+  .hero-rule { width: 140px; margin: 2px auto 4px; }
+  .hero-fleur { height: 54px; margin: 0 -4px -12px; }
+  .privacy { padding: 10px 13px; font-size: 16.5px; line-height: 1.55; }
+  .privacy-ico { width: 21px; height: 21px; }
+
+  .tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px 2px; margin: 12px 0 14px; padding: 9px 7px;
+    background: rgba(255, 255, 255, .74);
+    border: 1px solid rgba(176, 137, 47, .30);
+    border-radius: 20px;
+    box-shadow: 0 16px 32px -28px rgba(60, 70, 60, .55), inset 0 1px 0 #fff;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .tab {
+    min-height: 0; overflow: visible;
+    flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 1px; padding: 5px 1px 4px;
+    border: 1px solid transparent; border-radius: 12px;
+    background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .tab .ico { width: 33px; height: 33px; }
+  .tab::after { display: none; content: none; }
+  .tab-tx { align-items: center; gap: 0; width: 100%; }
+  .tab-title { justify-content: center; gap: 0; width: 100%; }
+  .tab-tx b {
+    font-size: 10.5px; line-height: 1.12; letter-spacing: -.05em;
+    white-space: normal; word-break: keep-all; text-align: center;
+  }
+  .tab-desc, .tab-new, .tab-tx small { display: none; }
+  .tab:hover, .tab[aria-selected="true"] {
+    border-color: rgba(var(--mc), .45);
+    background: rgba(var(--mc), .14);
+    box-shadow: inset 0 0 0 1px rgba(var(--mc), .16);
+  }
+  .tab[aria-selected="true"] {
+    border-color: rgba(var(--mc), .78);
+    background: rgba(var(--mc), .24);
+  }
+  .tab:hover .ico, .tab[aria-selected="true"] .ico {
+    transform: none;
+    filter: drop-shadow(0 3px 5px rgba(40, 60, 50, .28));
+  }
+  /* 예전의 '고른 카드 한 장만 남기기' 접힘은 더 쓰지 않는다 */
+  body.menu-collapsed .tab { display: flex; }
+  body.menu-collapsed .tabs { gap: 3px 2px; margin-top: 12px; }
+  body.menu-collapsed .tab[aria-selected="true"] { padding: 5px 1px 4px; gap: 1px; border-radius: 12px; min-height: 0; }
+  body.menu-collapsed .tab[aria-selected="true"] .ico { width: 33px; height: 33px; }
+  body.menu-collapsed .tab[aria-selected="true"] .tab-tx b { font-size: 10.5px; }
+  body.menu-collapsed .tab[aria-selected="true"]::after { display: none; content: none; }
+
+  /* 아래쪽에 떠 있던 메뉴가 없어졌으니 여백도 원래대로 */
+  .toast { bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+  footer { padding-bottom: 48px; }
+}
+@media (min-width: 700px) and (max-width: 979px) {
+  .tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .tab .ico { width: 40px; height: 40px; }
+  .tab-tx b { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tab .ico { width: 30px; height: 30px; }
+  .tab-tx b { font-size: 9.5px; }
+  footer { padding-bottom: 40px; }
+  .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+}
+
 </style>
 </head>
 <body>
@@ -3672,7 +3754,7 @@ html::before { opacity: .34; }
     <p class="foot-note">이 페이지는 입력한 정보를 저장하지 않습니다 · 양력 1900~2100년 기준</p>
   </footer>
 </div>
-<div class="dock" id="dock" aria-label="빠른 메뉴"></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -14413,10 +14495,6 @@ if (typeof module !== 'undefined') module.exports = REPORT;
   /* ---------- 탭 ---------- */
   var narrowQ = window.matchMedia('(max-width: 979px)');
 
-  function menuCollapsed(on) {
-    document.body.classList.toggle('menu-collapsed', on);
-  }
-
   function scrollToY(y) {
     window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'smooth' });
   }
@@ -14429,8 +14507,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
     try { panel.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
     var head = $('.panel-head', panel) || panel;
-    var anchor = (narrowQ.matches && document.body.classList.contains('menu-collapsed')) ? ($('#tabs') || head) : head;
-    var top = anchor.getBoundingClientRect().top + window.scrollY - 10;
+    var top = head.getBoundingClientRect().top + window.scrollY - 10;
     if (Math.abs(window.scrollY - top) > 8) scrollToY(top);
   }
 
@@ -14442,9 +14519,6 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     });
     $$('.panel').forEach(function (p) {
       p.hidden = p.id !== 'panel-' + name;
-    });
-    $$('.dock-b').forEach(function (d) {
-      d.classList.toggle('on', d.dataset.tab === name);
     });
     if (setHash && history.replaceState) history.replaceState(null, '', '#' + name);
     ensureNew(name);
@@ -14615,16 +14689,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     $$('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
         var name = b.dataset.tab;
-        var isSel = b.getAttribute('aria-selected') === 'true';
-        /* 접힌 상태에서 지금 고른 메뉴를 한 번 더 누르면 메뉴 전체를 펼친다 */
-        if (narrowQ.matches && isSel && document.body.classList.contains('menu-collapsed')) {
-          menuCollapsed(false);
-          var menuTop = $('#tabs').getBoundingClientRect().top + window.scrollY - 10;
-          scrollToY(menuTop);
-          return;
-        }
         showTab(name, true);
-        if (narrowQ.matches) menuCollapsed(true);
         openPanel(name);
       });
       b.addEventListener('keydown', function (e) {
@@ -14649,106 +14714,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     var initial = (location.hash || '').replace('#', '');
     showTab(TAB_ORDER.indexOf(initial) >= 0 ? initial : 'saju', false);
 
-    /* 휴대폰용 빠른 메뉴 — 메뉴 카드가 화면에서 사라지면 아이콘 바가 내려온다 */
-    var DOCK_LABELS = {
-      saju: '내사주', report: '해설서', today: '오늘운', wealth: '재물운', health: '건강',
-      love: '궁합', relation: '관계', year: '신년운', daewoon: '대운', quote: '글귀', move: '이사',
-      lotto: '로또', tarot: '타로', dream: '꿈해몽', tojeong: '토정', numluck: '번호',
-      zodiac: '띠·별', play: '놀이', heal: '힐링', tools: '도구함',
-      diet: '다이어트', trek: '산행'
-    };
-    var dock = $('#dock'), menu = $('#tabs');
-    $$('.tab').forEach(function (b) {
-      var db = document.createElement('button');
-      db.type = 'button';
-      db.className = 'dock-b';
-      db.dataset.tab = b.dataset.tab;
-      var label = b.querySelector('.tab-tx b');
-      db.setAttribute('aria-label', label ? label.textContent : '메뉴');
-      var icon = document.createElement('span');
-      var src = b.querySelector('.ico');
-      icon.className = src ? src.className : 'ico';
-      icon.setAttribute('aria-hidden', 'true');
-      db.appendChild(icon);
-      var lb = document.createElement('span');
-      lb.className = 'dock-lb';
-      lb.textContent = DOCK_LABELS[b.dataset.tab] || (label ? label.textContent : '메뉴');
-      lb.setAttribute('aria-hidden', 'true');
-      db.appendChild(lb);
-      db.addEventListener('click', function () {
-        showTab(b.dataset.tab, true);
-        if (narrowQ.matches) menuCollapsed(true);
-        openPanel(b.dataset.tab);
-      });
-      dock.appendChild(db);
-    });
-    if (dock.firstChild) dock.firstChild.classList.add('on');
-    function dockCheck() {
-      var r = menu.getBoundingClientRect();
-      var inForm = $('.panel:not([hidden])');
-      var formTop = inForm ? inForm.getBoundingClientRect().top : 0;
-      /* 메뉴가 화면에서 사라졌거나, 입력 화면 안으로 들어와 메뉴가 가려졌을 때 */
-      dock.classList.toggle('show', window.scrollY > 240 && (r.bottom < 0 || formTop < 48));
-    }
-    window.addEventListener('scroll', dockCheck, { passive: true });
-    window.addEventListener('resize', dockCheck);
-    dockCheck();
-
-    /* 스마트폰에서 입력칸을 터치해 가상 키보드가 올라오면 빠른 메뉴를 완전히 내린다 */
-    var vv = window.visualViewport;
-    var dockBaseH = 0;
-    var dockTimer = 0;
-    function viewportH() { return vv ? vv.height : window.innerHeight; }
-    var ENTRY_TYPES = {
-      text: 1, search: 1, number: 1, tel: 1, url: 1, email: 1, password: 1,
-      date: 1, 'datetime-local': 1, month: 1, week: 1, time: 1
-    };
-    function isEntry(el) {
-      if (!el || !el.tagName) return false;
-      if (el.isContentEditable) return true;
-      var t = el.tagName;
-      /* 체크박스·라디오·버튼은 키보드가 올라오지 않으니 메뉴를 숨기지 않는다 */
-      if (t === 'INPUT') return !!ENTRY_TYPES[(el.type || 'text').toLowerCase()];
-      return t === 'TEXTAREA' || t === 'SELECT';
-    }
-    function keyboardOpen() {
-      if (!vv || !dockBaseH) return false;
-      return (dockBaseH - vv.height) > 120 || vv.height < dockBaseH * 0.75;
-    }
-    /* 키보드가 없는 상태의 화면 높이를 기준으로 잡는다(회전해도 기준을 다시 잡는다) */
-    function updateDockBase() {
-      var h = viewportH();
-      if (!h) return;
-      if (!dockBaseH) { dockBaseH = h; return; }
-      if (isEntry(document.activeElement)) { if (h > dockBaseH) dockBaseH = h; return; }
-      if (h > dockBaseH || dockBaseH - h > 200) dockBaseH = h;
-    }
-    function syncDockHide() {
-      var hide = narrowQ.matches && (isEntry(document.activeElement) || keyboardOpen());
-      dock.classList.toggle('dock-hidden', hide);
-    }
-    document.addEventListener('focusin', function (e) {
-      if (!narrowQ.matches || !isEntry(e.target)) return;
-      clearTimeout(dockTimer);
-      dock.classList.add('dock-hidden');
-    }, true);
-    document.addEventListener('focusout', function () {
-      if (!narrowQ.matches) return;
-      clearTimeout(dockTimer);
-      /* 다른 입력칸으로 바로 옮겨 가는 경우엔 계속 숨긴 채로 둔다 */
-      dockTimer = setTimeout(syncDockHide, 140);
-    }, true);
-    if (vv) {
-      vv.addEventListener('resize', function () { updateDockBase(); syncDockHide(); });
-    } else {
-      window.addEventListener('resize', syncDockHide);
-    }
-    window.addEventListener('orientationchange', function () {
-      dockBaseH = 0;
-      setTimeout(function () { updateDockBase(); syncDockHide(); }, 320);
-    });
-    updateDockBase();
-    syncDockHide();
+    /* 22개 메뉴는 제목 아래 본문 흐름에 그리드로 놓았다 — 화면 위에 떠 있는 메뉴 없음 */
 
     /* 오늘의 좋은 글귀 */
     paintQuote(ANALYSIS.quoteIndexOfToday());
