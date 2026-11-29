@@ -2249,6 +2249,44 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .claim-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; font-weight: 800; color: #0F5A45; text-decoration: none; border-bottom: 1px solid rgba(46, 106, 86, .4); }
 .claim-link:hover { color: #0A4434; border-bottom-color: #0A4434; }
 
+/* 푸터에도 글씨 크기 버튼 — 페이지 끝에서 바로 조절 */
+.foot-font { position: static; margin: 18px auto 0; width: fit-content; }
+
+/* ---------- 하단 도크 — 아이콘 아래 한글 메뉴명 ---------- */
+@media (max-width: 979px) {
+  .dock {
+    width: min(calc(100vw - 18px), 430px);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px 3px; padding: 7px 8px; border-radius: 22px;
+  }
+  .dock-b {
+    width: 100%; height: auto; min-width: 0;
+    flex-direction: column; gap: 1px; padding: 3px 1px 2px;
+  }
+  .dock-b .ico { width: 25px; height: 25px; }
+  .dock-lb {
+    display: block; width: 100%; text-align: center;
+    font-size: 10px; font-weight: 800; line-height: 1.15; letter-spacing: -.04em;
+    color: #3A4A40; white-space: nowrap;
+  }
+  .dock-b.on .dock-lb { color: #6B4E12; }
+  .dock-b.on { background: rgba(201, 162, 39, .14); }
+}
+@media (max-width: 360px) {
+  .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 2px; padding: 6px 6px; }
+  .dock-b .ico { width: 23px; height: 23px; }
+  .dock-lb { font-size: 9.5px; letter-spacing: -.05em; }
+  footer { padding-bottom: 214px; }
+  .toast { bottom: 202px; }
+}
+
+/* 황금 균형 지표 */
+.lotto-balance { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; margin: 12px 0 4px; }
+.lotto-balance-k { margin-right: 3px; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: #9A7A2E; }
+.lb-chip { padding: 3px 9px 4px; font-size: 12.5px; font-weight: 700; color: #5A4A22; background: rgba(255, 251, 240, .92); border: 1px solid rgba(176, 137, 47, .32); border-radius: 999px; }
+.lotto-balance-note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+.lotto-balance-note b { color: #8A6A22; }
+
 </style>
 </head>
 <body>
@@ -2688,6 +2726,12 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
         <a class="foot-wt" href="https://blog.naver.com/PostList.naver?blogId=hooo2000&amp;categoryNo=46" target="_blank" rel="noopener noreferrer"><span class="wt-emoji" aria-hidden="true">🎨</span> 감성 웹툰 보러가기 <span class="foot-arrow">↗</span></a>
         <button class="foot-share" type="button" id="share-site"><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>
       </div>
+    </div>
+    <div class="font-ctrl foot-font" role="group" aria-label="화면 글씨 크기">
+      <span class="fc-label" aria-hidden="true">글씨</span>
+      <button type="button" class="fc-b" data-font="normal" aria-pressed="false">보통</button>
+      <button type="button" class="fc-b" data-font="large" aria-pressed="false">크게</button>
+      <button type="button" class="fc-b" data-font="xlarge" aria-pressed="false">아주 크게</button>
     </div>
     <p class="foot-note">이 페이지는 입력한 정보를 저장하지 않습니다 · 양력 1900~2100년 기준</p>
   </footer>
@@ -5280,12 +5324,52 @@ var LOTTO = (function () {
       nums.push(n);
       weights.push(w);
     }
-    var six = F.weightedSample(rand, nums, weights, 6).sort(function (a, b) { return a - b; });
+    /* 황금 균형 조합 — 홀짝 2~4, 3연속 없음, 10단위 구간 3곳 이상(한 곳 3개 이하), 합계 100~175 */
+    function bandsOf(arr) {
+      var b = {};
+      arr.forEach(function (n) { var k = Math.floor((n - 1) / 10); b[k] = (b[k] || 0) + 1; });
+      return b;
+    }
+    function isGolden(arr, ignoreSum) {
+      var odd = arr.filter(function (n) { return n % 2 === 1; }).length;
+      if (odd < 2 || odd > 4) return false;
+      for (var i = 0; i + 2 < arr.length; i++) {
+        if (arr[i + 1] === arr[i] + 1 && arr[i + 2] === arr[i] + 2) return false;
+      }
+      var b = bandsOf(arr), keys = Object.keys(b);
+      if (keys.length < 3) return false;
+      for (var k in b) if (b[k] >= 4) return false;
+      var sum = arr.reduce(function (x, y) { return x + y; }, 0);
+      if (!ignoreSum && (sum < 100 || sum > 175)) return false;
+      return true;
+    }
+    var six = null, attempt;
+    for (attempt = 0; attempt < 500 && !six; attempt++) {
+      var cand = F.weightedSample(rand, nums, weights, 6).sort(function (a, b) { return a - b; });
+      if (isGolden(cand)) six = cand;
+    }
+    /* 사주 가중치를 잠시 풀고 균형을 먼저 맞춘 뒤, 그래도 없으면 합계만 풀어 균형을 지킨다 */
+    for (attempt = 0; attempt < 500 && !six; attempt++) {
+      var cand2 = F.weightedSample(rand, nums, nums.map(function () { return 1; }), 6).sort(function (a, b) { return a - b; });
+      if (isGolden(cand2)) six = cand2;
+    }
+    for (attempt = 0; attempt < 500 && !six; attempt++) {
+      var cand3 = F.weightedSample(rand, nums, weights, 6).sort(function (a, b) { return a - b; });
+      if (isGolden(cand3, true)) six = cand3;
+    }
     var rest = [], restW = [];
     nums.forEach(function (n, i) { if (six.indexOf(n) < 0) { rest.push(n); restW.push(weights[i]); } });
     var bonus = F.weightedSample(rand, rest, restW, 1)[0];
 
     return { six: six, bonus: bonus, week: wk, today: ti, seed: seed };
+  }
+
+  function balanceStats(six) {
+    var odd = six.filter(function (n) { return n % 2 === 1; }).length;
+    var bands = {};
+    six.forEach(function (n) { var k = Math.floor((n - 1) / 10); bands[k] = (bands[k] || 0) + 1; });
+    var sum = six.reduce(function (a, b) { return a + b; }, 0);
+    return { odd: odd, even: six.length - odd, bands: Object.keys(bands).length, sum: sum };
   }
 
   function groupsOf(list) {
@@ -5298,6 +5382,7 @@ var LOTTO = (function () {
     var d = draw(r, nonce || 0);
     var wk = d.week, ti = d.today;
     var g = groupsOf(d.six);
+    var bs = balanceStats(d.six);
     var yong = r.yongOH, missing = r.missing;
     var luckyEnds = [];
     F.OH_NUMS[yong].forEach(function (n) { if (luckyEnds.indexOf(n) < 0) luckyEnds.push(n); });
@@ -5332,6 +5417,14 @@ var LOTTO = (function () {
       luckyEnds.map(function (n) { return '<span class="end-chip">' + n + '</span>'; }).join('') +
       '<span class="lotto-ends-note">' + ohNotes.join('·') + '의 기운</span></div>' +
       '<div class="lotto-actions"><button class="btn btn-outline" type="button" data-lotto-reroll>다시 뽑기 ↻</button></div>' +
+      '<div class="lotto-balance">' +
+      '<span class="lotto-balance-k">황금 균형</span>' +
+      '<span class="lb-chip">홀짝 ' + bs.odd + ' : ' + bs.even + '</span>' +
+      '<span class="lb-chip">10단위 ' + bs.bands + '곳</span>' +
+      '<span class="lb-chip">합계 ' + bs.sum + '</span>' +
+      '<span class="lb-chip">3연속 없음</span>' +
+      '</div>' +
+      '<p class="lotto-balance-note">홀짝·번호대·합계(100~175) 균형을 맞춘 <b>황금 비율 조합</b>에 내 사주 오행 기운을 담았습니다.</p>' +
       '</section>' +
 
       '<section class="card">' +
@@ -5343,6 +5436,7 @@ var LOTTO = (function () {
       '오늘은 <strong>' + ti.gz + '(' + ti.gzK + ')일</strong>로 ' + ti.stemOh + '·' + ti.branchOh + '의 기운이 도는 날이라, ' +
       '이 두 기운과 내게 모자란 ' + yong + ' 기운을 함께 담았습니다.</p>' +
       '<ul class="point-list lotto-reasons">' + groupLines + '</ul>' +
+      '<p class="card-p soft">여섯 수의 합은 <strong>' + bs.sum + '</strong>, 홀짝은 <strong>' + bs.odd + ' : ' + bs.even + '</strong>, 10단위 구간은 <strong>' + bs.bands + '곳</strong>에 고르게 나누었고 3연속은 없습니다. 이 균형은 조합의 모양을 다듬는 재미 요소이며, 당첨 확률을 높이는 것은 아닙니다.</p>' +
       '<div class="mini-grid lotto-mini">' +
       '<div class="mini"><span class="mini-k">모자란 기운</span><span class="mini-v" style="color:' + F.ohColor(yong) + '">' + yong + ' · ' + F.ohHanja(yong) + '</span></div>' +
       '<div class="mini"><span class="mini-k">내 기운과 맞는 번호</span><span class="mini-v">' + matched + '개 / 6개</span></div>' +
@@ -5354,7 +5448,8 @@ var LOTTO = (function () {
       F.rules([
         '이번 주(월~일)와 생년월일시, 그리고 오늘 일진을 하나의 씨앗으로 삼아 같은 조건에는 같은 번호가 나옵니다.',
         '사주에서 모자란 오행과 오늘 일진의 오행에 해당하는 끝수(1·6 수, 2·7 화, 3·8 목, 4·9 금, 5·0 토)에 더 무게를 두어 6개와 보너스 1개를 뽑습니다.',
-        '로또 추첨은 완전한 무작위입니다. 이 번호는 사주 기운을 담은 재미용 조합이며 당첨을 보장하지 않습니다.',
+        '여섯 수는 홀짝 2~4개, 3연속 없음, 10단위 구간 3곳 이상(한 구간 4개 이상 없음), 합계 100~175의 황금 균형을 맞춘 뒤 사주 오행 가중치를 더해 뽑습니다.',
+        '로또 추첨은 완전한 무작위입니다. 균형은 조합의 모양을 고르는 재미 요소이며 당첨 확률을 높이지 않습니다.',
         '구매는 본인의 판단과 형편에 맞게, 즐기는 만큼만 하세요.'
       ]) +
       '<p class="disclaimer">이 풀이는 전통 명리학의 오행 원리를 재미로 풀어 쓴 것입니다. 당첨을 약속하지 않으며, 로또 구매는 본인의 책임 아래 즐겨 주세요.</p>';
@@ -5363,6 +5458,7 @@ var LOTTO = (function () {
       '[이번 주 행운의 로또 번호] ' + wk.label,
       '내 번호: ' + d.six.join(' · ') + ' + 보너스 ' + d.bonus,
       '행운의 끝수: ' + luckyEnds.join(' · '),
+      '황금 균형: 홀짝 ' + bs.odd + ':' + bs.even + ' · 10단위 ' + bs.bands + '곳 · 합계 ' + bs.sum + ' · 3연속 없음',
       '근거: ' + yong + '(' + F.ohHanja(yong) + ') 기운 보완 · 오늘 ' + ti.gz + '일 ' + ti.stemOh + '·' + ti.branchOh + '의 기운',
       '— 꽃길 사주 · 운세 (재미용, 당첨 보장 아님)'
     ].join('\n');
@@ -10088,6 +10184,12 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     showTab(TAB_ORDER.indexOf(initial) >= 0 ? initial : 'saju', false);
 
     /* 휴대폰용 빠른 메뉴 — 메뉴 카드가 화면에서 사라지면 아이콘 바가 내려온다 */
+    var DOCK_LABELS = {
+      saju: '내사주', report: '해설서', today: '오늘운', wealth: '재물운', health: '건강',
+      love: '궁합', relation: '관계', year: '신년운', daewoon: '대운', quote: '글귀', move: '이사',
+      lotto: '로또', tarot: '타로', dream: '꿈해몽', tojeong: '토정', numluck: '번호',
+      zodiac: '띠·별', play: '놀이', heal: '힐링', tools: '도구함'
+    };
     var dock = $('#dock'), menu = $('#tabs');
     $$('.tab').forEach(function (b) {
       var db = document.createElement('button');
@@ -10101,6 +10203,11 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       icon.className = src ? src.className : 'ico';
       icon.setAttribute('aria-hidden', 'true');
       db.appendChild(icon);
+      var lb = document.createElement('span');
+      lb.className = 'dock-lb';
+      lb.textContent = DOCK_LABELS[b.dataset.tab] || (label ? label.textContent : '메뉴');
+      lb.setAttribute('aria-hidden', 'true');
+      db.appendChild(lb);
       db.addEventListener('click', function () {
         showTab(b.dataset.tab, true);
         if (narrowQ.matches) menuCollapsed(true);
