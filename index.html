@@ -14699,11 +14699,17 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     var dockBaseH = 0;
     var dockTimer = 0;
     function viewportH() { return vv ? vv.height : window.innerHeight; }
+    var ENTRY_TYPES = {
+      text: 1, search: 1, number: 1, tel: 1, url: 1, email: 1, password: 1,
+      date: 1, 'datetime-local': 1, month: 1, week: 1, time: 1
+    };
     function isEntry(el) {
       if (!el || !el.tagName) return false;
       if (el.isContentEditable) return true;
       var t = el.tagName;
-      return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT';
+      /* 체크박스·라디오·버튼은 키보드가 올라오지 않으니 메뉴를 숨기지 않는다 */
+      if (t === 'INPUT') return !!ENTRY_TYPES[(el.type || 'text').toLowerCase()];
+      return t === 'TEXTAREA' || t === 'SELECT';
     }
     function keyboardOpen() {
       if (!vv || !dockBaseH) return false;
