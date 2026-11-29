@@ -3105,6 +3105,8 @@ html::before { opacity: .34; }
     white-space: normal; word-break: keep-all; text-align: center;
   }
   .tab-desc, .tab-new, .tab-tx small { display: none; }
+  /* 글씨 크기를 키워도 메뉴 그리드 글자는 작게 유지(그리드가 깨지지 않도록) */
+  html.fs-large .tab-tx b, html.fs-xlarge .tab-tx b { font-size: 10.5px; }
   .tab:hover, .tab[aria-selected="true"] {
     border-color: rgba(var(--mc), .45);
     background: rgba(var(--mc), .14);
