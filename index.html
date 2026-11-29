@@ -2221,19 +2221,25 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .phone-item b { font-size: 13.5px; font-weight: 700; }
 .phone-item span { font-size: 14px; font-weight: 800; color: #0F5A45; letter-spacing: .01em; }
 .phone-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+.hub-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .hub-mag {
-  display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
   text-decoration: none; color: #2B3B34;
   background: linear-gradient(120deg, #FFFDF6, #F3F7FF);
   border: 1px solid rgba(120, 132, 196, .32); border-radius: 13px;
   transition: .16s;
 }
+.hub-mag-name { background: linear-gradient(120deg, #FFFCF2, #FDF3E2); border-color: rgba(186, 146, 62, .38); }
+.hub-mag-name .hub-mag-go { background: linear-gradient(180deg, #C39A3C, #9A7420); }
 .hub-mag:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -18px rgba(50, 50, 110, .6); border-color: rgba(90, 100, 180, .55); }
 .hub-mag-ico { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; font-size: 20px; border-radius: 10px; background: #FFF; border: 1px solid rgba(120, 132, 196, .28); }
 .hub-mag-tx { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .hub-mag-tx b { font-size: 15.5px; font-weight: 800; color: #24334E; }
 .hub-mag-tx small { font-size: 12.5px; color: var(--ink-3); }
 .hub-mag-go { flex: 0 0 auto; padding: 5px 11px; font-size: 12.5px; font-weight: 800; color: #FFFDF8; background: linear-gradient(180deg, #5567B6, #384A95); border-radius: 999px; }
+@media (max-width: 720px) {
+  .hub-extra { grid-template-columns: 1fr; gap: 7px; }
+}
 @media (max-width: 420px) {
   .hub-mag { gap: 9px; padding: 11px 12px; }
   .hub-mag-ico { width: 32px; height: 32px; font-size: 17px; }
@@ -3136,11 +3142,18 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
         <p class="hub-note-sub"><a href="https://www.carhistory.or.kr" target="_blank" rel="noopener"><strong>카히스토리</strong></a>(보험개발원) — 보험사고 이력 <strong>상세</strong> 조회는 유료입니다(회원 연 5건까지 건당 770원, 비회원 2,200원 · 2026년 기준).</p>
       </div>
     </div>
-    <a class="hub-mag" href="https://www.bocare.co.kr/w/01057657410" target="_blank" rel="noopener" title="보케어 보험 웹매거진 — 보험 소식과 상품 자료">
-      <span class="hub-mag-ico" aria-hidden="true">📰</span>
-      <span class="hub-mag-tx"><b>보케어 보험 웹매거진</b><small>보험 소식·상품·상담 자료를 한곳에서 보세요</small></span>
-      <span class="hub-mag-go">바로가기 ↗</span>
-    </a>
+    <div class="hub-extra">
+      <a class="hub-mag" href="https://www.bocare.co.kr/w/01057657410" target="_blank" rel="noopener" title="보케어 보험 웹매거진 — 보험 소식과 상품 자료">
+        <span class="hub-mag-ico" aria-hidden="true">📰</span>
+        <span class="hub-mag-tx"><b>보케어 보험 웹매거진</b><small>보험 소식·상품·상담 자료를 한곳에서 보세요</small></span>
+        <span class="hub-mag-go">바로가기 ↗</span>
+      </a>
+      <a class="hub-mag hub-mag-name" href="https://www.nadam-profile.com/hooo" target="_blank" rel="noopener" title="매일그대와 명함 — 온라인 명함과 무료 보험상담">
+        <span class="hub-mag-ico" aria-hidden="true">🪪</span>
+        <span class="hub-mag-tx"><b>매일그대와 명함 · 무료 보험상담</b><small>온라인 명함으로 상담 안내를 확인하세요</small></span>
+        <span class="hub-mag-go">바로가기 ↗</span>
+      </a>
+    </div>
   </section>
 
   <section class="shop-sec" aria-labelledby="shop-h">
