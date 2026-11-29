@@ -1116,6 +1116,12 @@ footer {
   transition: transform .26s ease, opacity .26s ease;
 }
 .dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+/* 입력칸을 눌러 가상 키보드가 올라오면 도크를 완전히 내린다 — 입력 화면을 가리지 않도록 */
+.dock.dock-hidden,
+.dock.dock-hidden.show {
+  transform: translate(-50%, 160%);
+  opacity: 0; pointer-events: none; visibility: hidden; transition: none;
+}
 .dock-b {
   width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
   background: transparent; cursor: pointer;
@@ -13889,7 +13895,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
         hint.classList.toggle('is-ok', ok);
         hint.classList.toggle('is-bad', !!problem);
         hint.textContent = problem ? problem
-          : (ok ? digits + '년생' : '숫자 4자리로 입력해 주세요 (예: 1972)');
+          : (ok ? digits + '년생' : '숫자 4자리로 입력해 주세요 (예: 1985)');
       }
       if (onYear) onYear(digits, advance !== false);
       if (ok && advance && next) {
@@ -13956,7 +13962,8 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     m.addEventListener('input', function () {
       paint();
       var v = mdDigits(m);
-      if (v.length >= 2 || (v.length === 1 && +v >= 2)) focusField(d);
+      /* 두 자리를 채우면 일로 넘어갑니다. 한 자리는 10·11·12일 수 있어 기다립니다. */
+      if (v.length === 2) focusField(d);
     });
     d.addEventListener('input', function () { paint(); });
     m.addEventListener('blur', function () { normalize(m); });
@@ -13979,19 +13986,19 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       '  <label class="field-label" for="' + prefix + '-y">생년월일 (양력)</label>' +
       '  <div class="date-row">' +
       '    <span class="year-wrap">' +
-      '      <input type="text" id="' + prefix + '-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 1972" aria-label="출생 연도 (숫자 4자리)" aria-describedby="' + prefix + '-yhint" enterkeyhint="next" autocomplete="off">' +
+      '      <input type="text" id="' + prefix + '-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="" placeholder="예: 1985" aria-label="출생 연도 (숫자 4자리)" aria-describedby="' + prefix + '-yhint" enterkeyhint="next" autocomplete="off">' +
       '      <span class="year-unit" aria-hidden="true">년</span>' +
       '    </span>' +
       '    <span class="year-wrap">' +
-      '      <input type="text" id="' + prefix + '-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="2" aria-label="출생 월 (숫자 1~12)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="next" autocomplete="off">' +
+      '      <input type="text" id="' + prefix + '-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="" placeholder="예: 5" aria-label="출생 월 (숫자 1~12)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="next" autocomplete="off">' +
       '      <span class="md-unit" aria-hidden="true">월</span>' +
       '    </span>' +
       '    <span class="year-wrap">' +
-      '      <input type="text" id="' + prefix + '-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="11" aria-label="출생 일 (숫자 1~31)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="done" autocomplete="off">' +
+      '      <input type="text" id="' + prefix + '-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="" placeholder="예: 15" aria-label="출생 일 (숫자 1~31)" aria-describedby="' + prefix + '-mdhint" enterkeyhint="done" autocomplete="off">' +
       '      <span class="md-unit" aria-hidden="true">일</span>' +
       '    </span>' +
       '  </div>' +
-      '  <p class="year-hint" id="' + prefix + '-yhint">숫자 4자리로 입력해 주세요 (예: 1972)</p>' +
+      '  <p class="year-hint" id="' + prefix + '-yhint">숫자 4자리로 입력해 주세요 (예: 1985)</p>' +
       '  <p class="year-hint md-hint" id="' + prefix + '-mdhint" hidden></p>' +
       '</div>' +
       '<div class="form-row">' +
@@ -14686,6 +14693,56 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     window.addEventListener('scroll', dockCheck, { passive: true });
     window.addEventListener('resize', dockCheck);
     dockCheck();
+
+    /* 스마트폰에서 입력칸을 터치해 가상 키보드가 올라오면 빠른 메뉴를 완전히 내린다 */
+    var vv = window.visualViewport;
+    var dockBaseH = 0;
+    var dockTimer = 0;
+    function viewportH() { return vv ? vv.height : window.innerHeight; }
+    function isEntry(el) {
+      if (!el || !el.tagName) return false;
+      if (el.isContentEditable) return true;
+      var t = el.tagName;
+      return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT';
+    }
+    function keyboardOpen() {
+      if (!vv || !dockBaseH) return false;
+      return (dockBaseH - vv.height) > 120 || vv.height < dockBaseH * 0.75;
+    }
+    /* 키보드가 없는 상태의 화면 높이를 기준으로 잡는다(회전해도 기준을 다시 잡는다) */
+    function updateDockBase() {
+      var h = viewportH();
+      if (!h) return;
+      if (!dockBaseH) { dockBaseH = h; return; }
+      if (isEntry(document.activeElement)) { if (h > dockBaseH) dockBaseH = h; return; }
+      if (h > dockBaseH || dockBaseH - h > 200) dockBaseH = h;
+    }
+    function syncDockHide() {
+      var hide = narrowQ.matches && (isEntry(document.activeElement) || keyboardOpen());
+      dock.classList.toggle('dock-hidden', hide);
+    }
+    document.addEventListener('focusin', function (e) {
+      if (!narrowQ.matches || !isEntry(e.target)) return;
+      clearTimeout(dockTimer);
+      dock.classList.add('dock-hidden');
+    }, true);
+    document.addEventListener('focusout', function () {
+      if (!narrowQ.matches) return;
+      clearTimeout(dockTimer);
+      /* 다른 입력칸으로 바로 옮겨 가는 경우엔 계속 숨긴 채로 둔다 */
+      dockTimer = setTimeout(syncDockHide, 140);
+    }, true);
+    if (vv) {
+      vv.addEventListener('resize', function () { updateDockBase(); syncDockHide(); });
+    } else {
+      window.addEventListener('resize', syncDockHide);
+    }
+    window.addEventListener('orientationchange', function () {
+      dockBaseH = 0;
+      setTimeout(function () { updateDockBase(); syncDockHide(); }, 320);
+    });
+    updateDockBase();
+    syncDockHide();
 
     /* 오늘의 좋은 글귀 */
     paintQuote(ANALYSIS.quoteIndexOfToday());
