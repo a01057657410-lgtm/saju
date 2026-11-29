@@ -2287,6 +2287,14 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .lotto-balance-note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
 .lotto-balance-note b { color: #8A6A22; }
 
+/* 도크가 있는 좁은 화면에서 결과 카드가 도크에 가리지 않게 */
+@media (max-width: 979px) {
+  .cookie-slip, .roulette-result, .yut-result, .tarot-read, .dream-detail { scroll-margin-bottom: 180px; }
+}
+@media (max-width: 360px) {
+  .cookie-slip, .roulette-result, .yut-result, .tarot-read, .dream-detail { scroll-margin-bottom: 218px; }
+}
+
 </style>
 </head>
 <body>
