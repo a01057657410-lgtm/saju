@@ -4020,6 +4020,35 @@ html.fs-xlarge .hero-sub {
   .legal-link .ll-tx small { font-size: 12.2px; }
 }
 
+/* ==========================================================
+   2026-12-01 (19) — 생활 도구함 안에서 생활 법률 코너로 바로 가는 길
+   ========================================================== */
+#legal-corner { scroll-margin-top: 84px; }
+.tools-legal-jump {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px;
+  text-decoration: none; border-radius: 14px; border: 1.5px solid rgba(40, 140, 112, .34);
+  background: linear-gradient(135deg, #F1FCF7, #EAF7FF 58%, #FFF8EC);
+  box-shadow: inset 0 1px 0 #fff, 0 14px 22px -20px rgba(30, 90, 70, .8);
+  transition: transform .12s, filter .16s;
+}
+.tools-legal-jump:hover { transform: translateY(-1px); filter: saturate(1.15); }
+.tools-legal-jump .tlj-ico {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  font-size: 21px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFF7E6, #FFE1B6 55%, #F0C082);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -5px 9px -7px rgba(140, 90, 20, .45), 0 7px 12px -9px rgba(120, 80, 20, .8);
+}
+.tools-legal-jump .tlj-tx { min-width: 0; }
+.tools-legal-jump b { display: block; font-size: 15.5px; font-weight: 800; color: #17564A; letter-spacing: -.03em; line-height: 1.3; word-break: keep-all; }
+.tools-legal-jump small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: #4A6A5E; line-height: 1.35; word-break: keep-all; }
+.tools-legal-jump .tlj-go { margin-left: auto; flex: none; font-size: 14.5px; font-weight: 800; color: #1B7A5E; white-space: nowrap; }
+@media (max-width: 420px) {
+  .tools-legal-jump { padding: 11px 12px; gap: 9px; }
+  .tools-legal-jump b { font-size: 15px; }
+  .tools-legal-jump small { font-size: 11.6px; }
+  .tools-legal-jump .tlj-go { font-size: 13.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -10681,6 +10710,9 @@ var TOOLS = (function () {
       '<div class="tools-view" data-tools-view="calc"' + (m === 'calc' ? '' : ' hidden') + '>' + calcHTML() + '</div>' +
       '<div class="tools-view" data-tools-view="life"' + (m === 'life' ? '' : ' hidden') + '>' + lifeHTML() + '</div>' +
       '<div class="tools-view" data-tools-view="claim"' + (m === 'claim' ? '' : ' hidden') + '>' + claimHTML() + '</div>' +
+      '<a class="tools-legal-jump" href="#legal-corner"><span class="tlj-ico" aria-hidden="true">⚖️</span>' +
+      '<span class="tlj-tx"><b>생활 법률 · 손해사정사 상식</b><small>전월세·교통사고·보이스피싱·상속·손해사정사</small></span>' +
+      '<span class="tlj-go" aria-hidden="true">보기 →</span></a>' +
       '</div>';
   }
 
