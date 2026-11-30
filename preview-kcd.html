@@ -4136,16 +4136,15 @@ html.fs-xlarge .hero-sub {
 .kcd-lead-line b { color: #0B46C8; }
 .kcd-cards { display: grid; grid-template-columns: 1fr; gap: 9px; }
 .kcd-card {
-  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "code name" "meta meta";
-  gap: 2px 10px; align-items: center; text-align: left;
-  padding: 12px 14px 11px 15px; font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0;
+  text-align: left; padding: 12px 14px 11px 15px; font: inherit; cursor: pointer;
   background: var(--kc-bg); border: 1.5px solid var(--kc-ln); border-left: 6px solid var(--kc-c);
   border-radius: 14px; box-shadow: 0 1px 2px rgba(40, 60, 90, .05);
 }
 .kcd-card:active { transform: translateY(1px); }
-.kcd-card-c { grid-area: code; font-size: 17px; font-weight: 900; letter-spacing: -.01em; color: var(--kc-c); font-variant-numeric: tabular-nums; }
-.kcd-card-n { grid-area: name; font-size: 15.5px; font-weight: 700; line-height: 1.4; color: #23384F; word-break: keep-all; }
-.kcd-card-m { grid-area: meta; margin-top: 3px; font-size: 12px; color: #6B7C90; }
+.kcd-card-c { font-size: 17.5px; font-weight: 900; letter-spacing: -.01em; color: var(--kc-c); font-variant-numeric: tabular-nums; }
+.kcd-card-n { font-size: 15.5px; font-weight: 700; line-height: 1.4; color: #23384F; word-break: keep-all; }
+.kcd-card-m { margin-top: 3px; font-size: 12px; color: #6B7C90; }
 
 /* 목록형(중분류·소분류) */
 .kcd-list { display: grid; gap: 7px; }
@@ -4231,11 +4230,11 @@ html.fs-xlarge .hero-sub {
 .kcd-t4 { --kc-c: #4B33A8; --kc-bg: #F1EDFE; --kc-ln: rgba(75, 51, 168, .22); }
 .kcd-t5 { --kc-c: #37661A; --kc-bg: #EEF8E6; --kc-ln: rgba(55, 102, 26, .22); }
 
-@media (min-width: 560px) {
+@media (min-width: 480px) {
   .kcd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1000px) {
-  .kcd-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kcd-cards { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .kcd-corner { padding: 20px 20px 18px; }
 }
 @media (max-width: 400px) {
