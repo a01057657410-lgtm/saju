@@ -3599,6 +3599,11 @@ html.fs-xlarge .hero-sub {
 @media (max-width: 420px) {
   .hf-go .map-car, .fd-go .map-car, .hf-go-alt .map-car, .fd-go-alt .map-car { font-size: 23px; margin-right: 5px; vertical-align: -3px; }
 }
+/* 좁은 폰(≤360px)에서는 두 버튼이 나란히 서면서 글씨가 넘치지 않게 살짝 줄입니다 */
+@media (max-width: 360px) {
+  .hf-go, .fd-go { padding: 10px 7px; font-size: 13.5px; }
+  .hf-go .map-car, .fd-go .map-car, .hf-go-alt .map-car, .fd-go-alt .map-car { font-size: 20px; margin-right: 4px; }
+}
 
 
 </style>
