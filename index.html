@@ -14284,7 +14284,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       '      <span class="md-unit" aria-hidden="true">분</span>' +
       '    </span>' +
       '  </div>' +
-      '  <p class="year-hint time-hint" id="' + prefix + '-thint">24시간으로 적어 주세요 (예: 오후 2시 → 14 · 모르면 ‘시간 모름’)</p>' +
+      '  <p class="year-hint time-hint" id="' + prefix + '-thint">24시간으로 적어 주세요 (예: 오후 2시 → 14)</p>' +
       '</div>' +
       '<div class="form-row">' +
       '  <label class="field-label">성별 <span style="font-weight:400;color:var(--ink-3)">(대운 방향에 쓰입니다 · 선택)</span></label>' +
@@ -14316,7 +14316,7 @@ if (typeof module !== 'undefined') module.exports = REPORT;
         return;
       }
       if (!hd) {
-        thint.textContent = '24시간으로 적어 주세요 (예: 오후 2시 → 14 · 모르면 ‘시간 모름’)';
+        thint.textContent = '24시간으로 적어 주세요 (예: 오후 2시 → 14)';
         return;
       }
       var hv = +hd;
