@@ -3553,6 +3553,31 @@ html.fs-xlarge .hero-sub {
 /* 남아 있던 작은 안내 글씨 한 곳 더 */
 .hub-note p.hub-note-sub { font-size: 14.5px; line-height: 1.72; }
 
+/* ==========================================================
+   2026-12-01 (9) — 진료과목 칩: 종합병원·상급대학병원 추가 + 반듯한 그리드
+   넓은 화면 최대 5열, 모바일 4열(좁은 폰 3열). 글씨·여백 큼직하게.
+   ========================================================== */
+.hf-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hf-chips .hf-chip {
+  display: flex; align-items: center; justify-content: center;
+  padding: 11px 6px 12px; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em;
+  line-height: 1.25; border-radius: 12px; word-break: keep-all; text-align: center;
+}
+@media (max-width: 620px) {
+  .hf-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .hf-chips .hf-chip { font-size: 14px; padding: 10px 4px 11px; }
+}
+@media (max-width: 400px) {
+  .hf-chips .hf-chip { font-size: 13.5px; }
+}
+/* 긴 이름(간호간병통합서비스 병동)은 두 칸을 써서 잘리지 않게 */
+.hf-chips .hf-chip-wide { grid-column: span 2; white-space: normal; word-break: keep-all; }
+/* 아주 좁은 폰(≤360px)은 3열로 — 칩 글자가 잘리지 않게 */
+@media (max-width: 360px) {
+  .hf-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hf-chips .hf-chip { font-size: 14px; }
+}
+
 </style>
 </head>
 <body>
@@ -3961,6 +3986,8 @@ html.fs-xlarge .hero-sub {
         </div>
       </form>
       <div class="hf-chips" role="group" aria-label="진료과 원터치 검색">
+        <button type="button" class="hf-chip" data-hf-q="종합병원">종합병원</button>
+        <button type="button" class="hf-chip" data-hf-q="상급종합병원 대학병원">상급대학병원</button>
         <button type="button" class="hf-chip" data-hf-q="내과">내과</button>
         <button type="button" class="hf-chip" data-hf-q="정형외과">정형외과</button>
         <button type="button" class="hf-chip" data-hf-q="치과">치과</button>
@@ -3974,6 +4001,7 @@ html.fs-xlarge .hero-sub {
         <button type="button" class="hf-chip" data-hf-q="가정의학과">가정의학과</button>
         <button type="button" class="hf-chip" data-hf-q="약국">약국</button>
         <button type="button" class="hf-chip" data-hf-q="응급실">응급실</button>
+        <button type="button" class="hf-chip hf-chip-wide" data-hf-q="간호간병통합서비스 병원">간호간병통합서비스 병동</button>
       </div>
       <div class="hf-cards">
         <a class="hub-link" href="https://www.hira.or.kr" target="_blank" rel="noopener" title="건강보험심사평가원 — 병원·약국 찾기, 진료과·평가정보"><span class="app-badge app-badge-hira" aria-hidden="true"><i>🏥</i></span><b>심평원 병원·약국</b></a>
