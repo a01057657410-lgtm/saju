@@ -159,7 +159,7 @@ body::before {
 
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  margin: 16px 0 0; padding: 28px 20px 22px; text-align: center;
+  margin: 16px 0 0; padding: 24px 20px 22px; text-align: center;
   border-radius: 26px;
   background:
     radial-gradient(120% 78% at 50% -18%, rgba(255, 233, 210, .72), rgba(255, 246, 238, 0) 62%),
@@ -3330,6 +3330,229 @@ html.fs-large .time-row input.time-input, html.fs-xlarge .time-row input.time-in
 .hub-app-phr .hub-tag { color: #FFFFFF; background: linear-gradient(180deg, #3BB9EA, #1789BE); }
 .hub-app-eum .hub-tag { color: #FFFFFF; background: linear-gradient(180deg, #4A58C4, #262C8E); }
 
+/* ==========================================================
+   2026-12-01 (2) — 사장님 확정 사항 (일반 휴대폰 360~390px 기준)
+   ② 상단 태극·팔괘 엠블럼 제거 + 위쪽 여백 정리
+   ③ 모바일 메뉴 가로 4열 (한 칸 넓게, 라벨이 꺾이지 않게)
+   ④ 제목 두 줄 10% 추가 축소 (두 줄 같은 크기)
+   ※ ① 글씨 크기 바 20% 확대는 위 .font-ctrl 부분에 반영됨
+   ========================================================== */
+
+/* ④ 제목·부제 10% 축소 — 7vw → 6.3vw (390px: 24.6px, 1280px: 38.7px) */
+.hero h1,
+.hero-sub,
+html.fs-large .hero h1,
+html.fs-xlarge .hero h1,
+html.fs-large .hero-sub,
+html.fs-xlarge .hero-sub {
+  font-size: clamp(23.5px, 6.3vw, 38.7px);
+}
+.hero h1 { margin: 0 0 4px; }
+
+/* ② 엠블럼이 빠져 위쪽이 휑하지 않게 — 휴대폰은 글씨 바 바로 아래 제목 */
+@media (max-width: 640px) {
+  .hero { padding: 16px 14px 14px; }
+  .hero h1 { margin: 2px 0 2px; }
+}
+/* 넓은 화면은 글씨 바(오른쪽 위)와 제목이 겹치지 않게 위쪽을 살짝 띄운다 */
+@media (min-width: 641px) {
+  .hero { padding-top: 24px; }
+  .hero h1 { margin-top: 38px; }
+}
+
+/* ③ 모바일 메뉴 — 5열 → 4열. 한 칸이 넓어져 라벨이 한 줄에 들어간다 */
+@media (max-width: 979px) {
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 5px; padding: 10px 6px; }
+  .tab { min-height: 76px; gap: 3px; padding: 8px 2px 7px; }
+  .tab .ico { width: 42px; height: 42px; }
+  .tab-tx b { font-size: 12px; line-height: 1.18; letter-spacing: -.03em; }
+  html.fs-large .tab-tx b, html.fs-xlarge .tab-tx b { font-size: 12px; }
+}
+/* 태블릿·폴드 펼친 화면은 기존처럼 넓게 */
+@media (min-width: 700px) and (max-width: 979px) {
+  .tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px 5px; }
+  .tab .ico { width: 40px; height: 40px; }
+  .tab-tx b { font-size: 12px; }
+}
+/* 361~372px — 라벨이 한 줄에 들어가게 여백만 살짝 줄인다 */
+@media (max-width: 372px) {
+  .tabs { padding: 10px 4px; gap: 6px 4px; }
+  .tab-tx b { font-size: 11px; }
+  html.fs-large .tab-tx b, html.fs-xlarge .tab-tx b { font-size: 11px; }
+}
+/* 아주 좁은 화면(320~340px) — 4열 유지, 아이콘·글자만 조인다 */
+@media (max-width: 340px) {
+  .tabs { padding: 9px 3px; }
+  .tab { min-height: 70px; padding: 7px 1px 6px; }
+  .tab .ico { width: 38px; height: 38px; }
+  .tab-tx b { font-size: 11px; letter-spacing: -.04em; }
+  html.fs-large .tab-tx b, html.fs-xlarge .tab-tx b { font-size: 11px; }
+}
+
+/* ==========================================================
+   2026-12-01 (3) — 생활 도구함 '심평원 병원·약국 / E-Gen 응급의료 /
+   나의건강기록 / 건강e음' 네 카드: 아이콘 통일 확대(56px) + 화려한 입체감
+   + 라벨 15px 굵게 (사장님 요청: "더 크게 10% 더, 화려하게, 글씨도 크게")
+   ========================================================== */
+.hf-cards { gap: 10px; }
+.hf-cards .hub-link {
+  padding: 13px 8px 12px; gap: 8px; border-radius: 17px;
+  background: linear-gradient(180deg, #FFFFFF, #F1FAF5);
+  border: 1.5px solid rgba(34, 150, 108, .38);
+  box-shadow: 0 16px 28px -24px rgba(24, 78, 62, .7), inset 0 1px 0 #fff;
+  overflow: hidden;
+}
+/* 카드 위쪽 유리 광택 (라벨 위로는 번지지 않게 높이 제한) */
+.hf-cards .hub-link::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.hf-cards .hub-link:hover { transform: translateY(-2px); border-color: rgba(34, 150, 108, .7); box-shadow: 0 20px 32px -24px rgba(24, 78, 62, .8); }
+.hf-cards .hub-app-phr { background: linear-gradient(180deg, #FFFFFF, #E9F8FF); border-color: rgba(18, 152, 208, .42); }
+.hf-cards .hub-app-eum { background: linear-gradient(180deg, #FFFFFF, #ECEFFF); border-color: rgba(58, 70, 178, .38); }
+
+/* 아이콘 배지 — 네 카드 모두 56px로 통일 */
+.hf-cards .app-badge,
+.hf-cards .app-ico {
+  position: relative; display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 17px;
+}
+.hf-cards .app-ico { line-height: 0; }
+.hf-cards .app-ico svg { width: 56px; height: 56px; display: block; filter: drop-shadow(0 8px 12px rgba(35, 95, 125, .34)); }
+/* SVG 아이콘 위 유리 광택 */
+.hf-cards .app-glitz::after {
+  content: ""; position: absolute; left: 4px; right: 4px; top: 3px; height: 42%;
+  border-radius: 14px 14px 60% 60% / 14px 14px 26px 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.hf-cards .app-badge {
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 9px 17px -10px rgba(30, 120, 95, .8), inset 0 1px 0 #fff, inset 0 -7px 13px -9px rgba(20, 90, 70, .38);
+}
+.hf-cards .app-badge i {
+  display: block; font-style: normal; font-size: 33px; line-height: 1;
+  filter: drop-shadow(0 3px 4px rgba(50, 60, 40, .3));
+}
+.hf-cards .app-badge-hira {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, .95) 0 7%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(160deg, #EAFBF2, #B4EAD2 52%, #74CFAE);
+}
+.hf-cards .app-badge-emg {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, .95) 0 7%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(160deg, #FFF5EC, #FFD3C0 52%, #FFAA85);
+}
+/* 4개 카드 라벨 — 12.5px → 15px(+20%), 한 단계 굵게 */
+.hf-cards .hub-link b {
+  font-size: 15px; font-weight: 900; letter-spacing: -.025em; line-height: 1.28;
+  color: #163F33; text-align: center; word-break: keep-all;
+}
+.hf-cards .hub-app-phr b { color: #0B5473; }
+.hf-cards .hub-app-eum b { color: #262C88; }
+.hf-cards .hub-tag { top: 5px; right: 5px; font-size: 10.5px; padding: 2px 6px 3px; }
+
+/* 엠블럼이 빠진 만큼 첫 화면에서 제목과 메뉴가 더 잘 보이게 위아래 숨통 정리 */
+@media (max-width: 640px) {
+  .hero-fleur { height: 34px; margin: -2px -4px -10px; }
+  .hero-rule { margin: 2px auto 3px; }
+  .hero { padding-bottom: 12px; }
+  .tabs { margin-top: 10px; }
+}
+/* E-Gen 카드는 응급차 배지 색에 맞춰 테두리도 따뜻하게, 배지는 살짝 여유 있게 */
+.hf-cards .hub-link:nth-child(2) { border-color: rgba(232, 108, 58, .42); background: linear-gradient(180deg, #FFFFFF, #FFF7F1); }
+.hf-cards .app-badge-emg i { font-size: 31px; }
+/* 네 카드 높이를 맞춰 한 줄에 나란히 섰을 때 어긋나지 않게 */
+.hf-cards { align-items: stretch; }
+.hf-cards .hub-link { justify-content: flex-start; }
+.hf-cards .hub-link b { margin-top: auto; }
+
+/* 2026-12-01 (5) — 성별 버튼에 👩 여성 / 👨 남성 인물 아이콘 */
+.seg.seg-gender .gi-svg {
+  width: 25px; height: 25px; flex: 0 0 auto; display: block;
+  margin-right: 5px; border-radius: 50%;
+  filter: drop-shadow(0 2px 3px rgba(70, 30, 60, .28));
+}
+.seg.seg-gender label { display: inline-flex; align-items: center; justify-content: center; gap: 0; }
+.seg.seg-gender label span { display: inline-flex; align-items: center; gap: 0; }
+@media (max-width: 420px) {
+  .seg.seg-gender .gi-svg { width: 24px; height: 24px; margin-right: 4px; }
+}
+
+/* ==========================================================
+   2026-12-01 (6) — 생활 도구함 '정부·공공생활 바로가기' 12개 버튼
+   아이콘·라벨 20% 확대 (24px → 29px, 12.5px → 15px)
+   ========================================================== */
+.hub-links .hub-link { padding: 12px 6px 11px; gap: 5px; border-radius: 13px; }
+.hub-links .hub-link span { font-size: 29px; line-height: 1.12; }
+.hub-links .hub-link b { font-size: 15px; line-height: 1.26; letter-spacing: -.02em; word-break: keep-all; }
+.hub-links .hub-tag { font-size: 10px; padding: 2px 5px 3px; }
+@media (max-width: 420px) {
+  .hub-links .hub-link { padding: 11px 4px 10px; gap: 4px; }
+  .hub-links .hub-link span { font-size: 29px; }
+  .hub-links .hub-link b { font-size: 15px; letter-spacing: -.035em; }
+}
+@media (max-width: 340px) {
+  .hub-links .hub-link span { font-size: 26px; }
+  .hub-links .hub-link b { font-size: 13.5px; }
+}
+
+/* ==========================================================
+   2026-12-01 (7) — 작은 글씨 키우기 (사장님: "크게 해달라고 한 글씨 만큼 크게")
+   안내 문구·설명·버튼 라벨을 14.5~15px 이상으로 올려 답답하지 않게.
+   ※ 상단 메뉴 4열 라벨(12px)과 머리말 큰 제목은 요청대로 그대로 둡니다.
+   ========================================================== */
+.hero-tag { font-size: 14px; }
+.hf-lead, .fd-lead { font-size: 15px; line-height: 1.6; }
+.hf-chip { font-size: 15px; padding: 8px 13px 9px; }
+.fd-chip { font-size: 14.5px; padding: 8px 12px 9px; }
+.hf-note, .fd-note { font-size: 14.5px; line-height: 1.68; }
+.fd-grp-h { font-size: 14.5px; line-height: 1.5; }
+.hub-note > b { font-size: 15px; line-height: 1.4; }
+.hub-note p, .hub-note-sub { font-size: 14.5px; line-height: 1.72; }
+.hub-note p strong, .hub-note-sub strong { font-size: 14.5px; }
+.free-pill { font-size: 12.5px; padding: 2px 7px 3px; }
+.hub-links .hub-tag { font-size: 11.5px; }
+.hf-cards .hub-tag { font-size: 12px; }
+.hub-mag-tx small { font-size: 14px; }
+.hub-mag-go { font-size: 13.5px; padding: 5px 10px; }
+.shop-chip small { font-size: 12.5px; }
+.shop-arrow { font-size: 14px; }
+.phone-item b { font-size: 15px; }
+.phone-sum-open { font-size: 13.5px; padding: 5px 11px; }
+.phone-note { font-size: 14px; line-height: 1.7; }
+@media (max-width: 372px) {
+  .hub-links .hub-link b { font-size: 14px; }
+}
+
+/* ==========================================================
+   2026-12-01 (8) — 지도 버튼 두 개를 시그니처 색으로 확실히 구분
+   네이버 지도 = 네이버 초록(흰 글씨) / 카카오맵 = 카카오 노랑(진한 글씨)
+   (병원·약국 찾기 hf-go, 맛집·카페 찾기 fd-go 두 곳 모두)
+   ========================================================== */
+.hf-go, .fd-go {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #05D06A 0%, #03C75A 52%, #02A94C 100%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 12px 20px -16px rgba(2, 130, 72, .95), inset 0 1px 0 rgba(255, 255, 255, .55);
+  text-shadow: 0 1px 1px rgba(0, 70, 40, .35);
+}
+.hf-go:hover, .fd-go:hover { background: linear-gradient(180deg, #12DE7C 0%, #04CE5E 52%, #02B552 100%); }
+.hf-go-alt, .fd-go-alt {
+  color: #191919;
+  background: linear-gradient(180deg, #FFEC5C 0%, #FEE500 45%, #FFD400 100%);
+  border: 1px solid rgba(150, 115, 0, .38);
+  box-shadow: 0 12px 20px -16px rgba(170, 125, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .7);
+  text-shadow: none;
+}
+.hf-go-alt:hover, .fd-go-alt:hover { background: linear-gradient(180deg, #FFF07A 0%, #FEE500 45%, #FFC800 100%); }
+.hf-go span, .fd-go span, .hf-go-alt span, .fd-go-alt span { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
+
+/* 남아 있던 작은 안내 글씨 한 곳 더 */
+.hub-note p.hub-note-sub { font-size: 14.5px; line-height: 1.72; }
+
 </style>
 </head>
 <body>
@@ -3341,7 +3564,6 @@ html.fs-large .time-row input.time-input, html.fs-xlarge .time-row input.time-in
       <button type="button" class="fc-b" data-font="large" aria-pressed="false">크게</button>
       <button type="button" class="fc-b" data-font="xlarge" aria-pressed="false">아주 크게</button>
     </div>
-    <div class="hero-emblem" role="img" aria-label="사주 엠블럼 — 태극과 팔괘"></div>
     <h1>오늘도 <em>행복하세요</em></h1>
     <p class="hero-sub">좋은 일만 가득하세요</p>
     <p class="hero-tag">命理 · 四柱八字 · 運勢</p>
@@ -3754,10 +3976,10 @@ html.fs-large .time-row input.time-input, html.fs-xlarge .time-row input.time-in
         <button type="button" class="hf-chip" data-hf-q="응급실">응급실</button>
       </div>
       <div class="hf-cards">
-        <a class="hub-link" href="https://www.hira.or.kr" target="_blank" rel="noopener" title="건강보험심사평가원 — 병원·약국 찾기, 진료과·평가정보"><span aria-hidden="true">🏥</span><b>심평원 병원·약국</b></a>
-        <a class="hub-link" href="https://www.e-gen.or.kr" target="_blank" rel="noopener" title="응급의료포털 E-Gen — 야간·휴일 문 연 병원·응급실·약국"><span aria-hidden="true">🚑</span><b>E-Gen 응급의료</b></a>
-        <a class="hub-link hub-link-free hub-app hub-app-phr" href="https://play.google.com/store/apps/details?hl=ko&amp;id=or.kr.khis.phr" target="_blank" rel="noopener" title="보건복지부·한국보건의료정보원 나의건강기록 — 최근 1년 진료·투약, 10년 건강검진, 예방접종 조회 무료"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="phrBg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#A8E9FF"/><stop offset="0.55" stop-color="#4FC2EC"/><stop offset="1" stop-color="#1F95CF"/></linearGradient><linearGradient id="phrCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient><linearGradient id="phrHeart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8E8B"/><stop offset="1" stop-color="#EF5B63"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="18" fill="url(#phrBg)"/><ellipse cx="20" cy="13" rx="20" ry="10" fill="#FFFFFF" opacity="0.28"/><rect x="13" y="21" width="38" height="27" rx="5" fill="url(#phrCard)"/><path d="M13 24.5v-3A4.5 4.5 0 0 1 17.5 17h9l3.2 4H13z" fill="#CDEEFD"/><path d="M32 39.6c-5.6-3.9-8.4-6.5-8.4-9.6 0-2.2 1.7-3.9 3.9-3.9 1.7 0 3.2.9 4.5 2.6 1.3-1.7 2.8-2.6 4.5-2.6 2.2 0 3.9 1.7 3.9 3.9 0 3.1-2.8 5.7-8.4 9.6z" fill="url(#phrHeart)"/><rect x="19" y="42.4" width="26" height="2.4" rx="1.2" fill="#BFE4F6"/><rect x="19" y="45.6" width="17" height="2.4" rx="1.2" fill="#D8EFFA"/></svg></span><b>나의건강기록</b><i class="hub-tag">무료</i></a>
-        <a class="hub-link hub-link-free hub-app hub-app-eum" href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.yagins.hiraportal" target="_blank" rel="noopener" title="건강보험심사평가원 건강e음 — 5년 치 진료정보·비급여 진료비 확인 무료"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eumBg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#4C5EC6"/><stop offset="0.55" stop-color="#2E3AA0"/><stop offset="1" stop-color="#1E2378"/></linearGradient><linearGradient id="eumE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DAF4FF"/><stop offset="1" stop-color="#7CCFEB"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="18" fill="url(#eumBg)"/><ellipse cx="18" cy="12" rx="18" ry="9" fill="#8FD4F0" opacity="0.22"/><text x="30" y="44" text-anchor="middle" font-family="Noto Sans KR, Pretendard, sans-serif" font-size="38" font-weight="800" fill="url(#eumE)">e</text><circle cx="46" cy="46" r="10" fill="#FFFFFF" opacity="0.95"/><path d="M46 51.4c-3.5-2.5-5.3-4.1-5.3-6.1 0-1.4 1.1-2.5 2.5-2.5 1.1 0 2 .6 2.8 1.6.8-1 1.7-1.6 2.8-1.6 1.4 0 2.5 1.1 2.5 2.5 0 2-1.8 3.6-5.3 6.1z" fill="#F2685F"/></svg></span><b>건강e음</b><i class="hub-tag">무료</i></a>
+        <a class="hub-link" href="https://www.hira.or.kr" target="_blank" rel="noopener" title="건강보험심사평가원 — 병원·약국 찾기, 진료과·평가정보"><span class="app-badge app-badge-hira" aria-hidden="true"><i>🏥</i></span><b>심평원 병원·약국</b></a>
+        <a class="hub-link" href="https://www.e-gen.or.kr" target="_blank" rel="noopener" title="응급의료포털 E-Gen — 야간·휴일 문 연 병원·응급실·약국"><span class="app-badge app-badge-emg" aria-hidden="true"><i>🚑</i></span><b>E-Gen 응급의료</b></a>
+        <a class="hub-link hub-link-free hub-app hub-app-phr" href="https://play.google.com/store/apps/details?hl=ko&amp;id=or.kr.khis.phr" target="_blank" rel="noopener" title="보건복지부·한국보건의료정보원 나의건강기록 — 최근 1년 진료·투약, 10년 건강검진, 예방접종 조회 무료"><span class="app-ico app-glitz" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="phrBg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#A8E9FF"/><stop offset="0.55" stop-color="#4FC2EC"/><stop offset="1" stop-color="#1F95CF"/></linearGradient><linearGradient id="phrCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient><linearGradient id="phrHeart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8E8B"/><stop offset="1" stop-color="#EF5B63"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="18" fill="url(#phrBg)"/><ellipse cx="20" cy="13" rx="20" ry="10" fill="#FFFFFF" opacity="0.28"/><path d="M49.2 9.4l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#FFFFFF" opacity="0.95"/><path d="M11.6 50.6l1.1 2.3 2.3 1.1-2.3 1.1-1.1 2.3-1.1-2.3-2.3-1.1 2.3-1.1z" fill="#FFFFFF" opacity="0.8"/><rect x="13" y="21" width="38" height="27" rx="5" fill="url(#phrCard)"/><path d="M13 24.5v-3A4.5 4.5 0 0 1 17.5 17h9l3.2 4H13z" fill="#CDEEFD"/><path d="M32 39.6c-5.6-3.9-8.4-6.5-8.4-9.6 0-2.2 1.7-3.9 3.9-3.9 1.7 0 3.2.9 4.5 2.6 1.3-1.7 2.8-2.6 4.5-2.6 2.2 0 3.9 1.7 3.9 3.9 0 3.1-2.8 5.7-8.4 9.6z" fill="url(#phrHeart)"/><rect x="19" y="42.4" width="26" height="2.4" rx="1.2" fill="#BFE4F6"/><rect x="19" y="45.6" width="17" height="2.4" rx="1.2" fill="#D8EFFA"/></svg></span><b>나의건강기록</b><i class="hub-tag">무료</i></a>
+        <a class="hub-link hub-link-free hub-app hub-app-eum" href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.yagins.hiraportal" target="_blank" rel="noopener" title="건강보험심사평가원 건강e음 — 5년 치 진료정보·비급여 진료비 확인 무료"><span class="app-ico app-glitz" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eumBg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#4C5EC6"/><stop offset="0.55" stop-color="#2E3AA0"/><stop offset="1" stop-color="#1E2378"/></linearGradient><linearGradient id="eumE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DAF4FF"/><stop offset="1" stop-color="#7CCFEB"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="18" fill="url(#eumBg)"/><ellipse cx="18" cy="12" rx="18" ry="9" fill="#8FD4F0" opacity="0.22"/><path d="M17.6 21.4l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" fill="#FFFFFF" opacity="0.9"/><path d="M54 12.6l1.2 2.5 2.5 1.2-2.5 1.2-1.2 2.5-1.2-2.5-2.5-1.2 2.5-1.2z" fill="#FFFFFF" opacity="0.75"/><text x="30" y="44" text-anchor="middle" font-family="Noto Sans KR, Pretendard, sans-serif" font-size="38" font-weight="800" fill="url(#eumE)">e</text><circle cx="46" cy="46" r="10" fill="#FFFFFF" opacity="0.95"/><path d="M46 51.4c-3.5-2.5-5.3-4.1-5.3-6.1 0-1.4 1.1-2.5 2.5-2.5 1.1 0 2 .6 2.8 1.6.8-1 1.7-1.6 2.8-1.6 1.4 0 2.5 1.1 2.5 2.5 0 2-1.8 3.6-5.3 6.1z" fill="#F2685F"/></svg></span><b>건강e음</b><i class="hub-tag">무료</i></a>
       </div>
       <p class="hf-note"><b>🩺 나의건강기록</b>(보건복지부·한국보건의료정보원)은 최근 1년 진료·투약, 10년 건강검진, 예방접종 내역을 무료로 조회해 파일로 공유할 수 있습니다. 컴퓨터에서는 <a href="https://www.myhealthway.go.kr" target="_blank" rel="noopener">건강정보 고속도로</a>에서도 확인할 수 있습니다.</p>
       <p class="hf-note"><b>💚 건강e음</b>(건강보험심사평가원)은 5년 치 내 진료정보와 <b>비급여 진료비</b>, 내가 먹는 약·나의 건강수첩(스케일링·물리치료·신경차단술 이력)을 무료로 확인할 수 있습니다.</p>
@@ -14143,6 +14365,49 @@ if (typeof module !== 'undefined') module.exports = REPORT;
     return '';
   }
 
+  /* ---------- 성별 버튼 아이콘 (팝아트 스타일 미니 일러스트) ----------
+     시스템 이모지 대신 손으로 그린 인라인 SVG. 14개 입력 폼이 모두 이 함수를 씁니다.
+     그라데이션 id는 폼(prefix)마다 달라야 해서 접미사로 붙입니다. */
+  function genderIcon(kind, prefix) {
+    var u = prefix;
+    if (kind === 'f') {
+      return '<svg class="gi-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        + '<defs><linearGradient id="gfbg' + u + '" x1="0" y1="0" x2=".3" y2="1">'
+        + '<stop offset="0" stop-color="#FF7DB6"/><stop offset="1" stop-color="#F62B7C"/></linearGradient>'
+        + '<linearGradient id="gfhair' + u + '" x1="0" y1="0" x2=".4" y2="1">'
+        + '<stop offset="0" stop-color="#4A2A3E"/><stop offset="1" stop-color="#2A1524"/></linearGradient></defs>'
+        + '<circle cx="12" cy="12" r="11.15" fill="url(#gfbg' + u + ')" stroke="#2A1524" stroke-width="1.1"/>'
+        + '<circle cx="5.1" cy="18.2" r=".75" fill="#FFFFFF" opacity=".55"/><circle cx="19.1" cy="18.6" r=".6" fill="#FFFFFF" opacity=".45"/>'
+        + '<path d="M4.4 22.3c.5-4.1 3.7-6.4 7.6-6.4s7.1 2.3 7.6 6.4z" fill="#FFB3D4" stroke="#2A1524" stroke-width="1"/>'
+        + '<path d="M12 2.7c-3.9 0-6.6 2.5-6.6 6.2 0 3.7 2.7 6.2 6.6 6.2s6.6-2.5 6.6-6.2c0-3.7-2.7-6.2-6.6-6.2z" fill="url(#gfhair' + u + ')" stroke="#2A1524" stroke-width="1"/>'
+        + '<path d="M12 4.9c2.7 0 4.5 1.9 4.5 4.6 0 2.9-1.8 5-4.5 5s-4.5-2.1-4.5-5c0-2.7 1.8-4.6 4.5-4.6z" fill="#FFE3CB" stroke="#2A1524" stroke-width=".9"/>'
+        + '<path d="M7.7 7.3c1.2 1 2.6 1.5 4.3 1.5s3.1-.5 4.3-1.5c-.7-1.6-2.3-2.7-4.3-2.7s-3.6 1.1-4.3 2.7z" fill="#3B2031"/>'
+        + '<circle cx="9.75" cy="9.9" r="1.15" fill="#2A1524"/><circle cx="14.25" cy="9.9" r="1.15" fill="#2A1524"/>'
+        + '<circle cx="9.4" cy="9.5" r=".4" fill="#FFFFFF"/><circle cx="13.9" cy="9.5" r=".4" fill="#FFFFFF"/>'
+        + '<circle cx="8.05" cy="11.8" r="1.15" fill="#FF5B97" opacity=".85"/><circle cx="15.95" cy="11.8" r="1.15" fill="#FF5B97" opacity=".85"/>'
+        + '<path d="M10.4 12.5c1 1.05 2.2 1.05 3.2 0" stroke="#D81E63" stroke-width="1.05" stroke-linecap="round" fill="none"/>'
+        + '<path d="M18.9 2.9l.85 1.85 1.85.85-1.85.85-.85 1.85-.85-1.85-1.85-.85 1.85-.85z" fill="#FFF067" stroke="#2A1524" stroke-width=".55"/>'
+        + '</svg>';
+    }
+    return '<svg class="gi-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      + '<defs><linearGradient id="gmbg' + u + '" x1="0" y1="0" x2=".3" y2="1">'
+      + '<stop offset="0" stop-color="#63D2FF"/><stop offset="1" stop-color="#1E8BE0"/></linearGradient>'
+      + '<linearGradient id="gmhair' + u + '" x1="0" y1="0" x2=".4" y2="1">'
+      + '<stop offset="0" stop-color="#33475E"/><stop offset="1" stop-color="#16222F"/></linearGradient></defs>'
+      + '<circle cx="12" cy="12" r="11.15" fill="url(#gmbg' + u + ')" stroke="#12202E" stroke-width="1.1"/>'
+      + '<circle cx="5.1" cy="18.2" r=".75" fill="#FFFFFF" opacity=".6"/><circle cx="19.1" cy="18.6" r=".6" fill="#FFFFFF" opacity=".5"/>'
+      + '<path d="M4.4 22.3c.5-4.1 3.7-6.4 7.6-6.4s7.1 2.3 7.6 6.4z" fill="#A8E1FF" stroke="#12202E" stroke-width="1"/>'
+      + '<path d="M12 2.9c3.7 0 6.2 2.4 6.2 5.8 0 .9 0 1.6-.1 2.3-.3-1.2-.9-2.1-1.7-2.8-1.2 1-2.8 1.5-4.4 1.5s-3.2-.5-4.4-1.5c-.8.7-1.4 1.6-1.7 2.8-.1-.7-.1-1.4-.1-2.3 0-3.4 2.5-5.8 6.2-5.8z" fill="url(#gmhair' + u + ')" stroke="#12202E" stroke-width="1"/>'
+      + '<path d="M12 5.2c2.6 0 4.4 1.9 4.4 4.6 0 2.9-1.8 5-4.4 5s-4.4-2.1-4.4-5c0-2.7 1.8-4.6 4.4-4.6z" fill="#FFDFC4" stroke="#12202E" stroke-width=".9"/>'
+      + '<path d="M8.4 8.5c.9.35 1.9.35 2.8 0M12.8 8.5c.9.35 1.9.35 2.8 0" stroke="#16222F" stroke-width=".8" stroke-linecap="round" fill="none"/>'
+      + '<circle cx="9.85" cy="10.4" r="1.1" fill="#12202E"/><circle cx="14.15" cy="10.4" r="1.1" fill="#12202E"/>'
+      + '<circle cx="9.5" cy="10" r=".38" fill="#FFFFFF"/><circle cx="13.8" cy="10" r=".38" fill="#FFFFFF"/>'
+      + '<path d="M10.5 12.9c.9.9 2.2.9 3.1 0" stroke="#C4562B" stroke-width="1.05" stroke-linecap="round" fill="none"/>'
+      + '<path d="M18.9 2.9l.85 1.85 1.85.85-1.85.85-.85 1.85-.85-1.85-1.85-.85 1.85-.85z" fill="#C8FF4D" stroke="#12202E" stroke-width=".55"/>'
+      + '</svg>';
+  }
+
+
   function focusField(el) {
     if (!el) return;
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
@@ -14289,9 +14554,10 @@ if (typeof module !== 'undefined') module.exports = REPORT;
       '</div>' +
       '<div class="form-row">' +
       '  <label class="field-label">성별 <span style="font-weight:400;color:var(--ink-3)">(대운 방향에 쓰입니다 · 선택)</span></label>' +
+
       '  <div class="seg seg-gender" role="radiogroup" aria-label="성별">' +
-      '    <label><input type="radio" name="' + prefix + '-g" value="f"><span>여성</span></label>' +
-      '    <label><input type="radio" name="' + prefix + '-g" value="m"><span>남성</span></label>' +
+      '    <label><input type="radio" name="' + prefix + '-g" value="f"><span>' + genderIcon('f', prefix) + '여성</span></label>' +
+      '    <label><input type="radio" name="' + prefix + '-g" value="m"><span>' + genderIcon('m', prefix) + '남성</span></label>' +
       '    <label><input type="radio" name="' + prefix + '-g" value="" checked><span>선택 안 함</span></label>' +
       '  </div>' +
       '</div>';
