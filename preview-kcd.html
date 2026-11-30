@@ -4184,7 +4184,6 @@ html.fs-xlarge .hero-sub {
 .kcd-ent-static { cursor: default; }
 .kcd-ent-l { min-width: 0; }
 .kcd-ent-l .kcd-nm { display: inline; }
-.kcd-ent .kcd-code { margin-right: 5px; }
 .kcd-ent .kcd-en { margin-top: 3px; }
 .kcd-ent .kcd-code, .kcd-code-l1 { color: #0B46C8; font-weight: 900; font-size: 16px; }
 .kcd-code-l2 { color: #0A6E68 !important; font-weight: 900; font-size: 15px !important; }
@@ -11743,7 +11742,7 @@ var KCD = (function () {
       if (has) {
         html += '<button type="button" class="kcd-ent" data-kcd-open="' + esc(key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
           '<span class="kcd-ent-l">' +
-            '<span class="kcd-code kcd-code-l' + depth + '">' + esc(node.c) + '</span>' +
+            '<span class="kcd-code kcd-code-l' + depth + '">' + esc(node.c) + '&nbsp;</span>' +
             '<span class="kcd-nm">' + esc(node.n) + '</span>' +
             (node.e ? '<small class="kcd-en">' + esc(node.e) + '</small>' : '') +
             syn + (tags ? '<span class="kcd-tags">' + tags + '</span>' : '') +
@@ -11756,7 +11755,7 @@ var KCD = (function () {
       } else {
         html += '<div class="kcd-ent kcd-ent-static">' +
           '<span class="kcd-ent-l">' +
-            '<span class="kcd-code kcd-code-l' + depth + '">' + esc(node.c) + '</span>' +
+            '<span class="kcd-code kcd-code-l' + depth + '">' + esc(node.c) + '&nbsp;</span>' +
             '<span class="kcd-nm">' + esc(node.n) + '</span>' +
             (node.e ? '<small class="kcd-en">' + esc(node.e) + '</small>' : '') +
             syn + (tags ? '<span class="kcd-tags">' + tags + '</span>' : '') +
