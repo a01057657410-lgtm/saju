@@ -4683,6 +4683,7 @@ html.fs-xlarge .hero-sub {
 }
 .hh-tile:hover { border-color: rgba(176, 137, 47, .55); box-shadow: 0 16px 30px -24px rgba(80, 60, 40, .8); }
 .hh-tile:active { transform: scale(.985); }
+.hh-tile:focus-visible { outline: 3px solid #B5913D; outline-offset: 2px; }
 .hh-em { flex: 0 0 auto; font-size: 24px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(120, 90, 40, .18)); }
 .hh-tx { min-width: 0; }
 .hh-tx b { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: #26302A; }
@@ -4828,42 +4829,42 @@ body.hh-modal-open { overflow: hidden; }
       <span class="hh-tools-note">앱처럼 한 번에 열립니다</span>
     </div>
     <div class="hh-tiles">
-      <button type="button" class="hh-tile" data-hh-go="#quick-fun" data-hh-keys="영화 드라마 웹툰 노래방 유튜브 카카오페이지 영화관">
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#quick-fun" data-hh-keys="영화 드라마 웹툰 노래방 유튜브 카카오페이지 영화관">
         <span class="hh-em" aria-hidden="true">🎬</span>
         <span class="hh-tx"><b>영화·노래방·웹툰</b><small>무료 영화 · 드라마 · 노래방</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#tabs" data-hh-keys="사주 운세 궁합 신년 대운 토정 로또 타로 꿈해몽 띠별 별자리 인간관계">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#tabs" data-hh-keys="사주 운세 궁합 신년 대운 토정 로또 타로 꿈해몽 띠별 별자리 인간관계">
         <span class="hh-em" aria-hidden="true">🔮</span>
         <span class="hh-tx"><b>사주·운세</b><small>사주 · 궁합 · 신년 · 대운</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#daegu-hospitals" data-hh-keys="건강 병원 대구병원 간호간병 약국 응급실 질병 질병분류코드">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#daegu-hospitals" data-hh-keys="건강 병원 대구병원 간호간병 약국 응급실 질병 질병분류코드">
         <span class="hh-em" aria-hidden="true">🏥</span>
         <span class="hh-tx"><b>건강·대구병원</b><small>대구 병원 · 간호간병 · 약국</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#legal-corner" data-hh-keys="보험 생활법률 법률 손해사정 실비 교통사고 청구 상속">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#legal-corner" data-hh-keys="보험 생활법률 법률 손해사정 실비 교통사고 청구 상속">
         <span class="hh-em" aria-hidden="true">⚖️</span>
         <span class="hh-tx"><b>보험·생활법률</b><small>생활 법률 · 손해사정 상식</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#food-finder" data-hh-keys="맛집 카페 찜질방 여행 지도">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#food-finder" data-hh-keys="맛집 카페 찜질방 여행 지도">
         <span class="hh-em" aria-hidden="true">🍽️</span>
         <span class="hh-tx"><b>맛집·여행·찜질방</b><small>지도로 바로 찾기</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#official-agencies" data-hh-keys="공식기관 정부 복지 민원 홈택스 정부24 건강보험공단">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#official-agencies" data-hh-keys="공식기관 정부 복지 민원 홈택스 정부24 건강보험공단">
         <span class="hh-em" aria-hidden="true">🏛️</span>
         <span class="hh-tx"><b>공식기관·정부복지</b><small>홈택스 · 정부24 · 공단</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-tab="tools" data-hh-keys="계산기 만능 계산 생활 계산">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-tab="tools" data-hh-keys="계산기 만능 계산 생활 계산">
         <span class="hh-em" aria-hidden="true">🧮</span>
         <span class="hh-tx"><b>만능계산기</b><small>생활 계산 20여 가지</small></span>
-      </button>
-      <button type="button" class="hh-tile" data-hh-go="#phone-sec" data-hh-keys="전화 전화번호 보험사 카드 긴급 민원">
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#phone-sec" data-hh-keys="전화 전화번호 보험사 카드 긴급 민원">
         <span class="hh-em" aria-hidden="true">📞</span>
         <span class="hh-tx"><b>생활전화</b><small>보험사 · 카드 · 긴급 번호</small></span>
-      </button>
-      <button type="button" class="hh-tile hh-tile-wide" data-hh-go="#life-help" data-hh-keys="사고 자동차사고 경조사 인사말 축제 혜택 보조금 건강검진 시민안전보험">
+      </div>
+      <div class="hh-tile hh-tile-wide" role="button" tabindex="0" data-hh-go="#life-help" data-hh-keys="사고 자동차사고 경조사 인사말 축제 혜택 보조금 건강검진 시민안전보험">
         <span class="hh-em" aria-hidden="true">🚗</span>
         <span class="hh-tx"><b>사고·혜택·경조사</b><small>사고 대처 · 지원금 · 인사말</small></span>
-      </button>
+      </div>
     </div>
     <div class="hh-favs" id="hh-favs">
       <div class="hh-favs-head"><b><span aria-hidden="true">⭐</span> 내 즐겨찾기</b><span class="hh-favs-hint" id="hh-favs-hint">메뉴 제목 옆 ☆를 누르면 여기에 모입니다</span></div>
@@ -19358,6 +19359,10 @@ window.DH_DATA = {
       if (el) push(out, pair[1], '바로 가기', pair[1] + ' 코너', '#' + pair[0], el, '📍');
     });
 
+    /* 내 즐겨찾기 */
+    var favBox = document.getElementById('hh-favs');
+    if (favBox) push(out, '내 즐겨찾기', '별표한 메뉴 모아보기', '즐겨찾기 별표 모음', '#hh-favs', favBox, '⭐');
+
     /* 경조사 문구 */
     $$('.lh-greet-cat').forEach(function (b) {
       push(out, b.textContent, '경조사 인사말 복사', b.getAttribute('data-greet') + ' 인사말 문구', '', b, '💌');
@@ -19366,8 +19371,8 @@ window.DH_DATA = {
     /* 중복 제거 */
     var seen = {};
     return out.filter(function (it) {
-      var k = norm(it.label) + '|' + norm(it.sub);
-      if (seen[k]) return false;
+      var k = norm(it.label);
+      if (!k || seen[k]) return false;
       seen[k] = 1;
       return true;
     });
@@ -19437,6 +19442,9 @@ window.DH_DATA = {
         }
       }
       list.hidden = true;
+      input.value = '';
+      var c = $('#hh-clear');
+      if (c) c.hidden = true;
       input.blur();
     }
 
@@ -19492,11 +19500,15 @@ window.DH_DATA = {
   /* ---------------- 주제 타일 ---------------- */
   function initTiles() {
     $$('.hh-tile').forEach(function (b) {
-      b.addEventListener('click', function () {
+      var go = function () {
         var act = b.getAttribute('data-hh-go') || (b.getAttribute('data-hh-tab') ? 'tab:' + b.getAttribute('data-hh-tab') : '');
         goAction(act, b);
         var panel = document.getElementById('hh-list');
         if (panel) panel.hidden = true;
+      };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
     });
   }
