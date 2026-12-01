@@ -5159,6 +5159,495 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
   font-size: calc(15.5px + var(--fs-add, 0px)); font-weight: 800; letter-spacing: -.01em; color: #1D5C4B;
 }
 
+/* ==========================================================
+   2026-12-02 — 대구 병원 목록 · 쇼핑 바로가기 접힘 헤더를 눈에 띄게
+   큰 아이콘 배지 + 파스텔 포인트 배경 + 선명한 펼치기 버튼
+   ========================================================== */
+.dh-sum-strong, .shop-sum-strong {
+  gap: 11px; padding: 13px 13px 13px 12px; border-radius: 16px;
+  flex-wrap: wrap; align-items: center;
+}
+.dh-sum-strong .fold-em, .shop-sum-strong .fold-em {
+  width: 52px; height: 52px; font-size: 31px; border-radius: 15px;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -7px 12px -9px rgba(20, 70, 90, .45), 0 8px 16px -12px rgba(20, 70, 90, .8);
+}
+.dh-sum-strong .fold-tx, .shop-sum-strong .fold-tx { flex: 1 1 auto; }
+
+/* 🏥 대구 병원 — 연민트·스카이 그라데이션 */
+.dh-sum-strong {
+  background: linear-gradient(150deg, #E9FBF4 0%, #D9F2FF 52%, #EFFAFF 100%);
+  border: 1.7px solid rgba(14, 128, 152, .52);
+  box-shadow: 0 18px 30px -26px rgba(8, 90, 115, .95), inset 0 1px 0 #fff;
+}
+.dh-sum-strong:hover { background: linear-gradient(150deg, #E1F9EF 0%, #CDEEFF 52%, #E7F8FF 100%); border-color: rgba(10, 112, 138, .75); }
+.dh-sum-strong .fold-em {
+  background: linear-gradient(160deg, #FFFFFF 0%, #C9F3E5 52%, #9EE2D6 100%);
+  border: 1px solid rgba(14, 128, 152, .38);
+}
+.dh-sum-strong .dh-h { margin: 0; color: #08475A; font-size: calc(18px + var(--fs-add, 0px)); font-weight: 900; line-height: 1.3; }
+.dh-sum-strong .fold-tx small { margin-top: 4px; color: #0A6377; font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 800; }
+
+/* 🛍️ 쇼핑 — 연코랄·피치 그라데이션 */
+.shop-sum-strong {
+  background: linear-gradient(150deg, #FFF2EA 0%, #FFE3D4 55%, #FFF6E8 100%);
+  border: 1.7px solid rgba(214, 116, 74, .52);
+  box-shadow: 0 18px 30px -26px rgba(140, 65, 30, .9), inset 0 1px 0 #fff;
+}
+.shop-sum-strong:hover { background: linear-gradient(150deg, #FFEDE3 0%, #FFDAC7 55%, #FFF1DC 100%); border-color: rgba(198, 96, 54, .78); }
+.shop-sum-strong .fold-em {
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFD8C2 52%, #FFBB98 100%);
+  border: 1px solid rgba(214, 116, 74, .38);
+}
+.shop-sum-strong .fold-tx b { color: #6A2A11; font-size: calc(18px + var(--fs-add, 0px)); font-weight: 900; }
+.shop-sum-strong .fold-tx small { margin-top: 4px; color: #8B4626; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800; }
+
+/* 선명한 펼치기 버튼 */
+.dh-sum-strong .fold-cue, .shop-sum-strong .fold-cue {
+  margin-left: auto; padding: 9px 14px; border-radius: 999px;
+  font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.01em;
+  box-shadow: 0 10px 18px -12px rgba(10, 60, 80, .95), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.dh-sum-strong .fold-cue { color: #FFFFFF; background: linear-gradient(165deg, #1FB3BF 0%, #0E8AA8 58%, #0B6E93 100%); border: 1px solid #0A6285; }
+.dh-sum-strong .fold-cue:hover { background: linear-gradient(165deg, #26C0CB 0%, #1197B6 58%, #0C77A0 100%); }
+.shop-sum-strong .fold-cue { color: #FFFFFF; background: linear-gradient(165deg, #FF9057 0%, #EE6836 58%, #D2501F 100%); border: 1px solid #BF4A1D; }
+.shop-sum-strong .fold-cue:hover { background: linear-gradient(165deg, #FF9D69 0%, #F3743F 58%, #DA5826 100%); }
+#dh-fold[open] .dh-sum-strong .fold-cue { color: #0A5D74; background: rgba(14, 138, 168, .16); border-color: rgba(10, 98, 133, .45); box-shadow: none; }
+#shop-sec[open] .shop-sum-strong .fold-cue,
+#hh-shop[open] .shop-sum-strong .fold-cue { color: #8B3A16; background: rgba(214, 116, 74, .16); border-color: rgba(191, 74, 29, .45); box-shadow: none; }
+
+@media (max-width: 560px) {
+  .dh-sum-strong, .shop-sum-strong { gap: 9px; padding: 12px 11px; align-items: flex-start; }
+  .dh-sum-strong .fold-em, .shop-sum-strong .fold-em { width: 48px; height: 48px; font-size: 28px; border-radius: 14px; }
+  .dh-sum-strong .dh-h { font-size: calc(16.5px + var(--fs-add, 0px)); }
+  .dh-sum-strong .fold-tx small { font-size: calc(12.8px + var(--fs-add, 0px)); }
+  .shop-sum-strong .fold-tx b { font-size: calc(16.5px + var(--fs-add, 0px)); }
+  .shop-sum-strong .fold-tx small { font-size: calc(12.4px + var(--fs-add, 0px)); }
+  .dh-sum-strong .fold-cue, .shop-sum-strong .fold-cue { padding: 8px 12px; }
+}
+
+/* 병원 찾기 안 — 대구 병원 전체 목록 바로가기 칩 */
+.hf-chips .hf-chip-dh {
+  grid-column: 1 / -1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 2px; padding: 11px 12px 12px;
+  font-size: 15px; font-weight: 900; letter-spacing: -.02em; text-decoration: none;
+  color: #FFFFFF; background: linear-gradient(165deg, #1FB3BF 0%, #0E8AA8 58%, #0B6E93 100%);
+  border: 1px solid #0A6285; border-radius: 12px;
+  box-shadow: 0 12px 20px -14px rgba(10, 80, 105, .95), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.hf-chips .hf-chip-dh:hover { filter: brightness(1.04); }
+.hf-chips .hf-chip-dh:active { transform: translateY(1px); }
+.hf-chips .hf-chip-dh .hf-dh-ar { font-size: 12px; opacity: .9; }
+
+/* ==========================================================
+   2026-12-02 — 🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 검색
+   ========================================================== */
+.iw {
+  margin-top: 16px; padding: 16px 15px 15px; border-radius: 18px;
+  background: linear-gradient(150deg, #FFF7F4 0%, #F4FBF7 48%, #F1F6FF 100%);
+  border: 1.5px solid rgba(120, 106, 60, .24);
+  box-shadow: 0 20px 36px -32px rgba(70, 60, 30, .6), inset 0 1px 0 #fff;
+}
+.iw-head { text-align: center; margin: 0 0 13px; }
+.iw-head h3 {
+  display: inline-flex; align-items: center; gap: 9px; margin: 0 0 6px;
+  font-size: clamp(19px, 4.7vw, 24px); font-weight: 800; color: #23384F;
+  letter-spacing: -.035em; line-height: 1.3; word-break: keep-all; text-align: left;
+}
+.iw-ico {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  font-size: 22px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFE9E3, #FFC9B8 55%, #F4A48C);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -6px 10px -8px rgba(150, 60, 40, .5), 0 7px 12px -9px rgba(150, 60, 40, .8);
+}
+.iw-head p { margin: 0; font-size: calc(13.5px + var(--fs-add, 0px)); line-height: 1.62; color: #53645B; word-break: keep-all; }
+.iw-head p b { color: #0F5A6B; font-weight: 800; }
+
+/* 검색창 */
+.iw-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.iw-field { position: relative; min-width: 0; }
+.iw-sico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 17px; line-height: 1; pointer-events: none; }
+.iw-q {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  padding: 13px 40px 13px 40px; font: inherit; font-size: 16.5px; color: #17263A;
+  background: #FFFFFF; border: 1.6px solid rgba(50, 95, 175, .3); border-radius: 12px;
+  -webkit-appearance: none; appearance: none;
+}
+.iw-q::placeholder { color: #7C8CA1; font-size: 15px; }
+.iw-q:focus { outline: none; border-color: #1F8FA8; box-shadow: 0 0 0 3px rgba(31, 143, 168, .16); }
+.iw-q::-webkit-search-cancel-button { display: none; }
+.iw-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center;
+  font-size: 14px; font-weight: 800; color: #5C6B7A; background: #EEF2F6;
+  border: 0; border-radius: 50%; cursor: pointer;
+}
+.iw-clear:hover { background: #E1E8EF; }
+.iw-go {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 13px 18px; font: inherit; font-size: 16.5px; font-weight: 800; color: #fff;
+  background: linear-gradient(160deg, #23B3A6 0%, #12889E 62%, #0B6E93 100%);
+  border: 0; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 12px 20px -14px rgba(10, 80, 105, .9), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.iw-go:hover { filter: brightness(1.05); }
+.iw-go:active { transform: translateY(1px); }
+
+/* 인기 키워드 칩 */
+.iw-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0 4px; }
+.iw-chip {
+  padding: 7px 12px 8px; font: inherit; font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 800;
+  color: #0F5A6B; background: #FFFFFF; border: 1px solid rgba(31, 143, 168, .42);
+  border-radius: 999px; cursor: pointer; letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: 0 6px 12px -12px rgba(20, 80, 100, .8);
+}
+.iw-chip:hover { background: #E9F8F7; border-color: rgba(14, 128, 152, .75); }
+.iw-chip.on { color: #FFFFFF; background: linear-gradient(165deg, #23B3A6, #0B6E93); border-color: #0A6285; }
+
+/* 요약 카드 (기본 화면) */
+.iw-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 12px 0 0; }
+.iw-sum[hidden] { display: none; }
+.iw-sum-c {
+  display: flex; align-items: flex-start; gap: 9px; padding: 12px 12px 13px; text-align: left;
+  font: inherit; border-radius: 14px; cursor: pointer; border: 1.4px solid;
+  background: #FFFFFF; box-shadow: 0 12px 22px -22px rgba(60, 70, 40, .8), inset 0 1px 0 #fff;
+  transition: transform .15s, box-shadow .15s;
+}
+.iw-sum-c:hover { transform: translateY(-1px); }
+.iw-sum-c:active { transform: translateY(1px); }
+.iw-sum-c:focus-visible { outline: 3px solid rgba(31, 143, 168, .55); outline-offset: 2px; }
+.iw-sum-em { flex: none; display: grid; place-items: center; width: 40px; height: 40px; font-size: 22px; line-height: 1; border-radius: 12px; background: #fff; border: 1px solid rgba(255, 255, 255, .9); }
+.iw-sum-tx { display: flex; flex-direction: column; min-width: 0; }
+.iw-sum-tx b { font-size: calc(17px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
+.iw-sum-tx small { margin-top: 2px; font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.4; word-break: keep-all; }
+.iw-sum-tx em { margin-top: 6px; font-style: normal; font-size: calc(11.8px + var(--fs-add, 0px)); font-weight: 600; line-height: 1.55; color: #4E6058; word-break: keep-all; }
+.iw-sum-ca { border-color: rgba(214, 96, 120, .45); background: linear-gradient(160deg, #FFF4F6 0%, #FFE9EE 100%); }
+.iw-sum-ca .iw-sum-em { background: linear-gradient(160deg, #FFFFFF, #FFD8E1 70%, #FFC3D1); }
+.iw-sum-ca .iw-sum-tx b { color: #9A2144; }
+.iw-sum-ca .iw-sum-tx small { color: #A64863; }
+.iw-sum-br { border-color: rgba(78, 118, 196, .45); background: linear-gradient(160deg, #F2F7FF 0%, #E5EFFF 100%); }
+.iw-sum-br .iw-sum-em { background: linear-gradient(160deg, #FFFFFF, #D6E5FF 70%, #C0D6FF); }
+.iw-sum-br .iw-sum-tx b { color: #1B4B96; }
+.iw-sum-br .iw-sum-tx small { color: #3E669F; }
+.iw-sum-hd { border-color: rgba(198, 84, 92, .45); background: linear-gradient(160deg, #FFF5F3 0%, #FFE7E3 100%); }
+.iw-sum-hd .iw-sum-em { background: linear-gradient(160deg, #FFFFFF, #FFDAD4 70%, #FFC2B9); }
+.iw-sum-hd .iw-sum-tx b { color: #9C3038; }
+.iw-sum-hd .iw-sum-tx small { color: #A6525A; }
+.iw-sum-note { grid-column: 1 / -1; margin: 2px 0 0; text-align: center; font-size: calc(12px + var(--fs-add, 0px)); font-weight: 600; line-height: 1.6; color: #6A7A70; word-break: keep-all; }
+.iw-sum-note b { color: #0F5A6B; font-weight: 800; }
+
+/* 검색 결과 */
+.iw-out { margin: 12px 0 0; }
+.iw-res-h { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 0 0 9px; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 700; color: #3D5148; }
+.iw-res-h b { font-weight: 900; color: #0F5A6B; }
+.iw-res-h .iw-res-n { font-weight: 800; color: #8A6A2E; }
+.iw-res-all {
+  margin-left: auto; padding: 5px 11px; font: inherit; font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 800;
+  color: #0F5A6B; background: #FFFFFF; border: 1px solid rgba(31, 143, 168, .45); border-radius: 999px; cursor: pointer;
+}
+.iw-res-all:hover { background: #E9F8F7; }
+.iw-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.iw-card {
+  padding: 12px 13px 12px; border-radius: 14px; background: #FFFFFF;
+  border: 1.4px solid rgba(120, 140, 130, .3); border-left: 5px solid #C9D4CE;
+  box-shadow: 0 12px 24px -24px rgba(50, 70, 60, .8);
+}
+.iw-c-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.iw-badge {
+  padding: 3px 9px 4px; font-size: calc(11.5px + var(--fs-add, 0px)); font-weight: 900;
+  border-radius: 999px; letter-spacing: -.01em; color: #FFFFFF; background: #6B7C74; white-space: nowrap;
+}
+.iw-code { font-size: calc(12px + var(--fs-add, 0px)); font-weight: 800; color: #5A6B84; background: #F1F5FA; border: 1px solid rgba(90, 120, 160, .24); border-radius: 7px; padding: 2px 7px 3px; white-space: nowrap; }
+.iw-c-n { margin: 8px 0 0; font-size: calc(17.5px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; color: #1B2F3F; word-break: keep-all; }
+.iw-c-g { margin: 6px 0 0; font-size: calc(13.5px + var(--fs-add, 0px)); line-height: 1.66; color: #34483F; word-break: keep-all; }
+.iw-c-g b { color: #0F5A6B; font-weight: 800; }
+.iw-c-p { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.iw-c-p li { position: relative; padding-left: 12px; font-size: calc(13px + var(--fs-add, 0px)); line-height: 1.6; color: #40534A; word-break: keep-all; }
+.iw-c-p li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #7FC3B5; }
+.iw-c-p li b { color: #12564A; font-weight: 800; }
+.iw-c-note { margin: 8px 0 0; padding: 8px 10px; font-size: calc(12.2px + var(--fs-add, 0px)); line-height: 1.6; color: #6B4A16; background: #FFF8E8; border: 1px dashed rgba(176, 137, 47, .5); border-radius: 10px; word-break: keep-all; }
+.iw-c-note b { font-weight: 900; color: #7A4E0A; }
+
+/* 카드 색 계열 */
+.iw-card[data-tone="ca"] { border-left-color: #DE6E86; }
+.iw-card[data-tone="ca"] .iw-badge { background: linear-gradient(160deg, #E8798F, #C24663); }
+.iw-card[data-tone="yu"] { border-left-color: #E0A63C; }
+.iw-card[data-tone="yu"] .iw-badge { background: linear-gradient(160deg, #EFB94F, #C58A15); }
+.iw-card[data-tone="so"] { border-left-color: #D67A46; }
+.iw-card[data-tone="so"] .iw-badge { background: linear-gradient(160deg, #E08B54, #B65C24); }
+.iw-card[data-tone="sz"] { border-left-color: #C0A24B; }
+.iw-card[data-tone="sz"] .iw-badge { background: linear-gradient(160deg, #CDB05A, #967913); }
+.iw-card[data-tone="br"] { border-left-color: #4F7FD1; }
+.iw-card[data-tone="br"] .iw-badge { background: linear-gradient(160deg, #5C8BE0, #2E5CAC); }
+.iw-card[data-tone="jo"] { border-left-color: #5B6FD0; }
+.iw-card[data-tone="jo"] .iw-badge { background: linear-gradient(160deg, #6B7EE0, #3C4FAE); }
+.iw-card[data-tone="ch"] { border-left-color: #A45C9B; }
+.iw-card[data-tone="ch"] .iw-badge { background: linear-gradient(160deg, #B26DA9, #84387A); }
+.iw-card[data-tone="hd"] { border-left-color: #D2545E; }
+.iw-card[data-tone="hd"] .iw-badge { background: linear-gradient(160deg, #DD6570, #AE303A); }
+.iw-card[data-tone="mi"] { border-left-color: #C9474C; }
+.iw-card[data-tone="mi"] .iw-badge { background: linear-gradient(160deg, #D3565A, #A32A2E); }
+.iw-card[data-tone="et"] { border-left-color: #7E6BC4; }
+.iw-card[data-tone="et"] .iw-badge { background: linear-gradient(160deg, #8E7BD2, #604BA8); }
+.iw-card[data-tone="info"] { border-left-color: #2F8F86; }
+.iw-card[data-tone="info"] .iw-badge { background: linear-gradient(160deg, #3AA398, #1C726A); }
+
+.iw-none { margin: 4px 0 0; padding: 15px 13px; text-align: center; font-size: calc(14px + var(--fs-add, 0px)); line-height: 1.65; color: #4E6058; background: #FFFFFF; border: 1.4px dashed rgba(90, 120, 130, .4); border-radius: 13px; word-break: keep-all; }
+.iw-none b { color: #9A2144; }
+
+/* 검색 결과 안 — 생활 백과 연결 */
+.iw-faq-hit { margin-top: 12px; padding: 12px 13px; border-radius: 13px; background: linear-gradient(160deg, #F3FBF7, #EAF6FF); border: 1.4px solid rgba(40, 130, 150, .3); }
+.iw-faq-hit > b { display: block; font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 900; color: #12564A; margin-bottom: 7px; }
+.iw-faq-hit button {
+  display: flex; width: 100%; align-items: center; gap: 8px; margin-top: 5px; padding: 9px 11px;
+  font: inherit; font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 800; text-align: left;
+  color: #1B3A38; background: #FFFFFF; border: 1px solid rgba(40, 130, 150, .35); border-radius: 10px; cursor: pointer;
+}
+.iw-faq-hit button:hover { background: #F2FBF9; }
+.iw-faq-hit button .iw-fq-n { flex: none; display: grid; place-items: center; width: 22px; height: 22px; font-size: 12px; font-weight: 900; color: #0B5E6B; background: #DDF3F1; border-radius: 50%; }
+.iw-faq-hit button .iw-fq-go { margin-left: auto; flex: none; color: #0F7C8C; }
+
+/* 공통 안내 + 카톡 */
+.iw-note { margin: 13px 0 0; padding: 10px 12px; font-size: calc(12.2px + var(--fs-add, 0px)); line-height: 1.68; color: #5A6A62; background: rgba(255, 255, 255, .72); border: 1px solid rgba(120, 140, 130, .28); border-radius: 11px; word-break: keep-all; }
+.iw-kakao { margin-top: 10px; }
+
+/* 비교표 */
+.iw-fold { margin-top: 11px; }
+.iw-tbl { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.iw-tbl-b { padding: 12px 12px 11px; border-radius: 13px; border: 1.4px solid; background: #FFFFFF; }
+.iw-tbl-ca { border-color: rgba(214, 96, 120, .4); background: linear-gradient(160deg, #FFF9FA, #FFF1F4); }
+.iw-tbl-br { border-color: rgba(78, 118, 196, .4); background: linear-gradient(160deg, #F8FBFF, #EEF5FF); }
+.iw-tbl-hd { border-color: rgba(198, 84, 92, .4); background: linear-gradient(160deg, #FFFAF9, #FFF0EE); }
+.iw-tbl-h { margin: 0 0 8px; font-size: calc(14.5px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; color: #24384A; }
+.iw-tr { display: grid; grid-template-columns: 108px 148px minmax(0, 1fr); gap: 7px; align-items: start; padding: 7px 0; border-top: 1px dashed rgba(120, 140, 130, .32); }
+.iw-tr:first-of-type { border-top: 0; padding-top: 2px; }
+.iw-tr-l { font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 900; color: #1B2F3F; word-break: keep-all; }
+.iw-tr-c { font-size: calc(12.5px + var(--fs-add, 0px)); font-weight: 800; color: #4B5F78; font-variant-numeric: tabular-nums; word-break: break-word; }
+.iw-tr-d { font-size: calc(12.8px + var(--fs-add, 0px)); line-height: 1.6; color: #3D5148; word-break: keep-all; }
+.iw-tbl-note { margin: 10px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); line-height: 1.6; color: #6A7A70; word-break: keep-all; }
+
+/* 생활 속 보험 백과 */
+.iw-faqs { display: grid; gap: 7px; }
+.iw-qa { border: 1.3px solid rgba(90, 130, 120, .32); border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+.iw-qa > summary {
+  display: flex; align-items: center; gap: 9px; padding: 11px 12px;
+  list-style: none; cursor: pointer; background: linear-gradient(160deg, #FBFEFC, #F1F9F6);
+}
+.iw-qa > summary::-webkit-details-marker { display: none; }
+.iw-qa > summary::marker { content: ""; }
+.iw-qa > summary:hover { background: #EDF8F3; }
+.iw-qa > summary:focus-visible { outline: 3px solid rgba(31, 143, 168, .5); outline-offset: -3px; }
+.iw-qa-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; font-size: 12.5px; font-weight: 900; color: #0B5E6B; background: #DDF3F1; border-radius: 8px; }
+.iw-qa-t { min-width: 0; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.45; color: #1B3A38; letter-spacing: -.02em; word-break: keep-all; }
+.iw-qa-cue { flex: none; margin-left: auto; font-size: 12px; color: #4E8A82; transition: transform .16s; }
+.iw-qa[open] .iw-qa-cue { transform: rotate(180deg); }
+.iw-a { padding: 3px 13px 12px; }
+.iw-a p { margin: 8px 0 0; font-size: calc(13.2px + var(--fs-add, 0px)); line-height: 1.72; color: #37493F; word-break: keep-all; }
+.iw-a p b { color: #12564A; font-weight: 800; }
+.iw-a ul, .iw-a ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.iw-a li { font-size: calc(13.2px + var(--fs-add, 0px)); line-height: 1.7; color: #37493F; word-break: keep-all; }
+.iw-a li b { color: #12564A; font-weight: 800; }
+.iw-a-link { margin-top: 9px !important; }
+.iw-a-link a { font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800; color: #0F6F84; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 이동 강조 */
+@keyframes iwFlash {
+  0%, 100% { box-shadow: 0 20px 36px -32px rgba(70, 60, 30, .6), inset 0 1px 0 #fff; }
+  30% { box-shadow: 0 0 0 4px rgba(31, 143, 168, .38), inset 0 1px 0 #fff; }
+}
+.iw.iw-flash { animation: iwFlash 1.5s ease-out 1; }
+
+@media (max-width: 760px) {
+  .iw-cards { grid-template-columns: 1fr; }
+  .iw-sum { grid-template-columns: 1fr; }
+  .iw-tr { grid-template-columns: 1fr; gap: 2px; padding: 8px 0; }
+  .iw-tr-c { order: 3; }
+}
+@media (max-width: 430px) {
+  .iw { padding: 14px 12px 13px; border-radius: 16px; }
+  .iw-search { grid-template-columns: minmax(0, 1fr); }
+  .iw-go { width: 100%; justify-content: center; padding: 12px 16px; }
+  .iw-head h3 { font-size: 18px; }
+  .iw-ico { width: 34px; height: 34px; font-size: 20px; }
+  .iw-sum-c { padding: 11px 11px 12px; }
+  .iw-sum-em { width: 36px; height: 36px; font-size: 20px; }
+  .iw-chip { font-size: 13px; padding: 7px 10px 8px; }
+}
+
+/* ==========================================================
+   2026-12-02 — 💬 카톡 상담 버튼을 카카오 노랑(#FEE500)으로 통일 (상·중·하)
+   ========================================================== */
+.cta-kakao {
+  border-color: #EFCF3F;
+  background: #FEE500;
+  box-shadow: 0 22px 36px -28px rgba(150, 120, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.cta-kakao:hover { background: #FFEB3B; border-color: #DDBB00; }
+.cta-kakao .cta-ico { background: #FFFFFF; border-color: rgba(60, 30, 30, .14); }
+.cta-kakao .cta-tx b { color: #3C1E1E; }
+.cta-kakao .cta-tx small { color: #5A3626; }
+.cta-kakao .cta-go { color: #3C1E1E; }
+.cta-kakao:focus-visible { outline: 3px solid rgba(60, 30, 30, .55); outline-offset: 3px; }
+
+.foot-actions .foot-kakao {
+  color: #3C1E1E;
+  background: #FEE500;
+  border-color: #E9CC33;
+  box-shadow: 0 18px 32px -16px rgba(170, 140, 20, .55), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.foot-actions .foot-kakao:hover { background: #FFEB3B; border-color: #D9BB00; }
+
+/* 중간 카톡 바 — 사주·운세 끝, 상단까지 올라가지 않아도 바로 상담 */
+.mid-cta { margin: 18px 0 4px; }
+.mid-cta-kakao {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  text-decoration: none; border-radius: 18px;
+  color: #3C1E1E; background: #FEE500; border: 1.6px solid #E9CC33;
+  box-shadow: 0 20px 34px -24px rgba(160, 130, 10, .85), inset 0 1px 0 rgba(255, 255, 255, .55);
+  transition: transform .16s, background .16s, border-color .16s;
+}
+.mid-cta-kakao:hover { transform: translateY(-1px); background: #FFEB3B; border-color: #D9BB00; }
+.mid-cta-kakao:active { transform: translateY(1px); }
+.mid-cta-kakao:focus-visible { outline: 3px solid rgba(60, 30, 30, .55); outline-offset: 3px; }
+.mid-cta-kakao .mc-ico {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px;
+  font-size: 26px; line-height: 1; border-radius: 14px;
+  background: #FFFFFF; border: 1px solid rgba(60, 30, 30, .12);
+  box-shadow: 0 8px 16px -12px rgba(90, 60, 0, .8);
+}
+.mid-cta-kakao .mc-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mid-cta-kakao .mc-tx b { font-size: calc(18px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.025em; line-height: 1.28; color: #3C1E1E; word-break: keep-all; }
+.mid-cta-kakao .mc-tx small { font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.4; color: #5A3626; word-break: keep-all; }
+.mid-cta-kakao .mc-go {
+  flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
+  padding: 8px 13px; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 900;
+  color: #FEE500; background: #3C1E1E; border-radius: 999px; white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .mid-cta { margin: 16px 0 2px; }
+  .mid-cta-kakao { gap: 10px; padding: 12px 13px; border-radius: 16px; flex-wrap: wrap; }
+  .mid-cta-kakao .mc-ico { width: 40px; height: 40px; font-size: 22px; border-radius: 12px; }
+  .mid-cta-kakao .mc-tx { flex: 1 1 auto; }
+  .mid-cta-kakao .mc-tx b { font-size: calc(16.5px + var(--fs-add, 0px)); }
+  .mid-cta-kakao .mc-tx small { font-size: calc(12.2px + var(--fs-add, 0px)); }
+  .mid-cta-kakao .mc-go { padding: 7px 11px; font-size: calc(12.4px + var(--fs-add, 0px)); }
+}
+
+/* 2026-12-02 — 자주 가는 쇼핑몰 10곳을 상단 한 카드로 합침 (하단 중복 제거) */
+.hh-shop-grid-sub { margin-top: 7px; }
+.hh-shop-more-h {
+  margin: 12px 0 0; font-size: calc(12.5px + var(--fs-add, 0px)); font-weight: 900;
+  letter-spacing: -.01em; color: #8A4A2C;
+}
+.hh-shop-em { width: 42px; height: 42px; font-size: 23px; border-radius: 13px; }
+.hh-shop-btn { gap: 10px; padding: 11px; }
+.hh-shop-tx b { font-size: calc(15.5px + var(--fs-add, 0px)); }
+.hh-shop-btn-sub { padding: 9px 10px; gap: 8px; }
+.hh-shop-btn-sub .hh-shop-em { width: 34px; height: 34px; font-size: 19px; border-radius: 11px; }
+.hh-shop-btn-sub .hh-shop-tx b { font-size: calc(14px + var(--fs-add, 0px)); }
+.hh-shop-btn-sub .hh-shop-tx small { font-size: calc(10.8px + var(--fs-add, 0px)); }
+@media (min-width: 621px) {
+  .hh-shop-grid-sub { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .hh-shop-em { width: 38px; height: 38px; font-size: 21px; border-radius: 12px; }
+  .hh-shop-btn-sub .hh-shop-em { width: 30px; height: 30px; font-size: 17px; }
+}
+
+/* 암·심·뇌 — 검색 중에는 인기 키워드를 접어 결과를 위로 올린다 */
+.iw-clear[hidden] { display: none; }
+.iw-chips[hidden] { display: none; }
+@media (max-width: 760px) {
+  .iw-tr-c { order: 2; }
+  .iw-tr-d { order: 3; }
+}
+
+/* ==========================================================
+   2026-12-02 — 접힘 헤더 안내 칩 (병원·쇼핑) + 모든 펼치기 버튼 색 통일
+   ========================================================== */
+.dh-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 6px; }
+.dh-mini i {
+  font-style: normal; font-weight: 800; font-size: calc(12px + var(--fs-add, 0px));
+  color: #0A5568; background: #FFFFFF; border: 1px solid rgba(14, 128, 152, .42);
+  border-radius: 999px; padding: 2px 8px 3px; white-space: nowrap;
+}
+.dh-mini i b { font-weight: 900; color: #0B6E93; font-variant-numeric: tabular-nums; }
+.dh-mini em {
+  font-style: normal; font-weight: 900; font-size: calc(12.5px + var(--fs-add, 0px));
+  color: #FFFFFF; background: linear-gradient(160deg, #23B3A6 0%, #0E88A8 60%, #0B6E93 100%);
+  border: 1px solid #0A6285; border-radius: 999px; padding: 3px 10px 4px; white-space: nowrap;
+  box-shadow: 0 6px 12px -10px rgba(10, 80, 105, .9);
+}
+.sh-mini { display: block; margin-top: 5px; font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.45; color: #8B4626; word-break: keep-all; }
+
+/* 펼치기/접기 토글 — 사이트 전체를 선명한 딥틸로 통일 */
+.fold-cue, .phone-sum-open, .note-cue,
+.dh-sum-strong .fold-cue, .shop-sum-strong .fold-cue {
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #21708C 0%, #1A5F7A 58%, #114A60 100%) !important;
+  border: 1px solid #0F4055 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 16px -12px rgba(10, 60, 80, .95) !important;
+}
+details[open] > summary .fold-cue,
+.phone-dir[open] .phone-sum-open,
+.note-fold[open] .note-cue,
+#dh-fold[open] .dh-sum-strong .fold-cue,
+#hh-shop[open] .shop-sum-strong .fold-cue,
+#shop-sec[open] .shop-sum-strong .fold-cue {
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #78868F 0%, #5A6870 100%) !important;
+  border-color: #4C5A63 !important;
+  box-shadow: none !important;
+}
+
+/* 병원 헤더 — 제목이 좁은 화면에서도 자연스럽게 두 줄로 접히게 */
+.dh-sum-strong .dh-h { word-break: normal; overflow-wrap: anywhere; display: block; }
+.dh-mini strong { font-weight: 900; color: #0B6E93; font-variant-numeric: tabular-nums; }
+.dh-sum-strong .fav-star, .shop-sum-strong .fav-star { font-size: 15px; }
+
+/* 병원 찾기 안 바로가기 칩 — 파스텔 순환색에 묻히지 않게 고정 */
+.hf-chips .hf-chip.hf-chip-dh {
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #21708C 0%, #1A5F7A 58%, #114A60 100%) !important;
+  border-color: #0F4055 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 12px 20px -14px rgba(10, 80, 105, .95), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+}
+.hf-chips .hf-chip.hf-chip-dh:hover { filter: brightness(1.06); }
+
+/* 좁은 화면 — 아이콘은 제목 옆에, 펼치기 버튼은 아래 오른쪽 */
+@media (max-width: 560px) {
+  .dh-sum-strong, .shop-sum-strong {
+    display: grid; grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-areas: "ico tx" "cue cue";
+    row-gap: 7px; column-gap: 9px; align-items: start;
+    padding: 12px 11px;
+  }
+  .dh-sum-strong .fold-em, .shop-sum-strong .fold-em { grid-area: ico; width: 46px; height: 46px; font-size: 27px; border-radius: 14px; }
+  .dh-sum-strong .fold-tx, .shop-sum-strong .fold-tx { grid-area: tx; align-self: center; }
+  .dh-sum-strong .fold-cue, .shop-sum-strong .fold-cue { grid-area: cue; justify-self: end; margin-left: 0; }
+  .dh-mini { margin-top: 5px; }
+}
+
+/* 보험 백과 안 카톡 상담도 카카오 노랑으로 */
+.iw-kakao {
+  color: #3C1E1E;
+  background: #FEE500;
+  border: 1.6px solid #E9CC33;
+  box-shadow: 0 18px 30px -22px rgba(160, 130, 10, .85), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.iw-kakao:hover { background: #FFEB3B; border-color: #D9BB00; }
+.iw-kakao .kakao-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #FFFFFF; font-size: 24px; border: 1px solid rgba(60, 30, 30, .12); }
+.iw-kakao .kakao-tx b { color: #3C1E1E; font-size: calc(18px + var(--fs-add, 0px)); }
+.iw-kakao .kakao-tx small { color: #5A3626; }
+.iw-kakao .kakao-arrow { color: #3C1E1E; }
+@media (max-width: 430px) {
+  .iw-kakao { padding: 12px 13px; gap: 10px; }
+  .iw-kakao .kakao-ico { width: 38px; height: 38px; font-size: 21px; }
+  .iw-kakao .kakao-tx b { font-size: calc(16.5px + var(--fs-add, 0px)); }
+}
+
 </style>
 </head>
 <body>
@@ -5221,9 +5710,9 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
         <span class="hh-em" aria-hidden="true">🔮</span>
         <span class="hh-tx"><b>사주·운세</b><small>사주 · 궁합 · 신년 · 대운</small></span>
       </div>
-      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#legal-corner" data-hh-keys="보험 생활법률 법률 손해사정 실비 교통사고 청구 상속">
-        <span class="hh-em" aria-hidden="true">⚖️</span>
-        <span class="hh-tx"><b>보험·생활법률</b><small>생활 법률 · 손해사정 상식</small></span>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#ins-wiki" data-hh-keys="보험 생활법률 법률 손해사정 실비 교통사고 청구 상속 암 심장 뇌 보장범위 유사암 소액암 암보험 진단비">
+        <span class="hh-em" aria-hidden="true">🏥</span>
+        <span class="hh-tx"><b>보험·생활법률</b><small>암·심·뇌 보장 · 생활 법률</small></span>
       </div>
       <div class="hh-tile" role="button" tabindex="0" data-hh-go="#food-finder" data-hh-keys="맛집 카페 찜질방 여행 지도">
         <span class="hh-em" aria-hidden="true">🍽️</span>
@@ -5282,16 +5771,18 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
         <button type="button" class="hf-chip" data-hf-q="약국">약국</button>
         <button type="button" class="hf-chip" data-hf-q="응급실">응급실</button>
         <button type="button" class="hf-chip hf-chip-wide" data-hf-q="간호간병통합서비스 병원">간호간병통합서비스 병동</button>
+        <a class="hf-chip hf-chip-dh" href="#daegu-hospitals" data-dh-jump="1"><span aria-hidden="true">🏥</span> 대구 상급종합·종합병원 87곳 바로 보기 <span class="hf-dh-ar" aria-hidden="true">▾</span></a>
       </div>
       <p class="hf-note"><b>🩺 나의건강기록</b>(보건복지부·한국보건의료정보원)은 최근 1년 진료·투약, 10년 건강검진, 예방접종 내역을 무료로 조회해 파일로 공유할 수 있습니다. 컴퓨터에서는 <a href="https://www.myhealthway.go.kr" target="_blank" rel="noopener">건강정보 고속도로</a>에서도 확인할 수 있습니다.</p>
       <p class="hf-note"><b>💚 건강e음</b>(건강보험심사평가원)은 5년 치 내 진료정보와 <b>비급여 진료비</b>, 내가 먹는 약·나의 건강수첩(스케일링·물리치료·신경차단술 이력)을 무료로 확인할 수 있습니다.</p>
     </div>
     <div class="dh" id="daegu-hospitals" aria-labelledby="dh-h">
       <details class="fold" id="dh-fold">
-      <summary class="fold-sum fold-plain dh-sum">
+      <summary class="fold-sum dh-sum dh-sum-strong">
+        <span class="fold-em" aria-hidden="true">🏥</span>
         <span class="fold-tx">
-          <span class="dh-h" id="dh-h"><span class="dh-h-ico" aria-hidden="true">🏥</span> 대구 상급종합·종합병원·간호간병 전체 목록 보기</span>
-          <small>상급종합 5 · 종합 15 · 간호간병 67 — 총 87곳</small>
+          <b class="dh-h" id="dh-h">대구 상급종합·종합병원·간호간병</b>
+          <span class="dh-mini" aria-hidden="true"><i>상급종합 <strong>5</strong></i><i>종합병원 <strong>15</strong></i><i>간호간병 <strong>67</strong></i><em>총 87곳</em></span>
         </span>
         <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
       </summary>
@@ -5316,20 +5807,28 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
   </section>
 
       <details class="hh-shop fold" id="hh-shop" aria-label="쇼핑 바로가기">
-        <summary class="fold-sum fold-plain hh-shop-sum">
+        <summary class="fold-sum hh-shop-sum shop-sum-strong">
           <span class="fold-em" aria-hidden="true">🛍️</span>
-          <span class="fold-tx"><b>쇼핑 바로가기</b><small>쿠팡 · 네이버+ · 오늘의집 · 올리브영</small></span>
+          <span class="fold-tx"><b>자주 가는 쇼핑몰 10곳 바로가기</b><span class="sh-mini" aria-hidden="true">쿠팡 · 네이버+ · 오늘의집 · 올리브영 · G마켓 외 5곳</span></span>
           <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
         </summary>
         <div class="fold-body">
-        <p class="hh-shop-note">자주 가는 쇼핑몰 — 누르면 새 창에서 바로 열립니다</p>
+        <p class="hh-shop-note">자주 가는 쇼핑몰 10곳 — 누르면 새 창에서 바로 열립니다</p>
         <div class="hh-shop-grid">
           <a class="hh-shop-btn" href="https://www.coupang.com" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🛒</span><span class="hh-shop-tx"><b>쿠팡</b><small>로켓배송</small></span></a>
           <a class="hh-shop-btn" href="https://shopping.naver.com/ns/home" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🟢</span><span class="hh-shop-tx"><b>네이버+</b><small>네이버 쇼핑</small></span></a>
           <a class="hh-shop-btn" href="https://ohou.se" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🏠</span><span class="hh-shop-tx"><b>오늘의집</b><small>집꾸미기·가구</small></span></a>
           <a class="hh-shop-btn" href="https://www.oliveyoung.co.kr" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">💄</span><span class="hh-shop-tx"><b>올리브영</b><small>화장품·건강</small></span></a>
         </div>
-        <a class="hh-shop-all" href="#shop-sec">쇼핑몰 10곳 전체 보기 <span aria-hidden="true">→</span></a>
+        <p class="hh-shop-more-h">그 밖의 쇼핑몰 6곳</p>
+        <div class="hh-shop-grid hh-shop-grid-sub">
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.gmarket.co.kr" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🎁</span><span class="hh-shop-tx"><b>G마켓</b><small>gmarket.co.kr</small></span></a>
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.auction.co.kr" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🔨</span><span class="hh-shop-tx"><b>옥션</b><small>auction.co.kr</small></span></a>
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.11st.co.kr" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">1️⃣</span><span class="hh-shop-tx"><b>11번가</b><small>11st.co.kr</small></span></a>
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.ssg.com" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🏬</span><span class="hh-shop-tx"><b>SSG닷컴</b><small>ssg.com</small></span></a>
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.daisomall.co.kr" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🧺</span><span class="hh-shop-tx"><b>다이소몰</b><small>daisomall.co.kr</small></span></a>
+          <a class="hh-shop-btn hh-shop-btn-sub" href="https://www.kurly.com" target="_blank" rel="noopener"><span class="hh-shop-em" aria-hidden="true">🥬</span><span class="hh-shop-tx"><b>컬리</b><small>kurly.com</small></span></a>
+        </div>
         </div>
       </details>
 
@@ -5715,6 +6214,15 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
         </div>
         <div class="result trek-result" id="out-trek"></div>
       </section>
+
+      <!-- 💬 중간 카톡 상담 바 (2026-12-02) — 상단까지 올라가지 않아도 바로 상담 -->
+      <section class="mid-cta" id="mid-cta" aria-label="매일그대와 카카오톡 1:1 상담">
+        <a class="mid-cta-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" title="매일그대와 카카오톡 1:1 상담 — 보험·실비·보장범위 상담">
+          <span class="mc-ico" aria-hidden="true">💬</span>
+          <span class="mc-tx"><b>매일그대와 1:1 카톡 상담</b><small>보험·실비·보장범위, 궁금한 것을 바로 물어보세요</small></span>
+          <span class="mc-go">상담하기 <span aria-hidden="true">↗</span></span>
+        </a>
+      </section>
     </main>
   </div>
 
@@ -5897,9 +6405,9 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
       </div>
     </div>
     <div class="hub-extra hub-extra-one">
-      <a class="hub-mag hub-mag-name" href="https://www.nadam-profile.com/hooo" target="_blank" rel="noopener" title="매일그대와 명함 — 온라인 명함과 무료 보험상담">
+      <a class="hub-mag hub-mag-name" href="https://www.nadam-profile.com/hooo" target="_blank" rel="noopener" title="매일그대와 온라인 명함 — 명함과 무료 보험상담 안내">
         <span class="hub-mag-ico" aria-hidden="true">🪪</span>
-        <span class="hub-mag-tx"><b>매일그대와 명함 · 무료 보험상담</b><small>온라인 명함으로 상담 안내를 확인하세요</small></span>
+        <span class="hub-mag-tx"><b>매일그대와 온라인 명함</b><small>무료 보험상담 안내를 확인하세요</small></span>
         <span class="hub-mag-go">바로가기 ↗</span>
       </a>
     </div>
@@ -5979,31 +6487,6 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
     </div>
   </section>
 
-  <details class="shop-sec fold" id="shop-sec" aria-labelledby="shop-h">
-    <summary class="fold-sum fold-plain shop-sum">
-      <span class="fold-em" aria-hidden="true">🛍️</span>
-      <span class="fold-tx"><b id="shop-h">자주 가는 쇼핑몰 10곳</b><small>쿠팡 · G마켓 · 옥션 · 11번가 · SSG · 다이소 · 컬리 · 오늘의집</small></span>
-      <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
-    </summary>
-    <div class="fold-body">
-    <div class="shop-head">
-      <h2 id="shop-h2">🛍️ 한눈에 보는 자주 가는 쇼핑 바로가기</h2>
-      <p>생활에 자주 쓰는 쇼핑몰을 모았습니다. 누르면 새 창에서 바로 열립니다.</p>
-    </div>
-    <div class="shop-grid">
-      <a class="shop-chip" href="https://www.coupang.com" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🛒</span><span class="shop-tx"><b>쿠팡</b><small>coupang.com</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://shopping.naver.com/ns/home" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🟢</span><span class="shop-tx"><b>네이버 쇼핑</b><small>네이버+ 스토어</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.gmarket.co.kr" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🎁</span><span class="shop-tx"><b>G마켓</b><small>gmarket.co.kr</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.auction.co.kr" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🔨</span><span class="shop-tx"><b>옥션</b><small>auction.co.kr</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.11st.co.kr" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">1️⃣</span><span class="shop-tx"><b>11번가</b><small>11st.co.kr</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.ssg.com" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🏬</span><span class="shop-tx"><b>SSG닷컴</b><small>ssg.com</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.oliveyoung.co.kr" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">💄</span><span class="shop-tx"><b>올리브영</b><small>oliveyoung.co.kr</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.daisomall.co.kr" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🧺</span><span class="shop-tx"><b>다이소몰</b><small>daisomall.co.kr</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://www.kurly.com" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🥬</span><span class="shop-tx"><b>컬리</b><small>kurly.com</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-      <a class="shop-chip" href="https://ohou.se" target="_blank" rel="noopener"><span class="shop-emoji" aria-hidden="true">🏠</span><span class="shop-tx"><b>오늘의집</b><small>ohou.se</small></span><span class="shop-arrow" aria-hidden="true">↗</span></a>
-    </div>
-    </div>
-  </details>
 
   <section class="phone-sec" id="phone-sec" aria-labelledby="phone-h">
     <details class="phone-dir">
@@ -6088,6 +6571,218 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
       <button type="button" class="hh-modal-close" id="hh-modal-close">닫기</button>
     </div>
   </div>
+
+  <!-- 🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 — 생활 법률 바로 위 -->
+  <section class="iw" id="ins-wiki" aria-labelledby="iw-h">
+    <div class="iw-head">
+      <h3 id="iw-h"><span class="iw-ico" aria-hidden="true">🏥</span>암·심·뇌 &amp; 생활 속 보험 백과 검색</h3>
+      <p>갑상선암·협심증·뇌경색처럼 궁금한 병명이나 질병코드를 넣으면 <b>어디까지 보장되는지</b>와 <b>일반암·유사암·소액암 구분</b>을 바로 찾아 드립니다. 아래 인기 키워드를 눌러도 됩니다.</p>
+    </div>
+
+    <form class="iw-search" id="iw-form" role="search" autocomplete="off">
+      <div class="iw-field">
+        <span class="iw-sico" aria-hidden="true">🔍</span>
+        <input type="search" id="iw-q" class="iw-q" placeholder="예: 갑상선암, 협심증, 뇌경색, 제자리암, 유사암..." aria-label="질환·보장범위 검색" enterkeyhint="search">
+        <button type="button" class="iw-clear" id="iw-clear" hidden aria-label="검색어 지우기">✕</button>
+      </div>
+      <button type="submit" class="iw-go">찾기</button>
+    </form>
+
+    <div class="iw-chips" id="iw-chips" role="group" aria-label="인기 키워드">
+      <button type="button" class="iw-chip" data-iw-k="갑상선암">갑상선암</button>
+      <button type="button" class="iw-chip" data-iw-k="유사암">유사암</button>
+      <button type="button" class="iw-chip" data-iw-k="소액암">소액암</button>
+      <button type="button" class="iw-chip" data-iw-k="제자리암">제자리암</button>
+      <button type="button" class="iw-chip" data-iw-k="경계성종양">경계성종양</button>
+      <button type="button" class="iw-chip" data-iw-k="대장점막내암">대장점막내암</button>
+      <button type="button" class="iw-chip" data-iw-k="뇌혈관질환">뇌혈관질환</button>
+      <button type="button" class="iw-chip" data-iw-k="뇌졸중">뇌졸중</button>
+      <button type="button" class="iw-chip" data-iw-k="뇌경색">뇌경색</button>
+      <button type="button" class="iw-chip" data-iw-k="뇌출혈">뇌출혈</button>
+      <button type="button" class="iw-chip" data-iw-k="허혈성심장질환">허혈성심장질환</button>
+      <button type="button" class="iw-chip" data-iw-k="협심증">협심증</button>
+      <button type="button" class="iw-chip" data-iw-k="급성심근경색">급성심근경색</button>
+      <button type="button" class="iw-chip" data-iw-k="실손">실손보험</button>
+    </div>
+
+    <div class="iw-sum" id="iw-sum">
+      <button type="button" class="iw-sum-c iw-sum-ca" data-iw-cat="암">
+        <span class="iw-sum-em" aria-hidden="true">🎗️</span>
+        <span class="iw-sum-tx"><b>암</b><small>일반암 ⊃ 유사암 · 소액암</small>
+          <em>일반암 C00~C97<br>유사암 C73 · C44 · D00~D09 · D37~D48</em>
+        </span>
+      </button>
+      <button type="button" class="iw-sum-c iw-sum-br" data-iw-cat="뇌">
+        <span class="iw-sum-em" aria-hidden="true">🧠</span>
+        <span class="iw-sum-tx"><b>뇌</b><small>뇌혈관질환 ⊃ 뇌졸중 ⊃ 뇌출혈</small>
+          <em>뇌혈관 I60~I69<br>뇌졸중 I60~I66 · 뇌출혈 I60~I62</em>
+        </span>
+      </button>
+      <button type="button" class="iw-sum-c iw-sum-hd" data-iw-cat="심장">
+        <span class="iw-sum-em" aria-hidden="true">❤️</span>
+        <span class="iw-sum-tx"><b>심장</b><small>허혈성심장질환 ⊃ 급성심근경색</small>
+          <em>허혈성 I20~I25<br>급성심근경색 I21~I23</em>
+        </span>
+      </button>
+      <p class="iw-sum-note">위 카드를 누르면 그 계열의 질환을 모두 보여 드립니다. 모두 <b>30개 질환·키워드</b>를 담았습니다.</p>
+    </div>
+
+    <div class="iw-out" id="iw-out" aria-live="polite"></div>
+
+    <p class="iw-note">※ 실제 보장범위와 일반암·유사암·소액암 구분은 가입하신 보험사·상품·가입시기(약관)에 따라 다를 수 있습니다. 내 증권 기준으로 정확히 확인하려면 카톡 상담을 이용해 주세요.</p>
+    <a class="kakao-ask iw-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener">
+      <span class="kakao-ico" aria-hidden="true">💬</span>
+      <span class="kakao-tx"><b>내 증권으로 정확히 확인하기</b><small>매일그대와 · 보장범위·청구 1:1 상담</small></span>
+      <span class="kakao-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <details class="fold iw-fold" id="iw-table">
+      <summary class="fold-sum">
+        <span class="fold-em" aria-hidden="true">📊</span>
+        <span class="fold-tx"><b>3대 질환 보장범위 비교표 펼쳐 보기</b><small>암 · 뇌 · 심장 — 넓은 범위부터 좁은 범위까지</small></span>
+        <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
+      </summary>
+      <div class="fold-body">
+        <div class="iw-tbl">
+          <div class="iw-tbl-b iw-tbl-ca">
+            <p class="iw-tbl-h"><span aria-hidden="true">🎗️</span> 암 — 일반암 · 유사암 · 소액암</p>
+            <div class="iw-tr"><span class="iw-tr-l">일반암</span><span class="iw-tr-c">C00~C97</span><span class="iw-tr-d">유사암·소액암을 뺀 위·폐·간·대장·췌장 등, 가입금액 전액</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">유사암</span><span class="iw-tr-c">C73 · C44 · D00~D09 · D37~D48</span><span class="iw-tr-d">갑상선암·기타피부암·제자리암·경계성종양, 보통 일반암의 10~20%</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">소액암</span><span class="iw-tr-c">상품별</span><span class="iw-tr-d">유방암·전립선암·자궁암·방광암 등을 10~20%로 낮춘 상품이 있음</span></div>
+          </div>
+          <div class="iw-tbl-b iw-tbl-br">
+            <p class="iw-tbl-h"><span aria-hidden="true">🧠</span> 뇌 — 뇌혈관질환 · 뇌졸중 · 뇌출혈</p>
+            <div class="iw-tr"><span class="iw-tr-l">뇌혈관질환</span><span class="iw-tr-c">I60~I69</span><span class="iw-tr-d">가장 넓음 — 뇌출혈·뇌경색·협착·후유증 (G45는 약관별)</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">뇌졸중</span><span class="iw-tr-c">I60~I66</span><span class="iw-tr-d">뇌출혈 + 뇌경색</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">뇌출혈</span><span class="iw-tr-c">I60~I62</span><span class="iw-tr-d">가장 좁음 — 뇌경색은 보장하지 않음</span></div>
+          </div>
+          <div class="iw-tbl-b iw-tbl-hd">
+            <p class="iw-tbl-h"><span aria-hidden="true">❤️</span> 심장 — 허혈성심장질환 · 급성심근경색</p>
+            <div class="iw-tr"><span class="iw-tr-l">허혈성심장질환</span><span class="iw-tr-c">I20~I25</span><span class="iw-tr-d">넓음 — 협심증 + 급성심근경색 + 만성 허혈성심장병</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">급성심근경색증</span><span class="iw-tr-c">I21~I23</span><span class="iw-tr-d">좁음 — 협심증만 있으면 지급 대상 아님</span></div>
+            <div class="iw-tr"><span class="iw-tr-l">부정맥·심부전·판막</span><span class="iw-tr-c">I47~I49 · I50 · I05~I09</span><span class="iw-tr-d">허혈성심장질환이 아님 — 별도 심장·순환계 특약 필요</span></div>
+          </div>
+        </div>
+        <p class="iw-tbl-note">※ 코드는 한국표준질병사인분류(KCD) 기준입니다. 같은 병명이라도 보험사 약관의 정의·제외 조항에 따라 지급 여부가 달라질 수 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="fold iw-fold" id="iw-faq">
+      <summary class="fold-sum">
+        <span class="fold-em" aria-hidden="true">📚</span>
+        <span class="fold-tx"><b>생활 속 보험 백과 — 자주 묻는 8가지</b><small>실손 청구서류 · 운전자보험 · 간병 · 장기요양 · 고지의무</small></span>
+        <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
+      </summary>
+      <div class="fold-body">
+        <div class="iw-faqs">
+
+          <details class="iw-qa" id="iw-faq-0">
+            <summary><span class="iw-qa-n" aria-hidden="true">1</span><span class="iw-qa-t">실손보험 청구서류 — 1~5세대 한눈에</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p><b>세대별로 보장 범위가 다릅니다.</b> 1세대(2009년 10월 이전)는 급여·비급여 100%, 2세대(2009.10~2017.3)는 급여 90%·비급여 80~90%, 3세대(2017.4~2021.6)는 급여 90%·비급여 80%에 특정 비급여 제한, 4세대(2021.7~)는 급여 80%·비급여 70%입니다.</p>
+              <p><b>5세대</b>는 2026년 5월 6일 출시되었고, 급여 입원 자기부담 20%는 그대로 두면서 통원은 건강보험 본인부담률에 연동합니다. 비급여는 중증(특약1)과 비중증(특약2)으로 나뉘어 한도와 자기부담이 다릅니다.</p>
+              <ul>
+                <li><b>공통 서류</b> — 진료비 영수증, 진료비 세부내역서(10만 원 초과 등), 처방전(약제비 8,000원 초과), 입·퇴원확인서 또는 수술확인서, 신분증·통장 사본(보험사 요청 시)</li>
+                <li><b>전자 전송</b> — 실손24는 병원급 이상 의료기관의 2024년 10월 25일 이후 진료비부터 서류 없이 청구됩니다. 의원·약국은 종이 서류가 필요할 수 있습니다.</li>
+              </ul>
+              <p class="iw-a-link"><a href="#panel-tools" data-iw-tab="tools">실비 서류 체크 도구에서 내 진료에 필요한 서류 보기 ↗</a></p>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-1">
+            <summary><span class="iw-qa-n" aria-hidden="true">2</span><span class="iw-qa-t">운전자보험과 자동차보험은 무엇이 다른가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p><b>자동차보험</b>은 차와 사람의 피해를 보상합니다. 대인배상·대물배상·자기신체사고(자손)가 핵심이고, 상대방 치료비와 차량 수리비가 여기서 나갑니다.</p>
+              <p><b>운전자보험</b>은 형사·행정 책임을 덮습니다. 교통사고처리지원금(형사합의금), 변호사 선임비, 벌금, 방어비용, 자동차사고 부상등급(후유장해) 등이 대표적입니다.</p>
+              <ul>
+                <li>치료비는 자동차보험, 형사합의금·벌금은 운전자보험 — <b>역할이 다릅니다.</b></li>
+                <li>운전자보험은 자동차보험에 가입하지 않아도, 운전하지 않는 날에도 유지됩니다.</li>
+                <li>음주·무면허·뺑소니는 운전자보험 특약에서 보장하지 않는 경우가 많습니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-2">
+            <summary><span class="iw-qa-n" aria-hidden="true">3</span><span class="iw-qa-t">가족간병과 간호간병통합서비스는 어떻게 다른가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p><b>가족간병</b>은 가족이 직접 병원에 붙어 간병하는 것입니다. 간병보험(간병인 지원 특약)은 약관이 정한 요건을 채우면 간병인 비용을 정해진 한도까지 지급합니다.</p>
+              <p><b>간호간병통합서비스</b>는 병원의 간호사·간호조무사가 24시간 돌보는 병동으로, 보호자 없이 입원합니다. 건강보험이 적용되지만 병실료 차액과 비급여는 따로 냅니다.</p>
+              <ul>
+                <li>가족이 직접 간병하면 간병인 비용은 나가지 않지만, 일을 못 하는 소득 공백이 생깁니다.</li>
+                <li>간병보험은 <b>간병 상태(등급)</b>가 확인되어야 지급되는 경우가 많아, 청구 전에 요건을 확인하세요.</li>
+                <li>간호간병통합서비스 병동은 병원마다 운영 여부와 병상 수가 다릅니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-3">
+            <summary><span class="iw-qa-n" aria-hidden="true">4</span><span class="iw-qa-t">장기요양등급은 어떻게 신청하나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p>국민건강보험공단(1577-1000)이나 주민센터에 <b>장기요양인정 신청서</b>를 내면, 공단 직원이 집으로 방문조사를 나옵니다. 의사소견서를 함께 내면 판정이 빨라집니다.</p>
+              <p>조사 결과로 <b>등급판정위원회</b>가 1~5등급 또는 인지지원등급을 정합니다. 등급을 받으면 방문요양·방문목욕·주야간보호·시설급여 같은 서비스를 쓸 수 있습니다.</p>
+              <ul>
+                <li>본인부담은 보통 15~20%이고, 기초생활수급자 등은 감경됩니다.</li>
+                <li>등급 판정까지 보통 30일가량 걸립니다.</li>
+                <li>치매는 인지지원등급으로도 신청할 수 있습니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-4">
+            <summary><span class="iw-qa-n" aria-hidden="true">5</span><span class="iw-qa-t">시민안전보험, 나도 들어 있나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p>시민안전보험은 <b>지자체가 주민을 위해 무료로 가입해 두는 보험</b>입니다. 내가 따로 신청하지 않아도 그 지역에 주민등록이 있으면 대개 자동으로 적용됩니다.</p>
+              <p>자연재해, 화재·폭발·붕괴, 대중교통사고, 강력범죄 피해, 스쿨존 교통사고 등으로 사망하거나 후유장해가 남았을 때 보장합니다.</p>
+              <ul>
+                <li>보장 항목·한도는 지자체마다 다르니, 사는 곳 구청·시청 홈페이지의 <b>시민안전보험</b> 안내를 확인하세요.</li>
+                <li>내가 든 다른 보험과 <b>중복으로</b> 받을 수 있습니다.</li>
+                <li>사고가 난 뒤 청구 기한이 정해져 있으니 늦지 않게 확인하세요.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-5">
+            <summary><span class="iw-qa-n" aria-hidden="true">6</span><span class="iw-qa-t">보험금을 거절당하거나 삭감당하면 어떻게 하나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <ol>
+                <li><b>사유서를 받으세요.</b> 어떤 조항 때문에 거절·삭감했는지 서면으로 요구합니다.</li>
+                <li><b>기록으로 소명하세요.</b> 진료기록지·검사결과지·수술기록지로 치료 목적과 진단 기준을 확인합니다.</li>
+                <li><b>재심사를 요청하세요.</b> 보험사 이의신청 절차를 거칩니다.</li>
+                <li><b>분쟁조정을 신청하세요.</b> 금융감독원 금융분쟁조정(1332) 또는 한국소비자원에 도움을 요청할 수 있습니다.</li>
+                <li><b>손해사정사 선임권</b> — 보험사가 손해사정을 시작하기 전에 선임 의사를 알리고 동의를 받으면 비용은 원칙적으로 보험사가 부담합니다.</li>
+              </ol>
+              <p class="iw-a-link"><a href="#legal-corner">생활 법률 · 손해사정사 상식 더 보기 ↗</a></p>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-6">
+            <summary><span class="iw-qa-n" aria-hidden="true">7</span><span class="iw-qa-t">보험금 청구 소멸시효가 3년이라던데요</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p>상법 제662조에 따라 <b>보험금 청구권은 3년 동안 행사하지 않으면 소멸</b>합니다. 진단을 받았거나 사고가 난 사실을 안 날부터 3년입니다.</p>
+              <ul>
+                <li>3년이 지나면 약관상 보장이 남아 있어도 청구가 어려울 수 있습니다.</li>
+                <li>병원비 영수증·진단서는 <b>버리지 말고</b> 모아 두세요.</li>
+                <li>청구서를 냈거나 소송을 제기하면 시효가 다시 진행됩니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="iw-qa" id="iw-faq-7">
+            <summary><span class="iw-qa-n" aria-hidden="true">8</span><span class="iw-qa-t">계약 전 알릴 의무(고지의무)란 무엇인가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <div class="iw-a">
+              <p>보험에 들 때 <b>병력·진찰·입원·수술·투약</b> 같은 중요한 사실을 보험사에 알려야 합니다. 고의나 중대한 과실로 알리지 않거나 거짓으로 알리면 계약이 해지되거나 보험금이 줄어들 수 있습니다.</p>
+              <ul>
+                <li>기준은 질문표에 적힌 기간입니다. 흔히 최근 5년 입원·수술, 최근 3개월 진찰·검사, 30일 이상 투약 등을 묻습니다.</li>
+                <li>건강검진 결과나 복용 중인 약도 질문에 해당하면 알려야 합니다.</li>
+                <li>보험사가 계약을 해지할 수 있는 기간은 원칙적으로 <b>계약일부터 1개월</b>(고의는 3년)이고, 3년이 지나면 해지할 수 없습니다.</li>
+              </ul>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </details>
+  </section>
 
   <!-- ⚖️ 생활 법률 · 손해사정사 상식 — 블로그(네이버·채널) 섹션 바로 위 -->
     <div class="legal" id="legal-corner" aria-labelledby="legal-h">
@@ -18373,6 +19068,607 @@ window.DH_DATA = {
 
 
 
+/* ---- ins-wiki.js ---- */
+/* ==========================================================================
+   🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 검색 (2026-12-02)
+   - 질병명·질병코드·키워드로 보장범위 카드를 바로 찾는다
+   - 일반암 · 유사암 · 소액암 / 뇌혈관 > 뇌졸중 > 뇌출혈 / 허혈성 > 급성심근경색
+   - 생활 속 보험 상식 8가지는 접기·펼침(#iw-faq) 안에 있다
+   ※ 모든 문구는 일반적인 안내이며, 최종 판단은 가입한 상품의 약관을 따른다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function norm(t) {
+    return String(t == null ? '' : t).toLowerCase()
+      .replace(/[\s\u00a0]+/g, '')
+      .replace(/[·・.,'"“”‘’()\[\]{}<>\/\\|:;!?~\-_+]/g, '');
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------------- 수록 질환·키워드 ---------------- */
+  var ITEMS = [
+    /* ===== 암 ===== */
+    {
+      name: '일반암', kind: '일반암', tone: 'ca', cat: '암', code: 'C00~C97 중 유사암·소액암 제외',
+      gist: '위·폐·간·대장·췌장처럼 유사암으로 따로 묶지 않은 악성신생물은 일반암입니다. 일반암 진단비는 가입금액을 기준으로 지급합니다.',
+      points: [
+        'C00~C97 가운데 갑상선암(C73)·기타피부암(C44)을 빼고, 제자리암(D00~D09)·경계성종양(D37~D48)도 제외합니다.',
+        '상품에 따라 유방암·전립선암·방광암을 소액암으로 낮춰 둔 경우가 있습니다.',
+        '진단비는 조직검사로 암이 확정된 날(진단확정일)을 기준으로 청구합니다.'
+      ],
+      note: '내 약관의 “일반암” 정의와 “유사암·소액암” 조항을 나란히 펴 놓고 비교해 보세요.',
+      keys: '암 악성신생물 일반암진단비 신생물 c코드'
+    },
+    {
+      name: '위암', kind: '일반암', tone: 'ca', cat: '암', code: 'C16',
+      gist: '위암은 일반암입니다. 점막층에만 머문 상피내암은 제자리암(D00.2)으로 보지만, 점막 아래로 내려간 조기위암은 일반암입니다.',
+      points: [
+        '내시경 절제(ESD)로 치료했어도 침윤암이면 일반암 기준입니다.',
+        '위 상피내암은 유사암으로 10~20%만 지급될 수 있습니다.',
+        '진단서에 질병분류코드 C16과 조직검사 결과가 함께 있어야 합니다.'
+      ],
+      keys: '위암 위 선암 위장 위상피내암 C16'
+    },
+    {
+      name: '폐암', kind: '일반암', tone: 'ca', cat: '암', code: 'C34',
+      gist: '폐암은 일반암입니다. 폐암 진단비를 따로 둔 상품은 일반암 진단비와 중복으로 지급되는지 확인하세요.',
+      points: [
+        '조직검사(생검)로 확진한 뒤 청구합니다.',
+        '폐암 특약이 있으면 일반암과 별도로 청구할 수 있는 상품이 있습니다.',
+        '비소세포·소세포 구분과 상관없이 같은 일반암입니다.'
+      ],
+      keys: '폐암 폐 비소세포 소세포 C34'
+    },
+    {
+      name: '간암', kind: '일반암', tone: 'ca', cat: '암', code: 'C22',
+      gist: '간암은 일반암입니다. 간경변·B형·C형 간염 병력은 가입 전 알릴 의무와 이어지니 가입 전에 확인하세요.',
+      points: [
+        '간세포암(C22.0) 등이 여기 해당합니다.',
+        '진단비는 전이 여부와 상관없이 진단확정일 기준으로 판단합니다.',
+        '간 이식·색전술은 수술비 특약에서 따로 확인합니다.'
+      ],
+      keys: '간암 간 간세포암 간경변 C22'
+    },
+    {
+      name: '대장암', kind: '일반암', tone: 'ca', cat: '암', code: 'C18~C21',
+      gist: '결장(C18)·직장(C20)의 암은 일반암입니다. 다만 대장점막내암은 제자리암으로 분류하는 상품이 많습니다.',
+      points: [
+        'C18 결장 · C19 직장구불결장 · C20 직장 · C21 항문',
+        '용종 절제 후 조직검사에서 암이 나오면 진단확정일을 확인합니다.',
+        '대장점막내암은 가입 시기에 따라 일반암과 제자리암으로 갈립니다.'
+      ],
+      keys: '대장암 결장 직장 대장 점막내암 용종 C18 C19 C20 C21'
+    },
+    {
+      name: '췌장암', kind: '일반암', tone: 'ca', cat: '암', code: 'C25',
+      gist: '췌장암은 일반암입니다. 진단이 늦어 치료가 어려운 만큼 수술비·항암치료비 특약도 함께 확인해 두면 좋습니다.',
+      points: [
+        '조직검사나 영상·수술 소견으로 확진합니다.',
+        '췌장암 진단비를 별도로 둔 상품이 있습니다.',
+        '항암치료비는 진단비와 별도 한도로 지급됩니다.'
+      ],
+      keys: '췌장암 췌장 C25'
+    },
+    {
+      name: '유방암', kind: '암(상품별)', tone: 'sz', cat: '암', code: 'C50',
+      gist: '유방암(C50)은 상품과 가입 시기에 따라 일반암이 되기도, 소액암(10~20%)이 되기도 합니다.',
+      points: [
+        '2000년대 중반 이후 일부 상품이 유방암을 소액암으로 낮춰 판매했습니다.',
+        '최근 상품은 일반암에 포함하는 추세입니다.',
+        '유방 상피내암(0기)은 제자리암(D05)으로 따로 봅니다.'
+      ],
+      keys: '유방암 유방 여성암 소액암 상피내암 C50'
+    },
+    {
+      name: '전립선암', kind: '암(상품별)', tone: 'sz', cat: '암', code: 'C61',
+      gist: '전립선암(C61)도 상품에 따라 소액암으로 묶여 10~20%만 지급될 수 있습니다. 가입 시기가 기준입니다.',
+      points: [
+        '최근 상품은 일반암에 포함하는 추세입니다.',
+        '전립선 상피내암은 제자리암(D07)입니다.',
+        '전립선비대증(N40)은 암이 아니어서 암 진단비와 무관합니다.'
+      ],
+      keys: '전립선암 전립선 소액암 전립선비대증 C61 N40'
+    },
+    {
+      name: '자궁암', kind: '암(상품별)', tone: 'sz', cat: '암', code: 'C53 · C54',
+      gist: '자궁경부암(C53)과 자궁체부암(C54)은 일반암이지만, 상품에 따라 자궁암을 소액암으로 낮춘 경우가 있습니다.',
+      points: [
+        '자궁경부 상피내암(CIN3)은 제자리암(D06)입니다.',
+        '자궁체부암(자궁내막암)은 C54입니다.',
+        '소액암 조항에 자궁암이 들어 있는지 확인하세요.'
+      ],
+      keys: '자궁암 자궁경부암 자궁체부암 자궁내막암 CIN3 상피내암 C53 C54 D06'
+    },
+    {
+      name: '방광암', kind: '암(상품별)', tone: 'sz', cat: '암', code: 'C67',
+      gist: '방광암(C67)은 상품에 따라 소액암으로 분류됩니다. 재발이 잦아 추적검사와 수술비 특약을 함께 보세요.',
+      points: [
+        '방광 상피내암은 제자리암(D09)으로 봅니다.',
+        '내시경 절제(TUR-B)를 여러 번 하는 경우가 많습니다.',
+        '수술비 특약의 수술 종류·횟수 기준을 확인하세요.'
+      ],
+      keys: '방광암 방광 소액암 C67 D09'
+    },
+    {
+      name: '신장암', kind: '일반암', tone: 'ca', cat: '암', code: 'C64',
+      gist: '신장암(콩팥암, C64)은 일반암입니다. 다른 장기로 전이된 경우도 진단확정일을 기준으로 청구합니다.',
+      points: [
+        '신장암은 초기에 증상이 거의 없어 건강검진에서 발견되는 경우가 많습니다.',
+        '부분 절제·전절제는 수술비 특약에서 확인합니다.',
+        '신장암 진단비를 별도로 둔 상품도 있습니다.'
+      ],
+      keys: '신장암 콩팥암 신장 콩팥 C64'
+    },
+    {
+      name: '혈액암', kind: '일반암', tone: 'ca', cat: '암', code: 'C81~C85 · C90~C95',
+      gist: '백혈병(C91~C95)·림프종(C81~C85)·다발골수종(C90)은 일반암입니다. 골수검사나 조직검사로 확진합니다.',
+      points: [
+        '진단서보다 골수검사·병리 결과지가 청구의 핵심입니다.',
+        '일부 상품은 혈액암 특약을 따로 두고 있습니다.',
+        '항암치료비·조혈모세포이식비는 별도 특약으로 확인하세요.'
+      ],
+      keys: '혈액암 백혈병 림프종 다발골수종 골수 C81 C85 C90 C91 C95'
+    },
+    {
+      name: '갑상선암', kind: '유사암', tone: 'yu', cat: '암', code: 'C73',
+      gist: '갑상선암(C73)은 유사암입니다. 보통 일반암의 10~20%만 지급하고, 수술비·치료비는 별도 특약으로 챙깁니다.',
+      points: [
+        '세침흡인검사·조직검사로 확진합니다.',
+        '갑상선 유두암·여포암 모두 C73으로 묶입니다.',
+        '지급률은 상품마다 달라 약관 확인이 필수입니다.'
+      ],
+      note: '갑상선암을 일반암과 같은 금액으로 보장하는 상품도 있어, 내 증권의 지급률을 꼭 확인하세요.',
+      keys: '갑상선암 갑상선 유두암 여포암 유사암 C73'
+    },
+    {
+      name: '기타피부암', kind: '유사암', tone: 'yu', cat: '암', code: 'C44',
+      gist: '기타피부암(C44)은 유사암입니다. 기저세포암·편평세포암이 여기 해당하고, 악성흑색종(C43)은 일반암입니다.',
+      points: [
+        'C44는 얼굴·팔 등에 생기는 비흑색종 피부암입니다.',
+        '악성흑색종(C43)은 일반암으로 전액 지급됩니다.',
+        '절제 범위가 작아 수술비 지급 기준을 확인하세요.'
+      ],
+      keys: '피부암 기타피부암 기저세포암 편평세포암 흑색종 C44 C43'
+    },
+    {
+      name: '제자리암(상피내암)', kind: '유사암', tone: 'yu', cat: '암', code: 'D00~D09',
+      gist: '암이 점막을 뚫지 않고 제자리에만 머문 0기암입니다. 유사암으로 일반암의 10~20%만 지급됩니다.',
+      points: [
+        '위 D00.2 · 대장 D01 · 자궁경부 D06 등',
+        '진단서에 상피내암이라는 진단명이 적힙니다.',
+        '일부 상품은 제자리암 진단비를 아예 두지 않았습니다.'
+      ],
+      keys: '제자리암 상피내암 0기암 유사암 D00 D01 D06 D09'
+    },
+    {
+      name: '경계성종양', kind: '유사암', tone: 'yu', cat: '암', code: 'D37~D48',
+      gist: '악성과 양성 사이에 있는 종양입니다. 유사암으로 묶여 10~20%만 지급되는 것이 보통입니다.',
+      points: [
+        '위·소장 신경내분비종양(G1), 작은 위장관기질종양(GIST)이 해당할 수 있습니다.',
+        '병리 결과에 따라 일반암으로 인정된 사례도 있습니다.',
+        'D코드만 보고 포기하지 말고 병리 결과를 함께 확인하세요.'
+      ],
+      keys: '경계성종양 경계성 GIST 위장관기질종양 신경내분비종양 D37 D48'
+    },
+    {
+      name: '대장점막내암', kind: '분류 차이', tone: 'sz', cat: '암', code: '제자리암(D) 또는 일반암',
+      gist: '대장점막내암은 과거에는 일반암으로 보았지만, 2018년 무렵 표준약관이 바뀌면서 제자리암으로 분류하는 상품이 늘었습니다. 가입 시기가 결론을 가릅니다.',
+      points: [
+        '2018~2019년 이후 신계약은 제자리암(10~20%)으로 보는 경우가 많습니다.',
+        '그 전에 가입한 상품은 일반암(전액)으로 볼 수 있습니다.',
+        '내 약관의 “제자리암” 정의와 대장점막내암 특례 조항을 확인하세요.'
+      ],
+      keys: '대장점막내암 점막내암 대장 용종 D12 제자리암 상피내암'
+    },
+    {
+      name: '소액암', kind: '소액암', tone: 'so', cat: '암', code: '유방·전립선·자궁·방광 등',
+      gist: '일부 상품이 일반암의 10~20%만 지급하도록 따로 묶어 둔 암입니다. 어떤 암이 들어 있는지는 상품마다 다릅니다.',
+      points: [
+        '내 증권의 “소액암” 조항에 적힌 암 목록을 확인하세요.',
+        '최근 상품일수록 소액암을 없애고 일반암에 포함합니다.',
+        '소액암에서 빠진 암은 일반암으로 전액 지급됩니다.'
+      ],
+      keys: '소액암 유사암 차이 일반암 10% 20% 지급률'
+    },
+    {
+      name: '암 보장개시 90일·감액', kind: '공통 기준', tone: 'info', cat: '암', code: '가입 시기 기준',
+      gist: '암 진단비는 보통 계약일부터 90일이 지난 뒤 진단이 확정된 암부터 보장합니다. 가입 후 1~2년 안에 진단되면 50%만 지급하는 감액 조항도 있습니다.',
+      points: [
+        '90일 안에 진단되면 보장 개시 전이라 지급되지 않습니다.',
+        '감액기간 중 진단은 50% 지급이 일반적입니다.',
+        '기간과 지급률은 상품·특약마다 달라 약관을 확인하세요.'
+      ],
+      keys: '면책 90일 감액 50% 보장개시일 암 진단비'
+    },
+
+    /* ===== 뇌 ===== */
+    {
+      name: '뇌혈관질환', kind: '뇌혈관', tone: 'br', cat: '뇌', code: 'I60~I69',
+      gist: '뇌로 가는 혈관에 생긴 질환을 가장 넓게 묶은 범위입니다. 뇌출혈·뇌경색은 물론 대뇌동맥 협착·폐색과 후유증까지 들어갑니다.',
+      points: [
+        'I60~I69 전체 — 지주막하출혈부터 후유증(I69)까지',
+        '일과성 뇌허혈발작(G45)은 포함하지 않는 약관이 많습니다.',
+        'CT·MRI·MRA로 확진한 기록이 필요합니다.'
+      ],
+      keys: '뇌혈관질환 뇌혈관 뇌졸중 뇌경색 뇌출혈 I60 I69'
+    },
+    {
+      name: '뇌졸중', kind: '뇌졸중', tone: 'jo', cat: '뇌', code: 'I60~I66',
+      gist: '뇌출혈과 뇌경색을 합친 범위입니다. 심장에서 생긴 혈전이 뇌혈관을 막아도 뇌경색이면 포함됩니다.',
+      points: [
+        'I60~I62 뇌출혈 + I63~I66 뇌경색·협착',
+        '뇌졸중 진단비는 보통 1회 지급됩니다.',
+        '뇌혈관질환보다는 좁고, 뇌출혈보다는 넓습니다.'
+      ],
+      keys: '뇌졸중 중풍 뇌경색 뇌출혈 I60 I66'
+    },
+    {
+      name: '뇌출혈', kind: '뇌출혈', tone: 'ch', cat: '뇌', code: 'I60~I62',
+      gist: '머릿속 혈관이 터져 피가 고이는 질환입니다. 뇌경색은 포함되지 않는 가장 좁은 범위입니다.',
+      points: [
+        'I60 지주막하출혈 · I61 뇌내출혈 · I62 기타 두개내출혈',
+        '뇌경색으로 진단되면 이 특약에서는 지급되지 않습니다.',
+        '뇌졸중·뇌혈관질환 특약에는 포함됩니다.'
+      ],
+      keys: '뇌출혈 지주막하출혈 뇌내출혈 I60 I61 I62'
+    },
+    {
+      name: '뇌경색', kind: '뇌혈관', tone: 'br', cat: '뇌', code: 'I63',
+      gist: '혈관이 막혀 뇌 조직이 죽는 허혈성 뇌졸중입니다. 뇌졸중·뇌혈관질환에는 들어가지만, 뇌출혈만 가입했다면 보상되지 않습니다.',
+      points: [
+        'I63 뇌경색증',
+        '증상 발생 4.5시간 안의 혈전용해술이 대표 치료입니다.',
+        'MRI(DWI)로 확진하는 경우가 많습니다.'
+      ],
+      keys: '뇌경색 허혈성 뇌졸중 뇌경색증 뇌혈전 I63'
+    },
+    {
+      name: '지주막하출혈', kind: '뇌출혈', tone: 'ch', cat: '뇌', code: 'I60',
+      gist: '뇌동맥류가 터져 뇌를 싸고 있는 거미막밑에 피가 고이는 출혈입니다. 뇌출혈·뇌졸중·뇌혈관질환 모두에 해당합니다.',
+      points: [
+        '갑작스러운 벼락 두통이 대표 증상입니다.',
+        '코일 색전술·개두술로 치료합니다.',
+        '파열된 뒤에 진단되어야 진단비 지급 대상입니다.'
+      ],
+      keys: '지주막하출혈 거미막하출혈 뇌동맥류 파열 I60'
+    },
+    {
+      name: '뇌내출혈', kind: '뇌출혈', tone: 'ch', cat: '뇌', code: 'I61',
+      gist: '고혈압 등으로 뇌 조직 안에 피가 고이는 출혈입니다. 뇌출혈·뇌졸중·뇌혈관질환 모두에 해당합니다.',
+      points: [
+        '고혈압이 가장 큰 원인입니다.',
+        '혈종 제거술은 수술비 특약에서 따로 확인합니다.',
+        '뇌경색과 함께 생기는 경우가 있어 진단서 코드를 확인하세요.'
+      ],
+      keys: '뇌내출혈 고혈압성 출혈 I61'
+    },
+    {
+      name: '비파열성 뇌동맥류', kind: '주의', tone: 'so', cat: '뇌', code: 'I67.1',
+      gist: '터지지 않은 뇌동맥류는 뇌혈관질환 진단비 지급 대상이 아닌 경우가 대부분입니다. 건강검진에서 발견해 수술한 경우가 대표적인 분쟁 사례입니다.',
+      points: [
+        'I67.1 비파열성 뇌동맥류',
+        '진단비보다 수술비(색전술·개두술) 특약으로 확인하세요.',
+        '약관에 따라 특정질환·양성종양 특약에서 보장되기도 합니다.'
+      ],
+      note: '진단비가 나오지 않는다고 포기하기 전에 내 증권의 수술비·특정질환 특약을 먼저 확인하세요.',
+      keys: '뇌동맥류 비파열성 미파열 결찰술 코일색전술 I67.1'
+    },
+    {
+      name: '모야모야병', kind: '뇌혈관', tone: 'br', cat: '뇌', code: 'I67.5',
+      gist: '뇌혈관이 서서히 좁아지고 가느다란 혈관이 자라는 희귀질환입니다. 기타 뇌혈관질환(I67)에 들어 뇌혈관질환 특약으로 보상될 수 있습니다.',
+      points: [
+        '주로 소아·청년층에서 발견됩니다.',
+        '우회 혈관을 만드는 수술을 하게 됩니다.',
+        '일부 상품은 별도 특약이 필요합니다.'
+      ],
+      keys: '모야모야병 뇌혈관 희귀질환 I67.5'
+    },
+    {
+      name: '일과성 뇌허혈발작(TIA)', kind: '주의', tone: 'info', cat: '뇌', code: 'G45',
+      gist: '증상이 24시간 안에 사라지는 일시적 뇌혈관 장애입니다. G45 코드라서 뇌혈관질환(I60~I69)에 포함되지 않는 약관이 많습니다.',
+      points: [
+        '뇌경색의 전조일 수 있어 검사가 필요합니다.',
+        '약관에 따라 G45를 포함하는 상품도 있습니다.',
+        '어지럼·한쪽 마비가 잠깐 있었다면 기록을 남겨 두세요.'
+      ],
+      keys: '일과성 뇌허혈발작 TIA 미니뇌졸중 G45'
+    },
+
+    /* ===== 심장 ===== */
+    {
+      name: '허혈성심장질환', kind: '허혈성심장', tone: 'hd', cat: '심장', code: 'I20~I25',
+      gist: '심장 근육에 피를 보내는 관상동맥이 좁아지거나 막힌 질환을 묶은 범위입니다. 협심증과 급성심근경색, 만성 허혈성심장병이 모두 들어갑니다.',
+      points: [
+        'I20 협심증 · I21 급성심근경색 · I25 만성 허혈성심장병',
+        '관상동맥 조영술·CT로 협착을 확인합니다.',
+        '진단비는 보통 1회 지급됩니다.'
+      ],
+      keys: '허혈성심장질환 관상동맥 협심증 심근경색 I20 I25'
+    },
+    {
+      name: '급성심근경색증', kind: '급성심근경색', tone: 'mi', cat: '심장', code: 'I21~I23',
+      gist: '관상동맥이 갑자기 막혀 심장 근육이 괴사하는 응급질환입니다. 협심증만 있는 경우는 이 진단비에서 지급되지 않습니다.',
+      points: [
+        'I21 급성 · I22 재발성 · I23 합병증',
+        '심전도·심근효소·관상동맥 조영술로 확진합니다.',
+        '스텐트 삽입은 수술비 특약에서 별도로 확인하세요.'
+      ],
+      keys: '급성심근경색 심근경색 심장마비 스텐트 관상동맥 I21 I22 I23'
+    },
+    {
+      name: '협심증', kind: '허혈성심장', tone: 'hd', cat: '심장', code: 'I20',
+      gist: '관상동맥이 좁아져 가슴이 조이는 통증이 생기는 질환입니다. 허혈성심장질환에는 포함되지만 급성심근경색 진단비에서는 빠집니다.',
+      points: [
+        'I20.0 불안정형 협심증 · I20.1 협심증',
+        '약관에 따라 50% 이상 협착 등 기준을 둡니다.',
+        '운동부하검사·관상동맥 CT로 확인합니다.'
+      ],
+      keys: '협심증 가슴통증 흉통 관상동맥 I20'
+    },
+    {
+      name: '부정맥·심부전·판막질환', kind: '심장·순환', tone: 'et', cat: '심장', code: 'I47~I49 · I50 · I05~I09',
+      gist: '부정맥(I47~I49), 심부전(I50), 심근병증(I42), 판막질환(I05~I09·I34~I37)은 허혈성심장질환이 아닙니다. 별도 심장·순환계 특약이 있어야 보장됩니다.',
+      points: [
+        '심장정지(I46)도 허혈성심장질환 범위 밖입니다.',
+        '돌연사·부정맥 특약은 상품별로 보장 내용이 다릅니다.',
+        '심부전은 진단 기준(NYHA 등)을 약관에서 확인하세요.'
+      ],
+      keys: '부정맥 심부전 심근병증 판막 심장판막 심장정지 I46 I47 I49 I50 I42 판막증'
+    }
+  ];
+
+  /* ---------------- 생활 속 보험 백과 (검색용 제목·키워드) ---------------- */
+  var FAQS = [
+    { t: '실손보험 청구서류 — 1~5세대 한눈에', k: '실손 실손보험 청구서류 세대 1세대 2세대 3세대 4세대 5세대 실손24 청구 영수증 세부내역서 처방전' },
+    { t: '운전자보험과 자동차보험은 무엇이 다른가요?', k: '운전자보험 자동차보험 교통사고 형사합의금 변호사선임비 벌금 대인 대물 자손' },
+    { t: '가족간병과 간호간병통합서비스는 어떻게 다른가요?', k: '가족간병 간병 간호간병통합서비스 간병보험 간병인 보호자 병동' },
+    { t: '장기요양등급은 어떻게 신청하나요?', k: '장기요양 등급 신청 노인요양 방문요양 인지지원등급 국민건강보험공단 1577-1000' },
+    { t: '시민안전보험, 나도 들어 있나요?', k: '시민안전보험 지자체 재난 사고 후유장해 무료 보험 조회' },
+    { t: '보험금을 거절당하거나 삭감당하면 어떻게 하나요?', k: '보험금 거절 삭감 부지급 이의신청 분쟁조정 금융감독원 1332 손해사정사 선임권 소비자원' },
+    { t: '보험금 청구 소멸시효가 3년이라던데요', k: '소멸시효 3년 청구권 상법 662조 보험금 청구 기한' },
+    { t: '계약 전 알릴 의무(고지의무)란 무엇인가요?', k: '계약 전 알릴 의무 고지의무 병력 투약 입원 수술 건강검진 해지 감액' }
+  ];
+
+  /* ---------------- 검색 ---------------- */
+  function searchAll(q) {
+    var n = norm(q);
+    var out = [], faqs = [];
+    if (!n) return { items: out, faqs: faqs };
+
+    ITEMS.forEach(function (it) {
+      var nm = norm(it.name), kd = norm(it.kind), cd = norm(it.code);
+      var ky = norm(it.keys || '');
+      var body = norm(it.gist + ' ' + it.points.join(' ') + ' ' + (it.note || ''));
+      var s = -1;
+      if (nm === n) s = 0;
+      else if (nm.indexOf(n) === 0) s = 1;
+      else if (nm.indexOf(n) >= 0) s = 2;
+      else if (norm(it.cat) === n || kd.indexOf(n) >= 0) s = 3;
+      else if (cd.indexOf(n) >= 0) s = 4;
+      else if (ky.indexOf(n) >= 0) s = 5;
+      else if (body.indexOf(n) >= 0) s = 6;
+      if (s >= 0) out.push({ it: it, s: s, i: out.length });
+    });
+    out.sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+
+    FAQS.forEach(function (f, i) {
+      if (norm(f.t + ' ' + f.k).indexOf(n) >= 0) faqs.push(i);
+    });
+    return { items: out.map(function (x) { return x.it; }), faqs: faqs };
+  }
+
+  /* ---------------- 그리기 ---------------- */
+  function cardHTML(it) {
+    return '<article class="iw-card" data-tone="' + it.tone + '">' +
+      '<div class="iw-c-top"><span class="iw-badge">' + esc(it.kind) + '</span>' +
+      '<span class="iw-code">' + esc(it.code) + '</span></div>' +
+      '<h4 class="iw-c-n">' + esc(it.name) + '</h4>' +
+      '<p class="iw-c-g">' + it.gist + '</p>' +
+      '<ul class="iw-c-p">' + it.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+      (it.note ? '<p class="iw-c-note"><b>확인</b> ' + it.note + '</p>' : '') +
+      '</article>';
+  }
+
+  function render() {
+    var input = $('#iw-q');
+    var out = $('#iw-out');
+    var sum = $('#iw-sum');
+    var clear = $('#iw-clear');
+    if (!input || !out || !sum) return;
+
+    var q = input.value.trim();
+    if (clear) clear.hidden = !q;
+    var chips = document.getElementById('iw-chips');
+    if (chips) chips.hidden = !!q;
+    $$('#iw-chips .iw-chip').forEach(function (c) {
+      c.classList.toggle('on', norm(c.getAttribute('data-iw-k')) === norm(q) && !!q);
+    });
+
+    if (!q) {
+      out.hidden = true;
+      out.innerHTML = '';
+      sum.hidden = false;
+      return;
+    }
+
+    var res = searchAll(q);
+    sum.hidden = true;
+    out.hidden = false;
+
+    var html = '<p class="iw-res-h"><b>‘' + esc(q) + '’</b> 검색 결과 <span class="iw-res-n">' +
+      res.items.length + '건</span><button type="button" class="iw-res-all">전체 보기</button></p>';
+
+    if (res.items.length) {
+      html += '<div class="iw-cards">' + res.items.map(cardHTML).join('') + '</div>';
+    } else {
+      html += '<p class="iw-none"><b>‘' + esc(q) + '’</b>는 아직 사전에 없습니다.<br>' +
+        '병명을 조금 줄여 보시거나(예: 갑상선), 인기 키워드를 눌러 보세요. 내 증권 기준 확인은 카톡 상담이 빠릅니다.</p>';
+    }
+
+    if (res.faqs.length) {
+      html += '<div class="iw-faq-hit"><b>📚 생활 속 보험 백과에서도 찾았습니다</b>' +
+        res.faqs.map(function (i) {
+          return '<button type="button" data-iw-openfaq="' + i + '">' +
+            '<span class="iw-fq-n">' + (i + 1) + '</span>' +
+            '<span>' + esc(FAQS[i].t) + '</span>' +
+            '<span class="iw-fq-go" aria-hidden="true">보기 ›</span></button>';
+        }).join('') + '</div>';
+    }
+
+    out.innerHTML = html;
+  }
+
+  /* ---------------- 이동 ---------------- */
+  function flash(el) {
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.scrollY - 16;
+    var far = Math.abs(window.scrollY - top) > 2600;
+    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: far ? 'auto' : 'smooth' });
+    el.classList.add('iw-flash');
+    setTimeout(function () { el.classList.remove('iw-flash'); }, 1600);
+  }
+
+  function openFaq(i) {
+    var fold = $('#iw-faq');
+    if (fold) fold.open = true;
+    var d = document.getElementById('iw-faq-' + i);
+    if (d) {
+      d.open = true;
+      flash(d);
+    } else {
+      flash(fold);
+    }
+  }
+
+  function jump(q) {
+    var sec = document.getElementById('ins-wiki');
+    if (!sec) return;
+    q = String(q == null ? '' : q);
+    if (q.indexOf('faq:') === 0) {
+      openFaq(Number(q.slice(4)));
+      return;
+    }
+    var input = $('#iw-q');
+    if (input) {
+      input.value = q;
+      render();
+    }
+    flash(sec);
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function init() {
+    var form = $('#iw-form');
+    var input = $('#iw-q');
+    var out = $('#iw-out');
+    var clear = $('#iw-clear');
+    if (!form || !input || !out) return;
+
+    input.addEventListener('input', render);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      render();
+      input.blur();
+    });
+
+    if (clear) {
+      clear.addEventListener('click', function () {
+        input.value = '';
+        render();
+        input.focus();
+      });
+    }
+
+    $$('#iw-chips .iw-chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        input.value = c.getAttribute('data-iw-k') || '';
+        render();
+      });
+    });
+
+    $$('#iw-sum .iw-sum-c').forEach(function (c) {
+      c.addEventListener('click', function () {
+        input.value = c.getAttribute('data-iw-cat') || '';
+        render();
+      });
+    });
+
+    out.addEventListener('click', function (e) {
+      var all = e.target.closest ? e.target.closest('.iw-res-all') : null;
+      if (all) {
+        input.value = '';
+        render();
+        input.focus();
+        return;
+      }
+      var fq = e.target.closest ? e.target.closest('[data-iw-openfaq]') : null;
+      if (fq) openFaq(Number(fq.getAttribute('data-iw-openfaq')));
+    });
+
+    /* 백과 안의 '실비 서류 체크 도구' 같은 탭 이동 */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-iw-tab]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var name = a.getAttribute('data-iw-tab');
+      var tb = document.getElementById('tab-' + name);
+      if (tb) tb.click();
+      var panel = document.getElementById('panel-' + name);
+      setTimeout(function () {
+        if (!panel) return;
+        var head = panel.querySelector('.panel-head') || panel;
+        var top = head.getBoundingClientRect().top + window.scrollY - 18;
+        window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
+      }, 90);
+    });
+
+    render();
+  }
+
+  window.InsWiki = {
+    jump: jump,
+    index: function () {
+      var out = [];
+      ITEMS.forEach(function (it) {
+        out.push({
+          label: it.name,
+          sub: it.kind + ' · ' + it.code,
+          keys: it.kind + ' ' + it.cat + ' ' + it.code + ' ' + (it.keys || ''),
+          q: it.name,
+          em: '🏥'
+        });
+      });
+      FAQS.forEach(function (f, i) {
+        out.push({
+          label: f.t.length > 26 ? f.t.slice(0, 25) + '…' : f.t,
+          sub: '생활 속 보험 백과',
+          keys: f.t + ' ' + f.k,
+          q: 'faq:' + i,
+          em: '📚'
+        });
+      });
+      return out;
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+
 /* ---- ui.js ---- */
 /* ============================================================
    화면 조작 — 입력 폼, 탭, 결과 표시, 복사
@@ -19747,6 +21043,10 @@ window.DH_DATA = {
       }, 60);
       return;
     }
+    if (act.indexOf('ins:') === 0) {
+      if (window.InsWiki && window.InsWiki.jump) window.InsWiki.jump(act.slice(4));
+      return;
+    }
     if (act.charAt(0) === '#') {
       var t = document.getElementById(act.slice(1));
       if (!t) return;
@@ -19845,10 +21145,11 @@ window.DH_DATA = {
       push(out, b ? b.textContent : '', '생활 법률', a.getAttribute('title'), '', a, '⚖️');
     });
 
-    /* 쇼핑 */
-    $$('.shop-chip').forEach(function (a) {
-      var b = $('.shop-tx b', a);
-      push(out, b ? b.textContent : '', '쇼핑 바로가기', a.getAttribute('href'), '', a, '🛍');
+    /* 쇼핑 (상단 '자주 가는 쇼핑몰 10곳' 카드) */
+    $$('.hh-shop-btn').forEach(function (a) {
+      var b = $('.hh-shop-tx b', a);
+      var sm = $('.hh-shop-tx small', a);
+      push(out, b ? b.textContent : '', sm ? sm.textContent : '쇼핑몰', '쇼핑 쇼핑몰 ' + a.getAttribute('href'), '', a, '🛍');
     });
 
     /* 전화번호부 */
@@ -19861,12 +21162,19 @@ window.DH_DATA = {
     /* 아래 큰 코너들 */
     [['quick-fun', '영화·노래방·웹툰'], ['life-hub', '정부·공공 바로가기'], ['legal-corner', '생활 법률'],
      ['official-agencies', '공식 기관'], ['health-finder', '병원·약국 찾기'], ['daegu-hospitals', '대구 병원'],
-     ['kcd-corner', '질병분류코드'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
-     ['shop-sec', '쇼핑 바로가기'], ['phone-sec', '생활 전화번호부']
+     ['kcd-corner', '질병분류코드'], ['ins-wiki', '암·심·뇌 보장범위·보험 백과'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
+     ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
       if (el) push(out, pair[1], '바로 가기', pair[1] + ' 코너', '#' + pair[0], el, '📍');
     });
+
+    /* 암·심·뇌 보장범위 · 생활 속 보험 백과 (질환명·코드·상식 검색) */
+    if (window.InsWiki && window.InsWiki.index) {
+      window.InsWiki.index().forEach(function (it) {
+        push(out, it.label, it.sub, it.keys, 'ins:' + it.q, null, it.em);
+      });
+    }
 
     /* 내 즐겨찾기 */
     var favBox = document.getElementById('hh-favs');
@@ -20031,9 +21339,10 @@ window.DH_DATA = {
     { sel: '#health-finder', name: '병원·약국 찾기', act: '#health-finder', em: '🏥' },
     { sel: '#daegu-hospitals', name: '대구 상급·종합병원', act: '#daegu-hospitals', em: '🏥' },
     { sel: '#kcd-corner', name: '질병분류코드', act: '#kcd-corner', em: '🩺' },
+    { sel: '#ins-wiki', name: '암·심·뇌 보장범위', act: '#ins-wiki', em: '🏥' },
     { sel: '#food-finder', name: '맛집·카페·찜질방', act: '#food-finder', em: '🍽️' },
     { sel: '#life-help', name: '사고·혜택·경조사', act: '#life-help', em: '🚗' },
-    { sel: '#shop-sec', name: '쇼핑 바로가기', act: '#shop-sec', em: '🛍️' },
+    { sel: '#hh-shop', name: '쇼핑몰 10곳', act: '#hh-shop', em: '🛍️' },
     { sel: '#phone-sec', name: '생활 전화번호부', act: '#phone-sec', em: '📞' }
   ];
 
