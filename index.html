@@ -4793,6 +4793,31 @@ body.hh-modal-open { overflow: hidden; }
   .lh-steps li > b { min-width: 0; }
 }
 
+/* ==========================================================
+   2026-12-02 — 상단 헤더의 자물쇠 개인정보 안내를 사주 입력 섹션 안으로 이동
+   (헤더는 제목 두 줄만 남기고, 사주 패널 제목 아래에 안내를 둔다)
+   ========================================================== */
+.panel > .privacy {
+  max-width: none;
+  margin: 2px 0 14px;
+}
+
+/* ==========================================================
+   2026-12-02 — 상단 부제 '오늘도 행복하세요 · 좋은 일만 가득하세요'를
+   휴대폰(320~414px)에서도 딱 한 줄로 유지
+   · 제목(clamp(23.5px, 6.3vw, 38.7px))보다 한 단계 작게(약 0.67배)
+   · 390px 16.4px · 360px 15.1px · 320px 13.4px · 넓은 화면 26px
+   · 줄바꿈 금지(nowrap) — 실제 글자 폭은 줄 폭의 85~90%로 여유를 둔다
+   ========================================================== */
+.hero-sub,
+html.fs-large .hero-sub,
+html.fs-xlarge .hero-sub {
+  font-size: clamp(13px, 4.2vw, 26px);
+  line-height: 1.28;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+}
+
 </style>
 </head>
 <body>
@@ -4810,7 +4835,6 @@ body.hh-modal-open { overflow: hidden; }
     <p class="hero-tag">命理 · 四柱八字 · 運勢 · 生活</p>
     <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-fleur" aria-hidden="true"></div>
-    <p class="privacy"><span class="privacy-ico" aria-hidden="true"></span><span><b>입력한 이름·생년월일·시간은 이 기기(브라우저) 안에서만 계산</b>되며, 어디에도 전송되거나 저장되지 않습니다. 이름은 해설서 표지에만 쓰이고 연락처는 받지 않습니다.</span></p>
   </header>
 
   <section class="home-hub" id="home-hub" aria-labelledby="hh-h">
@@ -4938,6 +4962,7 @@ body.hh-modal-open { overflow: hidden; }
           <h2><span class="ph-ico ico-saju" aria-hidden="true"></span>내 사주 보기</h2>
           <p>생년월일과 태어난 시간을 알려 주세요. 양력(그레고리력) 1900~2100년 기준입니다.</p>
         </div>
+        <p class="privacy"><span class="privacy-ico" aria-hidden="true"></span><span><b>입력한 이름·생년월일·시간은 이 기기(브라우저) 안에서만 계산</b>되며, 어디에도 전송되거나 저장되지 않습니다. 이름은 해설서 표지에만 쓰이고 연락처는 받지 않습니다.</span></p>
         <form class="card" id="form-saju" novalidate>
           <div id="fields-saju"></div>
           <p class="error" id="err-saju" hidden></p>
@@ -18359,7 +18384,8 @@ window.DH_DATA = {
     '이 브라우저 안에서만 계산되고, 창을 닫으면 남지 않습니다.</span></p>';
 
   function addPrivacyNotice() {
-    ['form-saju', 'form-report', 'form-today', 'form-wealth', 'form-health', 'form-love',
+    /* form-saju는 패널(#panel-saju) 안에 자체 개인정보 안내(.privacy)가 있어 넣지 않습니다. */
+    ['form-report', 'form-today', 'form-wealth', 'form-health', 'form-love',
       'form-relation', 'form-year', 'form-daewoon', 'form-move', 'form-lotto', 'form-tojeong', 'form-numluck'
     ].forEach(function (id) {
       var f = document.getElementById(id);
