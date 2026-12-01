@@ -4818,6 +4818,96 @@ html.fs-xlarge .hero-sub {
   white-space: nowrap;
 }
 
+/* ==========================================================
+   2026-12-02 — 보케어 · 매일그대와 카톡 상담을 첫 화면 맨 위로
+   · 헤더(제목 카드) 바로 아래, '찾고 싶은 메뉴를 골라 보세요' 카드와
+     검색창보다 먼저 눈에 들어오는 2열 카드 (390px에서도 나란히)
+   · 링크는 기존과 같음 — 보케어 웹매거진 / 오픈카톡 1:1 상담
+   ========================================================== */
+.top-cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.cta-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: flex-start; gap: 6px; min-height: 126px; padding: 14px 14px 12px;
+  text-decoration: none; border-radius: 20px;
+  border: 1.5px solid rgba(176, 137, 47, .48);
+  background: linear-gradient(165deg, #FFFCF4 0%, #FFF4DE 55%, #FCE8C6 100%);
+  box-shadow: 0 22px 36px -30px rgba(80, 60, 40, .85), inset 0 1px 0 rgba(255, 255, 255, .95);
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+}
+.cta-card:hover {
+  transform: translateY(-2px); border-color: rgba(176, 137, 47, .8);
+  box-shadow: 0 26px 42px -28px rgba(80, 60, 40, .85), inset 0 1px 0 #fff;
+}
+.cta-card:active { transform: scale(.985); }
+.cta-card:focus-visible { outline: 3px solid #B5913D; outline-offset: 3px; }
+.cta-ico {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  font-size: 23px; line-height: 1; border-radius: 12px;
+  background: rgba(255, 255, 255, .92); border: 1px solid rgba(176, 137, 47, .28);
+  box-shadow: 0 8px 16px -14px rgba(120, 90, 40, .8);
+}
+.cta-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cta-tx b {
+  font-size: calc(19px + var(--fs-add, 0px)); font-weight: 800;
+  line-height: 1.24; letter-spacing: -.02em; color: #3B2D10;
+  word-break: keep-all; text-wrap: balance;
+}
+.cta-tx small {
+  font-size: calc(13px + var(--fs-add, 0px)); font-weight: 700;
+  line-height: 1.35; color: #8A7A55; word-break: keep-all;
+}
+.cta-go {
+  margin-top: 4px; display: inline-flex; align-items: center; gap: 3px;
+  font-size: calc(12.5px + var(--fs-add, 0px)); font-weight: 800; color: #8C6A22;
+}
+/* 카톡 상담 — 카카오 노랑으로 확실히 구분 */
+.cta-kakao {
+  border-color: #E8CE74;
+  background: linear-gradient(165deg, #FFFEF6 0%, #FFF6CF 55%, #FFEAA2 100%);
+}
+.cta-kakao:hover { border-color: #DCBB4E; }
+.cta-kakao .cta-ico { border-color: rgba(196, 160, 20, .35); }
+.cta-kakao .cta-tx b { color: #4A3800; }
+.cta-kakao .cta-tx small { color: #7A6A33; }
+.cta-kakao .cta-go { color: #7A5E00; }
+
+@media (max-width: 420px) {
+  .top-cta { gap: 9px; margin-top: 11px; }
+  .cta-card { min-height: 120px; padding: 12px 12px 11px; border-radius: 18px; }
+  .cta-ico { width: 36px; height: 36px; font-size: 21px; border-radius: 11px; }
+  .cta-tx b { font-size: calc(18px + var(--fs-add, 0px)); }
+  .cta-tx small { font-size: calc(12.5px + var(--fs-add, 0px)); }
+  .cta-go { font-size: calc(12px + var(--fs-add, 0px)); }
+}
+@media (min-width: 720px) {
+  .top-cta { gap: 14px; margin-top: 14px; }
+  .cta-card {
+    flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px;
+    min-height: 96px; padding: 18px 20px; border-radius: 22px;
+  }
+  .cta-ico { width: 52px; height: 52px; font-size: 30px; border-radius: 15px; }
+  .cta-tx b { font-size: calc(22px + var(--fs-add, 0px)); }
+  .cta-tx small { font-size: calc(14px + var(--fs-add, 0px)); }
+  .cta-go {
+    margin: 0 0 0 auto; padding: 8px 15px; border-radius: 999px;
+    background: rgba(255, 255, 255, .8); border: 1px solid rgba(176, 137, 47, .38);
+  }
+  .cta-kakao .cta-go { border-color: rgba(196, 160, 20, .42); }
+}
+
+/* 보케어 카드를 위로 올린 뒤 남은 명함 카드 한 장은 폭을 꽉 채운다 */
+.hub-extra-one { grid-template-columns: 1fr; }
+
+/* 720px 이상 3열 타일에서는 마지막 쇼핑 타일이 혼자 남지 않게 한 줄을 다 쓴다 */
+@media (min-width: 720px) {
+  .hh-tiles .hh-tile[data-hh-go="#shop-sec"] { grid-column: 1 / -1; }
+}
+
 </style>
 </head>
 <body>
@@ -4836,6 +4926,19 @@ html.fs-xlarge .hero-sub {
     <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-fleur" aria-hidden="true"></div>
   </header>
+
+  <section class="top-cta" id="top-cta" aria-label="보험 자료와 상담 바로가기">
+    <a class="cta-card cta-bokare" href="https://www.bocare.co.kr/w/01057657410" target="_blank" rel="noopener" title="보케어 보험 웹매거진 — 보험 소식과 상품·상담 자료">
+      <span class="cta-ico" aria-hidden="true">📰</span>
+      <span class="cta-tx"><b>보케어</b><small>보험 소식·상품·상담 자료를 한곳에서</small></span>
+      <span class="cta-go">바로가기 <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="cta-card cta-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" title="매일그대와 카카오톡 1:1 상담 — 보험·실비 청구 상담">
+      <span class="cta-ico" aria-hidden="true">💬</span>
+      <span class="cta-tx"><b>매일그대와 카톡 상담</b><small>1:1 보험·실비 상담</small></span>
+      <span class="cta-go">상담하기 <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
 
   <section class="home-hub" id="home-hub" aria-labelledby="hh-h">
     <h2 class="hh-h" id="hh-h">찾고 싶은 메뉴를 골라 보세요</h2>
@@ -4885,9 +4988,13 @@ html.fs-xlarge .hero-sub {
         <span class="hh-em" aria-hidden="true">📞</span>
         <span class="hh-tx"><b>생활전화</b><small>보험사 · 카드 · 긴급 번호</small></span>
       </div>
-      <div class="hh-tile hh-tile-wide" role="button" tabindex="0" data-hh-go="#life-help" data-hh-keys="사고 자동차사고 경조사 인사말 축제 혜택 보조금 건강검진 시민안전보험">
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#life-help" data-hh-keys="사고 자동차사고 경조사 인사말 축제 혜택 보조금 건강검진 시민안전보험">
         <span class="hh-em" aria-hidden="true">🚗</span>
         <span class="hh-tx"><b>사고·혜택·경조사</b><small>사고 대처 · 지원금 · 인사말</small></span>
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#shop-sec" data-hh-keys="쇼핑 쿠팡 네이버쇼핑 네이버플러스 오늘의집 올리브영 다이소 컬리 G마켓 옥션 11번가 SSG">
+        <span class="hh-em" aria-hidden="true">🛍️</span>
+        <span class="hh-tx"><b>쇼핑</b><small>쿠팡 · 올리브영 · 오늘의집</small></span>
       </div>
     </div>
     <div class="hh-favs" id="hh-favs">
@@ -5313,93 +5420,7 @@ html.fs-xlarge .hero-sub {
       <a class="hub-link hub-link-free" href="https://www.car365.go.kr" target="_blank" rel="noopener" title="자동차365 — 국토교통부 무료 자동차 이력조회"><span aria-hidden="true">🚙</span><b>자동차365</b><i class="hub-tag">무료</i></a>
       <a class="hub-link hub-link-free" href="https://www.carhistory.or.kr" target="_blank" rel="noopener" title="카히스토리 — 보험개발원 자동차 사고·침수 이력조회"><span aria-hidden="true">🔎</span><b>카히스토리</b><i class="hub-tag">무료</i></a>
     </div>
-    <div class="legal" id="legal-corner" aria-labelledby="legal-h">
-      <div class="legal-head">
-        <h3 id="legal-h"><span class="legal-ico" aria-hidden="true">⚖️</span>생활 법률 · 손해사정사 상식</h3>
-        <p>알아 두면 내 돈과 권리를 지켜 주는 생활 법률 상식, 그리고 보험금이 아쉬울 때 쓸 수 있는 손해사정사 선임권을 쉬운 말로 정리했습니다.</p>
-      </div>
-      <div class="legal-grid">
-        <a class="legal-card legal-card-link lc-home" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&amp;csmfldClsfSeq=3" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 주택임대차 공식 안내 (새 창)">
-          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏠</span>
-          <b>① 전월세 · 임대차</b></div>
-          <ul>
-            <li>확정일자와 전입신고는 <b>같은 날</b>에 하세요. 그래야 보증금이 지켜집니다.</li>
-            <li>계약갱신청구권은 2년에 한 번, 묵시적 갱신도 2년입니다.</li>
-          </ul>
-          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="legal-card legal-card-link lc-traffic" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=684&amp;csmfldClsfSeq=11" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 교통·운전 공식 안내 (새 창)">
-          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🚗</span>
-          <b>② 교통사고 대처</b></div>
-          <ul>
-            <li>현장 사진과 블랙박스 영상은 지우지 말고 보관하세요.</li>
-            <li>합의는 치료가 끝나고 후유장해 여부를 확인한 뒤에 하세요.</li>
-          </ul>
-          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="legal-card legal-card-link lc-phish" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=200365" target="_blank" rel="noopener" title="금융감독원 보이스피싱지킴이 — 피해 시 대처방법 (새 창)">
-          <div class="lc-top"><span class="lc-ico" aria-hidden="true">📱</span>
-          <b>③ 보이스피싱 · 금융사기</b></div>
-          <ul>
-            <li>돈을 보냈다면 즉시 지급정지! <b>112</b> 또는 <b>1332</b>로 전화하세요.</li>
-            <li>본인인증·원격제어 앱을 요구하면 100% 사기입니다.</li>
-          </ul>
-          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 보이스피싱지킴이</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="legal-card legal-card-link lc-inherit" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=255&amp;csmfldClsfSeq=1" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 상속 공식 안내 (새 창)">
-          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏛️</span>
-          <b>④ 상속 · 증여 기초</b></div>
-          <ul>
-            <li>상속포기·한정승인은 돌아가신 날부터 <b>3개월</b> 안에 결정하세요.</li>
-            <li>10년 안의 사전 증여는 상속재산에 합산됩니다. 증여계약서와 이체내역을 남기세요.</li>
-          </ul>
-          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="legal-card legal-card-link lc-liab" href="https://fine.fss.or.kr/fine/bbs/B0000340/view.do?nttId=136769&amp;menuNo=900014" target="_blank" rel="noopener" title="금융감독원 파인 — 일상생활배상책임보험 가입 시 알아야 할 유익정보 (새 창)">
-          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🐶</span>
-          <b>⑤ 일상생활 배상책임</b></div>
-          <ul>
-            <li>누수·파손·반려동물 사고는 내 보험의 배상책임 특약으로 보상될 수 있습니다.</li>
-            <li>가족과 반려동물까지 보장되는지 미리 확인하세요.</li>
-          </ul>
-          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 파인</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
-        </a>
-      </div>
 
-      <article class="legal-card legal-card-wide">
-        <div class="lc-head">
-          <span class="lc-ico" aria-hidden="true">🤝</span>
-          <b>보험금 분쟁 · 손해사정사 선임권</b>
-          <span class="lc-key">알아 두세요</span>
-        </div>
-        <ul>
-          <li>보험회사가 선임한 손해사정사와 <b>별개로</b>, 계약자·피보험자·수익자·피해자가 직접 손해사정사를 선임해 다시 사정받을 수 있습니다.</li>
-          <li>보험사가 손해사정을 <b>시작하기 전에</b> 선임 의사를 알리고 동의를 받으면, 비용은 원칙적으로 <b>보험회사</b>가 부담합니다. 정당한 이유 없이 7일이 지나도 착수하지 않을 때도 같습니다.</li>
-          <li>보험사 사정 결과에 동의하기 어려워 <b>따로 다시</b> 선임하면 비용은 <b>계약자</b>가 부담합니다. 그래서 청구 전에 상담받는 것이 좋습니다.</li>
-        </ul>
-        <p class="lc-tip">보험금이 부족하다 싶으면 서류를 접수하기 전에 먼저 물어보세요. 아래 무료 상담 창구에서 안내받을 수 있습니다.</p>
-      </article>
-
-      <div class="legal-links">
-        <a class="legal-link ll-klac" href="https://www.klac.or.kr/" target="_blank" rel="noopener" title="대한법률구조공단 — 국민 누구나 무료 법률상담">
-          <span class="ll-ico" aria-hidden="true">⚖️</span>
-          <span class="ll-tx"><b>대한법률구조공단</b><small>무료 법률상담 132</small></span>
-        </a>
-        <a class="legal-link ll-easy" href="https://www.easylaw.go.kr/" target="_blank" rel="noopener" title="법제처 찾기쉬운 생활법령정보 — 생활 속 법령을 쉬운 말로">
-          <span class="ll-ico" aria-hidden="true">📚</span>
-          <span class="ll-tx"><b>찾기쉬운 생활법령정보</b><small>생활 법령을 쉬운 말로</small></span>
-        </a>
-        <a class="legal-link ll-fss" href="https://fine.fss.or.kr/" target="_blank" rel="noopener" title="금융감독원 금융소비자정보 — 보험·금융 상담과 분쟁조정">
-          <span class="ll-ico" aria-hidden="true">🛡️</span>
-          <span class="ll-tx"><b>금융감독원 금융소비자정보</b><small>보험 상담·분쟁조정</small></span>
-        </a>
-        <a class="legal-link ll-kicaa" href="https://www.kicaa.or.kr/" target="_blank" rel="noopener" title="한국손해사정사회 — 손해사정사·손해사정업체 조회">
-          <span class="ll-ico" aria-hidden="true">🔍</span>
-          <span class="ll-tx"><b>한국손해사정사회</b><small>손해사정사 조회</small></span>
-        </a>
-      </div>
-      <p class="legal-note">※ 위 내용은 일반적인 안내입니다. 개별 사안은 꼭 전문가와 상의하세요.</p>
-    </div>
 
     <div class="offi" id="official-agencies" aria-labelledby="offi-h">
       <div class="offi-head">
@@ -5573,12 +5594,7 @@ html.fs-xlarge .hero-sub {
         <p class="hub-note-sub"><a href="https://www.carhistory.or.kr" target="_blank" rel="noopener"><strong>카히스토리</strong></a>(보험개발원) — 보험사고 이력 <strong>상세</strong> 조회는 유료입니다(회원 연 5건까지 건당 770원, 비회원 2,200원 · 2026년 기준).</p>
       </div>
     </div>
-    <div class="hub-extra">
-      <a class="hub-mag" href="https://www.bocare.co.kr/w/01057657410" target="_blank" rel="noopener" title="보케어 보험 웹매거진 — 보험 소식과 상품 자료">
-        <span class="hub-mag-ico" aria-hidden="true">📰</span>
-        <span class="hub-mag-tx"><b>보케어 보험 웹매거진</b><small>보험 소식·상품·상담 자료를 한곳에서 보세요</small></span>
-        <span class="hub-mag-go">바로가기 ↗</span>
-      </a>
+    <div class="hub-extra hub-extra-one">
       <a class="hub-mag hub-mag-name" href="https://www.nadam-profile.com/hooo" target="_blank" rel="noopener" title="매일그대와 명함 — 온라인 명함과 무료 보험상담">
         <span class="hub-mag-ico" aria-hidden="true">🪪</span>
         <span class="hub-mag-tx"><b>매일그대와 명함 · 무료 보험상담</b><small>온라인 명함으로 상담 안내를 확인하세요</small></span>
@@ -5740,6 +5756,95 @@ html.fs-xlarge .hero-sub {
       <button type="button" class="hh-modal-close" id="hh-modal-close">닫기</button>
     </div>
   </div>
+
+  <!-- ⚖️ 생활 법률 · 손해사정사 상식 — 블로그(네이버·채널) 섹션 바로 위 -->
+    <div class="legal" id="legal-corner" aria-labelledby="legal-h">
+      <div class="legal-head">
+        <h3 id="legal-h"><span class="legal-ico" aria-hidden="true">⚖️</span>생활 법률 · 손해사정사 상식</h3>
+        <p>알아 두면 내 돈과 권리를 지켜 주는 생활 법률 상식, 그리고 보험금이 아쉬울 때 쓸 수 있는 손해사정사 선임권을 쉬운 말로 정리했습니다.</p>
+      </div>
+      <div class="legal-grid">
+        <a class="legal-card legal-card-link lc-home" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&amp;csmfldClsfSeq=3" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 주택임대차 공식 안내 (새 창)">
+          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏠</span>
+          <b>① 전월세 · 임대차</b></div>
+          <ul>
+            <li>확정일자와 전입신고는 <b>같은 날</b>에 하세요. 그래야 보증금이 지켜집니다.</li>
+            <li>계약갱신청구권은 2년에 한 번, 묵시적 갱신도 2년입니다.</li>
+          </ul>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-traffic" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=684&amp;csmfldClsfSeq=11" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 교통·운전 공식 안내 (새 창)">
+          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🚗</span>
+          <b>② 교통사고 대처</b></div>
+          <ul>
+            <li>현장 사진과 블랙박스 영상은 지우지 말고 보관하세요.</li>
+            <li>합의는 치료가 끝나고 후유장해 여부를 확인한 뒤에 하세요.</li>
+          </ul>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-phish" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=200365" target="_blank" rel="noopener" title="금융감독원 보이스피싱지킴이 — 피해 시 대처방법 (새 창)">
+          <div class="lc-top"><span class="lc-ico" aria-hidden="true">📱</span>
+          <b>③ 보이스피싱 · 금융사기</b></div>
+          <ul>
+            <li>돈을 보냈다면 즉시 지급정지! <b>112</b> 또는 <b>1332</b>로 전화하세요.</li>
+            <li>본인인증·원격제어 앱을 요구하면 100% 사기입니다.</li>
+          </ul>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 보이스피싱지킴이</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-inherit" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=255&amp;csmfldClsfSeq=1" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 상속 공식 안내 (새 창)">
+          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏛️</span>
+          <b>④ 상속 · 증여 기초</b></div>
+          <ul>
+            <li>상속포기·한정승인은 돌아가신 날부터 <b>3개월</b> 안에 결정하세요.</li>
+            <li>10년 안의 사전 증여는 상속재산에 합산됩니다. 증여계약서와 이체내역을 남기세요.</li>
+          </ul>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-liab" href="https://fine.fss.or.kr/fine/bbs/B0000340/view.do?nttId=136769&amp;menuNo=900014" target="_blank" rel="noopener" title="금융감독원 파인 — 일상생활배상책임보험 가입 시 알아야 할 유익정보 (새 창)">
+          <div class="lc-top"><span class="lc-ico" aria-hidden="true">🐶</span>
+          <b>⑤ 일상생활 배상책임</b></div>
+          <ul>
+            <li>누수·파손·반려동물 사고는 내 보험의 배상책임 특약으로 보상될 수 있습니다.</li>
+            <li>가족과 반려동물까지 보장되는지 미리 확인하세요.</li>
+          </ul>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 파인</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <article class="legal-card legal-card-wide">
+        <div class="lc-head">
+          <span class="lc-ico" aria-hidden="true">🤝</span>
+          <b>보험금 분쟁 · 손해사정사 선임권</b>
+          <span class="lc-key">알아 두세요</span>
+        </div>
+        <ul>
+          <li>보험회사가 선임한 손해사정사와 <b>별개로</b>, 계약자·피보험자·수익자·피해자가 직접 손해사정사를 선임해 다시 사정받을 수 있습니다.</li>
+          <li>보험사가 손해사정을 <b>시작하기 전에</b> 선임 의사를 알리고 동의를 받으면, 비용은 원칙적으로 <b>보험회사</b>가 부담합니다. 정당한 이유 없이 7일이 지나도 착수하지 않을 때도 같습니다.</li>
+          <li>보험사 사정 결과에 동의하기 어려워 <b>따로 다시</b> 선임하면 비용은 <b>계약자</b>가 부담합니다. 그래서 청구 전에 상담받는 것이 좋습니다.</li>
+        </ul>
+        <p class="lc-tip">보험금이 부족하다 싶으면 서류를 접수하기 전에 먼저 물어보세요. 아래 무료 상담 창구에서 안내받을 수 있습니다.</p>
+      </article>
+
+      <div class="legal-links">
+        <a class="legal-link ll-klac" href="https://www.klac.or.kr/" target="_blank" rel="noopener" title="대한법률구조공단 — 국민 누구나 무료 법률상담">
+          <span class="ll-ico" aria-hidden="true">⚖️</span>
+          <span class="ll-tx"><b>대한법률구조공단</b><small>무료 법률상담 132</small></span>
+        </a>
+        <a class="legal-link ll-easy" href="https://www.easylaw.go.kr/" target="_blank" rel="noopener" title="법제처 찾기쉬운 생활법령정보 — 생활 속 법령을 쉬운 말로">
+          <span class="ll-ico" aria-hidden="true">📚</span>
+          <span class="ll-tx"><b>찾기쉬운 생활법령정보</b><small>생활 법령을 쉬운 말로</small></span>
+        </a>
+        <a class="legal-link ll-fss" href="https://fine.fss.or.kr/" target="_blank" rel="noopener" title="금융감독원 금융소비자정보 — 보험·금융 상담과 분쟁조정">
+          <span class="ll-ico" aria-hidden="true">🛡️</span>
+          <span class="ll-tx"><b>금융감독원 금융소비자정보</b><small>보험 상담·분쟁조정</small></span>
+        </a>
+        <a class="legal-link ll-kicaa" href="https://www.kicaa.or.kr/" target="_blank" rel="noopener" title="한국손해사정사회 — 손해사정사·손해사정업체 조회">
+          <span class="ll-ico" aria-hidden="true">🔍</span>
+          <span class="ll-tx"><b>한국손해사정사회</b><small>손해사정사 조회</small></span>
+        </a>
+      </div>
+      <p class="legal-note">※ 위 내용은 일반적인 안내입니다. 개별 사안은 꼭 전문가와 상의하세요.</p>
+    </div>
 
   <footer>
     <div class="foot-mark"><span class="foot-name">매일그대와</span><span class="foot-lotus" aria-hidden="true"></span></div>
@@ -19344,6 +19449,13 @@ window.DH_DATA = {
       push(out, b ? b.textContent : a.textContent, s ? s.textContent : '무료 영화·웹툰·노래방', a.title, '', a, $('.qf-em', a) ? $('.qf-em', a).textContent : '🎬');
     });
 
+    /* 맨 위 바로가기 — 보케어 · 매일그대와 카톡 상담 */
+    $$('.cta-card').forEach(function (a) {
+      var b = $('b', a);
+      push(out, b ? b.textContent : a.textContent, '보험 자료·상담 바로가기', a.getAttribute('title'), '', a,
+        $('.cta-ico', a) ? $('.cta-ico', a).textContent : '💬');
+    });
+
     /* 생활 허브·공식 기관 링크 */
     $$('.hub-link').forEach(function (a) {
       var b = $('b', a);
@@ -19669,53 +19781,56 @@ window.DH_DATA = {
   }
 
   /* ---------------- 경조사 인사말 ---------------- */
+  /* 2026-12-02 — 카톡에 그대로 복사해 보내도 어색하지 않게 3~4문장으로 늘리고
+     상황에 맞는 따뜻한 이모지를 넣었다. 조문·위로(funeral)만은 예의상
+     이모지 없이 단정하고 차분한 문장 그대로 둔다(사용자 지시). */
   var GREET = {
     birth: {
       t: '생일 축하',
       list: [
-        '생신을 진심으로 축하드립니다. 늘 건강하시고 행복한 한 해 되시길 바랍니다.',
-        '생일 축하드려요. 사장님께 좋은 일만 가득하기를 바랍니다.',
-        '태어나신 날을 축하드립니다. 가정에 웃음이 늘 가득하시길 바랍니다.'
+        '생일 축하드립니다 🎂 한 해 동안 곳곳에서 얼마나 애쓰셨는지 옆에서 지켜봤습니다. 오늘만큼은 아무 걱정 내려놓고 좋아하시는 것들로 하루를 채우셨으면 해요. 늘 챙겨 주시기만 해서 미안하고 고마운 마음, 오늘은 제가 먼저 전하고 싶었습니다. 따뜻한 하루 보내세요 💐',
+        '생신을 진심으로 축하드려요 🥳 한 살 더 먹는 게 아니라, 그만큼 쌓아 오신 시간이 있다는 생각이 듭니다. 힘든 일도 많으셨을 텐데 늘 웃는 얼굴로 대해 주셔서 고마웠어요. 오늘은 가족분들과 맛있는 거 드시고 일찍 편히 주무세요 🎉',
+        '태어나 주셔서 고맙다는 말, 오늘은 꼭 하고 싶었습니다 🌷 덕분에 제가 편히 기대고 지내는 게 아닌가 싶어요. 특별한 선물은 못 드려도 이 마음은 오래 남을 겁니다. 오늘 하루만은 스스로에게 조금 더 너그러우셨으면 합니다. 생일 축하드려요 🎁'
       ]
     },
     wedding: {
       t: '결혼 축하',
       list: [
-        '결혼을 진심으로 축하드립니다. 두 분의 앞날에 행복이 가득하길 바랍니다.',
-        '새 출발을 축하드려요. 언제나 서로 아끼고 사랑하는 가정 이루시길 바랍니다.',
-        '화혼을 축하드립니다. 멀리서나마 두 분의 앞날을 마음으로 응원하겠습니다.'
+        '결혼 축하드립니다 💍 두 분이 함께 있는 모습을 보면 왜 서로를 택했는지 알 것 같아요. 살다 보면 힘든 순간도 오겠지만, 그때마다 지금의 마음을 떠올리면 잘 헤쳐 나가실 겁니다. 두 분의 시작을 진심으로 응원하고, 무엇보다 서로의 편이 되어 주세요. 오늘 하루 가장 빛나게 보내세요 💐',
+        '화혼을 축하드려요 🤵‍♂️👰 준비하시느라 얼마나 마음을 졸이셨을지 짐작이 갑니다. 그만큼 값진 날이니 두 분 마음에 오래 남겠죠. 서로의 서툰 부분까지 웃으며 감싸 주는 부부가 되시길 바랍니다. 멀리서도 두 분 소식 들으며 기뻐하겠습니다 🎊',
+        '새 출발을 축하드립니다 💕 사랑한다는 말보다 매일의 하루를 챙겨 주는 마음이 오래 간다고 생각해요. 두 분이 그런 사이로 천천히 함께 늙어 가시길 바랍니다. 힘들 때 기댈 곳이 서로이길, 그리고 그 곁에 제가 있길 바라겠습니다. 오래오래 행복하세요 🥂'
       ]
     },
     funeral: {
       t: '조문·위로',
       list: [
-        '삼가 고인의 명복을 빕니다. 깊은 위로의 말씀을 전합니다.',
-        '갑작스러운 비보에 마음이 무겁습니다. 유족께 진심으로 위로의 말씀 드립니다.',
-        '좋은 곳에서 편안하시길 빕니다. 마음으로 함께 애도하겠습니다.'
+        '삼가 고인의 명복을 빕니다. 어떤 말로도 다 헤아릴 수 없는 슬픔이라 조심스럽게 몇 자 적습니다. 고인의 따뜻했던 마음은 오래 기억하겠습니다. 직접 찾아뵙고 손을 잡아 드리지 못해 송구스럽고, 유족께서 건강과 식사 잘 챙기시길 부탁드립니다.',
+        '삼가 고인의 명복을 빕니다. 갑작스러운 비보에 한참을 앉아 있었습니다. 장례 치르시느라 밥도 못 드셨을 텐데 꼭 챙겨 드시고 몸 상하지 않으시길 바랍니다. 혼자 다 감당하지 마시고 힘드실 때는 언제든 연락 주세요, 마음은 늘 곁에 있겠습니다.',
+        '좋은 곳에서 편안하시길 빕니다. 이제는 모든 아픔과 걱정 내려놓으셨기를 바랄 뿐입니다. 떠나시는 길 외롭지 않도록 마음으로 함께 배웅하겠습니다. 유족께서 조금이라도 마음을 놓으실 수 있도록 제가 도울 일이 있으면 꼭 말씀해 주세요.'
       ]
     },
     thanks: {
       t: '감사 인사',
       list: [
-        '도움 주신 덕분에 잘 마쳤습니다. 진심으로 감사드립니다.',
-        '바쁘신 가운데 챙겨 주셔서 감사합니다. 덕분에 큰 힘이 되었습니다.',
-        '항상 살펴 주셔서 감사합니다. 잊지 않고 보답하겠습니다.'
+        '지난번 일이 잘 마무리된 건 챙겨 주신 덕분입니다 🙏 그냥 지나칠 수도 있었는데 먼저 물어봐 주셔서 정말 고마웠어요. 그 마음 잊지 않고 있겠습니다. 제가 도울 일이 있으면 언제든 편하게 말씀해 주세요 💚',
+        '고맙다는 말을 몇 번을 해도 모자랄 것 같습니다 😊 바쁘신 중에도 시간 내 주시고 하나하나 챙겨 주셔서 마음이 든든했습니다. 덕분에 편히 일할 수 있었어요. 다음엔 제가 먼저 도움이 되어 드리고 싶습니다. 오늘도 편안히 보내세요 🌷',
+        '먼저 연락 주셔서 얼마나 고마웠는지 모릅니다 🙇‍♀️ 그 한마디가 힘들었던 마음을 꽤 오래 붙잡아 주었습니다. 받은 만큼 돌려드리고 싶은 마음이 큽니다. 혹시 제가 도울 일이 생기면 꼭 알려 주세요. 진심으로 감사드립니다 🌼'
       ]
     },
     open: {
       t: '개업·승진',
       list: [
-        '개업을 진심으로 축하드립니다. 날로 번창하시길 바랍니다.',
-        '승진을 축하드립니다. 그동안의 노력에 마음으로 박수를 보냅니다.',
-        '새로 시작하시는 일에 좋은 일만 있기를 바랍니다. 멀리서나마 응원하겠습니다.'
+        '개업 축하드립니다 🎉 이 자리까지 오시느라 얼마나 많은 밤을 지새우셨을지 짐작이 갑니다. 첫 손님 차 한 잔까지 신경 쓰시던 모습이 떠오르네요. 정성은 배신하지 않는다고, 꼭 번창하실 겁니다. 좋은 이웃으로 오래 뵙겠습니다 💐',
+        '승진을 진심으로 축하드려요 🏆 남들 다 퇴근한 자리에서 마지막 불을 끄고 나오시던 시간들을 압니다. 그 노력이 이렇게 인정받아 저까지 기쁩니다. 새 자리에서 더 넓게 펼치시길 바랄게요. 힘드실 때는 커피 한 잔 하러 갈 테니 편히 부르세요 🎊',
+        '새로운 출발을 축하드립니다 📈 시작이 반이라지만, 그 반을 여기까지 오시느라 이미 많은 걸 견디셨을 겁니다. 급하게 서두르지 않으셔도 됩니다. 한 걸음씩 쌓아 가시면 분명 단단해질 거예요. 옆에서 조용히 응원하겠습니다 💪'
       ]
     },
     sick: {
       t: '병문안·쾌유',
       list: [
-        '빠른 쾌유를 빕니다. 회복되시는 모습 곧 뵙기를 바라겠습니다.',
-        '많이 놀라셨지요. 푹 쉬시고 좋은 컨디션으로 다시 만나 뵙겠습니다.',
-        '치료 잘 받으시고 하루빨리 건강을 되찾으시길 바랍니다.'
+        '수술 잘 마치셨다니 다행입니다 🌷 통원하실 때마다 긴 대기 시간을 어떻게 버티셨을지 생각하면 마음이 아팠습니다. 지금은 일도 걱정도 다 미뤄 두시고 회복에만 마음을 쓰세요. 다음에 뵐 때 얼굴에 핏기가 돌아오길 기다리겠습니다 💚',
+        '많이 놀라셨죠 🍵 검사 결과를 기다리는 시간이 얼마나 길었을지 짐작조차 어렵습니다. 아무 일도 없길 바라는 마음으로 저도 함께 기다렸습니다. 지금은 따뜻한 물 자주 드시고 푹 쉬시는 게 제일이에요. 병문안은 급하지 않으니 회복되신 뒤에 뵙겠습니다 💪',
+        '빠른 쾌유를 빕니다 🙏 앓고 계신 동안 밥은 제대로 챙겨 드셨는지 걱정이 됩니다. 힘드실수록 끼니 거르지 마시고, 꼭 필요한 게 있으면 먼저 말씀해 주세요. 병원 서류 일도 제가 도울 수 있습니다. 밝은 모습으로 다시 뵙길 바라겠습니다 🌸'
       ]
     }
   };
