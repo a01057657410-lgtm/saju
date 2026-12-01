@@ -5717,6 +5717,146 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
   .iw-chip { padding: 9px 12px 10px; font-size: calc(14px + var(--fs-add, 0px)); }
 }
 
+/* ==========================================================
+   2026-12-02 (14) — 먹음직스러운 큰 아이콘
+   사장님: "아이콘을 먹음직 스럽게 좀 넣어주디" / "음식에 아이콘 리얼하게"
+   · 맛집·카페·찜질방 카드 버튼 글자 앞에 컬러 이모지를 22~25px로 큼직하게
+   · 살짝 그림자·채도를 올려 메뉴판 사진처럼 생생하게
+   · 두 칸 그리드 안에서 글자가 길면 아이콘 아래로 자연스럽게 내려가게
+   ========================================================== */
+.fd-grp .fd-chip {
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  padding-left: 8px; padding-right: 8px;
+}
+.fd-grp .fd-chip .fd-em {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 25px; line-height: 1;
+  filter: drop-shadow(0 2px 2px rgba(96, 52, 18, .22)) saturate(1.15) contrast(1.04);
+}
+.fd-grp .fd-chip .fd-tx { min-width: 0; }
+.fd-grp .fd-chip:hover .fd-em { transform: scale(1.08); }
+.fd-grp .fd-chip .fd-em { transition: transform .15s ease; }
+@media (max-width: 480px) {
+  .fd-grp .fd-chip { gap: 2px 6px; }
+  .fd-grp .fd-chip .fd-em { font-size: 23px; }
+}
+@media (max-width: 360px) {
+  .fd-grp .fd-chip .fd-em { font-size: 21px; }
+}
+html.fs-large .fd-grp .fd-chip .fd-em,
+html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
+
+/* 1세대 실손 등 '무조건 100%'가 아님을 짚는 보조 문단 */
+.iw-caveat { margin: 8px 0 0; padding: 9px 12px; font-size: calc(12.4px + var(--fs-add, 0px)); line-height: 1.68; color: #6B4A18; background: #FFF8E9; border: 1px solid #EEDFB4; border-left: 3px solid #E0A73C; border-radius: 9px; word-break: keep-all; }
+
+/* ==========================================================
+   인기 키워드 칩 — 계열별 컬러 아이콘 + 파스텔 배경
+   암(연핑크) · 뇌(연스카이) · 심장(연코랄) · 실손(연민트)
+   ========================================================== */
+.iw-chip { display: inline-flex; align-items: center; gap: 6px; }
+.iw-chip .iw-chip-em {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(90, 60, 40, .2)) saturate(1.1);
+}
+.iw-c-ca { color: #8A3A52; background: #FFF1F5; border-color: #F3C4D2; }
+.iw-c-ca:hover { background: #FFE4EC; border-color: #E7A2B8; }
+.iw-c-br { color: #16506B; background: #EDF7FF; border-color: #C3E0F5; }
+.iw-c-br:hover { background: #DFF1FF; border-color: #9BCBEB; }
+.iw-c-hd { color: #8A3F2A; background: #FFF2EE; border-color: #F7D2C6; }
+.iw-c-hd:hover { background: #FFE7DF; border-color: #EFB7A4; }
+.iw-c-in { color: #1F6048; background: #EBFAF3; border-color: #B9E3CD; }
+.iw-c-in:hover { background: #DCF5E9; border-color: #8FD3B3; }
+@media (max-width: 400px) {
+  .iw-chip { gap: 5px; }
+  .iw-chip .iw-chip-em { font-size: 17px; }
+}
+
+/* 질병분류코드(KCD) 대분류 카드 — 계열 아이콘 */
+.kcd-card-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.kcd-card-em {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .18)) saturate(1.08);
+}
+@media (max-width: 400px) { .kcd-card-em { font-size: 20px; } }
+
+/* 맛집 카드 — 아이콘은 글자 앞에 그대로 두고, 긴 이름만 글자 안에서 줄바꿈 */
+.fd-grp .fd-chip { flex-wrap: nowrap; }
+
+/* ==========================================================
+   2026-12-02 (15) — 3D 엠보싱 아이콘 배지
+   사장님: "아이콘 3D 엠보싱 입체감 넣어서 해줘"
+   · 위쪽 빛 반사(inset 0 1.5px 0 #fff), 파스텔 그라데이션, 아래 부드러운 그림자
+   · 칩·메뉴 아이콘은 .em3d 배지로 통일, 기존 큰 배지도 같은 질감으로
+   ========================================================== */
+.em3d {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 26px; height: 26px; border-radius: 9px;
+  background: linear-gradient(158deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.66) 52%, rgba(233,229,217,.62) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.96),
+    inset 0 -2px 3px rgba(120,105,80,.17),
+    0 3px 6px rgba(110,85,45,.20);
+  font-size: 15px; line-height: 1;
+}
+.em3d-xs { width: 20px; height: 20px; border-radius: 7px; font-size: 12px; }
+.em3d-hf, .em3d-dt { width: 24px; height: 24px; border-radius: 8px; font-size: 14px; }
+.em3d-gr { width: 22px; height: 22px; border-radius: 7px; font-size: 13px; }
+.em3d-dh { width: 22px; height: 22px; border-radius: 7px; font-size: 13px; }
+
+.hf-chip { display: inline-flex; align-items: center; gap: 6px; }
+.lh-greet-cat { display: inline-flex; align-items: center; gap: 6px; }
+.dt-cat { display: inline-flex; align-items: center; gap: 6px; }
+.dh-tab { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.note-go { display: inline-flex; align-items: center; gap: 6px; }
+.iw-go { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* 기존 큰 아이콘도 같은 엠보싱 질감으로 */
+.hh-em, .lh-em, .fm-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 36px; height: 36px; border-radius: 12px;
+  background: linear-gradient(158deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.6) 52%, rgba(228,222,207,.62) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 -2.5px 4px rgba(120,105,80,.15),
+    0 4px 9px rgba(110,85,45,.20);
+  font-size: 22px; line-height: 1;
+}
+.fd-em {
+  width: 34px; height: 34px; border-radius: 11px;
+  background: linear-gradient(158deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.55) 52%, rgba(235,228,214,.55) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 -2.5px 4px rgba(120,105,80,.15),
+    0 4px 8px rgba(110,85,45,.20);
+  font-size: 23px;
+}
+.iw-chip-em {
+  width: 24px; height: 24px; border-radius: 8px;
+  background: linear-gradient(158deg, rgba(255,255,255,.98), rgba(255,255,255,.55) 55%, rgba(226,220,205,.5));
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(120,105,80,.14), 0 2px 5px rgba(110,85,45,.18);
+  font-size: 15px;
+}
+.kcd-card-em {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: linear-gradient(158deg, rgba(255,255,255,.97), rgba(255,255,255,.55) 55%, rgba(226,220,205,.5));
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -2px 4px rgba(120,105,80,.14), 0 3px 7px rgba(60,80,110,.18);
+  font-size: 19px;
+}
+/* 요약 카드 배지(암·뇌·심장)는 원래 그라데이션 위에 빛·그림자만 더합니다 */
+.iw-sum-em {
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(120,105,80,.14), 0 4px 9px rgba(90,70,40,.18);
+}
+@media (max-width: 480px) {
+  .hh-em, .lh-em, .fm-ico { width: 34px; height: 34px; font-size: 21px; }
+  .fd-em { width: 31px; height: 31px; font-size: 21px; }
+  .iw-chip-em { width: 22px; height: 22px; font-size: 14px; }
+  .kcd-card-em { width: 30px; height: 30px; font-size: 18px; }
+}
+
 </style>
 </head>
 <body>
@@ -5824,22 +5964,22 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
         </div>
       </form>
       <div class="hf-chips" role="group" aria-label="진료과 원터치 검색">
-        <button type="button" class="hf-chip" data-hf-q="종합병원">종합병원</button>
-        <button type="button" class="hf-chip hf-chip-half" data-hf-q="상급종합병원 대학병원">상급대학병원</button>
-        <button type="button" class="hf-chip" data-hf-q="내과">내과</button>
-        <button type="button" class="hf-chip" data-hf-q="정형외과">정형외과</button>
-        <button type="button" class="hf-chip" data-hf-q="치과">치과</button>
-        <button type="button" class="hf-chip" data-hf-q="안과">안과</button>
-        <button type="button" class="hf-chip" data-hf-q="피부과">피부과</button>
-        <button type="button" class="hf-chip" data-hf-q="이비인후과">이비인후과</button>
-        <button type="button" class="hf-chip" data-hf-q="산부인과">산부인과</button>
-        <button type="button" class="hf-chip" data-hf-q="소아과">소아과</button>
-        <button type="button" class="hf-chip" data-hf-q="한의원">한의원</button>
-        <button type="button" class="hf-chip" data-hf-q="비뇨기과">비뇨기과</button>
-        <button type="button" class="hf-chip" data-hf-q="가정의학과">가정의학과</button>
-        <button type="button" class="hf-chip" data-hf-q="약국">약국</button>
-        <button type="button" class="hf-chip" data-hf-q="응급실">응급실</button>
-        <button type="button" class="hf-chip hf-chip-wide" data-hf-q="간호간병통합서비스 병원">간호간병통합서비스 병동</button>
+        <button type="button" class="hf-chip" data-hf-q="종합병원"><span class="em3d em3d-hf" aria-hidden="true">🏥</span>종합병원</button>
+        <button type="button" class="hf-chip hf-chip-half" data-hf-q="상급종합병원 대학병원"><span class="em3d em3d-hf" aria-hidden="true">🎓</span>상급대학병원</button>
+        <button type="button" class="hf-chip" data-hf-q="내과"><span class="em3d em3d-hf" aria-hidden="true">🩺</span>내과</button>
+        <button type="button" class="hf-chip" data-hf-q="정형외과"><span class="em3d em3d-hf" aria-hidden="true">🦴</span>정형외과</button>
+        <button type="button" class="hf-chip" data-hf-q="치과"><span class="em3d em3d-hf" aria-hidden="true">🦷</span>치과</button>
+        <button type="button" class="hf-chip" data-hf-q="안과"><span class="em3d em3d-hf" aria-hidden="true">👁️</span>안과</button>
+        <button type="button" class="hf-chip" data-hf-q="피부과"><span class="em3d em3d-hf" aria-hidden="true">✨</span>피부과</button>
+        <button type="button" class="hf-chip" data-hf-q="이비인후과"><span class="em3d em3d-hf" aria-hidden="true">👂</span>이비인후과</button>
+        <button type="button" class="hf-chip" data-hf-q="산부인과"><span class="em3d em3d-hf" aria-hidden="true">🤰</span>산부인과</button>
+        <button type="button" class="hf-chip" data-hf-q="소아과"><span class="em3d em3d-hf" aria-hidden="true">👶</span>소아과</button>
+        <button type="button" class="hf-chip" data-hf-q="한의원"><span class="em3d em3d-hf" aria-hidden="true">🌿</span>한의원</button>
+        <button type="button" class="hf-chip" data-hf-q="비뇨기과"><span class="em3d em3d-hf" aria-hidden="true">💧</span>비뇨기과</button>
+        <button type="button" class="hf-chip" data-hf-q="가정의학과"><span class="em3d em3d-hf" aria-hidden="true">🧑‍⚕️</span>가정의학과</button>
+        <button type="button" class="hf-chip" data-hf-q="약국"><span class="em3d em3d-hf" aria-hidden="true">💊</span>약국</button>
+        <button type="button" class="hf-chip" data-hf-q="응급실"><span class="em3d em3d-hf" aria-hidden="true">🚑</span>응급실</button>
+        <button type="button" class="hf-chip hf-chip-wide" data-hf-q="간호간병통합서비스 병원"><span class="em3d em3d-hf" aria-hidden="true">🛏️</span>간호간병통합서비스 병동</button>
         <a class="hf-chip hf-chip-dh" href="#daegu-hospitals" data-dh-jump="1"><span aria-hidden="true">🏥</span> 대구 상급종합·종합병원 87곳 바로 보기 <span class="hf-dh-ar" aria-hidden="true">▾</span></a>
       </div>
       <p class="hf-note"><b>🩺 나의건강기록</b>(보건복지부·한국보건의료정보원)은 최근 1년 진료·투약, 10년 건강검진, 예방접종 내역을 무료로 조회해 파일로 공유할 수 있습니다. 컴퓨터에서는 <a href="https://www.myhealthway.go.kr" target="_blank" rel="noopener">건강정보 고속도로</a>에서도 확인할 수 있습니다.</p>
@@ -5858,9 +5998,9 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
       <div class="fold-body">
       <p class="dh-lead">대구 <b>상급종합병원 5곳</b>과 <b>종합병원 15곳</b>을 종류·구·군별로 넘겨 보고, <b>간호간병통합서비스</b>를 하는 <b>67곳(152병동·6,073병상)</b>도 바로 찾아보세요. 전화·지도로 한 번에 이어집니다.</p>
       <div class="dh-tabs" role="tablist" aria-label="병원 종류 선택">
-        <button type="button" class="dh-tab" role="tab" aria-selected="true" data-dh-tab="tertiary"><span class="dh-t-full">상급종합병원</span><span class="dh-t-short">상급종합</span> <b>5</b></button>
-        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="general">종합병원 <b>15</b></button>
-        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="nursing">간호간병 <b>67</b></button>
+        <button type="button" class="dh-tab" role="tab" aria-selected="true" data-dh-tab="tertiary"><span class="em3d em3d-dh" aria-hidden="true">🏥</span><span class="dh-t-full">상급종합병원</span><span class="dh-t-short">상급종합</span> <b>5</b></button>
+        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="general"><span class="em3d em3d-dh" aria-hidden="true">🏨</span>종합병원 <b>15</b></button>
+        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="nursing"><span class="em3d em3d-dh" aria-hidden="true">🛏️</span>간호간병 <b>67</b></button>
       </div>
       <div class="dh-find">
         <input type="search" id="dh-q" class="dh-q" placeholder="병원 이름·주소로 찾기 (예: 성당로, 경북대)" aria-label="병원 이름·주소 검색" autocomplete="off">
@@ -6396,27 +6536,27 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
         <div class="fd-grp fd-grp-food">
           <p class="fd-grp-h"><span class="em-lg" aria-hidden="true">🍜</span> 맛있는 한 끼 찾아볼까?</p>
           <div class="fd-chips" role="group" aria-label="맛집 원터치 검색">
-            <button type="button" class="fd-chip" data-fd-q="대구 맛집">맛집</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 한식">한식</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 고기집">고기집</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 횟집">횟집</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 국밥 해장국">국밥·해장국</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 중식">중식</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 맛집"><span class="fd-em" aria-hidden="true">🥘</span><span class="fd-tx">맛집</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 한식"><span class="fd-em" aria-hidden="true">🍚</span><span class="fd-tx">한식</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 고기집"><span class="fd-em" aria-hidden="true">🥩</span><span class="fd-tx">고기집</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 횟집"><span class="fd-em" aria-hidden="true">🍣</span><span class="fd-tx">횟집</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 국밥 해장국"><span class="fd-em" aria-hidden="true">🍲</span><span class="fd-tx">국밥·해장국</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 중식"><span class="fd-em" aria-hidden="true">🍜</span><span class="fd-tx">중식</span></button>
           </div>
         </div>
         <div class="fd-grp fd-grp-cafe">
           <p class="fd-grp-h"><span class="em-lg" aria-hidden="true">☕</span> 오늘 커피 한잔 어때? 바람 쐬러 가는 카페 나들이</p>
           <div class="fd-chips" role="group" aria-label="카페 원터치 검색">
-            <button type="button" class="fd-chip" data-fd-q="대구 분위기 좋은 카페">분위기 좋은 카페</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 한옥카페">한옥카페</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 베이커리카페">베이커리카페</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 분위기 좋은 카페"><span class="fd-em" aria-hidden="true">☕</span><span class="fd-tx">분위기 좋은 카페</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 한옥카페"><span class="fd-em" aria-hidden="true">🏮</span><span class="fd-tx">한옥카페</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 베이커리카페"><span class="fd-em" aria-hidden="true">🥐</span><span class="fd-tx">베이커리카페</span></button>
           </div>
         </div>
         <div class="fd-grp fd-grp-sauna">
           <p class="fd-grp-h"><span class="em-lg" aria-hidden="true">♨️</span> 뜨끈하게 몸 풀고 갈까? 찜질방·참숯가마</p>
           <div class="fd-chips" role="group" aria-label="찜질방 원터치 검색">
-            <button type="button" class="fd-chip" data-fd-q="대구 참숯가마 찜질방">참숯가마 찜질방</button>
-            <button type="button" class="fd-chip" data-fd-q="대구 찜질방 숯가마">찜질방·숯가마</button>
+            <button type="button" class="fd-chip" data-fd-q="대구 참숯가마 찜질방"><span class="fd-em" aria-hidden="true">🔥</span><span class="fd-tx">참숯가마 찜질방</span></button>
+            <button type="button" class="fd-chip" data-fd-q="대구 찜질방 숯가마"><span class="fd-em" aria-hidden="true">♨️</span><span class="fd-tx">찜질방·숯가마</span></button>
           </div>
         </div>
       </div>
@@ -6435,7 +6575,7 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
             <p class="hub-note-sub">최근 단속내역 · 미납 과태료 · 미납 범칙금 · 교통법규 위반 조회, 운전면허 조회, 교통사고 확인원 발급, 교통사고 조사예약도 같은 곳에서 할 수 있습니다.</p>
           </div>
         </details>
-        <a class="note-go" href="https://ecrm.police.go.kr" target="_blank" rel="noopener">교통민원24 바로가기 <span aria-hidden="true">↗</span></a>
+        <a class="note-go" href="https://ecrm.police.go.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🚓</span>교통민원24 바로가기 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hub-note">
         <details class="note-fold">
@@ -6452,7 +6592,7 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           </div>
         </details>
         <div class="note-links">
-          <a class="note-go" href="https://www.safedriving.or.kr" target="_blank" rel="noopener">도로교통공단 대상자 확인 <span aria-hidden="true">↗</span></a>
+          <a class="note-go" href="https://www.safedriving.or.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🚦</span>도로교통공단 대상자 확인 <span aria-hidden="true">↗</span></a>
           <a class="note-go note-go-alt" href="tel:182">☎ 182 경찰청</a>
         </div>
       </div>
@@ -6468,8 +6608,8 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           </div>
         </details>
         <div class="note-links">
-          <a class="note-go" href="https://www.car365.go.kr" target="_blank" rel="noopener">자동차365 <span aria-hidden="true">↗</span></a>
-          <a class="note-go note-go-alt" href="https://www.carhistory.or.kr" target="_blank" rel="noopener">카히스토리 <span aria-hidden="true">↗</span></a>
+          <a class="note-go" href="https://www.car365.go.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🚗</span>자동차365 <span aria-hidden="true">↗</span></a>
+          <a class="note-go note-go-alt" href="https://www.carhistory.or.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🔍</span>카히스토리 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -6543,12 +6683,12 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
       </summary>
       <div class="fold-body">
       <div class="lh-greet-cats" role="tablist" aria-label="경조사 상황 고르기">
-        <button type="button" class="lh-greet-cat on" role="tab" aria-selected="true" data-greet="birth">생일 축하</button>
-        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="wedding">결혼 축하</button>
-        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="funeral">조문·위로</button>
-        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="thanks">감사 인사</button>
-        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="open">개업·승진</button>
-        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="sick">병문안·쾌유</button>
+        <button type="button" class="lh-greet-cat on" role="tab" aria-selected="true" data-greet="birth"><span class="em3d em3d-gr" aria-hidden="true">🎂</span>생일 축하</button>
+        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="wedding"><span class="em3d em3d-gr" aria-hidden="true">💐</span>결혼 축하</button>
+        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="funeral"><span class="em3d em3d-gr" aria-hidden="true">🕯️</span>조문·위로</button>
+        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="thanks"><span class="em3d em3d-gr" aria-hidden="true">🙏</span>감사 인사</button>
+        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="open"><span class="em3d em3d-gr" aria-hidden="true">🎉</span>개업·승진</button>
+        <button type="button" class="lh-greet-cat" role="tab" aria-selected="false" data-greet="sick"><span class="em3d em3d-gr" aria-hidden="true">🌷</span>병문안·쾌유</button>
       </div>
       <div class="lh-greet-list" id="lh-greet-list" role="tabpanel" aria-label="인사말 문구"></div>
       </div>
@@ -6654,24 +6794,24 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
         <input type="search" id="iw-q" class="iw-q" placeholder="예: 갑상선암, 협심증, 뇌경색, 제자리암, 유사암..." aria-label="질환·보장범위 검색" enterkeyhint="search">
         <button type="button" class="iw-clear" id="iw-clear" hidden aria-label="검색어 지우기">✕</button>
       </div>
-      <button type="submit" class="iw-go">찾기</button>
+      <button type="submit" class="iw-go"><span aria-hidden="true">🔍</span> 찾기</button>
     </form>
 
     <div class="iw-chips" id="iw-chips" role="group" aria-label="인기 키워드">
-      <button type="button" class="iw-chip" data-iw-k="갑상선암">갑상선암</button>
-      <button type="button" class="iw-chip" data-iw-k="유사암">유사암</button>
-      <button type="button" class="iw-chip" data-iw-k="소액암">소액암</button>
-      <button type="button" class="iw-chip" data-iw-k="제자리암">제자리암</button>
-      <button type="button" class="iw-chip" data-iw-k="경계성종양">경계성종양</button>
-      <button type="button" class="iw-chip" data-iw-k="대장점막내암">대장점막내암</button>
-      <button type="button" class="iw-chip" data-iw-k="뇌혈관질환">뇌혈관질환</button>
-      <button type="button" class="iw-chip" data-iw-k="뇌졸중">뇌졸중</button>
-      <button type="button" class="iw-chip" data-iw-k="뇌경색">뇌경색</button>
-      <button type="button" class="iw-chip" data-iw-k="뇌출혈">뇌출혈</button>
-      <button type="button" class="iw-chip" data-iw-k="허혈성심장질환">허혈성심장질환</button>
-      <button type="button" class="iw-chip" data-iw-k="협심증">협심증</button>
-      <button type="button" class="iw-chip" data-iw-k="급성심근경색">급성심근경색</button>
-      <button type="button" class="iw-chip" data-iw-k="실손">실손보험</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="갑상선암"><span class="iw-chip-em" aria-hidden="true">🎗️</span>갑상선암</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="유사암"><span class="iw-chip-em" aria-hidden="true">🎗️</span>유사암</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="소액암"><span class="iw-chip-em" aria-hidden="true">🎗️</span>소액암</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="제자리암"><span class="iw-chip-em" aria-hidden="true">🔬</span>제자리암</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="경계성종양"><span class="iw-chip-em" aria-hidden="true">🔬</span>경계성종양</button>
+      <button type="button" class="iw-chip iw-c-ca" data-iw-k="대장점막내암"><span class="iw-chip-em" aria-hidden="true">🔬</span>대장점막내암</button>
+      <button type="button" class="iw-chip iw-c-br" data-iw-k="뇌혈관질환"><span class="iw-chip-em" aria-hidden="true">🧠</span>뇌혈관질환</button>
+      <button type="button" class="iw-chip iw-c-br" data-iw-k="뇌졸중"><span class="iw-chip-em" aria-hidden="true">🧠</span>뇌졸중</button>
+      <button type="button" class="iw-chip iw-c-br" data-iw-k="뇌경색"><span class="iw-chip-em" aria-hidden="true">🧠</span>뇌경색</button>
+      <button type="button" class="iw-chip iw-c-br" data-iw-k="뇌출혈"><span class="iw-chip-em" aria-hidden="true">🧠</span>뇌출혈</button>
+      <button type="button" class="iw-chip iw-c-hd" data-iw-k="허혈성심장질환"><span class="iw-chip-em" aria-hidden="true">❤️</span>허혈성심장질환</button>
+      <button type="button" class="iw-chip iw-c-hd" data-iw-k="협심증"><span class="iw-chip-em" aria-hidden="true">💓</span>협심증</button>
+      <button type="button" class="iw-chip iw-c-hd" data-iw-k="급성심근경색"><span class="iw-chip-em" aria-hidden="true">💔</span>급성심근경색</button>
+      <button type="button" class="iw-chip iw-c-in" data-iw-k="실손"><span class="iw-chip-em" aria-hidden="true">🏥</span>실손보험</button>
     </div>
 
     <div class="iw-sum" id="iw-sum">
@@ -6693,12 +6833,12 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <em>허혈성 I20~I25<br>급성심근경색 I21~I23</em>
         </span>
       </button>
-      <p class="iw-sum-note">위 카드를 누르면 그 계열의 질환을 모두 보여 드립니다. 모두 <b>30개 질환·키워드</b>를 담았습니다.</p>
+      <p class="iw-sum-note">위 카드를 누르면 그 계열의 질환을 모두 보여 드립니다. 모두 <b>30개 질환·키워드</b>를 담았습니다. 카드의 <b>포함 관계(⊃)와 코드는 표준 분류를 알기 쉽게 정리한 예시</b>이고, 실제 구분과 지급률은 가입한 상품 약관·가입 시기에 따릅니다.</p>
     </div>
 
     <div class="iw-out" id="iw-out" aria-live="polite"></div>
 
-    <p class="iw-note">※ 실제 보장범위와 일반암·유사암·소액암 구분은 가입하신 보험사·상품·가입시기(약관)에 따라 다를 수 있습니다. 내 증권 기준으로 정확히 확인하려면 카톡 상담을 이용해 주세요.</p>
+    <p class="iw-note">※ 실제 보장범위와 일반암·유사암·소액암 구분은 가입하신 보험사·상품·가입시기(약관)에 따라 다를 수 있습니다. <b>어떤 암이 일반암·유사암·소액암 중 어디에 들어가는지, 보장코드와 지급률은 개별 상품 약관이 정합니다.</b> 같은 갑상선암·유방암이라도 가입 시기에 따라 분류가 달라지므로, 내 증권 기준으로 정확히 확인하려면 카톡 상담을 이용해 주세요.</p>
     <a class="kakao-ask iw-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener">
       <span class="kakao-ico" aria-hidden="true">💬</span>
       <span class="kakao-tx"><b>내 증권으로 정확히 확인하기</b><small>매일그대와 · 보장범위·청구 1:1 상담</small></span>
@@ -6732,7 +6872,7 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
             <div class="iw-tr"><span class="iw-tr-l">부정맥·심부전·판막</span><span class="iw-tr-c">I47~I49 · I50 · I05~I09</span><span class="iw-tr-d">허혈성심장질환이 아님 — 별도 심장·순환계 특약 필요</span></div>
           </div>
         </div>
-        <p class="iw-tbl-note">※ 코드는 한국표준질병사인분류(KCD) 기준입니다. 같은 병명이라도 보험사 약관의 정의·제외 조항에 따라 지급 여부가 달라질 수 있습니다.</p>
+        <p class="iw-tbl-note">※ 코드는 한국표준질병사인분류(KCD) 기준입니다. 같은 병명이라도 보험사 약관의 정의·제외 조항에 따라 지급 여부가 달라질 수 있습니다. 위 표의 <b>일반암 ⊃ 유사암 ⊃ 소액암 포함 관계도 상품별 표준이 아니라 예시</b>이며, 보장코드와 지급률은 개별 상품 약관과 가입 시기가 정합니다(예: 유방암은 일반암인 상품과 소액암인 상품이 있습니다).</p>
       </div>
     </details>
 
@@ -6748,11 +6888,12 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <details class="iw-qa" id="iw-faq-0">
             <summary><span class="iw-qa-n" aria-hidden="true">1</span><span class="iw-qa-t">실손보험 청구서류 — 1~5세대 한눈에</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
             <div class="iw-a">
-              <p><b>세대별로 보장 범위가 다릅니다.</b> 1세대(2009년 10월 이전)는 급여·비급여 100%, 2세대(2009.10~2017.3)는 급여 90%·비급여 80~90%, 3세대(2017.4~2021.6)는 급여 90%·비급여 80%에 특정 비급여 제한, 4세대(2021.7~)는 급여 80%·비급여 70%입니다.</p>
+              <p><b>세대별로 보장 범위가 다릅니다.</b> 1세대(2009년 9월까지 가입)는 손해보험사 상품이 자기부담 0%로 사실상 전액, 생명보험사 상품은 20% 자기부담이었습니다. 2세대(2009.10~2017.3)는 급여 90%·비급여 80~90%, 3세대(2017.4~2021.6)는 급여 90%·비급여 80%에 특정 비급여 제한, 4세대(2021.7~)는 급여 80%·비급여 70%입니다.</p>
+              <p class="iw-caveat"><b>1세대도 '무조건 100%'는 아닙니다.</b> 1세대 안에서도 가입한 상품·시기·약관에 따라 통원 공제금액(건당 5천 원·1만 원 등)이나 보상하지 않는 항목이 있어, 실제로는 일부를 내는 경우가 있습니다. 금액은 내 증권에 붙은 약관의 자기부담금·보상 제외 조항으로 확인하세요.</p>
               <p><b>5세대</b>는 2026년 5월 6일 출시되었고, 급여 입원 자기부담 20%는 그대로 두면서 통원은 건강보험 본인부담률에 연동합니다. 비급여는 중증(특약1)과 비중증(특약2)으로 나뉘어 한도와 자기부담이 다릅니다.</p>
               <ul>
                 <li><b>공통 서류</b> — 진료비 영수증, 진료비 세부내역서(10만 원 초과 등), 처방전(약제비 8,000원 초과), 입·퇴원확인서 또는 수술확인서, 신분증·통장 사본(보험사 요청 시)</li>
-                <li><b>전자 전송</b> — 실손24는 병원급 이상 의료기관의 2024년 10월 25일 이후 진료비부터 서류 없이 청구됩니다. 의원·약국은 종이 서류가 필요할 수 있습니다.</li>
+                <li><b>전자 전송(실손24)</b> — 2024년 10월 25일 병원급 의료기관·보건소에 이어, <b>2025년 10월 25일부터 의원·약국까지</b> 확대 시행됐습니다. 다만 <b>실손24에 참여(연계)한 의료기관·약국인지 먼저 확인</b>해야 합니다. 참여하지 않은 곳은 지금도 종이 서류로 청구해야 하고, 참여 기관도 계속 늘고 있습니다. 실손24 앱·홈페이지(www.silson24.or.kr)의 '참여병원 검색'이나 네이버·카카오맵에서 '실손24'로 검색하면 확인됩니다.</li>
               </ul>
               <p class="iw-a-link"><a href="#panel-tools" data-iw-tab="tools">실비 서류 체크 도구에서 내 진료에 필요한 서류 보기 ↗</a></p>
             </div>
@@ -6774,12 +6915,12 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <details class="iw-qa" id="iw-faq-2">
             <summary><span class="iw-qa-n" aria-hidden="true">3</span><span class="iw-qa-t">가족간병과 간호간병통합서비스는 어떻게 다른가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
             <div class="iw-a">
-              <p><b>가족간병</b>은 가족이 직접 병원에 붙어 간병하는 것입니다. 간병보험(간병인 지원 특약)은 약관이 정한 요건을 채우면 간병인 비용을 정해진 한도까지 지급합니다.</p>
-              <p><b>간호간병통합서비스</b>는 병원의 간호사·간호조무사가 24시간 돌보는 병동으로, 보호자 없이 입원합니다. 건강보험이 적용되지만 병실료 차액과 비급여는 따로 냅니다.</p>
+              <p><b>가족간병</b>은 가족이 직접 병원에 붙어 간병하는 것입니다. 간병 관련 보장은 이름이 비슷해도 <b>두 가지가 전혀 다릅니다.</b></p>
               <ul>
-                <li>가족이 직접 간병하면 간병인 비용은 나가지 않지만, 일을 못 하는 소득 공백이 생깁니다.</li>
-                <li>간병보험은 <b>간병 상태(등급)</b>가 확인되어야 지급되는 경우가 많아, 청구 전에 요건을 확인하세요.</li>
-                <li>간호간병통합서비스 병동은 병원마다 운영 여부와 병상 수가 다릅니다.</li>
+                <li><b>간병인 사용일당</b> — 내가 간병인을 구해 쓰고, 쓴 날마다 정해진 금액을 받습니다. 약관이 정한 '간병인'에 해당해야 하며(의료기관 소속·간병업체 등록 등 <b>유상으로 비용을 지급한 사실</b> 확인 필요), <b>가족 간병을 인정하는지는 약관마다 다릅니다.</b> 무급으로 가족이 돌본 경우 지급되지 않는 상품이 많고, 하루 8시간 이상·1일 평균 간병비 기준 같은 지급 조건도 상품마다 다릅니다.</li>
+                <li><b>간병인 지원 특약</b> — 보험사가 <b>간병인을 직접 배정·지원</b>하는 담보입니다. 보통 48시간 전까지 신청해야 하고, 회사가 간병인을 보내지 못하면 정해진 '간병인지원비용'을 주는 구조입니다. 신청 없이 내가 쓴 간병비는 보장되지 않을 수 있습니다.</li>
+                <li><b>간호·간병통합서비스</b> — 병원의 간호사·간호조무사가 24시간 돌보는 병동입니다. 이 병동에 있는 날은 간병인 사용일당이 지급되지 않는 약관이 많으니, 통합서비스 전용 담보가 있는지 확인하세요.</li>
+                <li>가족이 직접 간병하면 간병비는 나가지 않지만 일을 못 하는 소득 공백이 생깁니다. 청구 전에 내 증권의 담보명(사용일당인지 지원인지)과 약관의 지급 사유를 먼저 확인하세요.</li>
               </ul>
             </div>
           </details>
@@ -6827,11 +6968,13 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <details class="iw-qa" id="iw-faq-6">
             <summary><span class="iw-qa-n" aria-hidden="true">7</span><span class="iw-qa-t">보험금 청구 소멸시효가 3년이라던데요</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
             <div class="iw-a">
-              <p>상법 제662조에 따라 <b>보험금 청구권은 3년 동안 행사하지 않으면 소멸</b>합니다. 진단을 받았거나 사고가 난 사실을 안 날부터 3년입니다.</p>
+              <p>상법 제662조에 따라 <b>보험금 청구권은 3년 동안 행사하지 않으면 소멸</b>합니다. 3년은 원칙적으로 보험금 지급사유(진단·사고)가 <b>발생한 때</b>부터 세고, 사고가 난 사실을 과실 없이 알 수 없었던 때에는 <b>안 날</b>부터 셉니다.</p>
               <ul>
                 <li>3년이 지나면 약관상 보장이 남아 있어도 청구가 어려울 수 있습니다.</li>
                 <li>병원비 영수증·진단서는 <b>버리지 말고</b> 모아 두세요.</li>
-                <li>청구서를 냈거나 소송을 제기하면 시효가 다시 진행됩니다.</li>
+                <li><b>청구서를 낸 것만으로는 시효가 멈추지 않습니다.</b> 청구는 '최고'에 그쳐, <b>6개월 안에 소송 제기 같은 재판상 청구</b> 등 법적 절차를 밟아야 시효가 중단됩니다(민법 제174조).</li>
+                <li>보험사가 "확인 후 지급하겠다"며 회신을 미루면 그 회신을 받은 때부터 6개월을 셉니다. 접수증과 회신은 날짜와 함께 보관하세요.</li>
+                <li>금감원 분쟁조정(1332)은 유용한 창구지만, 신청만으로 시효가 확정적으로 멈춘다고 보기는 어려우니 6개월 기한을 함께 보세요.</li>
               </ul>
             </div>
           </details>
@@ -6843,7 +6986,9 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
               <ul>
                 <li>기준은 질문표에 적힌 기간입니다. 흔히 최근 5년 입원·수술, 최근 3개월 진찰·검사, 30일 이상 투약 등을 묻습니다.</li>
                 <li>건강검진 결과나 복용 중인 약도 질문에 해당하면 알려야 합니다.</li>
-                <li>보험사가 계약을 해지할 수 있는 기간은 원칙적으로 <b>계약일부터 1개월</b>(고의는 3년)이고, 3년이 지나면 해지할 수 없습니다.</li>
+                <li>보험사가 계약을 해지하려면 <b>위반 사실을 안 날부터 1개월 이내</b>이면서 <b>계약을 체결한 날부터 3년 이내</b>여야 합니다(상법 제651조). 둘 중 하나라도 지나면 해지할 수 없습니다.</li>
+                <li>표준약관은 여기에 하나를 더 둡니다. <b>보장개시일(제1회 보험료를 낸 때)부터 보험금 지급사유가 없이 2년</b>이 지나면 해지할 수 없습니다(진단계약의 질병은 1년).</li>
+                <li>보험사가 계약 당시 그 사실을 알았거나 중대한 과실로 알지 못한 때, 설계사가 고지 기회를 주지 않았거나 부실 고지를 권유한 때에도 해지할 수 없습니다.</li>
               </ul>
             </div>
           </details>
@@ -6872,7 +7017,7 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <b>① 전월세 · 임대차</b></div>
           <ul>
             <li>확정일자와 전입신고는 <b>같은 날</b>에 하세요. 그래야 보증금이 지켜집니다.</li>
-            <li>계약갱신청구권은 2년에 한 번, 묵시적 갱신도 2년입니다.</li>
+            <li>계약갱신요구권은 <b>1회만</b> 행사할 수 있고, 갱신 기간은 <b>2년</b>입니다(처음 2년 + 갱신 2년, 최대 4년). 만료 6개월 전부터 2개월 전까지 요구하세요.</li>
           </ul>
           <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
         </a>
@@ -6899,7 +7044,7 @@ html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: cal
           <b>④ 상속 · 증여 기초</b></div>
           <ul>
             <li>상속포기·한정승인은 돌아가신 날부터 <b>3개월</b> 안에 결정하세요.</li>
-            <li>10년 안의 사전 증여는 상속재산에 합산됩니다. 증여계약서와 이체내역을 남기세요.</li>
+            <li>사전 증여는 <b>상속인은 10년, 상속인이 아닌 사람은 5년</b> 안에 한 것만 상속재산에 합산됩니다(상속세 및 증여세법 제13조). 증여계약서와 이체내역을 남기세요.</li>
           </ul>
           <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
         </a>
@@ -13361,7 +13506,7 @@ var TOOLS = (function () {
       '<label class="check claim-check"><input type="checkbox" data-claim-med> 약제비가 8,000원을 넘습니다 (처방전 필요)</label>' +
       '</div>' +
       '<div class="claim-out" data-claim-out></div>' +
-      '<p class="lc-note">보험사·특약·청구 방식에 따라 서류가 다를 수 있습니다. 실손24 전자 전송이 되면 서류 없이도 청구할 수 있습니다.</p>' +
+      '<p class="lc-note">보험사·특약·청구 방식에 따라 서류가 다를 수 있습니다. 실손24에 참여한 기관이면 서류 없이도 전자 청구할 수 있습니다.</p>' +
       '<p class="claim-advice">💡 실비 청구는 본인도 직접 가능하지만, 비급여 항목이나 수술·진단 특약은 혼자 청구하다 놓치는 경우가 많습니다. 빠짐없이 꼼꼼히 챙겨 받고 싶으시다면 담당 전문 설계사에게 먼저 상의해 보세요.</p>' +
       '<a class="kakao-ask" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener">' +
       '<span class="kakao-ico" aria-hidden="true">💬</span>' +
@@ -13395,7 +13540,7 @@ var TOOLS = (function () {
     if (medOn) must.push('처방전 (질병분류코드가 적힌 것)');
     else may.push('처방전 (약제비가 8,000원을 넘을 때)');
     may.push('신분증 사본·통장 사본 (보험사 요청 시)');
-    notes.push('실손24는 병원급 이상 의료기관의 2024년 10월 25일 이후 진료비부터 전자 전송됩니다. 의원·약국은 종이 서류가 필요할 수 있습니다.');
+    notes.push('실손24는 2024년 10월 25일 병원급·보건소에 이어 2025년 10월 25일부터 의원·약국까지 확대됐습니다. 다만 실손24에 참여(연계)한 곳인지 먼저 확인하세요. 미참여 기관은 종이 서류로 청구합니다.');
 
     out.innerHTML = '<div class="claim-head"><b>' + (type === 'out' ? '외래' : type === 'in' ? '입원' : '수술') + ' · ' + (amt === 'low' ? '3만 원 이하' : amt === 'mid' ? '3~10만 원' : '10만 원 초과') + '</b>' +
       '<span>' + (medOn ? '약제비 8,000원 초과' : '약제비 8,000원 이하') + '</span></div>' +
@@ -13533,6 +13678,20 @@ var KCD = (function () {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function codeCls(code) { return code.length + (code.charAt(0) || ''); }
+
+  /* ---------- 대분류 아이콘 ---------- */
+  var CH_EM = {
+    A: '🦠', B: '🦠', C: '🎗️', E: '🧪', F: '💭', G: '🧠', I: '❤️', J: '🫁',
+    K: '🍽️', L: '🧴', M: '🦴', N: '🫘', O: '🤰', P: '👶', Q: '🧬',
+    R: '🌡️', S: '🩹', T: '🩹', V: '🚑', Y: '🚑', Z: '📋', U: '🧫'
+  };
+  function chEm(c) {
+    var s = String(c == null ? '' : c).toUpperCase().replace(/\s/g, '');
+    if (s.indexOf('D50') === 0) return '🩸';   // 혈액·면역
+    if (s.indexOf('H60') === 0) return '👂';   // 귀
+    if (s.indexOf('H00') === 0) return '👁️';  // 눈
+    return CH_EM[s.charAt(0)] || '🏥';
+  }
 
   /* ---------- 자료 불러오기 ---------- */
   function load() {
@@ -13690,7 +13849,8 @@ var KCD = (function () {
       DATA.chapters.forEach(function (ch, i) {
         var cnt = ch.g.reduce(function (a, g) { return a + g.s.length; }, 0);
         html += '<button type="button" class="kcd-card kcd-t' + (i % 6) + '" data-kcd-ch="' + i + '">' +
-          '<span class="kcd-card-c">' + esc(ch.c) + '</span>' +
+          '<span class="kcd-card-top"><span class="kcd-card-em" aria-hidden="true">' + chEm(ch.c) + '</span>' +
+          '<span class="kcd-card-c">' + esc(ch.c) + '</span></span>' +
           '<span class="kcd-card-n">' + esc(ch.n) + '</span>' +
           '<span class="kcd-card-m">중분류 ' + ch.g.length + ' · 소분류 ' + cnt + '</span>' +
           '</button>';
@@ -15840,7 +16000,8 @@ var DIET = (function () {
       '<p class="card-p soft">질환 이름이나 증상을 넣으면 바로 찾아 드립니다. 카테고리 버튼으로도 볼 수 있습니다.</p>' +
       '<input type="search" class="dt-search" data-dt-q placeholder="예: 혈압, 어깨, 소변, 피부, 어지럼" aria-label="건강 백과 검색" autocomplete="off">' +
       '<div class="dt-cats">' + CATS.map(function (c) {
-        return '<button type="button" class="dt-cat' + (c.id === S.wiki.cat ? ' on' : '') + '" data-dt-cat="' + c.id + '">' + c.name + '</button>';
+        var cem = { all: '🗂️', meta: '❤️', bone: '🦴', eye: '👁️', ent: '👂', oral: '🦷', gut: '🍽️', lung: '🫁', urine: '🫘', skin: '🧴', brain: '🧠', cancer: '🎗️', check: '📊' }[c.id] || '•';
+        return '<button type="button" class="dt-cat' + (c.id === S.wiki.cat ? ' on' : '') + '" data-dt-cat="' + c.id + '"><span class="em3d em3d-dt" aria-hidden="true">' + cem + '</span>' + c.name + '</button>';
       }).join('') + '</div>' +
       '<p class="dt-count" data-dt-count></p>' +
       '<div class="dt-wiki-list" data-dt-wiki-list></div>' +
@@ -19167,13 +19328,13 @@ window.DH_DATA = {
     /* ===== 암 ===== */
     {
       name: '일반암', kind: '일반암', tone: 'ca', cat: '암', code: 'C00~C97 중 유사암·소액암 제외',
-      gist: '위·폐·간·대장·췌장처럼 유사암으로 따로 묶지 않은 악성신생물은 일반암입니다. 일반암 진단비는 가입금액을 기준으로 지급합니다.',
+      gist: '위·폐·간·대장·췌장처럼 유사암으로 따로 묶지 않은 악성신생물은 일반암입니다. 일반암 진단비는 가입금액을 기준으로 지급합니다. 다만 어떤 암을 일반암·유사암·소액암으로 나누는지와 보장코드는 상품 약관과 가입 시기에 따라 달라집니다.',
       points: [
         'C00~C97 가운데 갑상선암(C73)·기타피부암(C44)을 빼고, 제자리암(D00~D09)·경계성종양(D37~D48)도 제외합니다.',
         '상품에 따라 유방암·전립선암·방광암을 소액암으로 낮춰 둔 경우가 있습니다.',
         '진단비는 조직검사로 암이 확정된 날(진단확정일)을 기준으로 청구합니다.'
       ],
-      note: '내 약관의 “일반암” 정의와 “유사암·소액암” 조항을 나란히 펴 놓고 비교해 보세요.',
+      note: '내 약관의 “일반암” 정의와 “유사암·소액암” 조항을 나란히 펴 놓고 비교해 보세요. 표준약관과 달리 암 목록·코드를 따로 정한 상품도 있습니다.',
       keys: '암 악성신생물 일반암진단비 신생물 c코드'
     },
     {
@@ -19339,9 +19500,10 @@ window.DH_DATA = {
     },
     {
       name: '소액암', kind: '소액암', tone: 'so', cat: '암', code: '유방·전립선·자궁·방광 등',
-      gist: '일부 상품이 일반암의 10~20%만 지급하도록 따로 묶어 둔 암입니다. 어떤 암이 들어 있는지는 상품마다 다릅니다.',
+      gist: '일부 상품이 일반암의 10~20%만 지급하도록 따로 묶어 둔 암입니다. 어떤 암이 들어 있는지는 상품·가입 시기마다 다르고, 보장코드도 약관이 정합니다.',
       points: [
         '내 증권의 “소액암” 조항에 적힌 암 목록을 확인하세요.',
+        '같은 유방암·전립선암이라도 일반암으로 전액 주는 상품과 소액암으로 낮춘 상품이 있습니다.',
         '최근 상품일수록 소액암을 없애고 일반암에 포함합니다.',
         '소액암에서 빠진 암은 일반암으로 전액 지급됩니다.'
       ],
