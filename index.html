@@ -19599,8 +19599,10 @@ window.DH_DATA = {
       if (!head) return;
       var h = $('h2', head);
       if (!h) return;
-      var name = h.textContent.replace(/\s+/g, ' ').trim();
       var tab = panel.id.replace(/^panel-/, '');
+      var tabBtn = document.getElementById('tab-' + tab);
+      var tabLabel = tabBtn ? ($('.tab-title b', tabBtn) || $('b', tabBtn)) : null;
+      var name = tabLabel ? tabLabel.textContent.replace(/\s+/g, ' ').trim() : h.textContent.replace(/\s+/g, ' ').trim();
       var ico = $('.ph-ico', h);
       h.appendChild(favButton('tab-' + tab, name, 'tab:' + tab, '🔮'));
       if (ico) ico.setAttribute('aria-hidden', 'true');
