@@ -11390,7 +11390,7 @@ var DREAMS = (function () {
 
     var chips = '<div class="dream-chips">' +
       '<button type="button" class="dream-chip' + (!q && cat === 'popular' ? ' on' : '') + '" data-dream-cat="popular">✨ 많이 찾는 꿈</button>' +
-      '<button type="button" class="dream-chip' + (!q && cat === 'all' ? ' on' : '') + '" data-dream-cat="all">전체 ' + ALL.length + '</button>' +
+      '<button type="button" class="dream-chip' + (!q && cat === 'all' ? ' on' : '') + '" data-dream-cat="all"><span aria-hidden="true">🗂️</span> 전체 ' + ALL.length + '</button>' +
       CATS.map(function (c) {
         return '<button type="button" class="dream-chip' + (!q && cat === c.id ? ' on' : '') + '" data-dream-cat="' + c.id + '">' + c.ico + ' ' + c.label + '</button>';
       }).join('') + '</div>';
