@@ -3999,10 +3999,59 @@ html.fs-xlarge .hero-sub {
 
 .legal-note { margin: 11px 0 0; text-align: center; font-size: 12px; line-height: 1.6; color: #6A7A70; word-break: keep-all; }
 
+/* ==========================================================
+   2026-12-01 (20) — 생활 법률 ①~⑤를 '누르면 공식 안내로 가는' 클릭 카드로
+   ========================================================== */
+.legal-card-link {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: rgba(38, 56, 46, .09);
+  transition: transform .14s ease, box-shadow .2s ease, filter .2s ease, border-color .2s ease;
+}
+.legal-card-link ul { margin-bottom: 2px; }
+.legal-card-link .lc-more { margin-top: auto; }
+.legal-card-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 30px -20px rgba(50, 60, 40, .85), inset 0 1px 0 #fff;
+  filter: saturate(1.08) brightness(1.015);
+}
+.legal-card-link:active {
+  transform: translateY(-1px) scale(.994);
+  box-shadow: 0 9px 16px -16px rgba(50, 60, 40, .85), inset 0 1px 0 #fff;
+}
+.legal-card-link:focus-visible { outline: 3px solid rgba(28, 118, 94, .55); outline-offset: 3px; }
+
+/* 카드 하단 — '자세히 보기 ↗' 안내 띠 */
+.lc-more {
+  display: flex; align-items: center; gap: 7px; margin-top: 11px; padding-top: 9px;
+  border-top: 1px dashed rgba(38, 56, 46, .18);
+}
+.lc-go-tx { flex: none; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+.lc-src {
+  min-width: 0; font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; color: #5C6E64;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lc-arrow {
+  flex: none; margin-left: auto; display: grid; place-items: center; width: 23px; height: 23px;
+  border-radius: 50%; font-size: 12px; font-weight: 900; line-height: 1;
+  background: #FFFFFF; border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 3px 7px -4px rgba(40, 60, 45, .55), inset 0 1px 0 #fff;
+  transition: transform .14s ease;
+}
+.legal-card-link:hover .lc-arrow,
+.legal-card-link:focus-visible .lc-arrow { transform: translate(2px, -2px); }
+.lc-home    .lc-go-tx, .lc-home    .lc-arrow { color: #0F6B4E; }
+.lc-traffic .lc-go-tx, .lc-traffic .lc-arrow { color: #A6511D; }
+.lc-phish   .lc-go-tx, .lc-phish   .lc-arrow { color: #A33460; }
+.lc-inherit .lc-go-tx, .lc-inherit .lc-arrow { color: #5B3FA0; }
+.lc-liab    .lc-go-tx, .lc-liab    .lc-arrow { color: #146493; }
+
 @media (max-width: 860px) {
   .legal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legal-card, .legal-card:nth-child(4), .legal-card:nth-child(5) { grid-column: auto; }
   .legal-card-wide { grid-column: 1 / -1; }
+  /* 카드가 홀수라 ⑤번이 혼자 남지 않도록 두 칸 폭으로 */
+  .legal-grid > .lc-liab { grid-column: 1 / -1; }
+  .legal-grid > .lc-liab ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
 }
 @media (max-width: 560px) {
   .legal { padding: 15px 13px 14px; border-radius: 16px; }
@@ -4011,6 +4060,7 @@ html.fs-xlarge .hero-sub {
   .legal-card { padding: 12px 13px 11px; }
   .legal-card b { font-size: 16.5px; }
   .legal-card li { font-size: 14px; line-height: 1.6; }
+  .legal-grid > .lc-liab ul { grid-template-columns: 1fr; gap: 5px; }
   .legal-card-wide b { font-size: 17.5px; }
   .legal-card-wide .lc-key { display: none; }
   .legal-card-wide li { font-size: 14.4px; }
@@ -4734,46 +4784,51 @@ html.fs-xlarge .hero-sub {
         <p>알아 두면 내 돈과 권리를 지켜 주는 생활 법률 상식, 그리고 보험금이 아쉬울 때 쓸 수 있는 손해사정사 선임권을 쉬운 말로 정리했습니다.</p>
       </div>
       <div class="legal-grid">
-        <article class="legal-card lc-home">
+        <a class="legal-card legal-card-link lc-home" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=629&amp;csmfldClsfSeq=3" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 주택임대차 공식 안내 (새 창)">
           <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏠</span>
           <b>① 전월세 · 임대차</b></div>
           <ul>
             <li>확정일자와 전입신고는 <b>같은 날</b>에 하세요. 그래야 보증금이 지켜집니다.</li>
             <li>계약갱신청구권은 2년에 한 번, 묵시적 갱신도 2년입니다.</li>
           </ul>
-        </article>
-        <article class="legal-card lc-traffic">
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-traffic" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=684&amp;csmfldClsfSeq=11" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 교통·운전 공식 안내 (새 창)">
           <div class="lc-top"><span class="lc-ico" aria-hidden="true">🚗</span>
           <b>② 교통사고 대처</b></div>
           <ul>
             <li>현장 사진과 블랙박스 영상은 지우지 말고 보관하세요.</li>
             <li>합의는 치료가 끝나고 후유장해 여부를 확인한 뒤에 하세요.</li>
           </ul>
-        </article>
-        <article class="legal-card lc-phish">
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-phish" href="https://www.fss.or.kr/fss/main/contents.do?menuNo=200365" target="_blank" rel="noopener" title="금융감독원 보이스피싱지킴이 — 피해 시 대처방법 (새 창)">
           <div class="lc-top"><span class="lc-ico" aria-hidden="true">📱</span>
           <b>③ 보이스피싱 · 금융사기</b></div>
           <ul>
             <li>돈을 보냈다면 즉시 지급정지! <b>112</b> 또는 <b>1332</b>로 전화하세요.</li>
             <li>본인인증·원격제어 앱을 요구하면 100% 사기입니다.</li>
           </ul>
-        </article>
-        <article class="legal-card lc-inherit">
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 보이스피싱지킴이</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-inherit" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=255&amp;csmfldClsfSeq=1" target="_blank" rel="noopener" title="찾기쉬운 생활법령정보 — 상속 공식 안내 (새 창)">
           <div class="lc-top"><span class="lc-ico" aria-hidden="true">🏛️</span>
           <b>④ 상속 · 증여 기초</b></div>
           <ul>
             <li>상속포기·한정승인은 돌아가신 날부터 <b>3개월</b> 안에 결정하세요.</li>
             <li>10년 안의 사전 증여는 상속재산에 합산됩니다. 증여계약서와 이체내역을 남기세요.</li>
           </ul>
-        </article>
-        <article class="legal-card lc-liab">
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">찾기쉬운 생활법령정보</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="legal-card legal-card-link lc-liab" href="https://fine.fss.or.kr/fine/bbs/B0000340/view.do?nttId=136769&amp;menuNo=900014" target="_blank" rel="noopener" title="금융감독원 파인 — 일상생활배상책임보험 가입 시 알아야 할 유익정보 (새 창)">
           <div class="lc-top"><span class="lc-ico" aria-hidden="true">🐶</span>
           <b>⑤ 일상생활 배상책임</b></div>
           <ul>
             <li>누수·파손·반려동물 사고는 내 보험의 배상책임 특약으로 보상될 수 있습니다.</li>
             <li>가족과 반려동물까지 보장되는지 미리 확인하세요.</li>
           </ul>
-        </article>
+          <span class="lc-more"><span class="lc-go-tx">자세히 보기</span><span class="lc-src">금융감독원 파인</span><span class="lc-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </div>
 
       <article class="legal-card legal-card-wide">
