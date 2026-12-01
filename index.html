@@ -4455,6 +4455,147 @@ html.fs-xlarge .hero-sub {
   .qf-more a { font-size: 11.2px; padding: 5px 8px 6px; }
 }
 
+/* ==========================================================
+   2026-12-01 (22) — 🏥 대구 상급종합 · 종합병원 · 간호간병통합서비스
+   「우리 동네 병원·약국 바로 찾기」 바로 아래. 탭 3개(상급종합 5·종합 15·간호간병 67) +
+   구·군 칩 + 이름 검색. 기본은 상급종합병원 5곳만 보이게 두어 모바일에서 길어지지 않게 함.
+   ========================================================== */
+.dh {
+  margin-top: 14px; padding: 15px 13px 14px; border-radius: 18px;
+  background: linear-gradient(150deg, #F2F9FF 0%, #F6F6FF 52%, #FFF9F3 100%);
+  border: 1px solid rgba(96, 132, 190, .34);
+  box-shadow: 0 16px 30px -26px rgba(30, 70, 110, .75), inset 0 1px 0 #fff;
+}
+.dh-h {
+  margin: 0 0 5px; font-size: 18px; font-weight: 800; line-height: 1.32;
+  color: #1C4B7A; letter-spacing: -.02em; text-align: center; word-break: keep-all;
+}
+.dh-h-ico { display: inline-block; font-size: 1.2em; vertical-align: -.08em; margin-right: 2px; }
+.dh-lead {
+  margin: 0 0 11px; font-size: 13px; line-height: 1.62; color: #3E5772;
+  text-align: center; word-break: keep-all;
+}
+.dh-lead b { color: #14487C; }
+
+/* 탭 */
+.dh-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 620px; margin: 0 auto; }
+.dh-tab {
+  padding: 9px 4px 10px; font: inherit; font-size: 12.8px; font-weight: 800; line-height: 1.25;
+  color: #3D5B7A; background: #FFFFFF; cursor: pointer; white-space: nowrap;
+  border: 1px solid rgba(96, 132, 190, .38); border-radius: 11px;
+  box-shadow: inset 0 1px 0 #fff, 0 6px 12px -11px rgba(40, 70, 110, .8);
+}
+.dh-tab b { display: inline-block; margin-left: 2px; font-size: 12px; color: #8A6A2B; }
+.dh-t-short { display: none; }
+.dh-tab:hover { background: #F2F8FF; }
+.dh-tab[aria-selected="true"] {
+  color: #FFFFFF; background: linear-gradient(180deg, #3A80BF, #1F5D96);
+  border-color: rgba(20, 72, 124, .8);
+  box-shadow: 0 10px 18px -14px rgba(20, 60, 110, .95), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.dh-tab[aria-selected="true"] b { color: #FFE6A8; }
+.dh-tab:focus-visible { outline: 3px solid rgba(58, 128, 191, .45); outline-offset: 2px; }
+
+/* 검색 + 구·군 */
+.dh-find { margin: 10px auto 0; max-width: 760px; }
+.dh-q {
+  width: 100%; min-width: 0; padding: 11px 12px; font: inherit; font-size: 15px;
+  color: #22302A; background: #FFFDFA; border: 1px solid rgba(96, 132, 190, .45); border-radius: 11px;
+}
+.dh-q:focus { border-color: rgba(44, 110, 175, .8); outline: none; box-shadow: 0 0 0 3px rgba(58, 128, 191, .16); }
+.dh-dist { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 8px; }
+.dh-chip {
+  padding: 5px 10px 6px; font: inherit; font-size: 12.4px; font-weight: 700; color: #33536F;
+  background: #FFFFFF; border: 1px solid rgba(96, 132, 190, .38); border-radius: 999px; cursor: pointer;
+}
+.dh-chip:hover { background: #EFF7FF; }
+.dh-chip[aria-pressed="true"] {
+  color: #FFFDF8; background: linear-gradient(180deg, #2F856B, #1C5E4C); border-color: rgba(20, 90, 70, .8);
+}
+.dh-count { margin: 9px 0 7px; font-size: 12.4px; font-weight: 700; color: #2C5578; text-align: center; }
+
+/* 카드 */
+.dh-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.dh-card {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  padding: 10px 11px 9px; background: #FFFFFF; border: 1px solid rgba(120, 150, 185, .32);
+  border-radius: 13px; box-shadow: 0 10px 18px -18px rgba(35, 65, 100, .75);
+}
+.dh-card-n { border-left: 3px solid rgba(60, 150, 120, .55); }
+.dh-name {
+  margin: 0; font-size: 15.4px; font-weight: 800; line-height: 1.3;
+  color: #1B3350; letter-spacing: -.03em; word-break: keep-all;
+}
+.dh-badge {
+  flex: none; display: inline-block; padding: 2px 7px 3px; font-size: 11px; font-weight: 800;
+  line-height: 1.35; border-radius: 999px; white-space: nowrap; border: 1px solid transparent;
+}
+.dh-type-t { color: #FFFFFF; background: linear-gradient(180deg, #6A5BC4, #4A3CA6); }
+.dh-type-g { color: #17496F; background: #E6F1FB; border-color: #BBD8EF; }
+.dh-type-b { color: #5B5F6B; background: #F1F3F7; border-color: #DCE0E7; }
+.dh-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.dh-line .dh-badge { padding: 1px 7px 2px; }
+.dh-gu {
+  font-size: 11.6px; font-weight: 800; color: #2E6A57; background: #EAF7F0;
+  padding: 1px 7px 2px; border-radius: 999px;
+}
+.dh-beds { font-size: 11.6px; font-weight: 700; color: #6B7280; }
+.dh-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.dh-nc { color: #0F6B4A; background: #E4F8EE; border-color: #A9E2C6; }
+.dh-nc-off { color: #7A7F88; background: #F2F3F5; border-color: #DFE2E6; }
+.dh-er-k { color: #FFFFFF; background: linear-gradient(180deg, #E2574C, #BE3327); }
+.dh-er-c { color: #8A3A0B; background: #FDEBDA; border-color: #F3C79E; }
+.dh-er-l { color: #7A5A17; background: #FCF3DC; border-color: #EBD9A6; }
+.dh-sub { margin: 0; font-size: 11.4px; line-height: 1.45; color: #6C7683; word-break: keep-all; }
+.dh-addr { margin: 0; font-size: 12.2px; line-height: 1.45; color: #4B5663; word-break: keep-all; }
+.dh-actions { display: flex; gap: 6px; margin-top: 1px; }
+.dh-actions a {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px 7px;
+  font-size: 12.8px; font-weight: 800; text-decoration: none; border-radius: 9px;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.dh-tel { color: #FFFDF8; background: linear-gradient(180deg, #2F856B, #1C5E4C); border-color: rgba(20, 90, 70, .7); }
+.dh-tel:hover { filter: brightness(1.06); }
+.dh-map { color: #1B4F7A; background: #EDF6FE; border-color: #B9D7EF; }
+.dh-map:hover { background: #E1F0FD; border-color: #8FBEE4; }
+.dh-actions .dh-ico { font-size: 12.5px; line-height: 1; }
+.dh-empty {
+  margin: 4px 0; padding: 16px 12px; text-align: center; font-size: 13px; line-height: 1.6;
+  color: #5B6675; background: #FFFFFF; border: 1px dashed rgba(120, 150, 185, .5); border-radius: 12px;
+  word-break: keep-all;
+}
+.dh-note {
+  margin: 10px 0 0; font-size: 11.8px; line-height: 1.62; color: #5A6878; word-break: keep-all;
+}
+.dh-note b { color: #1C4B7A; }
+.dh-note2 { margin-top: 5px; padding-top: 7px; border-top: 1px dashed rgba(120, 150, 185, .4); }
+
+@media (min-width: 620px) {
+  .dh { padding: 18px 18px 16px; border-radius: 20px; }
+  .dh-h { font-size: 20px; }
+  .dh-lead { font-size: 13.6px; }
+  .dh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .dh-tab { font-size: 14px; padding: 10px 6px 11px; }
+  .dh-name { font-size: 15.5px; }
+}
+@media (min-width: 980px) {
+  .dh-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .dh-t-full { display: none; }
+  .dh-t-short { display: inline; }
+}
+@media (max-width: 380px) {
+  .dh { padding: 12px 10px 12px; border-radius: 16px; }
+  .dh-h { font-size: 16.4px; }
+  .dh-lead { font-size: 12.4px; }
+  .dh-tab { font-size: 11.6px; padding: 8px 3px 9px; }
+  .dh-tab b { font-size: 11px; }
+  .dh-badge { font-size: 10.4px; padding: 2px 6px 3px; }
+  .dh-name { font-size: 14px; }
+  .dh-actions a { font-size: 12px; padding: 5px 9px 6px; }
+}
+
 </style>
 </head>
 <body>
@@ -5064,6 +5205,23 @@ html.fs-xlarge .hero-sub {
       </div>
       <p class="hf-note"><b>🩺 나의건강기록</b>(보건복지부·한국보건의료정보원)은 최근 1년 진료·투약, 10년 건강검진, 예방접종 내역을 무료로 조회해 파일로 공유할 수 있습니다. 컴퓨터에서는 <a href="https://www.myhealthway.go.kr" target="_blank" rel="noopener">건강정보 고속도로</a>에서도 확인할 수 있습니다.</p>
       <p class="hf-note"><b>💚 건강e음</b>(건강보험심사평가원)은 5년 치 내 진료정보와 <b>비급여 진료비</b>, 내가 먹는 약·나의 건강수첩(스케일링·물리치료·신경차단술 이력)을 무료로 확인할 수 있습니다.</p>
+    </div>
+    <div class="dh" id="daegu-hospitals" aria-labelledby="dh-h">
+      <h3 class="dh-h" id="dh-h"><span class="dh-h-ico" aria-hidden="true">🏥</span> 대구 상급종합 · 종합병원 · 간호간병통합서비스</h3>
+      <p class="dh-lead">대구 <b>상급종합병원 5곳</b>과 <b>종합병원 15곳</b>을 종류·구·군별로 넘겨 보고, <b>간호간병통합서비스</b>를 하는 <b>67곳(152병동·6,073병상)</b>도 바로 찾아보세요. 전화·지도로 한 번에 이어집니다.</p>
+      <div class="dh-tabs" role="tablist" aria-label="병원 종류 선택">
+        <button type="button" class="dh-tab" role="tab" aria-selected="true" data-dh-tab="tertiary"><span class="dh-t-full">상급종합병원</span><span class="dh-t-short">상급종합</span> <b>5</b></button>
+        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="general">종합병원 <b>15</b></button>
+        <button type="button" class="dh-tab" role="tab" aria-selected="false" data-dh-tab="nursing">간호간병 <b>67</b></button>
+      </div>
+      <div class="dh-find">
+        <input type="search" id="dh-q" class="dh-q" placeholder="병원 이름·주소로 찾기 (예: 성당로, 경북대)" aria-label="병원 이름·주소 검색" autocomplete="off">
+        <div class="dh-dist" id="dh-dist" role="group" aria-label="구·군 선택"></div>
+      </div>
+      <p class="dh-count" id="dh-count" aria-live="polite"></p>
+      <div class="dh-list" id="dh-list"></div>
+      <p class="dh-note">※ <b>2026년 12월 기준</b> · 보건복지부·건강보험심사평가원·대구광역시 공식 자료와 각 병원 홈페이지로 확인했습니다. 간호간병통합서비스 병동·병상은 <b>2026년 6월 말 기준</b>이고 분기마다 바뀌므로, 같은 병원이라도 모든 병동·진료과에서 쓰는 것은 아닙니다. 응급실 등급은 2026년 11월 1일 기준입니다.</p>
+      <p class="dh-note dh-note2">※ <b>제6기 상급종합병원 지정 결과가 2026년 12월 말 발표 예정</b>이라 대구 5곳의 재지정 여부가 달라질 수 있습니다. 입원·이송 전에는 병동과 응급실에 전화로 한 번 더 확인하세요. 종합병원 15곳 가운데 <b>계명대 대구동산병원</b>만 간호간병통합서비스를 운영하지 않습니다.</p>
     </div>
     <div class="kcd-corner" id="kcd-corner" aria-labelledby="kcd-h">
       <h3 class="kcd-h" id="kcd-h"><span class="kcd-h-ico" aria-hidden="true">🏥</span> 질병분류코드(KCD) 조회</h3>
@@ -15807,6 +15965,1519 @@ var REPORT = (function () {
 })();
 
 if (typeof module !== 'undefined') module.exports = REPORT;
+
+
+
+/* ---- dh-data.js ---- */
+/* ============================================================
+   🏥 대구 상급종합병원 · 종합병원 · 간호간병통합서비스 데이터
+   원본: work/daegu_hospitals.json (2026-12-01 정리) · gen_dhosp.py로 생성
+   출처: 보건복지부 상급종합병원 지정 공고, 대구광역시 의료기관 현황,
+         심평원 요양기관 개설현황, 복지부 간호간병통합서비스 운영현황(2026-06-30),
+         대구광역시 응급의료기관 현황(2026-11-01), 각 병원 홈페이지
+   ============================================================ */
+window.DH_DATA = {
+ "meta": {
+  "compiledAt": "2026-12-01",
+  "ncAsOf": "2026-06-30",
+  "erAsOf": "2026-11-01"
+ },
+ "summary": {
+  "tertiary": 5,
+  "general": 15,
+  "ncCount": 67,
+  "ncWards": 152,
+  "ncBeds": 6073,
+  "ncHospitals": 19,
+  "noNc": [
+   "계명대 대구동산병원"
+  ]
+ },
+ "hospitals": [
+  {
+   "no": 1,
+   "name": "경북대학교병원",
+   "display": "경북대학교병원",
+   "type": "상급종합병원",
+   "district": "중구",
+   "addr": "중구 동덕로 130",
+   "road": "중구||동덕로|130",
+   "tel": "1666-0114",
+   "telRaw": "1666-0114",
+   "homepage": "https://www.knuh.kr/",
+   "beds": 867,
+   "er": "권역응급센터",
+   "erFull": "권역응급의료센터",
+   "erTel": "053-200-5100",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 164,
+   "ncNote": "",
+   "note": "응급의학과 직통번호 053-200-5100은 병원 홈페이지 전화번호안내와 대구시 자료가 일치. 검진예약 053-200-6060."
+  },
+  {
+   "no": 2,
+   "name": "대구가톨릭대학교병원",
+   "display": "대구가톨릭대학교병원",
+   "type": "상급종합병원",
+   "district": "남구",
+   "addr": "남구 두류공원로17길 33",
+   "road": "남구||두류공원로17길|33",
+   "tel": "1688-0077",
+   "telRaw": "1688-0077",
+   "homepage": "https://www.dcmc.co.kr/",
+   "beds": 833,
+   "er": "권역응급센터",
+   "erFull": "권역응급의료센터",
+   "erTel": "053-650-4194",
+   "nc": true,
+   "wards": 5,
+   "ncBeds": 188,
+   "ncNote": "",
+   "note": "2026.11.1부터 권역응급의료센터 신규 지정. 응급의료센터 내선 4194."
+  },
+  {
+   "no": 3,
+   "name": "영남대학교병원",
+   "display": "영남대학교병원",
+   "type": "상급종합병원",
+   "district": "남구",
+   "addr": "남구 현충로 170",
+   "road": "남구||현충로|170",
+   "tel": "1522-3114",
+   "telRaw": "1522-3114",
+   "homepage": "https://www.yumc.ac.kr/",
+   "beds": 862,
+   "er": "지역응급센터",
+   "erFull": "지역응급의료센터",
+   "erTel": "053-620-3177",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 111,
+   "ncNote": "",
+   "note": "2026~2029년 권역응급의료센터 재지정에서 제외되어 2026.11.1부터 지역응급의료센터로 운영. 병원 홈페이지 응급의료센터 번호는 053-620-3191~2."
+  },
+  {
+   "no": 4,
+   "name": "칠곡경북대학교병원",
+   "display": "칠곡경북대학교병원",
+   "type": "상급종합병원",
+   "district": "북구",
+   "addr": "북구 호국로 807",
+   "road": "북구||호국로|807",
+   "tel": "1533-8888",
+   "telRaw": "1533-8888",
+   "homepage": "https://www.knuch.kr/",
+   "beds": 897,
+   "er": "지역응급센터",
+   "erFull": "지역응급의료센터",
+   "erTel": "053-200-2101",
+   "nc": true,
+   "wards": 1,
+   "ncBeds": 36,
+   "ncNote": "",
+   "note": "병원 홈페이지는 knuch.kr, 심평원 등록 홈페이지는 knumc.org. 건강검진 1533-8000."
+  },
+  {
+   "no": 5,
+   "name": "계명대학교동산병원",
+   "display": "계명대 동산병원",
+   "type": "상급종합병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1035",
+   "road": "달서구||달구벌대로|1035",
+   "tel": "1577-6622",
+   "telRaw": "1577-6622",
+   "homepage": "https://www.dsmc.or.kr/",
+   "beds": 932,
+   "er": "권역응급센터",
+   "erFull": "권역응급의료센터",
+   "erTel": "053-250-7177",
+   "nc": true,
+   "wards": 4,
+   "ncBeds": 160,
+   "ncNote": "",
+   "note": "2024년 신축 이전한 달서구 신당동 병원(옛 중구 동산병원과 별개 기관). 2026.11.1부터 권역응급의료센터 신규 지정."
+  },
+  {
+   "no": 6,
+   "name": "계명대학교대구동산병원",
+   "display": "계명대 대구동산병원",
+   "type": "종합병원",
+   "district": "중구",
+   "addr": "중구 달성로 56",
+   "road": "중구||달성로|56",
+   "tel": "053-250-8114",
+   "telRaw": "053-250-8114",
+   "homepage": "https://daegu.dsmc.or.kr/",
+   "beds": 306,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-250-8481",
+   "nc": false,
+   "wards": 0,
+   "ncBeds": 0,
+   "ncNote": "",
+   "note": "보건복지부 포괄2차 종합병원. 종합병원 14곳 중 유일하게 간호간병통합서비스 미운영."
+  },
+  {
+   "no": 7,
+   "name": "곽병원",
+   "display": "곽병원",
+   "type": "종합병원",
+   "district": "중구",
+   "addr": "중구 국채보상로 531",
+   "road": "중구||국채보상로|531",
+   "tel": "053-252-2401",
+   "telRaw": "053-252-2401",
+   "homepage": "https://www.kwakh.co.kr/",
+   "beds": 221,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-605-3333",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 126,
+   "ncNote": "",
+   "note": ""
+  },
+  {
+   "no": 8,
+   "name": "강남종합병원",
+   "display": "강남종합병원",
+   "type": "종합병원",
+   "district": "동구",
+   "addr": "동구 동촌로 207",
+   "road": "동구||동촌로|207",
+   "tel": "053-980-9000",
+   "telRaw": "053-980-9000",
+   "homepage": "https://gangnamhosp.co.kr/",
+   "beds": 206,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-980-9018",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 84,
+   "ncNote": "",
+   "note": "병원 홈페이지에는 주소를 동촌로 209로 표기하나 심평원·대구시 등록 주소는 207."
+  },
+  {
+   "no": 9,
+   "name": "대구파티마병원",
+   "display": "대구파티마병원",
+   "type": "종합병원",
+   "district": "동구",
+   "addr": "동구 아양로 99",
+   "road": "동구||아양로|99",
+   "tel": "1688-7770",
+   "telRaw": "1688-7770",
+   "homepage": "https://www.fatima.or.kr/",
+   "beds": 664,
+   "er": "지역응급센터",
+   "erFull": "지역응급의료센터",
+   "erTel": "053-940-7119",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 132,
+   "ncNote": "",
+   "note": "응급의료센터 24시간 진료."
+  },
+  {
+   "no": 10,
+   "name": "대구굿모닝병원",
+   "display": "대구굿모닝병원",
+   "type": "종합병원",
+   "district": "서구",
+   "addr": "서구 달서로 42",
+   "road": "서구||달서로|42",
+   "tel": "053-620-9100",
+   "telRaw": "053-620-9100",
+   "homepage": "https://gmhospital.co.kr/",
+   "beds": 254,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-620-9120",
+   "nc": true,
+   "wards": 1,
+   "ncBeds": 45,
+   "ncNote": "재활 1병동 45병상",
+   "note": "간호간병통합서비스는 재활병동 1개 병동(45병상)만 운영."
+  },
+  {
+   "no": 11,
+   "name": "대구의료원",
+   "display": "대구의료원",
+   "type": "종합병원",
+   "district": "서구",
+   "addr": "서구 평리로 157",
+   "road": "서구||평리로|157",
+   "tel": "053-560-7575",
+   "telRaw": "053-560-7575",
+   "homepage": "http://www.daegumc.co.kr/",
+   "beds": 448,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-560-7288",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 103,
+   "ncNote": "",
+   "note": "대구광역시(공립) 공공의료기관."
+  },
+  {
+   "no": 12,
+   "name": "더필종합병원",
+   "display": "더필종합병원",
+   "type": "종합병원",
+   "district": "서구",
+   "addr": "서구 서대구로 194",
+   "road": "서구||서대구로|194",
+   "tel": "053-241-3000",
+   "telRaw": "053-241-3000",
+   "homepage": "http://thephilmc.co.kr/",
+   "beds": 114,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-241-3000",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 70,
+   "ncNote": "",
+   "note": "2026년 10월 1일자로 병원에서 종합병원으로 종별 전환(더필병원→더필종합병원). 심평원 연간 공개자료(2025-12-31)와 대구광역시 자료(2026-01-01)에는 전환 전인 병원급으로 표기되어 있어, 종별은 병원 홈페이지 및 2026-09-21·09-29 보도로 확인했다. 병상수 114는 2026-01-01 신고 기준(일반 103·중환자 11)이라 승격 후 달라졌을 수 있다."
+  },
+  {
+   "no": 13,
+   "name": "드림종합병원",
+   "display": "드림종합병원",
+   "type": "종합병원",
+   "district": "남구",
+   "addr": "남구 대명로 153",
+   "road": "남구||대명로|153",
+   "tel": "053-640-8800",
+   "telRaw": "053-640-8800",
+   "homepage": "http://www.dreamh.co.kr/",
+   "beds": 204,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-640-8575",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 114,
+   "ncNote": "",
+   "note": ""
+  },
+  {
+   "no": 14,
+   "name": "대구가톨릭대학교 칠곡가톨릭병원",
+   "display": "칠곡가톨릭병원",
+   "type": "종합병원",
+   "district": "북구",
+   "addr": "북구 칠곡중앙대로 440",
+   "road": "북구||칠곡중앙대로|440",
+   "tel": "053-320-2500",
+   "telRaw": "053-320-2500",
+   "homepage": "http://www.tcmcch.co.kr/",
+   "beds": 161,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-320-2111",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 102,
+   "ncNote": "",
+   "note": "365일 24시간 응급진료 운영."
+  },
+  {
+   "no": 15,
+   "name": "(재)미리내천주성삼성직수도회천주성삼병원",
+   "display": "천주성삼병원",
+   "type": "종합병원",
+   "district": "수성구",
+   "addr": "수성구 달구벌대로 3190",
+   "road": "수성구||달구벌대로|3190",
+   "tel": "053-790-1000",
+   "telRaw": "053-790-1000",
+   "homepage": "http://www.sungsam21.com/",
+   "beds": 288,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-790-0555",
+   "nc": true,
+   "wards": 2,
+   "ncBeds": 69,
+   "ncNote": "일반 1병동 41병상 · 재활 1병동 28병상",
+   "note": "간호간병통합서비스는 일반병동 1개(41병상)+재활병동 1개(28병상) 운영."
+  },
+  {
+   "no": 16,
+   "name": "나사렛종합병원",
+   "display": "나사렛종합병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 97",
+   "road": "달서구||월배로|97",
+   "tel": "053-643-1400",
+   "telRaw": "053-643-1400",
+   "homepage": "https://www.nazareth.co.kr/",
+   "beds": 269,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-643-1400",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 180,
+   "ncNote": "",
+   "note": ""
+  },
+  {
+   "no": 17,
+   "name": "더블유병원",
+   "display": "더블유병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1632",
+   "road": "달서구||달구벌대로|1632",
+   "tel": "1551-5119",
+   "telRaw": "1551-5119",
+   "homepage": "https://w-hospital.co.kr/",
+   "beds": 462,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-550-5019",
+   "nc": true,
+   "wards": 5,
+   "ncBeds": 240,
+   "ncNote": "",
+   "note": "W병원으로도 불림. 보건복지부 지정 관절 전문병원·수지접합 전문병원(2024.1.1~2026.12.31). 병원 홈페이지에서 지역응급의료기관 365일 24시간 골절·접합 응급수술 운영을 안내."
+  },
+  {
+   "no": 18,
+   "name": "삼일병원",
+   "display": "삼일병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 436",
+   "road": "달서구||월배로|436",
+   "tel": "053-659-3100",
+   "telRaw": "053-659-3100",
+   "homepage": "https://www.31hosp.co.kr/",
+   "beds": 248,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-659-3119",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 145,
+   "ncNote": "",
+   "note": ""
+  },
+  {
+   "no": 19,
+   "name": "의료법인구의료재단 구병원",
+   "display": "구병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 감삼북길 141",
+   "road": "달서구||감삼북길|141",
+   "tel": "053-560-9114",
+   "telRaw": "053-560-9114",
+   "homepage": "https://www.kooh.co.kr/",
+   "beds": 254,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-557-7119",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 115,
+   "ncNote": "",
+   "note": ""
+  },
+  {
+   "no": 20,
+   "name": "한국보훈복지의료공단 대구보훈병원",
+   "display": "대구보훈병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월곡로 60",
+   "road": "달서구||월곡로|60",
+   "tel": "053-630-7000",
+   "telRaw": "053-630-7000",
+   "homepage": "https://daegu.bohun.or.kr/",
+   "beds": 457,
+   "er": "지역응급기관",
+   "erFull": "지역응급의료기관",
+   "erTel": "053-630-7119",
+   "nc": true,
+   "wards": 3,
+   "ncBeds": 120,
+   "ncNote": "",
+   "note": "국가보훈부 산하 공공병원. 응급실 번호가 병원 홈페이지(7119)와 대구시 자료(7014)에서 다르게 표기됨."
+  }
+ ],
+ "nursing": [
+  {
+   "name": "더블유병원",
+   "display": "더블유병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1632",
+   "wards": 5,
+   "bedsCan": 240,
+   "ncNote": "",
+   "tel": "1551-5119",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "대구가톨릭대학교병원",
+   "display": "대구가톨릭대학교병원",
+   "type": "상급종합병원",
+   "district": "남구",
+   "addr": "남구 두류공원로17길 33",
+   "wards": 5,
+   "bedsCan": 188,
+   "ncNote": "",
+   "tel": "1688-0077",
+   "er": "권역응급센터"
+  },
+  {
+   "name": "MS재건병원",
+   "display": "MS재건병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 동덕로 194",
+   "wards": 4,
+   "bedsCan": 182,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "나사렛종합병원",
+   "display": "나사렛종합병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 97",
+   "wards": 3,
+   "bedsCan": 180,
+   "ncNote": "",
+   "tel": "053-643-1400",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "(의)대구의료재단 케이병원",
+   "display": "(의)대구의료재단 케이병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 칠곡중앙대로 357",
+   "wards": 4,
+   "bedsCan": 176,
+   "ncNote": "재활 4병동 176병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "경북대학교병원",
+   "display": "경북대학교병원",
+   "type": "상급종합병원",
+   "district": "중구",
+   "addr": "중구 동덕로 130",
+   "wards": 3,
+   "bedsCan": 164,
+   "ncNote": "",
+   "tel": "1666-0114",
+   "er": "권역응급센터"
+  },
+  {
+   "name": "계명대학교동산병원",
+   "display": "계명대 동산병원",
+   "type": "상급종합병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1035",
+   "wards": 4,
+   "bedsCan": 160,
+   "ncNote": "",
+   "tel": "1577-6622",
+   "er": "권역응급센터"
+  },
+  {
+   "name": "의료법인상보의료재단 대구경상병원",
+   "display": "의료법인상보의료재단 대구경상병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1762",
+   "wards": 3,
+   "bedsCan": 150,
+   "ncNote": "재활 3병동 150병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "남산병원",
+   "display": "남산병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 남산로13길 9",
+   "wards": 4,
+   "bedsCan": 148,
+   "ncNote": "재활 4병동 148병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "대구보건대학교병원",
+   "display": "대구보건대학교병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 팔거천동로 209",
+   "wards": 4,
+   "bedsCan": 148,
+   "ncNote": "재활 4병동 148병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "의료법인해정의료재단더좋은병원",
+   "display": "의료법인해정의료재단더좋은병원",
+   "type": "병원",
+   "district": "수성구",
+   "addr": "수성구 명덕로 443",
+   "wards": 5,
+   "bedsCan": 146,
+   "ncNote": "재활 5병동 146병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "삼일병원",
+   "display": "삼일병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 436",
+   "wards": 3,
+   "bedsCan": 145,
+   "ncNote": "",
+   "tel": "053-659-3100",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "미래병원",
+   "display": "미래병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 신암로 55",
+   "wards": 3,
+   "bedsCan": 144,
+   "ncNote": "재활 3병동 144병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "보광병원",
+   "display": "보광병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 구마로 128",
+   "wards": 4,
+   "bedsCan": 140,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "대구파티마병원",
+   "display": "대구파티마병원",
+   "type": "종합병원",
+   "district": "동구",
+   "addr": "동구 아양로 99",
+   "wards": 3,
+   "bedsCan": 132,
+   "ncNote": "",
+   "tel": "1688-7770",
+   "er": "지역응급센터"
+  },
+  {
+   "name": "문성병원",
+   "display": "문성병원",
+   "type": "병원",
+   "district": "남구",
+   "addr": "남구 성당로 168",
+   "wards": 3,
+   "bedsCan": 129,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "곽병원",
+   "display": "곽병원",
+   "type": "종합병원",
+   "district": "중구",
+   "addr": "중구 국채보상로 531",
+   "wards": 2,
+   "bedsCan": 126,
+   "ncNote": "",
+   "tel": "053-252-2401",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "(의)서봉의료재단 보강병원",
+   "display": "(의)서봉의료재단 보강병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 102",
+   "wards": 3,
+   "bedsCan": 123,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "뉴라이프병원",
+   "display": "뉴라이프병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 공항로 15",
+   "wards": 2,
+   "bedsCan": 120,
+   "ncNote": "재활 2병동 120병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "한국보훈복지의료공단 대구보훈병원",
+   "display": "대구보훈병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 월곡로 60",
+   "wards": 3,
+   "bedsCan": 120,
+   "ncNote": "",
+   "tel": "053-630-7000",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "의료법인강의료재단 강병원",
+   "display": "의료법인강의료재단 강병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 노원로 70",
+   "wards": 3,
+   "bedsCan": 119,
+   "ncNote": "재활 3병동 119병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "(의)구의료재단 구병원",
+   "display": "(의)구의료재단 구병원",
+   "type": "종합병원",
+   "district": "달서구",
+   "addr": "달서구 감삼북길 141",
+   "wards": 3,
+   "bedsCan": 115,
+   "ncNote": "",
+   "tel": "053-560-9114",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "드림종합병원",
+   "display": "드림종합병원",
+   "type": "종합병원",
+   "district": "남구",
+   "addr": "남구 대명로 153",
+   "wards": 3,
+   "bedsCan": 114,
+   "ncNote": "",
+   "tel": "053-640-8800",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "영남대학교병원",
+   "display": "영남대학교병원",
+   "type": "상급종합병원",
+   "district": "남구",
+   "addr": "남구 현충로 170",
+   "wards": 3,
+   "bedsCan": 111,
+   "ncNote": "",
+   "tel": "1522-3114",
+   "er": "지역응급센터"
+  },
+  {
+   "name": "대구시티병원",
+   "display": "대구시티병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 동북로 270",
+   "wards": 3,
+   "bedsCan": 108,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "우리들병원",
+   "display": "우리들병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 국채보상로 648",
+   "wards": 2,
+   "bedsCan": 107,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "대구의료원",
+   "display": "대구의료원",
+   "type": "종합병원",
+   "district": "서구",
+   "addr": "서구 평리로 157",
+   "wards": 2,
+   "bedsCan": 103,
+   "ncNote": "",
+   "tel": "053-560-7575",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "대구가톨릭대학교 칠곡가톨릭병원",
+   "display": "칠곡가톨릭병원",
+   "type": "종합병원",
+   "district": "북구",
+   "addr": "북구 칠곡중앙대로 440",
+   "wards": 2,
+   "bedsCan": 102,
+   "ncNote": "",
+   "tel": "053-320-2500",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "더열린병원",
+   "display": "더열린병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1571",
+   "wards": 3,
+   "bedsCan": 101,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "더나은병원",
+   "display": "더나은병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1576",
+   "wards": 2,
+   "bedsCan": 96,
+   "ncNote": "재활 2병동 96병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "근로복지공단 대구병원",
+   "display": "근로복지공단 대구병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 학정로 515",
+   "wards": 2,
+   "bedsCan": 87,
+   "ncNote": "재활 2병동 87병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "강남병원",
+   "display": "강남병원",
+   "type": "종합병원",
+   "district": "동구",
+   "addr": "동구 동촌로 207",
+   "wards": 2,
+   "bedsCan": 84,
+   "ncNote": "",
+   "tel": "053-980-9000",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "대구스마일병원",
+   "display": "대구스마일병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 국채보상로 232",
+   "wards": 2,
+   "bedsCan": 80,
+   "ncNote": "재활 2병동 80병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "의료법인 효민의료재단 큰사랑병원",
+   "display": "의료법인 효민의료재단 큰사랑병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 대현로 46",
+   "wards": 3,
+   "bedsCan": 78,
+   "ncNote": "재활 2병동 38병상 · 일반 1병동 40병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "대명의료재단서대구병원",
+   "display": "대명의료재단서대구병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 국채보상로 200",
+   "wards": 2,
+   "bedsCan": 76,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "우리병원",
+   "display": "우리병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 와룡로 48",
+   "wards": 2,
+   "bedsCan": 74,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "한신병원",
+   "display": "한신병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 서대구로 60",
+   "wards": 2,
+   "bedsCan": 73,
+   "ncNote": "재활 2병동 73병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "새동산병원",
+   "display": "새동산병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 국채보상로 379",
+   "wards": 2,
+   "bedsCan": 72,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "한미병원",
+   "display": "한미병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 이곡동로 66",
+   "wards": 2,
+   "bedsCan": 72,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "세민병원",
+   "display": "세민병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 국채보상로 302",
+   "wards": 2,
+   "bedsCan": 71,
+   "ncNote": "재활 2병동 71병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "더필병원",
+   "display": "더필병원",
+   "type": "종합병원",
+   "district": "서구",
+   "addr": "서구 서대구로 194",
+   "wards": 2,
+   "bedsCan": 70,
+   "ncNote": "",
+   "tel": "053-241-3000",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "척탑병원",
+   "display": "척탑병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 달구벌대로 1999",
+   "wards": 2,
+   "bedsCan": 69,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "(재)미리내천주성삼성직수도회천주성삼병원",
+   "display": "천주성삼병원",
+   "type": "종합병원",
+   "district": "수성구",
+   "addr": "수성구 달구벌대로 3190",
+   "wards": 2,
+   "bedsCan": 69,
+   "ncNote": "일반 1병동 41병상 · 재활 1병동 28병상",
+   "tel": "053-790-1000",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "참조은병원",
+   "display": "참조은병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 404",
+   "wards": 2,
+   "bedsCan": 67,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "광개토병원",
+   "display": "광개토병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 중앙대로 366",
+   "wards": 3,
+   "bedsCan": 65,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "푸른병원",
+   "display": "푸른병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 태평로 102",
+   "wards": 2,
+   "bedsCan": 63,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "의료법인춘곡의료재단수성메트로병원",
+   "display": "의료법인춘곡의료재단수성메트로병원",
+   "type": "병원",
+   "district": "수성구",
+   "addr": "수성구 무열로 5",
+   "wards": 1,
+   "bedsCan": 62,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "의료법인 일민의료재단 세강병원",
+   "display": "의료법인 일민의료재단 세강병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 구마로 220",
+   "wards": 2,
+   "bedsCan": 57,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "관문병원",
+   "display": "관문병원",
+   "type": "병원",
+   "district": "남구",
+   "addr": "남구 월배로 480",
+   "wards": 1,
+   "bedsCan": 50,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "대구굿모닝병원",
+   "display": "대구굿모닝병원",
+   "type": "종합병원",
+   "district": "남구",
+   "addr": "남구 성당로 224",
+   "wards": 1,
+   "bedsCan": 45,
+   "ncNote": "재활 1병동 45병상",
+   "tel": "053-620-9100",
+   "er": "지역응급기관"
+  },
+  {
+   "name": "제이병원",
+   "display": "제이병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 달구벌대로 1677",
+   "wards": 1,
+   "bedsCan": 45,
+   "ncNote": "재활 1병동 45병상",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "으뜸병원",
+   "display": "으뜸병원",
+   "type": "병원",
+   "district": "중구",
+   "addr": "중구 국채보상로 536",
+   "wards": 1,
+   "bedsCan": 40,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "척척병원",
+   "display": "척척병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 칠곡중앙대로 519",
+   "wards": 1,
+   "bedsCan": 39,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "한솔병원",
+   "display": "한솔병원",
+   "type": "병원",
+   "district": "달성군",
+   "addr": "달성군 다사읍 달구벌대로 895",
+   "wards": 1,
+   "bedsCan": 39,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "열린큰병원",
+   "display": "열린큰병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 달구벌대로 1877",
+   "wards": 1,
+   "bedsCan": 36,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "칠곡경북대학교병원",
+   "display": "칠곡경북대학교병원",
+   "type": "상급종합병원",
+   "district": "북구",
+   "addr": "북구 호국로 807",
+   "wards": 1,
+   "bedsCan": 36,
+   "ncNote": "",
+   "tel": "1533-8888",
+   "er": "지역응급센터"
+  },
+  {
+   "name": "의료법인명문의료재단 대구기독병원",
+   "display": "의료법인명문의료재단 대구기독병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1750",
+   "wards": 1,
+   "bedsCan": 34,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "마디탄탄병원",
+   "display": "마디탄탄병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 215",
+   "wards": 1,
+   "bedsCan": 33,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "성서병원",
+   "display": "성서병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 달구벌대로 1152",
+   "wards": 1,
+   "bedsCan": 32,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "든든한병원",
+   "display": "든든한병원",
+   "type": "병원",
+   "district": "동구",
+   "addr": "동구 신암로 120",
+   "wards": 1,
+   "bedsCan": 31,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "한가람병원",
+   "display": "한가람병원",
+   "type": "병원",
+   "district": "동구",
+   "addr": "동구 해동로 101",
+   "wards": 1,
+   "bedsCan": 30,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "진천신라병원",
+   "display": "진천신라병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 10",
+   "wards": 1,
+   "bedsCan": 28,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "참튼튼병원",
+   "display": "참튼튼병원",
+   "type": "병원",
+   "district": "서구",
+   "addr": "서구 달구벌대로 1807",
+   "wards": 1,
+   "bedsCan": 28,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "우리허브병원",
+   "display": "우리허브병원",
+   "type": "병원",
+   "district": "달성군",
+   "addr": "달성군 현풍읍 테크노상업로 30",
+   "wards": 1,
+   "bedsCan": 27,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "(의)백산의료재단K마디병원",
+   "display": "(의)백산의료재단K마디병원",
+   "type": "병원",
+   "district": "북구",
+   "addr": "북구 팔달로 217",
+   "wards": 1,
+   "bedsCan": 26,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "백두병원",
+   "display": "백두병원",
+   "type": "병원",
+   "district": "달서구",
+   "addr": "달서구 월배로 18",
+   "wards": 1,
+   "bedsCan": 26,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  },
+  {
+   "name": "수성한미병원",
+   "display": "수성한미병원",
+   "type": "병원",
+   "district": "수성구",
+   "addr": "수성구 달구벌대로 2348",
+   "wards": 1,
+   "bedsCan": 22,
+   "ncNote": "",
+   "tel": "",
+   "er": ""
+  }
+ ]
+};
+
+
+
+/* ---- dhosp.js ---- */
+/* ============================================================
+   🏥 대구 상급종합병원 · 종합병원 · 간호간병통합서비스 한눈에 보기
+   데이터는 dh-data.js(window.DH_DATA)에서 옵니다.
+   탭(상급종합/종합병원/간호간병) + 구·군 + 이름 검색으로 좁혀 봅니다.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var D = window.DH_DATA;
+  if (!D) return;
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+
+  var MAP_NAVER = 'https://map.naver.com/p/search/';
+  var MAP_KAKAO = 'https://map.kakao.com/?q=';
+
+  var TABS = [
+    { key: 'tertiary', label: '상급종합병원', short: '상급종합' },
+    { key: 'general', label: '종합병원', short: '종합병원' },
+    { key: 'nursing', label: '간호간병', short: '간호간병' }
+  ];
+
+  var TYPE_CLASS = { '상급종합병원': 'dh-type-t', '종합병원': 'dh-type-g' };
+  var TYPE_TEXT = { '상급종합병원': '상급종합', '종합병원': '종합병원' };
+
+  var state = { tab: 'tertiary', district: '전체', q: '' };
+
+  var rootEl, listEl, countEl, distEl, qEl;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function telHref(tel) { return 'tel:' + String(tel).replace(/[^0-9+]/g, ''); }
+
+  function mapHref(name) {
+    return MAP_NAVER + encodeURIComponent(name + ' 대구');
+  }
+
+  /* ---- 탭별 자료 묶음 ---- */
+  function sourceList() {
+    if (state.tab === 'nursing') return D.nursing;
+    var want = state.tab === 'tertiary' ? '상급종합병원' : '종합병원';
+    return D.hospitals.filter(function (h) { return h.type === want; });
+  }
+
+  function districtOf(item) { return item.district || ''; }
+
+  function matchesQ(item, q) {
+    if (!q) return true;
+    var hay = [item.name, item.display, item.addr, item.district, item.note || '', item.ncNote || '']
+      .join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  /* ---- 카드 한 장 ---- */
+  function buildHospCard(h) {
+    var card = el('article', 'dh-card');
+
+    var name = el('h4', 'dh-name', h.display);
+    name.title = h.name;
+    card.appendChild(name);
+
+    var line = el('div', 'dh-line');
+    line.appendChild(el('span', 'dh-badge ' + (TYPE_CLASS[h.type] || 'dh-type-g'), TYPE_TEXT[h.type] || h.type));
+    line.appendChild(el('span', 'dh-gu', h.district));
+    if (h.beds) line.appendChild(el('span', 'dh-beds', '병상 ' + h.beds));
+    card.appendChild(line);
+
+    var badges = el('div', 'dh-badges');
+    if (h.nc) {
+      badges.appendChild(el('span', 'dh-badge dh-nc',
+        '간호간병 ' + h.wards + '병동 · ' + h.ncBeds + '병상'));
+    } else {
+      badges.appendChild(el('span', 'dh-badge dh-nc-off', '간호간병 미운영'));
+    }
+    if (h.er) {
+      var erBadge = el('span', 'dh-badge ' + erClass(h.er), h.er);
+      erBadge.title = h.erFull + (h.erTel ? ' · 응급실 ' + h.erTel : '');
+      badges.appendChild(erBadge);
+    }
+    card.appendChild(badges);
+
+    if (h.nc && h.ncNote) card.appendChild(el('p', 'dh-sub', h.ncNote));
+
+    card.appendChild(el('p', 'dh-addr', h.addr));
+
+    card.appendChild(actions(h.tel, h.display, h.erTel));
+    return card;
+  }
+
+  function buildNursingCard(n) {
+    var card = el('article', 'dh-card dh-card-n');
+
+    var name = el('h4', 'dh-name', n.display);
+    name.title = n.name;
+    card.appendChild(name);
+
+    var line = el('div', 'dh-line');
+    line.appendChild(el('span', 'dh-badge ' + (TYPE_CLASS[n.type] || 'dh-type-b'),
+      TYPE_TEXT[n.type] || n.type));
+    line.appendChild(el('span', 'dh-gu', n.district));
+    card.appendChild(line);
+
+    var badges = el('div', 'dh-badges');
+    badges.appendChild(el('span', 'dh-badge dh-nc', '간호간병 ' + n.wards + '병동 · ' + n.bedsCan + '병상'));
+    if (n.er) badges.appendChild(el('span', 'dh-badge ' + erClass(n.er), n.er));
+    card.appendChild(badges);
+
+    if (n.ncNote) card.appendChild(el('p', 'dh-sub', n.ncNote));
+
+    card.appendChild(el('p', 'dh-addr', n.addr));
+
+    card.appendChild(actions(n.tel, n.display, ''));
+    return card;
+  }
+
+  function erClass(er) {
+    if (er === '권역응급센터') return 'dh-er dh-er-k';
+    if (er === '지역응급센터') return 'dh-er dh-er-c';
+    return 'dh-er dh-er-l';
+  }
+
+  function actions(tel, name, erTel) {
+    var box = el('div', 'dh-actions');
+    if (tel) {
+      var a = el('a', 'dh-tel');
+      a.href = telHref(tel);
+      a.appendChild(el('span', 'dh-ico', '📞'));
+      a.appendChild(el('span', null, tel));
+      if (erTel) a.title = '대표전화 ' + tel + ' (응급실 ' + erTel + ')';
+      box.appendChild(a);
+    }
+    var m = el('a', 'dh-map');
+    m.href = mapHref(name);
+    m.target = '_blank';
+    m.rel = 'noopener';
+    m.appendChild(el('span', 'dh-ico', '📍'));
+    m.appendChild(el('span', null, '지도'));
+    m.title = name + ' 네이버 지도에서 찾기';
+    box.appendChild(m);
+    return box;
+  }
+
+  /* ---- 구·군 칩 ---- */
+  function buildDistricts() {
+    var items = sourceList();
+    var seen = [];
+    items.forEach(function (it) {
+      var d = districtOf(it);
+      if (d && seen.indexOf(d) < 0) seen.push(d);
+    });
+    var order = ['중구', '동구', '서구', '남구', '북구', '수성구', '달서구', '달성군', '군위군'];
+    seen.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+
+    distEl.innerHTML = '';
+    ['전체'].concat(seen).forEach(function (d) {
+      var b = el('button', 'dh-chip', d === '전체' ? '전체' : d);
+      b.type = 'button';
+      b.setAttribute('data-dh-dist', d);
+      if (state.district === d) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', function () {
+        state.district = d;
+        render();
+      });
+      distEl.appendChild(b);
+    });
+    return seen;
+  }
+
+  /* ---- 화면 그리기 ---- */
+  function render() {
+    var items = sourceList();
+    var q = state.q.trim().toLowerCase();
+
+    var shown = items.filter(function (it) {
+      if (state.district !== '전체' && districtOf(it) !== state.district) return false;
+      return matchesQ(it, q);
+    });
+
+    // 구·군 칩 상태
+    Array.prototype.forEach.call(distEl.children, function (b) {
+      var on = b.getAttribute('data-dh-dist') === state.district;
+      if (on) b.setAttribute('aria-pressed', 'true');
+      else b.removeAttribute('aria-pressed');
+    });
+
+    listEl.innerHTML = '';
+    if (!shown.length) {
+      var empty = el('p', 'dh-empty', '찾는 병원이 없습니다. 구·군을 ‘전체’로 바꾸거나 검색어를 줄여 보세요.');
+      listEl.appendChild(empty);
+    } else {
+      shown.forEach(function (it) {
+        listEl.appendChild(state.tab === 'nursing' ? buildNursingCard(it) : buildHospCard(it));
+      });
+    }
+
+    var label = state.tab === 'nursing' ? '간호간병 운영기관' :
+      (state.tab === 'tertiary' ? '상급종합병원' : '종합병원');
+    var txt = label + ' ' + items.length + '곳';
+    if (state.district !== '전체' || q) {
+      txt += ' 중 ' + shown.length + '곳';
+      if (state.district !== '전체') txt += ' · ' + state.district;
+      if (q) txt += ' · ‘' + state.q.trim() + '’';
+    }
+    countEl.textContent = txt;
+  }
+
+  function switchTab(key) {
+    if (state.tab === key) return;
+    state.tab = key;
+    state.district = '전체';
+    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-dh-tab]'), function (b) {
+      var on = b.getAttribute('data-dh-tab') === key;
+      if (on) b.setAttribute('aria-selected', 'true');
+      else b.setAttribute('aria-selected', 'false');
+    });
+    buildDistricts();
+    render();
+  }
+
+  function init() {
+    rootEl = document.getElementById('daegu-hospitals');
+    if (!rootEl) return;
+    listEl = document.getElementById('dh-list');
+    countEl = document.getElementById('dh-count');
+    distEl = document.getElementById('dh-dist');
+    qEl = document.getElementById('dh-q');
+    if (!listEl || !countEl || !distEl || !qEl) return;
+
+    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-dh-tab]'), function (b) {
+      b.addEventListener('click', function () { switchTab(b.getAttribute('data-dh-tab')); });
+    });
+
+    qEl.addEventListener('input', function () {
+      state.q = qEl.value || '';
+      render();
+    });
+
+    buildDistricts();
+    render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 
 
 
