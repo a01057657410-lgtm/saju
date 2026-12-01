@@ -17279,9 +17279,12 @@ window.DH_DATA = {
 
   function matchesQ(item, q) {
     if (!q) return true;
-    var hay = [item.name, item.display, item.addr, item.district, item.note || '', item.ncNote || '']
-      .join(' ').toLowerCase();
-    return hay.indexOf(q) >= 0;
+    var hay = [item.name, item.display, item.addr, item.district, item.note || '',
+      item.ncNote || '', item.type || '', item.er || ''];
+    // 병동 이름(일반·재활)과 '간호간병'으로도 찾히도록
+    if (state.tab === 'nursing' || item.nc) hay.push('간호간병');
+    else hay.push('간호간병 미운영');
+    return hay.join(' ').toLowerCase().indexOf(q) >= 0;
   }
 
   /* ---- 카드 한 장 ---- */
