@@ -19626,9 +19626,8 @@ window.DH_DATA = {
       setTimeout(function () {
         if (!panel) return;
         var head = panel.querySelector('.panel-head') || panel;
-        var top = head.getBoundingClientRect().top + window.scrollY - 18;
-        window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
-      }, 90);
+        head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 280);
     });
 
     render();
