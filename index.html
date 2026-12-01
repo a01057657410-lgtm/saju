@@ -2290,7 +2290,7 @@ html.fs-large .disclaimer, html.fs-xlarge .disclaimer { font-size: calc(15.5px +
 .hf-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 760px; margin: 9px auto 0; }
 .hf-chip { padding: 7px 12px 8px; font: inherit; font-size: 13.5px; font-weight: 700; color: #2E5B48; background: #FFFEFA; border: 1px solid rgba(46, 106, 86, .28); border-radius: 999px; cursor: pointer; }
 .hf-chip:hover { background: #EDF7F1; }
-.hf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.hf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 12px 0 14px; }
 .hf-note { margin: 9px 0 0; font-size: 12.5px; line-height: 1.6; color: #4A5F57; }
 .hf-note b { color: #174F41; }
 .hf-note a { color: #1B6B57; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
@@ -4819,14 +4819,15 @@ body.hh-modal-open { overflow: hidden; }
 .hh-modal-install { width: 100%; margin: 2px 0 8px; padding: 13px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #B5913D, #8C6A22); color: #fff; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
 .hh-modal-close { width: 100%; padding: 12px; border: 1px solid rgba(176, 137, 47, .4); border-radius: 14px; background: #fff; color: #5B4A2A; font-family: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; }
 
-@media (min-width: 980px) {
-  .hh-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (min-width: 720px) {
-  .hh-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hh-tile-wide { grid-column: auto; }
   .lh-links { grid-template-columns: 1fr 1fr; }
   .hh-modal { align-items: center; }
+}
+/* 타일이 8개라 3열에서는 한 칸이 비므로 넓은 화면에서는 4열로 채운다 */
+@media (min-width: 840px) {
+  .hh-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .hh-tile { flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px 10px 11px; }
