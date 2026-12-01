@@ -2944,7 +2944,7 @@ html.fs-large .hero-sub, html.fs-xlarge .hero-sub { font-size: calc(20px + var(-
 .fd-grp-cafe .fd-chip:nth-child(3) { color: #7A4A18; background: #FEF6EC; border-color: #EDD5B8; }
 .fd-grp-sauna .fd-chip:nth-child(1) { color: #7A2F38; background: #FFF2F2; border-color: #F2CACA; }
 .fd-grp-sauna .fd-chip:nth-child(2) { color: #26506E; background: #EEF6FE; border-color: #C2D9EC; }
-.fd-grp .fd-chip:hover { transform: translateY(-1px); background: #F7F2FF; border-color: #D9CBEE; color: #4F3D9E; }
+.fd-grp .fd-chip:hover { transform: translateY(-1px); border-color: currentColor; }
 .fd-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: #5F5A6B; text-align: center; }
 .fd-note b { color: #4F3D9E; }
 @media (max-width: 720px) {
@@ -5646,6 +5646,75 @@ details[open] > summary .fold-cue,
   .iw-kakao { padding: 12px 13px; gap: 10px; }
   .iw-kakao .kakao-ico { width: 38px; height: 38px; font-size: 21px; }
   .iw-kakao .kakao-tx b { font-size: calc(16.5px + var(--fs-add, 0px)); }
+}
+
+/* ==========================================================
+   2026-12-02 (13) — 맛집·카페·찜질방 칸을 큼직한 카드형 버튼으로
+   사장님: "메뉴 칸이 작아서 보이는데"
+   · 작은 알약 칩(14.5px·높이 44px) → 16px 굵은 글씨 + 넉넉한 여백의 둥근 사각 카드
+   · 모바일 2열(넓은 폰 480px 초과는 3열), 손가락으로 누르기 편하게 최소 높이 54px
+   · 칩마다 붙은 파스텔 색은 그대로 두고 크기·여백만 키웁니다
+   ========================================================== */
+.fd-groups { max-width: 760px; }
+.fd-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; gap: 9px; margin: 10px auto 0; }
+.fd-grp .fd-chips { gap: 9px; }
+/* 찜질방은 2칸이라 두 칸을 나란히 꽉 채웁니다 */
+.fd-grp-sauna .fd-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fd-grp .fd-chip {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 13px 10px 14px;
+  font: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.02em;
+  line-height: 1.3; text-align: center; word-break: keep-all;
+  border-width: 1.5px; border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 8px 16px -14px rgba(90, 60, 90, .5);
+}
+.fd-grp .fd-chip:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.18) brightness(1.03);
+  border-color: currentColor;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 18px -14px rgba(90, 60, 90, .62);
+}
+.fd-grp .fd-chip:active { transform: translateY(1px); }
+.fd-grp .fd-chip:focus-visible { outline: 3px solid rgba(164, 74, 114, .45); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .fd-groups { gap: 10px; }
+  .fd-grp { padding: 10px 9px 11px; }
+  .fd-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fd-grp .fd-chip { min-height: 52px; padding: 12px 7px 13px; font-size: 15.5px; border-radius: 13px; }
+  /* 두 칸에 홀수로 남는 마지막 버튼(베이커리카페)은 한 줄을 꽉 채워 빈칸이 남지 않게 */
+  .fd-grp .fd-chips .fd-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .fd-grp .fd-chip { min-height: 50px; padding: 11px 5px 12px; font-size: 14.5px; }
+}
+/* 글씨 키우기 모드에서도 두 칸 안에 들어오게 */
+html.fs-large .fd-grp .fd-chip, html.fs-xlarge .fd-grp .fd-chip { font-size: calc(16px + var(--fs-add, 0px) * .55); }
+
+/* ==========================================================
+   2026-12-02 (14) — 진료과 칩도 손가락에 맞게 조금 더 넉넉하게
+   (내과·정형외과 등 — 모바일은 4열 대신 3열로 넓혀 이름이 잘리지 않게)
+   ========================================================== */
+.hf-chips { gap: 9px; }
+.hf-chips .hf-chip { min-height: 52px; padding: 12px 6px 13px; font-size: 16px; border-radius: 13px; }
+@media (max-width: 620px) {
+  .hf-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hf-chips .hf-chip { min-height: 50px; padding: 11px 5px 12px; font-size: 15px; }
+}
+@media (max-width: 400px) {
+  .hf-chips .hf-chip { font-size: 14.5px; }
+}
+@media (max-width: 360px) {
+  .hf-chips .hf-chip { min-height: 48px; padding: 10px 4px 11px; font-size: 14px; }
+}
+
+/* ==========================================================
+   2026-12-02 (15) — 비슷한 작은 칩(영화·보험백과 키워드)도 최소 높이·여백 맞춤
+   ========================================================== */
+.fm-chip { min-height: 44px; padding: 10px 14px 11px; font-size: 14.5px; border-radius: 13px; }
+.iw-chip { min-height: 42px; padding: 10px 14px 11px; font-size: calc(14.5px + var(--fs-add, 0px)); border-radius: 13px; }
+@media (max-width: 400px) {
+  .fm-chip { padding: 9px 12px 10px; font-size: 14px; }
+  .iw-chip { padding: 9px 12px 10px; font-size: calc(14px + var(--fs-add, 0px)); }
 }
 
 </style>
