@@ -5857,6 +5857,283 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
   .kcd-card-em { width: 30px; height: 30px; font-size: 18px; }
 }
 
+/* ==========================================================
+   2026-12-02 — 🧮 세대별 실비 계산기 (1~5세대 + 유병력자)
+   사장님: 인스타 릴스의 세대별 실비 계산기를 꽃길 쉼터에 넣어 달라
+   · 은은한 파스텔 + 3D 엠보싱 버튼 + 고딕체 + 큰 글씨 (사이트와 동일)
+   · 기본은 입력 카드 하나 — 결과는 계산을 누르면 바로 아래에 6칸 비교
+   ========================================================== */
+.sc {
+  margin-top: 16px; padding: 16px 15px 15px; border-radius: 18px;
+  background: linear-gradient(150deg, #F3FBF7 0%, #F1F7FF 50%, #FFF9EF 100%);
+  border: 1.5px solid rgba(46, 106, 86, .26);
+  box-shadow: 0 20px 36px -32px rgba(30, 70, 55, .6), inset 0 1px 0 #fff;
+}
+.sc-flash { animation: scFlash 1.6s ease-out 1; }
+@keyframes scFlash {
+  0%, 100% { box-shadow: 0 20px 36px -32px rgba(30, 70, 55, .6), inset 0 1px 0 #fff; }
+  30% { box-shadow: 0 0 0 4px rgba(31, 143, 168, .42), 0 20px 36px -32px rgba(30, 70, 55, .6), inset 0 1px 0 #fff; }
+}
+.sc-head { text-align: center; margin: 0 0 13px; }
+.sc-head h3 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin: 0 0 6px;
+  font-size: clamp(19px, 4.7vw, 24px); font-weight: 900; color: #1E3D38;
+  letter-spacing: -.035em; line-height: 1.3; word-break: keep-all;
+}
+.sc-ico {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  font-size: 22px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #EAFBF3, #BDEFDC 55%, #84D6BE);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px -8px rgba(30, 110, 85, .5), 0 7px 12px -9px rgba(20, 100, 80, .8);
+}
+.sc-badge {
+  display: inline-flex; align-items: center; padding: 4px 10px 5px; border-radius: 999px;
+  font-size: calc(11.5px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.01em;
+  color: #0C5E52; background: linear-gradient(160deg, #FFFFFF, #D8F5E8);
+  border: 1px solid rgba(18, 121, 110, .38);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 8px -6px rgba(20, 100, 80, .6);
+}
+.sc-head p { margin: 0; font-size: calc(13.5px + var(--fs-add, 0px)); line-height: 1.62; color: #4E6058; word-break: keep-all; }
+.sc-head p b { color: #0F6F60; font-weight: 800; }
+
+.sc-card {
+  display: grid; gap: 11px; padding: 13px 13px 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, .74);
+  border: 1px solid rgba(46, 106, 86, .2);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.sc-row { display: grid; gap: 6px; }
+.sc-k { font-size: calc(13px + var(--fs-add, 0px)); font-weight: 900; color: #255A50; letter-spacing: -.01em; }
+.sc-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.sc-seg-tier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 48px; padding: 9px 7px 10px; border-radius: 13px;
+  font: inherit; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  color: #2B4A45; background: linear-gradient(162deg, #FFFFFF 0%, #F6FBF8 58%, #E7F3EC 100%);
+  border: 1px solid rgba(46, 106, 86, .3);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -3px 4px rgba(46, 106, 86, .09), 0 6px 12px -8px rgba(30, 80, 60, .55);
+  cursor: pointer; transition: transform .12s, box-shadow .16s, background .16s, border-color .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc-btn:hover { border-color: rgba(18, 121, 110, .55); }
+.sc-btn:active { transform: translateY(1px); }
+.sc-btn:focus-visible { outline: 3px solid rgba(31, 143, 168, .5); outline-offset: 2px; }
+.sc-btn-em { font-size: 16px; line-height: 1; }
+.sc-btn.is-on {
+  color: #FFFFFF; border-color: #0A574F;
+  background: linear-gradient(165deg, #2FA98E 0%, #12796E 56%, #0B5F58 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -2px 3px rgba(0, 40, 30, .3), 0 10px 18px -10px rgba(9, 90, 70, .95);
+}
+.sc-btn.is-on:hover { border-color: #0A574F; }
+
+.sc-help { margin: -2px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); font-weight: 600; line-height: 1.55; color: #64756C; word-break: keep-all; }
+.sc-help b { color: #1D6B5D; font-weight: 800; }
+.sc-help-opt { margin-top: -3px; }
+
+.sc-amts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sc-amt { display: grid; gap: 5px; min-width: 0; }
+.sc-amt-k { font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 900; color: #2B554C; }
+.sc-amt-k small { font-weight: 700; color: #6B7D73; font-size: calc(11.4px + var(--fs-add, 0px)); }
+.sc-amt-box {
+  display: flex; align-items: center; gap: 5px; padding: 0 11px; min-width: 0;
+  background: #FFFFFF; border: 1.6px solid rgba(46, 106, 86, .32); border-radius: 13px;
+  box-shadow: inset 0 2px 5px rgba(40, 70, 60, .07), 0 1px 0 #fff;
+}
+.sc-amt-box:focus-within { border-color: #128A85; box-shadow: 0 0 0 3px rgba(18, 138, 133, .15), inset 0 2px 5px rgba(40, 70, 60, .05); }
+.sc-amt-box input {
+  flex: 1 1 auto; width: 100%; min-width: 0; padding: 11px 0 12px; border: 0; outline: none; background: transparent;
+  font: inherit; font-size: calc(20px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  color: #123B34; text-align: right; font-variant-numeric: tabular-nums;
+}
+.sc-amt-box input::placeholder { color: #9CAAA4; font-size: calc(15px + var(--fs-add, 0px)); font-weight: 700; }
+.sc-amt-box em { flex: none; font-style: normal; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800; color: #5C7067; }
+.sc-amt-box input.is-bad { color: #A63B2A; }
+
+.sc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sc-chk {
+  position: relative; display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+  border-radius: 13px; cursor: pointer;
+  background: linear-gradient(160deg, #FFFFFF, #F7FBF9);
+  border: 1px solid rgba(46, 106, 86, .24);
+  box-shadow: inset 0 1px 0 #fff, 0 5px 10px -9px rgba(30, 80, 60, .5);
+  transition: background .16s, border-color .16s;
+}
+.sc-chk:hover { border-color: rgba(18, 121, 110, .48); }
+.sc-chk input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.sc-chk-box {
+  position: relative; flex: none; width: 24px; height: 24px; border-radius: 8px;
+  background: linear-gradient(160deg, #FFFFFF, #E9F2ED);
+  border: 1px solid rgba(46, 106, 86, .38);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(46, 106, 86, .14);
+}
+.sc-chk input:checked + .sc-chk-box {
+  background: linear-gradient(160deg, #2FA98E, #0B6F63); border-color: #0A574F;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 9px -5px rgba(9, 90, 70, .85);
+}
+.sc-chk input:checked + .sc-chk-box::after {
+  content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px;
+  border: solid #FFFFFF; border-width: 0 2.5px 2.5px 0; transform: rotate(40deg);
+}
+.sc-chk input:focus-visible + .sc-chk-box { outline: 3px solid rgba(31, 143, 168, .55); outline-offset: 2px; }
+.sc-chk-tx { display: flex; flex-direction: column; min-width: 0; }
+.sc-chk-tx b { font-size: calc(14px + var(--fs-add, 0px)); font-weight: 900; color: #1F443C; letter-spacing: -.02em; line-height: 1.3; }
+.sc-chk-tx small { margin-top: 2px; font-size: calc(11.2px + var(--fs-add, 0px)); font-weight: 700; line-height: 1.4; color: #6B7D73; word-break: keep-all; }
+.sc-chk:has(input:checked) { background: linear-gradient(160deg, #F1FCF7, #E3F6EC); border-color: rgba(18, 121, 110, .55); }
+
+.sc-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sc-ex-k { font-size: calc(12px + var(--fs-add, 0px)); font-weight: 900; color: #6B7D73; margin-right: 2px; }
+.sc-ex-btns { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.sc-ex-b {
+  min-height: 38px; padding: 7px 11px 8px; border-radius: 999px;
+  font: inherit; font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 800; letter-spacing: -.01em;
+  color: #24635A; background: linear-gradient(160deg, #FFFFFF, #EFF9F4);
+  border: 1px solid rgba(46, 106, 86, .3);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 8px -7px rgba(30, 80, 60, .6);
+  cursor: pointer;
+}
+.sc-ex-b:hover { border-color: rgba(18, 121, 110, .6); background: #FFFFFF; }
+.sc-ex-b:active { transform: translateY(1px); }
+
+.sc-go {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 54px; padding: 13px 16px 14px; margin-top: 1px;
+  border-radius: 15px; border: 1px solid #0A574F;
+  font: inherit; font-size: calc(17.5px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em;
+  color: #FFFFFF; cursor: pointer;
+  background: linear-gradient(165deg, #34B79A 0%, #12857A 55%, #0A6A61 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -3px 4px rgba(0, 45, 35, .28), 0 14px 24px -14px rgba(9, 90, 70, .95);
+  transition: filter .16s, transform .12s;
+}
+.sc-go:hover { filter: brightness(1.05); }
+.sc-go:active { transform: translateY(1px); }
+.sc-err { margin: 0; padding: 9px 12px; border-radius: 10px; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800; color: #8A2E1E; background: #FFF2EE; border: 1px solid #F0C9BE; }
+
+.sc-out { margin-top: 13px; }
+.sc-out[hidden] { display: none; }
+.sc-res-head { margin: 0 0 10px; text-align: center; }
+.sc-res-sum { margin: 0; font-size: calc(15px + var(--fs-add, 0px)); font-weight: 800; color: #2B4A45; word-break: keep-all; }
+.sc-res-sum b { font-size: calc(17px + var(--fs-add, 0px)); font-weight: 900; color: #0C5E52; }
+.sc-res-note { margin: 5px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); line-height: 1.55; color: #66786E; word-break: keep-all; }
+.sc-res-note b { color: #2B554C; font-weight: 800; }
+.sc-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.sc-res {
+  position: relative; min-width: 0; padding: 11px 12px 12px; border-radius: 14px;
+  background: var(--sc-bg); border: 1.4px solid var(--sc-b);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 18px -16px rgba(50, 60, 40, .65);
+}
+.sc-r-g1 { --sc-b: rgba(176, 137, 47, .48); --sc-bg: linear-gradient(160deg, #FFFCF2 0%, #FBF0D6 100%); }
+.sc-r-g2 { --sc-b: rgba(46, 140, 110, .42); --sc-bg: linear-gradient(160deg, #F3FCF7 0%, #DDF4E8 100%); }
+.sc-r-g3 { --sc-b: rgba(58, 118, 178, .42); --sc-bg: linear-gradient(160deg, #F3F8FF 0%, #E0EDFC 100%); }
+.sc-r-g4 { --sc-b: rgba(122, 96, 176, .42); --sc-bg: linear-gradient(160deg, #F8F5FF 0%, #EBE4FB 100%); }
+.sc-r-g5 { --sc-b: rgba(200, 104, 72, .42); --sc-bg: linear-gradient(160deg, #FFF7F3 0%, #FFE7DC 100%); }
+.sc-r-gu { --sc-b: rgba(96, 118, 108, .42); --sc-bg: linear-gradient(160deg, #F8FAF9 0%, #EAF0EC 100%); }
+.sc-res-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.sc-res-gen { font-size: calc(15px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em; color: #233D37; }
+.sc-r-g1 .sc-res-gen { color: #7A5A16; }
+.sc-r-g2 .sc-res-gen { color: #14624C; }
+.sc-r-g3 .sc-res-gen { color: #1B4B86; }
+.sc-r-g4 .sc-res-gen { color: #4A3580; }
+.sc-r-g5 .sc-res-gen { color: #8C3A22; }
+.sc-r-gu .sc-res-gen { color: #40564B; }
+.sc-res-yr { font-size: calc(11px + var(--fs-add, 0px)); font-weight: 700; color: #7B877F; }
+.sc-res-pay { display: flex; align-items: baseline; gap: 2px; flex-wrap: wrap; margin: 7px 0 0; line-height: 1.05; color: #16342E; }
+.sc-res-pay b { font-size: clamp(18px, 5vw, 30px); font-weight: 900; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.sc-res-pay span { font-size: calc(12.5px + var(--fs-add, 0px)); font-weight: 800; color: #4E6058; }
+.sc-res-self { margin: 3px 0 0; font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 700; color: #5D6E64; }
+.sc-res-self b { font-weight: 900; color: #3C544A; }
+.sc-res-basis { margin: 7px 0 0; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 900; line-height: 1.45; color: #274A42; letter-spacing: -.01em; word-break: keep-all; }
+.sc-res-mini { margin: 3px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); font-weight: 600; line-height: 1.55; color: #5F6E66; word-break: keep-all; }
+.sc-res-warn { margin: 5px 0 0; padding: 5px 7px 6px; border-radius: 7px; font-size: calc(10.6px + var(--fs-add, 0px)); font-weight: 700; line-height: 1.5; color: #7A4410; background: rgba(255, 244, 219, .92); border: 1px solid rgba(205, 160, 70, .5); word-break: keep-all; }
+
+.sc-legend { margin-top: 13px; }
+.sc-gen-tbl { display: grid; gap: 6px; }
+.sc-gen-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 4px 10px;
+  padding: 9px 11px; border-radius: 10px; background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(46, 106, 86, .22);
+}
+.sc-gen-row b { font-size: calc(13.5px + var(--fs-add, 0px)); font-weight: 900; color: #1D6B5D; white-space: nowrap; }
+.sc-gen-row span { font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 800; color: #33473F; }
+.sc-gen-row em { font-style: normal; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 600; color: #6B7D73; }
+.sc-legend-note { margin: 9px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); line-height: 1.6; color: #5F6E66; word-break: keep-all; }
+.sc-legend-note b { color: #1D6B5D; font-weight: 800; }
+.sc-legend-link { margin: 6px 0 0; }
+.sc-legend-link a { font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 800; color: #0F6F84; text-decoration: underline; text-underline-offset: 2px; }
+.sc-note { margin: 12px 0 0; font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.6; color: #6A7A70; word-break: keep-all; }
+.sc-kakao { margin-top: 10px; }
+
+/* 보험 백과 검색창 아래 — 계산기로 가는 3D 안내 링크 */
+.iw-calc-link {
+  display: flex; align-items: center; gap: 10px; margin: 11px 0 3px; padding: 11px 13px 12px;
+  border-radius: 14px; text-decoration: none;
+  background: linear-gradient(120deg, #F0FCF7 0%, #E6F4FF 55%, #FFF8EA 100%);
+  border: 1.4px solid rgba(18, 121, 110, .42);
+  box-shadow: inset 0 1.5px 0 #fff, 0 12px 20px -18px rgba(10, 80, 70, .85);
+  transition: border-color .16s, filter .16s;
+}
+.iw-calc-link:hover { border-color: rgba(12, 100, 92, .7); filter: brightness(1.02); }
+.iw-calc-em {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  font-size: 24px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFFFFF, #C9F2E2 55%, #93DEC6);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -4px 7px -6px rgba(20, 100, 80, .5), 0 6px 11px -8px rgba(20, 100, 80, .8);
+}
+.iw-calc-tx { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.iw-calc-tx b { font-size: calc(14.5px + var(--fs-add, 0px)); font-weight: 900; color: #0C5E52; letter-spacing: -.02em; }
+.iw-calc-tx small { margin-top: 2px; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 700; line-height: 1.45; color: #54766B; word-break: keep-all; }
+.iw-calc-go {
+  flex: none; margin-left: auto; white-space: nowrap; padding: 7px 11px 8px; border-radius: 999px;
+  font-size: calc(12px + var(--fs-add, 0px)); font-weight: 900; color: #FFFFFF;
+  background: linear-gradient(165deg, #2FA98E, #0B6F63); border: 1px solid #0A574F;
+  box-shadow: 0 8px 14px -10px rgba(9, 90, 70, .95), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.iw-calc-go i { font-style: normal; }
+
+/* 실비 서류 체크 도구 안 — 계산기로 가는 링크 */
+.sc-jump {
+  display: flex; align-items: center; gap: 9px; margin: 10px 0 2px; padding: 10px 12px 11px;
+  border-radius: 12px; text-decoration: none;
+  background: linear-gradient(120deg, #F2FCF8, #EAF6FF);
+  border: 1px solid rgba(18, 121, 110, .35);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 16px -14px rgba(10, 80, 70, .8);
+}
+.sc-jump > .sc-jump-em {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  font-size: 19px; background: linear-gradient(160deg, #FFFFFF, #D6F3E7);
+  border: 1px solid rgba(18, 121, 110, .3); box-shadow: inset 0 1px 0 #fff;
+}
+.sc-jump b { display: block; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 900; color: #0C5E52; }
+.sc-jump small { display: block; margin-top: 1px; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 700; line-height: 1.4; color: #54766B; word-break: keep-all; }
+.sc-jump .sc-jump-ar { flex: none; margin-left: auto; font-size: 20px; font-weight: 900; color: #0C6D60; }
+
+@media (max-width: 760px) {
+  .sc-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-gen-row { grid-template-columns: auto minmax(0, 1fr); }
+  .sc-gen-row em { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  .sc { padding: 14px 12px 13px; border-radius: 16px; }
+  .sc-opts { grid-template-columns: 1fr; }
+  .sc-amts { grid-template-columns: 1fr; }
+  .sc-head h3 { font-size: 18px; }
+  .sc-ico { width: 34px; height: 34px; font-size: 20px; border-radius: 11px; }
+  .sc-badge { font-size: 11px; padding: 3px 8px 4px; }
+  .sc-seg-tier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-card { padding: 12px 11px 13px; }
+  .iw-calc-link { padding: 10px 11px 11px; gap: 8px; }
+  .iw-calc-em { width: 38px; height: 38px; font-size: 21px; border-radius: 11px; }
+  .iw-calc-go { padding: 6px 9px 7px; font-size: 11.4px; }
+}
+@media (max-width: 360px) {
+  .sc-btn { min-height: 44px; font-size: calc(12.8px + var(--fs-add, 0px)); }
+  .sc-go { gap: 6px; font-size: calc(15px + var(--fs-add, 0px)); padding: 12px 12px 13px; }
+  .sc-go > span[aria-hidden] { font-size: 17px; }
+  .sc-res { padding: 10px 9px 11px; }
+  .sc-res-mini { font-size: 10.4px; }
+  .sc-ex-b { min-height: 36px; padding: 6px 9px 7px; font-size: 11.6px; }
+}
+
 </style>
 </head>
 <body>
@@ -5935,7 +6212,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
         <span class="hh-em" aria-hidden="true">🚗</span>
         <span class="hh-tx"><b>사고·혜택·경조사</b><small>사고 대처 · 지원금 · 인사말</small></span>
       </div>
-      <div class="hh-tile" role="button" tabindex="0" data-hh-tab="tools" data-hh-keys="계산기 만능 계산 생활 계산">
+      <div class="hh-tile" role="button" tabindex="0" data-hh-tab="tools" data-hh-keys="계산기 만능 계산 생활 계산 실비 계산기 세대별 실손">
         <span class="hh-em" aria-hidden="true">🧮</span>
         <span class="hh-tx"><b>만능계산기</b><small>생활 계산 20여 가지</small></span>
       </div>
@@ -6797,6 +7074,12 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
       <button type="submit" class="iw-go"><span aria-hidden="true">🔍</span> 찾기</button>
     </form>
 
+    <a class="iw-calc-link" href="#silbi-calc" data-sc-go="silbi-calc">
+      <span class="iw-calc-em" aria-hidden="true">🧮</span>
+      <span class="iw-calc-tx"><b>세대별 실비 계산기</b><small>내 진료비를 1~5세대 · 유병력자 실손으로 받으면 얼마인지 비교</small></span>
+      <span class="iw-calc-go" aria-hidden="true">계산하기 <i>›</i></span>
+    </a>
+
     <div class="iw-chips" id="iw-chips" role="group" aria-label="인기 키워드">
       <button type="button" class="iw-chip iw-c-ca" data-iw-k="갑상선암"><span class="iw-chip-em" aria-hidden="true">🦋</span>갑상선암</button>
       <button type="button" class="iw-chip iw-c-ca" data-iw-k="유사암"><span class="iw-chip-em" aria-hidden="true">🎗️</span>유사암</button>
@@ -6896,6 +7179,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
                 <li><b>전자 전송(실손24)</b> — 2024년 10월 25일 병원급 의료기관·보건소에 이어, <b>2025년 10월 25일부터 의원·약국까지</b> 확대 시행됐습니다. 다만 <b>실손24에 참여(연계)한 의료기관·약국인지 먼저 확인</b>해야 합니다. 참여하지 않은 곳은 지금도 종이 서류로 청구해야 하고, 참여 기관도 계속 늘고 있습니다. 실손24 앱·홈페이지(www.silson24.or.kr)의 '참여병원 검색'이나 네이버·카카오맵에서 '실손24'로 검색하면 확인됩니다.</li>
               </ul>
               <p class="iw-a-link"><a href="#panel-tools" data-iw-tab="tools">실비 서류 체크 도구에서 내 진료에 필요한 서류 보기 ↗</a></p>
+              <p class="iw-a-link"><a href="#silbi-calc" data-sc-go="silbi-calc">세대별 실비 계산기에서 내 진료비 예상 지급액 계산하기 ↗</a></p>
             </div>
           </details>
 
@@ -6996,6 +7280,96 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
         </div>
       </div>
     </details>
+  </section>
+
+  <!-- 🧮 세대별(1~5세대·유병력자) 실비 비교 계산기 — 보험 백과 바로 아래 -->
+  <section class="sc" id="silbi-calc" aria-labelledby="sc-h">
+    <div class="sc-head">
+      <h3 id="sc-h"><span class="sc-ico" aria-hidden="true">🧮</span>세대별 실비 계산기<span class="sc-badge">1~5세대 · 유병력자</span></h3>
+      <p>진료비를 넣으면 <b>세대별로 내가 받을 실손금액</b>이 바로 나옵니다. 내 세대를 몰라도 괜찮습니다 — 여섯 가지를 한 번에 비교해 드립니다.</p>
+    </div>
+
+    <div class="sc-card">
+      <div class="sc-row">
+        <span class="sc-k">진료 구분</span>
+        <div class="sc-seg" role="group" aria-label="진료 구분">
+          <button type="button" class="sc-btn is-on" data-sc-visit="out" aria-pressed="true"><span class="sc-btn-em" aria-hidden="true">🏥</span>통원(외래)</button>
+          <button type="button" class="sc-btn" data-sc-visit="in" aria-pressed="false"><span class="sc-btn-em" aria-hidden="true">🛏️</span>입원</button>
+        </div>
+      </div>
+
+      <div class="sc-row">
+        <span class="sc-k">병원 등급</span>
+        <div class="sc-seg sc-seg-tier" role="group" aria-label="병원 등급">
+          <button type="button" class="sc-btn is-on" data-sc-tier="clinic" aria-pressed="true">의원</button>
+          <button type="button" class="sc-btn" data-sc-tier="hospital" aria-pressed="false">병원</button>
+          <button type="button" class="sc-btn" data-sc-tier="general" aria-pressed="false">종합병원</button>
+          <button type="button" class="sc-btn" data-sc-tier="tertiary" aria-pressed="false">상급종합</button>
+        </div>
+      </div>
+      <p class="sc-help">통원 공제금액은 병원 등급마다 다릅니다. 영수증에 적힌 병원 종류를 골라 주세요.</p>
+
+      <div class="sc-amts">
+        <label class="sc-amt" for="sc-pay">
+          <span class="sc-amt-k">급여 <small>(본인부담금)</small></span>
+          <span class="sc-amt-box"><input type="text" id="sc-pay" inputmode="numeric" autocomplete="off" placeholder="예: 25,000"><em>원</em></span>
+        </label>
+        <label class="sc-amt" for="sc-nonpay">
+          <span class="sc-amt-k">비급여</span>
+          <span class="sc-amt-box"><input type="text" id="sc-nonpay" inputmode="numeric" autocomplete="off" placeholder="예: 0"><em>원</em></span>
+        </label>
+      </div>
+      <p class="sc-help">영수증의 <b>급여 본인부담금</b>과 <b>비급여</b> 칸을 그대로 옮겨 적으면 됩니다. 공단이 낸 돈은 넣지 않습니다.</p>
+
+      <div class="sc-opts">
+        <label class="sc-chk"><input type="checkbox" id="sc-severe"><span class="sc-chk-box" aria-hidden="true"></span><span class="sc-chk-tx"><b>5세대 중증질환</b><small>암 · 뇌혈관 · 심장 · 희귀난치(산정특례)</small></span></label>
+        <label class="sc-chk"><input type="checkbox" id="sc-three"><span class="sc-chk-box" aria-hidden="true"></span><span class="sc-chk-tx"><b>3대 비급여</b><small>도수치료 · 체외충격파 · 비급여 주사제</small></span></label>
+      </div>
+      <p class="sc-help sc-help-opt">체크하지 않으면 5세대는 <b>비중증 비급여(특약2)</b>로 계산합니다. 체크하면 입력한 비급여를 3대 비급여로 봅니다.</p>
+
+      <div class="sc-ex">
+        <span class="sc-ex-k">빠른 예시</span>
+        <div class="sc-ex-btns" role="group" aria-label="빠른 예시">
+          <button type="button" class="sc-ex-b" data-sc-ex="25000|0|out|clinic|0|0">감기·외래 2.5만</button>
+          <button type="button" class="sc-ex-b" data-sc-ex="0|450000|out|general|0|0">MRI·비급여 45만</button>
+          <button type="button" class="sc-ex-b" data-sc-ex="0|150000|out|clinic|0|1">도수치료 15만</button>
+          <button type="button" class="sc-ex-b" data-sc-ex="3000000|0|in|general|0|0">입원 300만</button>
+        </div>
+      </div>
+
+      <button type="button" class="sc-go" id="sc-go"><span aria-hidden="true">🧮</span>세대별로 얼마 받는지 보기</button>
+      <p class="sc-err" id="sc-err" hidden></p>
+    </div>
+
+    <div class="sc-out" id="sc-out" aria-live="polite" hidden></div>
+
+    <details class="fold sc-legend" id="sc-legend">
+      <summary class="fold-sum">
+        <span class="fold-em" aria-hidden="true">📅</span>
+        <span class="fold-tx"><b>내 실손은 몇 세대일까요?</b><small>세대별 가입 시기와 확인 방법</small></span>
+        <span class="fold-cue"><span class="fc-open">펼쳐 보기 ▾</span><span class="fc-close">접기 ▴</span></span>
+      </summary>
+      <div class="fold-body">
+        <div class="sc-gen-tbl">
+          <div class="sc-gen-row"><b>1세대</b><span>2009년 9월 이전</span><em>표준약관 없음 · 상품마다 다름</em></div>
+          <div class="sc-gen-row"><b>2세대</b><span>2009년 10월 ~ 2017년 3월</span><em>표준화 실손 · 급여 90%</em></div>
+          <div class="sc-gen-row"><b>3세대</b><span>2017년 4월 ~ 2021년 6월</span><em>착한실손 · 3대 비급여 특약</em></div>
+          <div class="sc-gen-row"><b>4세대</b><span>2021년 7월 ~ 2026년 5월 5일</span><em>급여·비급여 분리</em></div>
+          <div class="sc-gen-row"><b>5세대</b><span>2026년 5월 6일 ~</span><em>중증·비중증 비급여 분리</em></div>
+          <div class="sc-gen-row"><b>유병력자</b><span>별도 상품(간편심사)</span><em>가입 시기와 무관 · 70%형</em></div>
+        </div>
+        <p class="sc-legend-note">보험증권의 <b>계약일</b>과 상품명을 보거나, 손해보험협회 <b>내보험찾아줌</b>에서 내 계약을 조회하면 정확합니다. 상품명·약관 기준이 가입 날짜보다 우선하는 경우도 있습니다.</p>
+        <p class="sc-legend-link"><a href="https://cont.insure.or.kr" target="_blank" rel="noopener">내보험찾아줌에서 내 실손 계약 조회하기 ↗</a></p>
+      </div>
+    </details>
+
+    <p class="sc-note">※ 본 계산기는 세대별 대표 약관 기준의 예상 금액이며, 실제 지급액은 가입 시기·보험사별 공제·면책 조항·보상 한도에 따라 달라질 수 있습니다.</p>
+
+    <a class="kakao-ask sc-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener">
+      <span class="kakao-ico" aria-hidden="true">💬</span>
+      <span class="kakao-tx"><b>매일그대와 1:1 카톡 상담</b><small>내 증권 기준으로 정확한 금액 확인</small></span>
+      <span class="kakao-arrow" aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <!-- ⚖️ 생활 법률 · 손해사정사 상식 — 블로그(네이버·채널) 섹션 바로 위 -->
@@ -13492,6 +13866,7 @@ var TOOLS = (function () {
       '<div class="corner-hero small"><span class="mascot mascot-calc" aria-hidden="true"></span>' +
       '<div><h3 class="corner-title">내 실손보험 청구 서류 체크</h3><p class="corner-sub">병원에 그대로 보여 주세요</p></div></div>' +
       '<p class="card-p soft">진료 형태와 금액을 고르면 필요한 서류가 바로 정리됩니다. 병원 원무과에 그대로 보여 주세요.</p>' +
+      '<a class="sc-jump" href="#silbi-calc" data-sc-go="silbi-calc"><span class="sc-jump-em" aria-hidden="true">🧮</span><span><b>세대별 실비 계산기</b><small>내 진료비로 1~5세대·유병력자 예상 지급액 비교</small></span><span class="sc-jump-ar" aria-hidden="true">›</span></a>' +
       '<div class="claim-form">' +
       '<div class="claim-row"><span class="claim-k">진료 형태</span><div class="seg claim-seg">' +
       '<label><input type="radio" name="claim-type" value="out" checked><span>외래</span></label>' +
@@ -19899,6 +20274,358 @@ window.DH_DATA = {
 
 
 
+/* ---- silbi-calc.js ---- */
+/* ==========================================================================
+   🧮 세대별 실비 계산기 (1~5세대 + 유병력자) — 2026-12-02
+   - 통원(외래)·입원, 병원 등급(의원·병원·종합·상급종합), 급여 본인부담금·비급여를
+     넣으면 세대별 예상 실손 지급액과 본인부담액을 한눈에 비교한다.
+   - 기준: 금융위원회 4세대(2021.6.29)·5세대(2026.5.6) 보도자료와 세대별 표준약관.
+     · 통원은 "고정 공제금액과 자기부담률 중 큰 금액"을 뺀다(5세대 급여는 건보 본인부담률까지 비교).
+     · 입원은 자기부담률만 적용한다(공제금액 없음).
+   - 모든 계산은 브라우저 안에서만 하며 입력값은 저장하지 않는다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* 병원 등급 — 통원 공제금액 기준 */
+  var TIER = { clinic: '의원', hospital: '병원', general: '종합병원', tertiary: '상급종합병원' };
+  /* 2·3세대 통원 공제: 의원 1만 / 병원·종합 1.5만 / 상급종합 2만 (2013-01·2017-04 판) */
+  var MIN23 = { clinic: 10000, hospital: 15000, general: 15000, tertiary: 20000 };
+  /* 4·5세대 급여 통원 최소 공제: 병·의원 1만 / 종합·상급 2만 */
+  var MIN45 = { clinic: 10000, hospital: 10000, general: 20000, tertiary: 20000 };
+  /* 5세대 급여 통원 — 건강보험 본인부담률(의원 30·병원 40·종합 50·상급 60%) */
+  var KB = { clinic: 0.30, hospital: 0.40, general: 0.50, tertiary: 0.60 };
+
+  var GENS = [
+    { id: 'g1', name: '1세대', yr: '~2009.9', tone: 'g1' },
+    { id: 'g2', name: '2세대', yr: '2009.10~2017.3', tone: 'g2' },
+    { id: 'g3', name: '3세대', yr: '2017.4~2021.6', tone: 'g3' },
+    { id: 'g4', name: '4세대', yr: '2021.7~2026.5.5', tone: 'g4' },
+    { id: 'g5', name: '5세대', yr: '2026.5.6~', tone: 'g5' },
+    { id: 'gu', name: '유병력자', yr: '간편심사 · 별도 상품', tone: 'gu' }
+  ];
+
+  var state = { visit: 'out', tier: 'clinic', severe: false, three: false };
+  var lastShown = false;
+
+  function won(n) {
+    n = Math.round(Number(n) || 0);
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function num(n) {
+    n = Math.round(Number(n) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function digits(el) {
+    return String(el && el.value ? el.value : '').replace(/[^0-9]/g, '');
+  }
+  function comma(s) {
+    return String(s || '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function readAmount(el) {
+    var d = digits(el);
+    if (!d) return 0;
+    return Math.min(100000000, Number(d));
+  }
+
+  /* ---------------- 세대별 계산 ---------------- */
+  function calcOne(id, s) {
+    var pay = s.pay, np = s.np, total = pay + np;
+    var out = s.visit === 'out', tier = s.tier;
+    var p = 0, basis = '', mini = '', warn = '';
+
+    if (id === 'g1') {
+      /* 1세대 — 손해보험사 기준 급여·비급여 100%. 표준약관이 없어 상품마다 다르다. */
+      p = total;
+      basis = '급여·비급여 100% (손해보험사 기준)';
+      mini = '생명보험사 상품은 80% · 상품에 따라 통원 5천~1만 원 공제가 있습니다.';
+    } else if (id === 'g2') {
+      /* 2세대 — 급여 90% · 비급여 80%, 통원은 공제금액과 자기부담 중 큰 금액 */
+      if (out) {
+        var d2 = Math.max(MIN23[tier], pay * 0.10 + np * 0.20);
+        p = Math.max(0, total - d2);
+        basis = '급여 90% · 비급여 80% · 통원 공제 ' + won(d2);
+        mini = '공제금액과 자기부담(급여 10%+비급여 20%) 중 큰 금액을 뺍니다. 2013년 이후 자기부담 20% 표준형은 공제가 더 큽니다.';
+      } else {
+        p = pay * 0.90 + np * 0.80;
+        basis = '급여 90% · 비급여 80%';
+        mini = '입원은 자기부담률만 적용합니다(공제금액 없음).';
+      }
+    } else if (id === 'g3') {
+      /* 3세대(착한실손) — 급여 90% · 비급여 80%, 3대 비급여는 특약 70% */
+      if (out) {
+        if (s.three) {
+          var dp3 = pay > 0 ? Math.max(MIN23[tier], pay * 0.10) : 0;
+          var dn3 = np > 0 ? Math.max(20000, np * 0.30) : 0;
+          p = Math.max(0, pay - dp3) + Math.max(0, np - dn3);
+          basis = '급여 90% · 3대 비급여 70% (특약)';
+          mini = '3대 비급여 통원은 2만 원과 30% 중 큰 금액을 공제합니다. 특약에 가입하지 않았으면 보장되지 않습니다.';
+        } else {
+          var d3 = Math.max(MIN23[tier], pay * 0.10 + np * 0.20);
+          p = Math.max(0, total - d3);
+          basis = '급여 90% · 비급여 80% · 통원 공제 ' + won(d3);
+          mini = '도수치료·비급여 주사·비급여 MRI는 3대 비급여 특약으로 따로 계산합니다(70%).';
+        }
+      } else {
+        p = pay * 0.90 + np * (s.three ? 0.70 : 0.80);
+        basis = s.three ? '급여 90% · 3대 비급여 70% (특약)' : '급여 90% · 비급여 80%';
+        mini = '입원 자기부담은 급여 10% · 비급여 ' + (s.three ? '30%' : '20%') + '입니다.';
+      }
+    } else if (id === 'g4') {
+      /* 4세대 — 급여 80%(통원 최소 1·2만) · 비급여 70%(통원 최소 3만) */
+      if (out) {
+        var dp4 = pay > 0 ? Math.max(pay * 0.20, MIN45[tier]) : 0;
+        var dn4 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
+        p = Math.max(0, pay - dp4) + Math.max(0, np - dn4);
+        basis = '급여 80% · 비급여 70% (통원 공제 ' + won(MIN45[tier]) + ' / 3만 원)';
+        mini = '급여 20%·비급여 30%와 최소 공제금액 중 큰 금액을 뺍니다. 도수치료 등 3대 비급여는 특약 한도를 따로 확인하세요.';
+      } else {
+        p = pay * 0.80 + np * 0.70;
+        basis = '급여 80% · 비급여 70%';
+        mini = '입원은 자기부담률만 적용합니다. 급여 입원은 연 자기부담 200만 원 초과분을 더 보장합니다.';
+      }
+    } else if (id === 'g5') {
+      /* 5세대 — 급여 80%(통원은 건보 본인부담률 연동), 중증 30%/비중증 50% */
+      if (out) {
+        var dp5 = pay > 0 ? Math.max(pay * 0.20, pay * KB[tier], MIN45[tier]) : 0;
+        var dn5;
+        if (s.severe) {
+          dn5 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
+          basis = '급여 80% (통원 건보 연동) · 중증 비급여 70%';
+          mini = '급여 통원은 건보 본인부담률(' + Math.round(KB[tier] * 100) + '%)·20%·최소 공제 중 큰 금액을 뺍니다. 중증 통원은 3만 원과 30% 중 큰 금액입니다.';
+        } else if (s.three) {
+          dn5 = np;
+          basis = '급여 80% (통원 건보 연동) · 비중증 비급여 0%';
+          mini = '5세대 비중증(특약2)은 도수치료·체외충격파·비급여 주사제를 보장하지 않습니다.';
+          warn = '관리급여로 전환된 항목은 본인부담이 90~95% 수준으로 높아집니다.';
+        } else {
+          dn5 = np > 0 ? Math.max(np * 0.50, 50000) : 0;
+          basis = '급여 80% (통원 건보 연동) · 비중증 비급여 50%';
+          mini = '비중증 통원은 5만 원과 50% 중 큰 금액을 뺍니다. 연 1천만 원·통원 회당 20만 원 한도입니다.';
+        }
+        p = Math.max(0, pay - dp5) + Math.max(0, np - dn5);
+        if (s.severe) warn = '중증 특약1은 상급·종합병원 입원 시 연 자기부담 500만 원 초과분을 더 보장합니다.';
+        else if (!s.three) warn = '급여 통원 중 전액본인부담 의료비는 보장되지 않습니다.';
+      } else {
+        var rate5 = s.severe ? 0.70 : (s.three ? 0 : 0.50);
+        p = pay * 0.80 + np * rate5;
+        basis = s.severe ? '급여 80% · 중증 비급여 70% (특약1)' : (s.three ? '급여 80% · 비중증 비급여 0% (보장 제외)' : '급여 80% · 비중증 비급여 50% (특약2)');
+        mini = s.severe
+          ? '중증 입원은 한도 없이 보장하고, 상급·종합병원은 연 자기부담 500만 원 초과분을 더 줍니다.'
+          : (s.three
+            ? '5세대 비중증(특약2)은 도수치료·체외충격파·비급여 주사제를 보장하지 않습니다.'
+            : '비중증 입원은 회당 300만 원 한도입니다.');
+        if (s.three) warn = '관리급여로 전환된 항목은 본인부담이 90~95% 수준으로 높아집니다.';
+      }
+    } else {
+      /* 유병력자 실손 — 급여·비급여 70%, 통원 최소 2만 원 공제 */
+      if (out) {
+        var du = Math.max(20000, total * 0.30);
+        p = Math.max(0, total - du);
+        basis = '급여·비급여 70% · 통원 공제 ' + won(du);
+        mini = '3대 비급여 특약이 없어 도수치료·주사·MRI는 보장이 제한됩니다.';
+      } else {
+        p = total * 0.70;
+        basis = '급여·비급여 70%';
+        mini = '3대 비급여 특약이 없고, 상품별로 보장 범위·한도가 다릅니다.';
+      }
+      if (s.three) mini = '3대 비급여(도수·체외충격파·주사)는 특약이 없어 보장되지 않거나 크게 제한됩니다.';
+    }
+
+    /* 통원 1회 한도 — 2·3세대 30만, 4·5세대 20만 */
+    if (out) {
+      var cap = (id === 'g2' || id === 'g3') ? 300000 : ((id === 'g4' || id === 'g5') ? 200000 : 0);
+      if (cap && p > cap) {
+        p = cap;
+        mini += ' 통원 1회 한도 ' + won(cap) + '을 적용했습니다.';
+      }
+    }
+
+    p = Math.max(0, Math.round(p));
+    return { pay: p, self: Math.max(0, total - p), basis: basis, mini: mini, warn: warn };
+  }
+
+  /* ---------------- 화면 ---------------- */
+  function currentInput() {
+    return {
+      visit: state.visit,
+      tier: state.tier,
+      severe: !!state.severe,
+      three: !!state.three,
+      pay: readAmount($('#sc-pay')),
+      np: readAmount($('#sc-nonpay'))
+    };
+  }
+
+  function render() {
+    var out = $('#sc-out');
+    var err = $('#sc-err');
+    if (!out) return;
+    var s = currentInput();
+    if (!s.pay && !s.np) {
+      if (err) {
+        err.hidden = false;
+        err.textContent = '급여 본인부담금이나 비급여 중 하나는 넣어 주세요.';
+      }
+      out.innerHTML = '';
+      out.hidden = true;
+      lastShown = false;
+      return;
+    }
+    if (err) { err.hidden = true; err.textContent = ''; }
+
+    var total = s.pay + s.np;
+    var rows = GENS.map(function (g) {
+      var r = calcOne(g.id, s);
+      return '<article class="sc-res sc-r-' + g.tone + '">' +
+        '<div class="sc-res-top"><span class="sc-res-gen">' + g.name + '</span><span class="sc-res-yr">' + g.yr + '</span></div>' +
+        '<p class="sc-res-pay"><b>' + num(r.pay) + '</b><span>원</span></p>' +
+        '<p class="sc-res-self">본인부담 <b>' + won(r.self) + '</b></p>' +
+        '<p class="sc-res-basis">' + r.basis + '</p>' +
+        '<p class="sc-res-mini">' + r.mini + '</p>' +
+        (r.warn ? '<p class="sc-res-warn">⚠ ' + r.warn + '</p>' : '') +
+        '</article>';
+    }).join('');
+
+    out.innerHTML = '<div class="sc-res-head">' +
+      '<p class="sc-res-sum">진료비 <b>' + won(total) + '</b> · ' + (s.visit === 'out' ? '통원(외래)' : '입원') + ' · ' + TIER[s.tier] + '</p>' +
+      '<p class="sc-res-note">세대별 대표 약관으로 계산한 <b>예상 금액</b>입니다. 금액이 큰 세대가 좋다는 뜻은 아니며, 내가 가입한 세대의 칸을 보시면 됩니다.</p>' +
+      '</div>' +
+      '<div class="sc-res-grid">' + rows + '</div>';
+    out.hidden = false;
+    lastShown = true;
+  }
+
+  function paintSeg() {
+    $$('[data-sc-visit]').forEach(function (b) {
+      var on = b.getAttribute('data-sc-visit') === state.visit;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('[data-sc-tier]').forEach(function (b) {
+      var on = b.getAttribute('data-sc-tier') === state.tier;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function scrollToSelf() {
+    var sec = document.getElementById('silbi-calc');
+    if (!sec) return;
+    var top = sec.getBoundingClientRect().top + window.scrollY - 14;
+    var far = Math.abs(window.scrollY - top) > 2600;
+    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: far ? 'auto' : 'smooth' });
+    sec.classList.add('sc-flash');
+    setTimeout(function () { sec.classList.remove('sc-flash'); }, 1600);
+  }
+
+  function init() {
+    var sec = document.getElementById('silbi-calc');
+    if (!sec) return;
+
+    paintSeg();
+
+    $$('[data-sc-visit]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.visit = b.getAttribute('data-sc-visit') === 'in' ? 'in' : 'out';
+        paintSeg();
+        if (lastShown) render();
+      });
+    });
+    $$('[data-sc-tier]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.tier = b.getAttribute('data-sc-tier') || 'clinic';
+        paintSeg();
+        if (lastShown) render();
+      });
+    });
+
+    ['#sc-severe', '#sc-three'].forEach(function (sel, i) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        if (i === 0) state.severe = el.checked;
+        else state.three = el.checked;
+        if (lastShown) render();
+      });
+    });
+
+    ['#sc-pay', '#sc-nonpay'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var raw = digits(el).slice(0, 9);
+        var next = raw ? comma(String(Number(raw))) : '';
+        if (next !== el.value) el.value = next;
+        el.classList.remove('is-bad');
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); render(); }
+      });
+    });
+
+    var go = $('#sc-go');
+    if (go) go.addEventListener('click', function () { render(); });
+
+    $$('[data-sc-ex]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = String(b.getAttribute('data-sc-ex') || '').split('|');
+        var payEl = $('#sc-pay'), npEl = $('#sc-nonpay');
+        if (payEl) payEl.value = p[0] ? comma(p[0]) : '';
+        if (npEl) npEl.value = p[1] ? comma(p[1]) : '';
+        state.visit = p[2] === 'in' ? 'in' : 'out';
+        state.tier = TIER[p[3]] ? p[3] : 'clinic';
+        state.severe = p[4] === '1';
+        state.three = p[5] === '1';
+        var sv = $('#sc-severe'), th = $('#sc-three');
+        if (sv) sv.checked = state.severe;
+        if (th) th.checked = state.three;
+        paintSeg();
+        render();
+      });
+    });
+
+    /* 보험 백과·실비 서류 체크 등에서 이 계산기로 바로 이동 */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-sc-go]') : null;
+      if (!a) return;
+      e.preventDefault();
+      scrollToSelf();
+    });
+
+    if (typeof window !== 'undefined') {
+      window.SilbiCalc = {
+        jump: scrollToSelf,
+        calc: function (v) {
+          var s = {
+            visit: v && v.visit === 'in' ? 'in' : 'out',
+            tier: v && TIER[v.tier] ? v.tier : 'clinic',
+            severe: !!(v && v.severe),
+            three: !!(v && v.three),
+            pay: Math.max(0, Number(v && v.pay) || 0),
+            np: Math.max(0, Number(v && v.np) || 0)
+          };
+          return GENS.map(function (g) {
+            var r = calcOne(g.id, s);
+            return { gen: g.id, name: g.name, pay: r.pay, self: r.self };
+          });
+        }
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+
 /* ---- ui.js ---- */
 /* ============================================================
    화면 조작 — 입력 폼, 탭, 결과 표시, 복사
@@ -21301,6 +22028,7 @@ window.DH_DATA = {
     '건강보험공단': '건강보험 보험료 자격득실',
     '국민연금': '연금 노후 가입내역',
     '실손24': '실손 보험금 청구 병원비',
+    '세대별 실비 계산기': '실손 실비 계산기 1세대 2세대 3세대 4세대 5세대 유병력자 자기부담 공제 보험금',
     '보조금24': '지원금 보조금 정부 혜택',
     '시민안전보험': '보험 사고 보상 지자체',
     '건강검진': '검진 국가검진 짝수 홀수',
@@ -21392,7 +22120,7 @@ window.DH_DATA = {
     /* 아래 큰 코너들 */
     [['quick-fun', '영화·노래방·웹툰'], ['life-hub', '정부·공공 바로가기'], ['legal-corner', '생활 법률'],
      ['official-agencies', '공식 기관'], ['health-finder', '병원·약국 찾기'], ['daegu-hospitals', '대구 병원'],
-     ['kcd-corner', '질병분류코드'], ['ins-wiki', '암·심·뇌 보장범위·보험 백과'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
+     ['kcd-corner', '질병분류코드'], ['ins-wiki', '암·심·뇌 보장범위·보험 백과'], ['silbi-calc', '세대별 실비 계산기 (1~5세대·유병력자)'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
      ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
