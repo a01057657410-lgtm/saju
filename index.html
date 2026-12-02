@@ -20331,6 +20331,13 @@ window.DH_DATA = {
     return Math.min(100000000, Number(d));
   }
 
+  function dedLine(pay, dp, np, dn, rulePay, ruleNp) {
+    var bits = [];
+    if (pay > 0) bits.push('급여 ' + won(dp) + '(' + rulePay + ')');
+    if (np > 0) bits.push('비급여 ' + won(dn) + '(' + ruleNp + ')');
+    return bits.join(' · ');
+  }
+
   /* ---------------- 세대별 계산 ---------------- */
   function calcOne(id, s) {
     var pay = s.pay, np = s.np, total = pay + np;
@@ -20367,7 +20374,7 @@ window.DH_DATA = {
           var d3 = Math.max(MIN23[tier], pay * 0.10 + np * 0.20);
           p = Math.max(0, total - d3);
           basis = '급여 90% · 비급여 80% · 통원 공제 ' + won(d3);
-          mini = '도수치료·비급여 주사·비급여 MRI는 3대 비급여 특약으로 따로 계산합니다(70%).';
+          mini = '통원은 공제금액과 자기부담(급여 10%·비급여 20%) 중 큰 금액을 뺍니다. 도수·주사·MRI는 3대 비급여 특약(70%)으로 따로 계산합니다.';
         }
       } else {
         p = pay * 0.90 + np * (s.three ? 0.70 : 0.80);
@@ -20380,8 +20387,11 @@ window.DH_DATA = {
         var dp4 = pay > 0 ? Math.max(pay * 0.20, MIN45[tier]) : 0;
         var dn4 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
         p = Math.max(0, pay - dp4) + Math.max(0, np - dn4);
-        basis = '급여 80% · 비급여 70% (통원 공제 ' + won(MIN45[tier]) + ' / 3만 원)';
-        mini = '급여 20%·비급여 30%와 최소 공제금액 중 큰 금액을 뺍니다. 도수치료 등 3대 비급여는 특약 한도를 따로 확인하세요.';
+        var db4 = [];
+        if (pay > 0) db4.push('급여 ' + won(dp4));
+        if (np > 0) db4.push('비급여 ' + won(dn4));
+        basis = '급여 80% · 비급여 70%' + (db4.length ? ' · 통원 공제 ' + db4.join(' + ') : '');
+        mini = '급여 20%·비급여 30%와 최소 공제(1만·2만 / 3만) 중 큰 값을 뺍니다. 도수치료 등 3대 비급여는 특약 한도를 확인하세요.';
       } else {
         p = pay * 0.80 + np * 0.70;
         basis = '급여 80% · 비급여 70%';
@@ -20394,21 +20404,21 @@ window.DH_DATA = {
         var dn5;
         if (s.severe) {
           dn5 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
-          basis = '급여 80% (통원 건보 연동) · 중증 비급여 70%';
-          mini = '급여 통원은 건보 본인부담률(' + Math.round(KB[tier] * 100) + '%)·20%·최소 공제 중 큰 금액을 뺍니다. 중증 통원은 3만 원과 30% 중 큰 금액입니다.';
+          basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 중증 비급여 70%';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '3만·30% 중 큰 값') + '.';
         } else if (s.three) {
           dn5 = np;
-          basis = '급여 80% (통원 건보 연동) · 비중증 비급여 0%';
-          mini = '5세대 비중증(특약2)은 도수치료·체외충격파·비급여 주사제를 보장하지 않습니다.';
+          basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 비중증 비급여 0%';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '전액') + '. 비중증은 도수·체외충격파·비급여 주사제를 보장하지 않습니다.';
           warn = '관리급여로 전환된 항목은 본인부담이 90~95% 수준으로 높아집니다.';
         } else {
           dn5 = np > 0 ? Math.max(np * 0.50, 50000) : 0;
-          basis = '급여 80% (통원 건보 연동) · 비중증 비급여 50%';
-          mini = '비중증 통원은 5만 원과 50% 중 큰 금액을 뺍니다. 연 1천만 원·통원 회당 20만 원 한도입니다.';
+          basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 비중증 비급여 50%';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '5만·50% 중 큰 값') + '. 연 1천만 원 한도.';
         }
         p = Math.max(0, pay - dp5) + Math.max(0, np - dn5);
         if (s.severe) warn = '중증 특약1은 상급·종합병원 입원 시 연 자기부담 500만 원 초과분을 더 보장합니다.';
-        else if (!s.three) warn = '급여 통원 중 전액본인부담 의료비는 보장되지 않습니다.';
+        else if (!s.three && pay > 0) warn = '급여 통원 중 전액본인부담 의료비는 보장되지 않습니다.';
       } else {
         var rate5 = s.severe ? 0.70 : (s.three ? 0 : 0.50);
         p = pay * 0.80 + np * rate5;
@@ -20440,7 +20450,7 @@ window.DH_DATA = {
       var cap = (id === 'g2' || id === 'g3') ? 300000 : ((id === 'g4' || id === 'g5') ? 200000 : 0);
       if (cap && p > cap) {
         p = cap;
-        mini += ' 통원 1회 한도 ' + won(cap) + '을 적용했습니다.';
+        mini += ' 회당 ' + (cap / 10000) + '만 원 한도 적용.';
       }
     }
 
