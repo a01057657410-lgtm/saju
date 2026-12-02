@@ -6016,7 +6016,10 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
 .sc-res-sum b { font-size: calc(17px + var(--fs-add, 0px)); font-weight: 900; color: #0C5E52; }
 .sc-res-note { margin: 5px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); line-height: 1.55; color: #66786E; word-break: keep-all; }
 .sc-res-note b { color: #2B554C; font-weight: 800; }
-.sc-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.sc-res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+@media (min-width: 1100px) {
+  .sc-res-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .sc-res {
   position: relative; min-width: 0; padding: 11px 12px 12px; border-radius: 14px;
   background: var(--sc-bg); border: 1.4px solid var(--sc-b);
@@ -6045,6 +6048,34 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
 .sc-res-basis { margin: 7px 0 0; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 900; line-height: 1.45; color: #274A42; letter-spacing: -.01em; word-break: keep-all; }
 .sc-res-mini { margin: 3px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); font-weight: 600; line-height: 1.55; color: #5F6E66; word-break: keep-all; }
 .sc-res-warn { margin: 5px 0 0; padding: 5px 7px 6px; border-radius: 7px; font-size: calc(10.6px + var(--fs-add, 0px)); font-weight: 700; line-height: 1.5; color: #7A4410; background: rgba(255, 244, 219, .92); border: 1px solid rgba(205, 160, 70, .5); word-break: keep-all; }
+/* 2세대 카드 — 자기부담 10%형·선택형Ⅱ 두 가지를 한 카드에 */
+.sc-res-tag {
+  margin-left: auto; padding: 2px 7px 3px; border-radius: 999px; white-space: nowrap;
+  font-size: calc(10px + var(--fs-add, 0px)); font-weight: 900; color: #0F5C4A;
+  background: rgba(255, 255, 255, .92); border: 1px solid rgba(46, 140, 110, .45);
+}
+.sc-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+@media (min-width: 561px) and (max-width: 760px) {
+  .sc-duo { grid-template-columns: minmax(0, 1fr); }
+}
+.sc-duo-i {
+  min-width: 0; padding: 8px 9px 9px; border-radius: 10px;
+  background: rgba(255, 255, 255, .74); border: 1px solid rgba(46, 140, 110, .26);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.sc-duo-b { background: rgba(255, 255, 255, .92); border-color: rgba(46, 140, 110, .38); }
+.sc-duo-k { margin: 0; }
+.sc-duo-nm { display: block; font-size: calc(11.5px + var(--fs-add, 0px)); font-weight: 900; line-height: 1.35; color: #14624C; letter-spacing: -.02em; word-break: keep-all; }
+.sc-duo-k small { display: block; margin-top: 1px; font-size: calc(10.2px + var(--fs-add, 0px)); font-weight: 800; color: #4B7A6B; }
+.sc-duo-pay { display: flex; align-items: baseline; gap: 2px; flex-wrap: wrap; margin: 4px 0 0; line-height: 1.05; color: #16342E; }
+.sc-duo-pay b { font-size: clamp(16px, 4.4vw, 21px); font-weight: 900; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.sc-duo-pay span { font-size: calc(11.2px + var(--fs-add, 0px)); font-weight: 800; color: #4E6058; }
+.sc-duo-self { margin: 2px 0 0; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 700; color: #5D6E64; }
+.sc-duo-self b { font-weight: 900; color: #3C544A; }
+.sc-duo-basis { margin: 3px 0 0; font-size: calc(10.6px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.45; color: #2B564B; word-break: keep-all; }
+.sc-duo-note { margin: 3px 0 0; font-size: calc(10px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.4; color: #8A5A12; word-break: keep-all; }
+.sc-duo-rule { margin: 7px 0 0; font-size: calc(10.8px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.45; color: #2B564B; word-break: keep-all; }
+.sc-res-g2 .sc-res-mini { margin-top: 5px; }
 
 .sc-legend { margin-top: 13px; }
 .sc-gen-tbl { display: grid; gap: 6px; }
@@ -6108,11 +6139,13 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
 .sc-jump .sc-jump-ar { flex: none; margin-left: auto; font-size: 20px; font-weight: 900; color: #0C6D60; }
 
 @media (max-width: 760px) {
-  .sc-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .sc-gen-row { grid-template-columns: auto minmax(0, 1fr); }
   .sc-gen-row em { grid-column: 2; }
 }
 @media (max-width: 560px) {
+  .sc-duo-i { padding: 8px 9px 9px; }
+  .sc-res-grid { grid-template-columns: minmax(0, 1fr); }
   .sc { padding: 14px 12px 13px; border-radius: 16px; }
   .sc-opts { grid-template-columns: 1fr; }
   .sc-amts { grid-template-columns: 1fr; }
@@ -7352,7 +7385,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
       <div class="fold-body">
         <div class="sc-gen-tbl">
           <div class="sc-gen-row"><b>1세대</b><span>2009년 9월 이전</span><em>표준약관 없음 · 상품마다 다름</em></div>
-          <div class="sc-gen-row"><b>2세대</b><span>2009년 10월 ~ 2017년 3월</span><em>표준화 실손 · 급여 90%</em></div>
+          <div class="sc-gen-row"><b>2세대</b><span>2009년 10월 ~ 2017년 3월</span><em>표준화 실손 · 자기부담 10%형 / 선택형Ⅱ(급여 10%·비급여 20%)</em></div>
           <div class="sc-gen-row"><b>3세대</b><span>2017년 4월 ~ 2021년 6월</span><em>착한실손 · 3대 비급여 특약</em></div>
           <div class="sc-gen-row"><b>4세대</b><span>2021년 7월 ~ 2026년 5월 5일</span><em>급여·비급여 분리</em></div>
           <div class="sc-gen-row"><b>5세대</b><span>2026년 5월 6일 ~</span><em>중증·비중증 비급여 분리</em></div>
@@ -20279,6 +20312,7 @@ window.DH_DATA = {
    🧮 세대별 실비 계산기 (1~5세대 + 유병력자) — 2026-12-02
    - 통원(외래)·입원, 병원 등급(의원·병원·종합·상급종합), 급여 본인부담금·비급여를
      넣으면 세대별 예상 실손 지급액과 본인부담액을 한눈에 비교한다.
+   - 2세대는 자기부담 10%형(선택형Ⅰ)과 급여 10%·비급여 20%형(선택형Ⅱ)을 한 카드에 함께 계산한다.
    - 기준: 금융위원회 4세대(2021.6.29)·5세대(2026.5.6) 보도자료와 세대별 표준약관.
      · 통원은 "고정 공제금액과 자기부담률 중 큰 금액"을 뺀다(5세대 급여는 건보 본인부담률까지 비교).
      · 입원은 자기부담률만 적용한다(공제금액 없음).
@@ -20319,6 +20353,14 @@ window.DH_DATA = {
     n = Math.round(Number(n) || 0);
     return n.toLocaleString('ko-KR');
   }
+  /* 좁은 칸에 쓰는 짧은 금액 표기 — 1만·1만 5천·2만 */
+  function wonShort(n) {
+    n = Math.round(Number(n) || 0);
+    if (!n) return '0원';
+    if (n % 10000 === 0) return (n / 10000) + '만원';
+    if (n % 5000 === 0 && n > 10000) return Math.floor(n / 10000) + '만 5천원';
+    return won(n);
+  }
   function digits(el) {
     return String(el && el.value ? el.value : '').replace(/[^0-9]/g, '');
   }
@@ -20348,54 +20390,53 @@ window.DH_DATA = {
       /* 1세대 — 손해보험사 기준 급여·비급여 100%. 표준약관이 없어 상품마다 다르다. */
       p = total;
       basis = '급여·비급여 100% (손해보험사 기준)';
-      mini = '생명보험사 상품은 80% · 상품에 따라 통원 5천~1만 원 공제가 있습니다.';
+      mini = out
+        ? '상품마다 다릅니다. 통원 5천~1만 원 공제와 회당·연간 보장 한도도 상품별로 정해져 있어 증권을 확인해야 합니다.'
+        : '상품마다 다릅니다. 생명보험사 상품은 80%가 많고, 입원 한도·자기부담도 상품별입니다.';
     } else if (id === 'g2') {
-      /* 2세대 — 급여 90% · 비급여 80%, 통원은 공제금액과 자기부담 중 큰 금액 */
-      if (out) {
-        var d2 = Math.max(MIN23[tier], pay * 0.10 + np * 0.20);
-        p = Math.max(0, total - d2);
-        basis = '급여 90% · 비급여 80% · 통원 공제 ' + won(d2);
-        mini = '공제금액과 자기부담(급여 10%+비급여 20%) 중 큰 금액을 뺍니다. 2013년 이후 자기부담 20% 표준형은 공제가 더 큽니다.';
-      } else {
-        p = pay * 0.90 + np * 0.80;
-        basis = '급여 90% · 비급여 80%';
-        mini = '입원은 자기부담률만 적용합니다(공제금액 없음).';
-      }
+      /* 2세대는 아래 calcG2()에서 두 가지 자기부담형을 함께 계산한다. */
+      p = total;
     } else if (id === 'g3') {
       /* 3세대(착한실손) — 급여 90% · 비급여 80%, 3대 비급여는 특약 70% */
       if (out) {
         if (s.three) {
           var dp3 = pay > 0 ? Math.max(MIN23[tier], pay * 0.10) : 0;
           var dn3 = np > 0 ? Math.max(20000, np * 0.30) : 0;
-          p = Math.max(0, pay - dp3) + Math.max(0, np - dn3);
+          var pg3 = Math.max(0, pay - dp3), pn3 = Math.max(0, np - dn3);
+          if (pg3 > 250000) pg3 = 250000;
+          p = pg3 + pn3;
           basis = '급여 90% · 3대 비급여 70% (특약)';
-          mini = '3대 비급여 통원은 2만 원과 30% 중 큰 금액을 공제합니다. 특약에 가입하지 않았으면 보장되지 않습니다.';
+          mini = '3대 비급여 통원은 2만 원과 30% 중 큰 금액을 공제하고 연간 한도(도수 350만·주사 250만·MRI 300만)가 따로 있습니다. 외래 25만·처방조제 5만 원 한도. 특약이 없으면 보장되지 않습니다.';
         } else {
           var d3 = Math.max(MIN23[tier], pay * 0.10 + np * 0.20);
           p = Math.max(0, total - d3);
+          if (p > 250000) p = 250000;
           basis = '급여 90% · 비급여 80% · 통원 공제 ' + won(d3);
-          mini = '통원은 공제금액과 자기부담(급여 10%·비급여 20%) 중 큰 금액을 뺍니다. 도수·주사·MRI는 3대 비급여 특약(70%)으로 따로 계산합니다.';
+          mini = '공제금액(의원 1만·병원·종합 1.5만·상급 2만, 약국 8천)과 자기부담(급여 10%·비급여 20%) 중 큰 금액을 뺍니다. 외래 25만·처방조제 5만 원(합 30만) 한도. 도수·주사·MRI는 3대 비급여 특약(70%)으로 따로 봅니다.';
         }
       } else {
         p = pay * 0.90 + np * (s.three ? 0.70 : 0.80);
         basis = s.three ? '급여 90% · 3대 비급여 70% (특약)' : '급여 90% · 비급여 80%';
-        mini = '입원 자기부담은 급여 10% · 비급여 ' + (s.three ? '30%' : '20%') + '입니다.';
+        mini = '입원 자기부담은 급여 10% · 비급여 ' + (s.three ? '30%' : '20%') + '입니다. 자기부담이 연 200만 원을 넘으면 초과분을 더 돌려받고, 입원·통원 합산 연 5,000만 원 한도입니다.';
       }
     } else if (id === 'g4') {
       /* 4세대 — 급여 80%(통원 최소 1·2만) · 비급여 70%(통원 최소 3만) */
       if (out) {
         var dp4 = pay > 0 ? Math.max(pay * 0.20, MIN45[tier]) : 0;
         var dn4 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
-        p = Math.max(0, pay - dp4) + Math.max(0, np - dn4);
+        var pg4 = Math.max(0, pay - dp4), pn4 = Math.max(0, np - dn4);
+        if (pg4 > 200000) pg4 = 200000;
+        if (pn4 > 200000) pn4 = 200000;
+        p = pg4 + pn4;
         var db4 = [];
         if (pay > 0) db4.push('급여 ' + won(dp4));
         if (np > 0) db4.push('비급여 ' + won(dn4));
         basis = '급여 80% · 비급여 70%' + (db4.length ? ' · 통원 공제 ' + db4.join(' + ') : '');
-        mini = '급여 20%·비급여 30%와 최소 공제(1만·2만 / 3만) 중 큰 값을 뺍니다. 도수치료 등 3대 비급여는 특약 한도를 확인하세요.';
+        mini = '급여 20%·비급여 30%와 최소 공제(1만·2만 / 3만) 중 큰 값을 뺍니다. 급여·비급여 각 20만 원 한도(비급여 연 100회), 도수치료 등 3대 비급여는 특약 한도를 확인하세요.';
       } else {
         p = pay * 0.80 + np * 0.70;
         basis = '급여 80% · 비급여 70%';
-        mini = '입원은 자기부담률만 적용합니다. 급여 입원은 연 자기부담 200만 원 초과분을 더 보장합니다.';
+        mini = '급여 20% · 비급여 30%를 내고, 급여 입원은 연 자기부담 200만 원 초과분을 더 보장합니다. 입원·통원 합산 연 5,000만 원 한도입니다.';
       }
     } else if (id === 'g5') {
       /* 5세대 — 급여 80%(통원은 건보 본인부담률 연동), 중증 30%/비중증 50% */
@@ -20405,18 +20446,21 @@ window.DH_DATA = {
         if (s.severe) {
           dn5 = np > 0 ? Math.max(np * 0.30, 30000) : 0;
           basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 중증 비급여 70%';
-          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '3만·30% 중 큰 값') + '.';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '3만·30% 중 큰 값') + '. 급여·중증 비급여 각 20만 원(중증 연 100회) 한도.';
         } else if (s.three) {
           dn5 = np;
           basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 비중증 비급여 0%';
-          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '전액') + '. 비중증은 도수·체외충격파·비급여 주사제를 보장하지 않습니다.';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '전액') + '. 비중증은 도수·체외충격파·비급여 주사제를 보장하지 않습니다. 급여 1회 20만 원 한도.';
           warn = '관리급여로 전환된 항목은 본인부담이 90~95% 수준으로 높아집니다.';
         } else {
           dn5 = np > 0 ? Math.max(np * 0.50, 50000) : 0;
           basis = '급여 80% (건보 ' + Math.round(KB[tier] * 100) + '%) · 비중증 비급여 50%';
-          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '5만·50% 중 큰 값') + '. 연 1천만 원 한도.';
+          mini = '통원 공제 ' + dedLine(pay, dp5, np, dn5, '건보·20%·최소 중 큰 값', '5만·50% 중 큰 값') + '. 급여 1회 20만 원, 비중증 1일 20만 원(연 100일·연 1천만 원) 한도.';
         }
-        p = Math.max(0, pay - dp5) + Math.max(0, np - dn5);
+        var pg5 = Math.max(0, pay - dp5), pn5 = Math.max(0, np - dn5);
+        if (pg5 > 200000) pg5 = 200000;
+        if (pn5 > 200000) pn5 = 200000;
+        p = pg5 + pn5;
         if (s.severe) warn = '중증 특약1은 상급·종합병원 입원 시 연 자기부담 500만 원 초과분을 더 보장합니다.';
         else if (!s.three && pay > 0) warn = '급여 통원 중 전액본인부담 의료비는 보장되지 않습니다.';
       } else {
@@ -20427,7 +20471,7 @@ window.DH_DATA = {
           ? '중증 입원은 한도 없이 보장하고, 상급·종합병원은 연 자기부담 500만 원 초과분을 더 줍니다.'
           : (s.three
             ? '5세대 비중증(특약2)은 도수치료·체외충격파·비급여 주사제를 보장하지 않습니다.'
-            : '비중증 입원은 회당 300만 원 한도입니다.');
+            : '비중증 입원은 병·의원 회당 300만 원·연 1,000만 원 한도이고, 급여는 연 5,000만 원 한도입니다.');
         if (s.three) warn = '관리급여로 전환된 항목은 본인부담이 90~95% 수준으로 높아집니다.';
       }
     } else {
@@ -20435,27 +20479,52 @@ window.DH_DATA = {
       if (out) {
         var du = Math.max(20000, total * 0.30);
         p = Math.max(0, total - du);
+        if (p > 200000) p = 200000;
         basis = '급여·비급여 70% · 통원 공제 ' + won(du);
-        mini = '3대 비급여 특약이 없어 도수치료·주사·MRI는 보장이 제한됩니다.';
+        mini = '외래 20만 원·연 180회 한도이고, 약국 처방조제(약값)는 보장되지 않습니다. 3대 비급여 특약이 없어 도수·주사·MRI도 제한됩니다.';
       } else {
         p = total * 0.70;
         basis = '급여·비급여 70%';
-        mini = '3대 비급여 특약이 없고, 상품별로 보장 범위·한도가 다릅니다.';
+        mini = '자기부담 30%, 입원 최소 공제 10만 원, 자기부담이 연 200만 원을 넘으면 초과분을 더 보장합니다(연 5,000만 원 한도).';
       }
       if (s.three) mini = '3대 비급여(도수·체외충격파·주사)는 특약이 없어 보장되지 않거나 크게 제한됩니다.';
     }
 
-    /* 통원 1회 한도 — 2·3세대 30만, 4·5세대 20만 */
-    if (out) {
-      var cap = (id === 'g2' || id === 'g3') ? 300000 : ((id === 'g4' || id === 'g5') ? 200000 : 0);
-      if (cap && p > cap) {
-        p = cap;
-        mini += ' 회당 ' + (cap / 10000) + '만 원 한도 적용.';
-      }
-    }
-
     p = Math.max(0, Math.round(p));
     return { pay: p, self: Math.max(0, total - p), basis: basis, mini: mini, warn: warn };
+  }
+
+  /* 2세대 — 같은 세대 안에 자기부담형이 두 가지다.
+     ① 본인부담 10%형(선택형Ⅰ, 2009.10~2015.8): 급여·비급여 모두 10% 자기부담(각 90% 보상).
+        통원은 병원 등급별 정액만 공제(의원 1만·병원·종합 1만5천·상급 2만, 약국 8천).
+     ② 선택형Ⅱ(2015.9~2017.3): 급여 10% · 비급여 20% 자기부담(급여 90% · 비급여 80% 보상).
+        통원은 정액과 급여 10%+비급여 20% 중 큰 금액을 공제.
+     통원 한도는 외래 25만 원 + 처방조제 5만 원(회당 합산 30만 원). */
+  var G2_TYPES = [
+    { key: 'a', name: '① 본인부담<br>10%형', sub: '선택형Ⅰ', gp: 0.10, np: 0.10, rate: '급여 90% · 비급여 90%', dedRule: '정액' },
+    { key: 'b', name: '② 급여 10% ·<br>비급여 20%형', sub: '선택형Ⅱ', gp: 0.10, np: 0.20, rate: '급여 90% · 비급여 80%', dedRule: '정액·20% 중 큰 값' }
+  ];
+
+  function calcG2(s) {
+    var pay = s.pay, np = s.np, total = pay + np, out = s.visit === 'out';
+    return G2_TYPES.map(function (t) {
+      var p, dedAmt = 0, note = '';
+      if (out) {
+        /* ①은 정액 공제, ②는 정액과 자기부담률 합계 중 큰 금액 */
+        dedAmt = t.key === 'a'
+          ? MIN23[s.tier]
+          : Math.max(MIN23[s.tier], pay * t.gp + np * t.np);
+        p = Math.max(0, total - dedAmt);
+        if (p > 250000) { p = 250000; note = '외래 25만 원 한도 적용.'; }
+      } else {
+        p = pay * (1 - t.gp) + np * (1 - t.np);
+      }
+      p = Math.max(0, Math.round(p));
+      return {
+        key: t.key, name: t.name, sub: t.sub, rate: t.rate, dedRule: t.dedRule,
+        pay: p, self: Math.max(0, total - p), ded: Math.round(dedAmt), out: out, note: note
+      };
+    });
   }
 
   /* ---------------- 화면 ---------------- */
@@ -20489,6 +20558,7 @@ window.DH_DATA = {
 
     var total = s.pay + s.np;
     var rows = GENS.map(function (g) {
+      if (g.id === 'g2') return g2CardHtml(g, s);
       var r = calcOne(g.id, s);
       return '<article class="sc-res sc-r-' + g.tone + '">' +
         '<div class="sc-res-top"><span class="sc-res-gen">' + g.name + '</span><span class="sc-res-yr">' + g.yr + '</span></div>' +
@@ -20507,6 +20577,30 @@ window.DH_DATA = {
       '<div class="sc-res-grid">' + rows + '</div>';
     out.hidden = false;
     lastShown = true;
+  }
+
+  /* 2세대 카드 — 두 가지 자기부담형을 한 카드 안에 나란히 */
+  function g2CardHtml(g, s) {
+    var vs = calcG2(s);
+    var items = vs.map(function (v) {
+      return '<div class="sc-duo-i sc-duo-' + v.key + '">' +
+        '<p class="sc-duo-k"><span class="sc-duo-nm">' + v.name + '</span><small>' + v.sub + '</small></p>' +
+        '<p class="sc-duo-pay"><b>' + num(v.pay) + '</b><span>원</span></p>' +
+        '<p class="sc-duo-self">본인부담 <b>' + won(v.self) + '</b></p>' +
+        '<p class="sc-duo-basis">' + v.rate.replace(/ · /g, '·') + ' · ' + (v.out ? '공제 ' + wonShort(v.ded) : '공제 없음') + '</p>' +
+        (v.note ? '<p class="sc-duo-note">⚠ ' + v.note + '</p>' : '') +
+        '</div>';
+    }).join('');
+    return '<article class="sc-res sc-r-' + g.tone + ' sc-res-g2">' +
+      '<div class="sc-res-top"><span class="sc-res-gen">' + g.name + '</span><span class="sc-res-yr">' + g.yr + '</span>' +
+      '<span class="sc-res-tag">자기부담 2가지 형</span></div>' +
+      '<div class="sc-duo">' + items + '</div>' +
+      '<p class="sc-duo-rule">' + (s.visit === 'out' ? '①은 정액만, ②는 정액과 자기부담률 중 큰 금액을 공제합니다.' : '①은 급여·비급여 모두 10%, ②는 급여 10% · 비급여 20%를 뺍니다.') + '</p>' +
+      '<p class="sc-res-mini">' + (s.visit === 'out'
+        ? '통원 한도는 손해보험사 기준 외래 25만 원 + 처방조제(약값) 5만 원, 회당 합산 30만 원입니다. 증권의 자기부담 항목(선택형Ⅰ·Ⅱ)을 보세요.'
+        : '입원 자기부담이 연 200만 원을 넘으면 초과분을 더 돌려받습니다(입원·통원 합산 연 5,000만 원 한도).') +
+        ' 2013년 이후 표준형(자기부담 20%)은 별도 상품입니다.</p>' +
+      '</article>';
   }
 
   function paintSeg() {
@@ -20619,6 +20713,11 @@ window.DH_DATA = {
             np: Math.max(0, Number(v && v.np) || 0)
           };
           return GENS.map(function (g) {
+            if (g.id === 'g2') {
+              var vs = calcG2(s);
+              return { gen: g.id, name: g.name, pay: vs[0].pay, self: vs[0].self,
+                variants: vs.map(function (v) { return { key: v.key, pay: v.pay, self: v.self }; }) };
+            }
             var r = calcOne(g.id, s);
             return { gen: g.id, name: g.name, pay: r.pay, self: r.self };
           });
