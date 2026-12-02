@@ -1282,7 +1282,7 @@ footer {
   .hero h1, .hero-sub, .panel-head h2, .panel-head p, .foot-mark, .foot-note { color: #221D17 !important; text-shadow: none !important; }
   .hero h1 em { background: none !important; color: #7A5A18 !important; -webkit-text-fill-color: #7A5A18 !important; filter: none; }
   .privacy { background: #fff !important; border-color: #ccc !important; color: #333 !important; backdrop-filter: none; }
-  .tabs, .result-actions, .form-foot, .toast, .dock, .foot-share, .quote-actions, .quote-lower { display: none !important; }
+  .tabs, .result-actions, .result-resetbar, .form-foot, .toast, .dock, .foot-share, .quote-actions, .quote-lower { display: none !important; }
   .foot-link, .foot-wt { color: #0F4C42 !important; background: #fff !important; border-color: #bbb !important; box-shadow: none !important; }
   .quote-card { break-inside: avoid; box-shadow: none; }
   .card { box-shadow: none; break-inside: avoid; }
@@ -1468,7 +1468,7 @@ footer {
   @page { size: A4; margin: 14mm 12mm; }
   body { background: #fff !important; }
   .wrap > .shell > .tabs, .wrap > .shell > main > .panel:not(#panel-report),
-  .panel-head, #form-report, .rep-tools, .result-actions, .rep-end, footer, .dock, .toast { display: none !important; }
+  .panel-head, #form-report, .rep-tools, .result-actions, .result-resetbar, .rep-end, footer, .dock, .toast { display: none !important; }
   .wrap { padding: 0 !important; max-width: none !important; }
   .hero, .privacy { display: none !important; }
   .rep-result { padding: 0 !important; background: #fff !important; }
@@ -6167,6 +6167,35 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
   .sc-ex-b { min-height: 36px; padding: 6px 9px 7px; font-size: 11.6px; }
 }
 
+/* ---------- 결과 위·아래 「새로 입력 (초기화)」 ----------
+   조회를 마친 뒤 값과 결과가 화면에 남지 않도록 한 번에 비우는 단추입니다. */
+.result-resetbar {
+  display: flex; flex-direction: column; gap: 7px;
+  margin: 2px 0 14px;
+}
+.btn-reset-now {
+  width: 100%;
+  color: #5A3229;
+  background: linear-gradient(180deg, #FFF8F3 0%, #FBE9E1 100%);
+  border: 1.5px solid rgba(198, 143, 122, .58);
+  border-radius: 14px;
+  box-shadow: 0 14px 26px -22px rgba(150, 86, 66, .85), inset 0 1px 0 rgba(255, 255, 255, .9);
+  font-size: 19px; font-weight: 800;
+}
+.btn-reset-now:hover {
+  background: #FFFBF7; border-color: rgba(198, 143, 122, .88);
+  box-shadow: 0 16px 28px -20px rgba(150, 86, 66, .8);
+}
+.btn-reset-now .rst-ico { font-size: 20px; line-height: 1; }
+.rst-note {
+  font-size: 15px; line-height: 1.6; color: var(--ink-3); text-align: center;
+}
+.result-actions .btn .rst-ico { font-size: 18px; line-height: 1; }
+@media (max-width: 420px) {
+  .btn-reset-now { font-size: 18px; padding: 14px 12px; }
+  .rst-note { font-size: 14px; }
+}
+
 </style>
 </head>
 <body>
@@ -6420,10 +6449,10 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
       <section class="panel" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju" data-accent="saju">
         <div class="panel-head">
           <h2><span class="ph-ico ico-saju" aria-hidden="true"></span>내 사주 보기</h2>
-          <p>생년월일과 태어난 시간을 알려 주세요. 양력(그레고리력) 1900~2100년 기준입니다.</p>
+          <p>생년월일과 태어난 시간을 알려 주세요. 양력(그레고리력) 기준이며, 1900년생부터 올해 태어난 아기까지 볼 수 있습니다.</p>
         </div>
         <p class="privacy"><span class="privacy-ico" aria-hidden="true"></span><span><b>입력한 이름·생년월일·시간은 이 기기(브라우저) 안에서만 계산</b>되며, 어디에도 전송되거나 저장되지 않습니다. 이름은 해설서 표지에만 쓰이고 연락처는 받지 않습니다.</span></p>
-        <form class="card" id="form-saju" novalidate>
+        <form class="card" id="form-saju" novalidate autocomplete="off">
           <div id="fields-saju"></div>
           <p class="error" id="err-saju" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-saju" aria-hidden="true"></span>내 사주 보기</button></div>
@@ -6436,10 +6465,10 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-report" aria-hidden="true"></span>정통사주 종합 해설서</h2>
           <p>이름(선택)과 생년월일시로 열한 가지 항목을 한 권의 해설서로 엮어 드립니다. 화면에서 읽고, PDF로 저장해 카톡으로 보내세요.</p>
         </div>
-        <form class="card" id="form-report" novalidate>
+        <form class="card" id="form-report" novalidate autocomplete="off">
           <div class="form-row">
             <label class="field-label" for="rp-name">이름 <span style="font-weight:400;color:var(--ink-3)">(선택 · 해설서 표지에만 쓰입니다)</span></label>
-            <input type="text" id="rp-name" maxlength="20" placeholder="예: 홍길동" autocomplete="name" enterkeyhint="next">
+            <input type="text" id="rp-name" maxlength="20" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
           </div>
           <div id="fields-report"></div>
           <p class="error" id="err-report" hidden></p>
@@ -6453,7 +6482,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-today" aria-hidden="true"></span>오늘의 운세</h2>
           <p>태어난 날의 일진과 오늘의 일진이 만나는 결로, 하루 열두 시진의 흐름까지 봅니다.</p>
         </div>
-        <form class="card" id="form-today" novalidate>
+        <form class="card" id="form-today" novalidate autocomplete="off">
           <div id="fields-today"></div>
           <p class="error" id="err-today" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-today" aria-hidden="true"></span>오늘의 운세 보기</button></div>
@@ -6466,7 +6495,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-wealth" aria-hidden="true"></span>재물·사업운</h2>
           <p>타고난 재물의 결로 돈이 들어오는 문과 나가는 문, 일·사업의 때를 짚어 드립니다.</p>
         </div>
-        <form class="card" id="form-wealth" novalidate>
+        <form class="card" id="form-wealth" novalidate autocomplete="off">
           <div id="fields-wealth"></div>
           <p class="error" id="err-wealth" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-wealth" aria-hidden="true"></span>재물·사업운 보기</button></div>
@@ -6479,7 +6508,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-health" aria-hidden="true"></span>건강·체질 운세</h2>
           <p>오행의 넘침과 모자람으로 타고난 체질과 계절별 컨디션, 생활 관리법을 살펴봅니다. 의학적 진단이 아닌 참고용 생활·기운 안내입니다.</p>
         </div>
-        <form class="card" id="form-health" novalidate>
+        <form class="card" id="form-health" novalidate autocomplete="off">
           <div id="fields-health"></div>
           <p class="error" id="err-health" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-health" aria-hidden="true"></span>건강·체질 보기</button></div>
@@ -6492,7 +6521,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-love" aria-hidden="true"></span>연인 궁합</h2>
           <p>두 사람의 생년월일시로 마음의 결을 맞춰 봅니다. 시간을 몰라도 볼 수 있습니다.</p>
         </div>
-        <form class="card" id="form-love" novalidate>
+        <form class="card" id="form-love" novalidate autocomplete="off">
           <div id="fields-love-a"></div>
           <div style="height:16px"></div>
           <div id="fields-love-b"></div>
@@ -6507,7 +6536,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-relation" aria-hidden="true"></span>인간관계 궁합</h2>
           <p>관계를 고르면 그 자리에 맞는 호흡과 시너지를 풀어 드립니다.</p>
         </div>
-        <form class="card" id="form-relation" novalidate>
+        <form class="card" id="form-relation" novalidate autocomplete="off">
           <div class="form-row">
             <label class="field-label" for="rel-type">어떤 관계인가요?</label>
             <select id="rel-type">
@@ -6532,7 +6561,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-year" aria-hidden="true"></span>신년운세</h2>
           <p>해마다 바뀌는 세운(歲運)과 내 사주의 조합으로 한 해를 미리 그려 봅니다.</p>
         </div>
-        <form class="card" id="form-year" novalidate>
+        <form class="card" id="form-year" novalidate autocomplete="off">
           <div class="form-row">
             <label class="field-label" for="year-pick">알아 볼 해</label>
             <select id="year-pick"></select>
@@ -6549,7 +6578,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-daewoon" aria-hidden="true"></span>대운</h2>
           <p>10년 단위로 흐르는 큰 물길을 봅니다. 성별을 고르면 순행·역행이 정확해집니다.</p>
         </div>
-        <form class="card" id="form-daewoon" novalidate>
+        <form class="card" id="form-daewoon" novalidate autocomplete="off">
           <div id="fields-daewoon"></div>
           <p class="error" id="err-daewoon" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-daewoon" aria-hidden="true"></span>대운 보기</button></div>
@@ -6570,7 +6599,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-move" aria-hidden="true"></span>이사·좋은 날</h2>
           <p>손 없는 날과 내 사주에 트이는 날을 한 달 달력으로 모아 봅니다.</p>
         </div>
-        <form class="card" id="form-move" novalidate>
+        <form class="card" id="form-move" novalidate autocomplete="off">
           <div class="form-row">
             <label class="field-label" for="mv-month">조회할 달</label>
             <select id="mv-month"></select>
@@ -6606,7 +6635,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <p class="panel-sub">행운의 로또 번호 · 사주와 오늘 기운으로 뽑는 6+1</p>
           <p class="panel-sub2">1~5게임까지 뽑아 카톡으로 복사 · 이미지로 저장하고, 이번 주 당첨번호와 로또 명당까지 한 번에 확인하세요.</p>
         </div>
-        <form class="card" id="form-lotto" novalidate>
+        <form class="card" id="form-lotto" novalidate autocomplete="off">
           <div id="fields-lotto"></div>
           <p class="error" id="err-lotto" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-lotto" aria-hidden="true"></span>행운의 번호 뽑기</button></div>
@@ -6657,7 +6686,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-tojeong" aria-hidden="true"></span>정통 토정비결</h2>
           <p>음력 생년월일과 세수로 144괘를 산출해, 올해 총운과 1월~12월의 흐름을 풀어 드립니다.</p>
         </div>
-        <form class="card" id="form-tojeong" novalidate>
+        <form class="card" id="form-tojeong" novalidate autocomplete="off">
           <div id="fields-tojeong"></div>
           <p class="error" id="err-tojeong" hidden></p>
           <div class="form-foot"><button class="btn" type="submit"><span class="btn-ico ico-tojeong" aria-hidden="true"></span>토정비결 보기</button></div>
@@ -6670,7 +6699,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
           <h2><span class="ph-ico ico-numluck" aria-hidden="true"></span>행운 숫자·번호 길흉</h2>
           <p>내 사주에 맞는 행운의 숫자와 끝수를 찾고, 전화번호·차량번호 뒤 4자리의 81수리 길흉까지 봅니다.</p>
         </div>
-        <form class="card" id="form-numluck" novalidate>
+        <form class="card" id="form-numluck" novalidate autocomplete="off">
           <div id="fields-numluck"></div>
           <div class="form-row">
             <span class="field-label">번호 뒤 4자리 <span style="font-weight:400;color:var(--ink-3)">(선택 · 넣으면 81수리로 풀이)</span></span>
@@ -6885,7 +6914,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
             <p class="hub-note-sub">최근 단속내역 · 미납 과태료 · 미납 범칙금 · 교통법규 위반 조회, 운전면허 조회, 교통사고 확인원 발급, 교통사고 조사예약도 같은 곳에서 할 수 있습니다.</p>
           </div>
         </details>
-        <a class="note-go" href="https://ecrm.police.go.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🚓</span>교통민원24 바로가기 <span aria-hidden="true">↗</span></a>
+        <a class="note-go" href="https://www.efine.go.kr" target="_blank" rel="noopener"><span class="em3d em3d-xs" aria-hidden="true">🚓</span>교통민원24 바로가기 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hub-note">
         <details class="note-fold">
@@ -6949,7 +6978,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
         <li><b>① 안전 확보·부상자 구호</b><span><b>무엇보다 먼저 사람의 안전과 부상자 구호</b>입니다. 비상등을 켜고 뒤차가 보이게 삼각대를 세우세요. 다친 사람이 있으면 곧바로 <a href="tel:119">119</a>에 신고하고, 2차 사고를 막기 위해 차 안에 그대로 있지 말고 가드레일 밖으로 대피합니다.</span></li>
         <li><b>② 현장 기록</b><span><b>안전이 확보된 뒤에만</b> 차량 위치(앞뒤 10m), 번호판, 파손 부위를 사진·영상으로 남기세요. 차도 위에서 찍다가 2차 사고가 날 수 있으니, 부상자를 구하거나 신고하는 일보다 먼저 찍지 맙시다. 블랙박스 영상은 덮어쓰기 전에 휴대폰으로 옮겨 둡니다. 차를 옮겨야 하면 옮기기 전에 먼저 찍습니다.</span></li>
         <li><b>③ 신고·접수</b><span>사람이 다쳤으면 <b>112</b>에 신고해야 합니다(도로교통법상 의무). 이어서 내 보험사 사고접수와 긴급출동(견인)을 부릅니다. 현장에서 상대와 현금으로 합의하지 마세요.</span></li>
-        <li><b>④ 진료·보상</b><span>가벼운 통증도 병원에서 진료받고 진단서·영수증을 챙기세요. 과실 비율은 진료가 끝난 뒤 보험사와 협의하고, 필요하면 <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">교통민원24</a>에서 교통사고 사실확인원을 발급받습니다.</span></li>
+        <li><b>④ 진료·보상</b><span>가벼운 통증도 병원에서 진료받고 진단서·영수증을 챙기세요. 과실 비율은 진료가 끝난 뒤 보험사와 협의하고, 필요하면 <a href="https://www.efine.go.kr" target="_blank" rel="noopener">교통민원24</a>에서 교통사고 사실확인원을 발급받습니다.</span></li>
         <li><b>⑤ 합의·청구</b><span>합의는 치료가 끝나고 후유장해 여부를 확인한 뒤에 하세요. 보험금 청구에는 진단서, 진료비 영수증·세부내역서, 사고사실확인원이 기본입니다. 형사 처벌이 걸린 사고는 합의 전에 보험사와 먼저 상담하세요.</span></li>
       </ol>
       <p class="lh-note">보험사 사고접수·긴급출동 번호는 맨 아래 <b>생활 전화번호부</b>에서 바로 걸 수 있습니다.</p>
@@ -7521,7 +7550,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
       <button type="button" class="fc-b" data-font="large" aria-pressed="false">크게</button>
       <button type="button" class="fc-b" data-font="xlarge" aria-pressed="false">아주 크게</button>
     </div>
-    <p class="foot-note">이 페이지는 입력한 정보를 저장하지 않습니다 · 양력 1900~2100년 기준</p>
+    <p class="foot-note">이 페이지는 입력한 정보를 저장하지 않습니다 · 양력 1900년부터 올해까지 기준</p>
   </footer>
 </div>
 
@@ -7877,7 +7906,7 @@ var SAJU = (function () {
     var hasTime = !!input.hasTime;
     var h = hasTime ? input.h : 0, mi = hasTime ? input.mi : 0;
 
-    if (!hasTerms(y)) throw new Error('지원 범위를 벗어난 연도입니다(1900~2100년).');
+    if (!hasTerms(y)) throw new Error('지원 범위를 벗어난 연도입니다(1900년부터 올해까지).');
 
     var t = minutesOf(y, m, d, h, mi);
 
@@ -8912,7 +8941,7 @@ var ANALYSIS = (function () {
 
   function rulesBlock() {
     var items = [
-      '양력(그레고리력) 1900~2100년, 한국표준시(KST) 기준입니다.',
+      '양력(그레고리력) 1900년부터 올해까지, 한국표준시(KST) 기준입니다.',
       '연주는 입춘(立春) 절입 시각에 바뀝니다. 1~2월 초 출생은 입춘 전이면 이전 해의 간지로 계산합니다.',
       '월주는 소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설, 열두 절(節)의 입절 시각에 바뀝니다.',
       '일주는 60갑자 순환으로 세며, 밤 11시(23시) 이후 출생은 다음 날로 계산합니다(조자시).',
@@ -9332,7 +9361,7 @@ var ANALYSIS = (function () {
 
       '<section class="card">' +
       '<h3 class="card-h"><span class="dot-nacre"></span>이 대운을 쓰는 법</h3>' +
-      '<p class="card-p">대운은 10년 동안 흐르는 큰 물길입니다. 지금의 물길이 ' + (current ? current.god : '—') + '이라면, 그 기운이 시키는 일을 먼저 해 두는 것이 좋습니다. ' +
+      '<p class="card-p">대운은 10년 동안 흐르는 큰 물길입니다. 지금의 물길이 ' + (current ? (current.god + (hasBatchim(current.god) ? '이라면' : '라면')) : '—') + ', 그 기운이 시키는 일을 먼저 해 두는 것이 좋습니다. ' +
       '물길을 거스르기보다 그 위에 배를 띄우면 같은 노력으로도 더 멀리 갑니다.</p>' +
       '<p class="card-p soft">대운이 바뀌는 해에는 이사·이직·사업 변경처럼 삶의 틀이 바뀌는 일이 생기기 쉽습니다. 큰 결정은 그 흐름을 확인하며 천천히 내리세요.</p>' +
       '</section>' +
@@ -9854,7 +9883,7 @@ var ANALYSIS = (function () {
       '<div class="quote-top"><span class="quote-cat">' + q.cat + '</span><span class="quote-date">' + dateStr + '</span></div>' +
       '<span class="quote-mark" aria-hidden="true">“</span>' +
       '<div class="quote-text" data-quote-text>' + parasHtml + '</div>' +
-      '<div class="quote-foot"><span class="quote-rule"></span><span>꽃길 사주 · 운세</span><span class="quote-rule"></span></div>' +
+      '<div class="quote-foot"><span class="quote-rule"></span><span>꽃길 생활 만능 쉼터</span><span class="quote-rule"></span></div>' +
       '</section>' +
       '<div class="quote-actions">' +
       '<button class="btn btn-outline" type="button" data-q-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>이 글귀 복사하기</button>' +
@@ -9862,12 +9891,12 @@ var ANALYSIS = (function () {
       '</div>' +
       '<div class="quote-lower">' +
       '<button class="btn btn-ghost q-next" type="button" data-q-next>다른 글귀 보기 ↻</button>' +
-      '<p class="quote-help">마음에 드는 글귀는 그대로 복사해 가족·지인·고객에게 보내 보세요. 버튼을 누르면 글귀와 꽃길 사주 링크가 함께 전해집니다.</p>' +
+      '<p class="quote-help">마음에 드는 글귀는 그대로 복사해 가족·지인·고객에게 보내 보세요. 버튼을 누르면 글귀와 꽃길 생활 만능 쉼터 링크가 함께 전해집니다.</p>' +
       '</div>' +
       '<p class="quote-count">오늘의 글귀 · 전체 ' + n + '편 가운데 ' + (i + 1) + '번째</p>' +
       '</div>';
 
-    var shareText = q.text + '\n\n— 꽃길 사주 · 운세\n' + SITE_URL + '#quote';
+    var shareText = q.text + '\n\n— 꽃길 생활 만능 쉼터\n' + SITE_URL + '#quote';
     return { html: html, text: shareText, shareText: q.text, idx: i, cat: q.cat };
   }
 
@@ -10275,7 +10304,7 @@ var LOTTO = (function () {
     /* 머리 */
     ctx.fillStyle = '#9A7A2E';
     ctx.font = '700 25px "Noto Sans KR", "Malgun Gothic", sans-serif';
-    ctx.fillText('꽃길 사주 · 운세', PAD, 92);
+    ctx.fillText('꽃길 생활 만능 쉼터', PAD, 92);
     ctx.textAlign = 'right';
     ctx.font = '44px "Noto Sans KR", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
     ctx.fillText('🪷', W - PAD, 104);
@@ -10475,7 +10504,9 @@ var LOTTO = (function () {
         ? '여덟 글자에 ' + missing.map(function (o) { return o + '(' + F.ohHanja(o) + ')'; }).join(', ') + ' 기운이 드러나지 않아, 그 자리를 채우는 숫자를 앞세웠습니다. '
         : '다섯 기운이 다 있지만 ' + yong + '의 결을 더하면 마음이 편안해지는 사주입니다. ') +
       '오늘은 <strong>' + ti.gz + '(' + ti.gzK + ')일</strong>로 ' + ti.stemOh + '·' + ti.branchOh + '의 기운이 도는 날이라, ' +
-      '이 두 기운과 내게 모자란 ' + yong + ' 기운을 함께 담았습니다.</p>' +
+      (matched > 0
+        ? '이 두 기운과 내게 모자란 ' + yong + ' 기운을 함께 담았습니다.</p>'
+        : '이 두 기운을 중심으로 담았습니다. 내게 모자란 ' + yong + ' 기운의 끝수는 황금 균형을 맞추는 과정에서 이번 조합에는 들어가지 못했으니, 「다시 뽑기」로 그 기운이 담긴 조합도 확인해 보세요.</p>') +
       '<ul class="point-list lotto-reasons">' + groupLines + '</ul>' +
       '<p class="card-p soft">A게임 여섯 수의 합은 <strong>' + bs.sum + '</strong>, 홀짝은 <strong>' + bs.odd + ' : ' + bs.even + '</strong>, 10단위 구간은 <strong>' + bs.bands + '곳</strong>에 고르게 나누었고 3연속은 없습니다. 이 균형은 조합의 모양을 다듬는 재미 요소이며, 당첨 확률을 높이는 것은 아닙니다.</p>' +
       '<div class="mini-grid lotto-mini">' +
@@ -10505,7 +10536,7 @@ var LOTTO = (function () {
     });
     textLines.push('행운의 끝수: ' + luckyEnds.join(' · '));
     textLines.push('근거: ' + yong + '(' + F.ohHanja(yong) + ') 기운 보완 · 오늘 ' + ti.gz + '일 ' + ti.stemOh + '·' + ti.branchOh + '의 기운');
-    textLines.push('— ' + SIGN + ' 꽃길 사주 · 운세 (재미용, 당첨 보장 아님)');
+    textLines.push('— ' + SIGN + ' 꽃길 생활 만능 쉼터 (재미용, 당첨 보장 아님)');
     var text = textLines.join('\n');
 
     var stamp = ti.date.y + pad2(ti.date.m) + pad2(ti.date.d);
@@ -11002,7 +11033,7 @@ var TAROT = (function () {
       c.name + ' (' + c.en + ') — ' + c.key.join(', '),
       key, '조언: ' + c.advice,
       '행운: ' + c.luckyColor + ' / ' + c.luckyNum,
-      '— 꽃길 사주 · 운세'].join('\n');
+      '— 꽃길 생활 만능 쉼터'].join('\n');
     return { html: html, text: text, card: c };
   }
 
@@ -12053,7 +12084,7 @@ var TOJEONG = (function () {
       '인연: ' + d.sg.love,
       '건강: ' + d.sg.health,
       '월별: ' + d.months.map(function (mo) { return mo.m + '월 ' + mo.score; }).join(' / '),
-      '— 꽃길 사주 · 운세'
+      '— 꽃길 생활 만능 쉼터'
     ].join('\n');
 
     return { html: html, text: text, data: d };
@@ -12311,7 +12342,7 @@ var NUMLUCK = (function () {
       '행운의 숫자: ' + lucky.join(' · ') + ' / 행운의 끝수: ' + F.OH_NUMS[r.yongOH].join(' · '),
       p ? '전화번호 뒤 4자리 ' + p.last4 + ': ' + p.su + '수 ' + p.name + '(' + p.grade + ') — 영업 ' + p.biz + '·재물 ' + p.wealth + '·안전 ' + p.safe : '',
       c ? '차량번호 뒤 4자리 ' + c.last4 + ': ' + c.su + '수 ' + c.name + '(' + c.grade + ') — 영업 ' + c.biz + '·재물 ' + c.wealth + '·안전 ' + c.safe : '',
-      '— 꽃길 사주 · 운세'
+      '— 꽃길 생활 만능 쉼터'
     ].filter(Boolean).join('\n');
 
     return { html: html, text: text, phone: p, car: c };
@@ -12507,7 +12538,7 @@ var ZODIAC = (function () {
 
   function text(mode, sel) {
     var m = mode === 'sign' ? 'sign' : 'animal';
-    if (sel == null) return '꽃길 사주 · 띠별·별자리 운세';
+    if (sel == null) return '꽃길 생활 만능 쉼터 · 띠별·별자리 운세';
     var f = fortune(daySeed((m === 'animal' ? 'animal|main|' : 'sign|') + sel));
     var name = m === 'animal' ? ANIMALS[sel].name + '띠' : SIGNS[sel].name;
     return ['[' + name + ' 오늘의 운세] ' + F.dateStr(F.kst()),
@@ -12515,7 +12546,7 @@ var ZODIAC = (function () {
       '키워드: ' + f.keyword,
       f.advice,
       '행운: ' + f.color + ' / ' + f.num,
-      '— 꽃길 사주 · 운세'].join('\n');
+      '— 꽃길 생활 만능 쉼터'].join('\n');
   }
 
   return { ANIMALS: ANIMALS, SIGNS: SIGNS, panel: panel, text: text, fortune: fortune, daySeed: daySeed };
@@ -12720,7 +12751,7 @@ var PLAY = (function () {
       slip.hidden = false;
       slip.innerHTML = '<span class="slip-k">오늘의 행운</span><p>' + luck.line + '</p>' +
         '<div class="slip-meta"><span class="kw">행운의 색 ' + luck.color + '</span><span class="kw">행운의 숫자 ' + luck.num + '</span></div>' +
-        '<span class="slip-src">— 꽃길 사주 · 운세</span>';
+        '<span class="slip-src">— 꽃길 생활 만능 쉼터</span>';
       slip.classList.remove('slip-in');
       void slip.offsetWidth;
       slip.classList.add('slip-in');
@@ -14460,7 +14491,11 @@ var KCD = (function () {
 
     render();
 
-    load().then(function () { render(); }).catch(function () {
+    load().then(function () {
+      render();
+      /* 자료가 다 그려진 뒤 알립니다 — 이때 그 아래 코너 위치를 다시 잡습니다(home.js). */
+      try { document.dispatchEvent(new CustomEvent('kcd:ready')); } catch (e) { /* 무시 */ }
+    }).catch(function () {
       body.innerHTML = '<p class="kcd-empty">질병분류코드 자료를 불러오지 못했습니다. 전화기 신호를 확인하신 뒤 <button type="button" class="kcd-retry">다시 불러오기</button>를 눌러 주세요.</p>';
       var rb = body.querySelector('.kcd-retry');
       if (rb) rb.addEventListener('click', function () { body.innerHTML = '<p class="kcd-loading">불러오는 중입니다…</p>'; load().then(render).catch(function () { }); });
@@ -17413,7 +17448,7 @@ var REPORT = (function () {
       '<p class="rep-birth">' + esc(f.birthLabel) + ' · ' + esc(f.genderLabel) + '</p>' +
       chartHTML(rep) +
       '<p class="rep-dm">' + f.dayStem.h + '(' + f.dayStem.k + ') ' + f.dayOH + ' · ' + esc(f.dm.image) + ' · ' + esc(f.strengthText.label) + '</p>' +
-      '<p class="rep-cover-foot">꽃길 사주 · 운세<br>blog.naver.com/hooo2000</p>' +
+      '<p class="rep-cover-foot">꽃길 생활 만능 쉼터<br>blog.naver.com/hooo2000</p>' +
       '</div></section>';
 
     var body = rep.sections.map(function (s) {
@@ -17424,7 +17459,7 @@ var REPORT = (function () {
         '</section>';
     }).join('');
 
-    var tail = '<p class="rep-end">꽃길 사주 · 운세 — 전통 명리학의 원리를 현대적인 언어로 새로 쓴 오리지널 해설입니다. 재미와 자기 성찰을 위한 참고 자료로 봐 주세요.<br>blog.naver.com/hooo2000</p>' +
+    var tail = '<p class="rep-end">꽃길 생활 만능 쉼터 — 전통 명리학의 원리를 현대적인 언어로 새로 쓴 오리지널 해설입니다. 재미와 자기 성찰을 위한 참고 자료로 봐 주세요.<br>blog.naver.com/hooo2000</p>' +
       toolsHTML('bottom');
 
     return head + body + tail;
@@ -17443,7 +17478,7 @@ var REPORT = (function () {
       lines.push(s.no + '. ' + s.title + ' — ' + (q ? q.text : ''));
     });
     lines.push('');
-    lines.push('— 꽃길 사주 · 운세  https://blog.naver.com/hooo2000');
+    lines.push('— 꽃길 생활 만능 쉼터  https://blog.naver.com/hooo2000');
     return lines.join('\n');
   }
 
@@ -17672,7 +17707,7 @@ var REPORT = (function () {
 
     g.fillStyle = GOLD;
     g.font = font(22, 700, false);
-    g.fillText('꽃길 사주 · 운세', cx, A4.h - 150);
+    g.fillText('꽃길 생활 만능 쉼터', cx, A4.h - 150);
     g.fillStyle = INK3;
     g.font = font(20, 400, false);
     g.fillText('https://blog.naver.com/hooo2000', cx, A4.h - 118);
@@ -17703,6 +17738,10 @@ var REPORT = (function () {
     }
 
     var n = canvases.length;
+    /* 파일 맨 앞에는 반드시 %PDF-1.4 헤더가 와야 크롬·카톡·모든 뷰어가 엽니다.
+       xref 오프셋은 헤더까지 포함한 위치로 계산합니다. */
+    push('%PDF-1.4\n');
+    push('%\xE2\xE3\xCF\xD3\n');
     obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
     var kids = [];
     for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
@@ -17757,7 +17796,7 @@ var REPORT = (function () {
       g.textAlign = 'left';
       g.fillStyle = GOLD;
       g.font = font(19, 700, false);
-      g.fillText('꽃길 사주 · 운세', PAD, 84);
+      g.fillText('꽃길 생활 만능 쉼터', PAD, 84);
       g.textAlign = 'right';
       g.fillStyle = INK3;
       g.font = font(19, 700, false);
@@ -18008,7 +18047,7 @@ var REPORT = (function () {
       g.textAlign = 'left';
       g.fillStyle = GOLD;
       g.font = font(19, 700, false);
-      g.fillText('꽃길 사주 · 운세', PAD, 84);
+      g.fillText('꽃길 생활 만능 쉼터', PAD, 84);
       g.textAlign = 'right';
       g.fillStyle = INK3;
       g.fillText(s.no, A4.w - PAD, 84);
@@ -18045,7 +18084,7 @@ var REPORT = (function () {
       gg.textAlign = 'right';
       gg.font = font(16, 400, false);
       gg.fillStyle = 'rgba(123, 112, 96, 0.85)';
-      gg.fillText('꽃길 사주 · 운세  ·  blog.naver.com/hooo2000', A4.w - PAD, A4.h - 74);
+      gg.fillText('꽃길 생활 만능 쉼터  ·  blog.naver.com/hooo2000', A4.w - PAD, A4.h - 74);
       gg.textAlign = 'left';
     }
 
@@ -20760,6 +20799,35 @@ window.DH_DATA = {
   var summaries = [];
   var toastTimer = null;
 
+  /* 사주 입력·결과는 화면에만 둡니다 — 시작한 뒤 등록되는 전체 초기화 함수를
+     결과 화면 위·아래의 「새로 입력 (초기화)」 단추가 부릅니다. */
+  var resetAllFn = null;
+  var RESET_LABEL = '새로 입력 (초기화)';
+  var repainters = {};   /* 입력 폼마다 빈 상태로 다시 그리는 함수 */
+
+  function resetBarHTML(formId) {
+    return '<div class="result-resetbar">' +
+      '<button class="btn btn-reset-now" type="button" data-reset data-reset-form="' + (formId || '') + '">' +
+      '<span class="rst-ico" aria-hidden="true">🔄</span>' + RESET_LABEL +
+      '</button>' +
+      '<span class="rst-note">입력한 생년월일과 조회 결과는 이 화면에만 있고, 누르면 한 번에 지웁니다</span>' +
+      '</div>';
+  }
+
+  function resetButtonHTML(formId) {
+    return '<button class="btn btn-outline" type="button" data-reset data-reset-form="' + (formId || '') + '">' +
+      '<span class="rst-ico" aria-hidden="true">🔄</span>' + RESET_LABEL + '</button>';
+  }
+
+  function wireResetButtons(root, fallbackFormId) {
+    Array.prototype.slice.call(root.querySelectorAll('[data-reset]')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var fid = b.getAttribute('data-reset-form') || fallbackFormId || '';
+        if (resetAllFn) resetAllFn(fid);
+      });
+    });
+  }
+
   function range(a, b) {
     var out = [];
     for (var i = a; i <= b; i++) out.push(i);
@@ -20873,6 +20941,7 @@ window.DH_DATA = {
       if (e.key === 'Enter') { e.preventDefault(); paint(true); }
     });
     paint(false);
+    return { paint: paint };
   }
 
   /* 입력칸과 안내줄을 함께 관리합니다. 월은 두 자리를 채우면 일로 넘어갑니다. */
@@ -21055,7 +21124,7 @@ window.DH_DATA = {
 
     var parts = wireDateParts(prefix);
     /* 연도가 바뀌면 윤년(2월 29일) 여부가 달라지므로 일을 다시 살핍니다. */
-    wireYearField(prefix, m, function () { parts.paint(); });
+    var yearField = wireYearField(prefix, m, function () { parts.paint(); });
 
     nt.addEventListener('change', function () {
       var off = nt.checked;
@@ -21067,9 +21136,10 @@ window.DH_DATA = {
 
     /* 성별을 고르면 입력 카드에 은은한 핑크·파랑 포인트를 준다. */
     var gInputs = $$('input[name="' + prefix + '-g"]');
+    var syncGender = function () {};
     if (gInputs.length) {
       var card = gInputs[0].closest('.card');
-      var syncGender = function () {
+      syncGender = function () {
         var g = document.querySelector('input[name="' + prefix + '-g"]:checked');
         var v = g && g.value;
         if (!card) return;
@@ -21079,6 +21149,14 @@ window.DH_DATA = {
       gInputs.forEach(function (el) { el.addEventListener('change', syncGender); });
       syncGender();
     }
+
+    /* 초기화 뒤 안내줄·색 표시를 빈 상태로 다시 그립니다. */
+    repainters[prefix] = function () {
+      yearField.paint();
+      parts.paint();
+      timePaint();
+      syncGender();
+    };
   }
 
   function readPerson(prefix) {
@@ -21169,28 +21247,19 @@ window.DH_DATA = {
     var out = document.getElementById(outId);
     var kind = outId.replace('out-', '');
     var shareUrl = SITE_URL + '#' + kind;
-    out.innerHTML = res.html +
-      '<div class="result-actions">' +
-      '<button class="btn btn-share" type="button" data-share><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>' +
-      '<button class="btn btn-outline" type="button" data-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>결과 요약 복사하기</button>' +
-      '<button class="btn btn-outline" type="button" data-reset><span class="btn-ico ico-reset" aria-hidden="true"></span>다시 입력하기</button>' +
-      '</div>';
+    out.innerHTML = resetBarHTML(formId) + res.html + actionButtons(true, false, formId);
     out.hidden = false;
     summaries.push({ el: out, text: res.text });
 
     $('[data-share]', out).addEventListener('click', function () {
-      shareWith({ title: '꽃길 사주 · 운세', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
+      shareWith({ title: '꽃길 생활 만능 쉼터', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
     });
     $('[data-copy]', out).addEventListener('click', function () {
       copyText(res.text).then(function (ok) {
         toast(ok ? '결과 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.');
       });
     });
-    $('[data-reset]', out).addEventListener('click', function () {
-      out.hidden = true;
-      out.innerHTML = '';
-      document.getElementById(formId).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    wireResetButtons(out, formId);
 
     setTimeout(function () {
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -21217,38 +21286,37 @@ window.DH_DATA = {
   }
 
   /* ---------- 결과 그리기(새 메뉴용) ---------- */
-  function actionButtons(withReset, hideCopy) {
+  function actionButtons(withReset, hideCopy, formId) {
     return '<div class="result-actions">' +
       '<button class="btn btn-share" type="button" data-share><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>' +
       (hideCopy ? '' : '<button class="btn btn-outline" type="button" data-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>결과 요약 복사하기</button>') +
-      (withReset === false ? '' : '<button class="btn btn-outline" type="button" data-reset><span class="btn-ico ico-reset" aria-hidden="true"></span>다시 입력하기</button>') +
+      (withReset === false ? '' : resetButtonHTML(formId)) +
       '</div>';
   }
 
   function wireResultButtons(out, res, opts) {
     opts = opts || {};
     var shareUrl = SITE_URL + '#' + (opts.kind || 'saju');
-    var sb = $('[data-share]', out), cb = $('[data-copy]', out), rb = $('[data-reset]', out);
+    var sb = $('[data-share]', out), cb = $('[data-copy]', out);
     if (sb) sb.addEventListener('click', function () {
-      shareWith({ title: opts.title || '꽃길 사주 · 운세', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
+      shareWith({ title: opts.title || '꽃길 생활 만능 쉼터', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
     });
     if (cb) cb.addEventListener('click', function () {
       copyText(res.text).then(function (ok) {
         toast(ok ? '결과 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.');
       });
     });
-    if (rb) rb.addEventListener('click', function () {
-      if (opts.onReset) { opts.onReset(); return; }
-      var f = opts.formId && document.getElementById(opts.formId);
-      if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    /* 초기화 단추는 위·아래 모두 wireResetButtons 가 한 번만 연결합니다. */
   }
 
   function paintResult(outId, res, opts) {
     var out = document.getElementById(outId);
-    out.innerHTML = res.html + actionButtons(opts && opts.reset === false ? false : true, !!(opts && opts.hideCopy));
+    var formId = (opts && opts.formId) || '';
+    out.innerHTML = (opts && opts.reset === false ? '' : resetBarHTML(formId)) +
+      res.html + actionButtons(opts && opts.reset === false ? false : true, !!(opts && opts.hideCopy), formId);
     out.hidden = false;
     wireResultButtons(out, res, opts);
+    wireResetButtons(out, formId);
     return out;
   }
 
@@ -21723,8 +21791,8 @@ window.DH_DATA = {
     /* 푸터·상단 — 페이지 공유 (모바일은 공유 시트, PC는 링크 복사) */
     $$('[data-share-site]').forEach(function (siteShare) {
       siteShare.addEventListener('click', function () {
-        shareWith({ title: '꽃길 · 생활 만능 쉼터', text: '꽃길 사주 · 운세 — 생년월일로 보는 사주·궁합·오늘의 운세, 그리고 오늘의 좋은 글귀 (매일그대와🪷)', url: SITE_URL },
-          '꽃길 사주 · 운세 — 사주·궁합·오늘의 운세와 좋은 글귀 (매일그대와🪷)\n' + SITE_URL);
+        shareWith({ title: '꽃길 · 생활 만능 쉼터', text: '꽃길 생활 만능 쉼터 — 생년월일로 보는 사주·궁합·오늘의 운세·신년·대운·토정비결에 행운의 로또·타로·꿈해몽·띠별 운세, 건강백과·산행 준비·세대별 실비 계산기·병원 찾기·생활 도구합까지 한곳에 (매일그대와🪷)', url: SITE_URL },
+          '꽃길 생활 만능 쉼터 — 사주·궁합·오늘의 운세·신년·대운·토정비결, 로또·타로·꿈해몽·띠별 운세, 건강백과·세대별 실비 계산기·병원 찾기·생활 도구합 (매일그대와🪷)\n' + SITE_URL);
       });
     });
 
@@ -21756,7 +21824,8 @@ window.DH_DATA = {
     /* 이사·좋은 날 — 조회할 달 + 선택 생년월일 */
     var mvM = $('#mv-m');
     var mvParts = wireDateParts('mv');
-    wireYearField('mv', mvM, function () { mvParts.paint(); });
+    var mvYear = wireYearField('mv', mvM, function () { mvParts.paint(); });
+    repainters.mv = function () { mvYear.paint(); mvParts.paint(); };
 
     var mvPick = $('#mv-month');
     var monthOpts = [];
@@ -21889,22 +21958,20 @@ window.DH_DATA = {
         var out = document.getElementById('out-report');
         var shareUrl = SITE_URL + '#report';
         var txt = REPORT.text(lastReport);
-        out.innerHTML = REPORT.html(lastReport) +
+        out.innerHTML = resetBarHTML('form-report') + REPORT.html(lastReport) +
           '<div class="result-actions">' +
           '<button class="btn btn-share" type="button" data-share><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>' +
           '<button class="btn btn-outline" type="button" data-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>요약 복사하기</button>' +
-          '<button class="btn btn-outline" type="button" data-reset><span class="btn-ico ico-reset" aria-hidden="true"></span>다시 입력하기</button>' +
+          resetButtonHTML('form-report') +
           '</div>';
         out.hidden = false;
         $('[data-share]', out).addEventListener('click', function () {
-          shareWith({ title: '꽃길 사주 · 종합 해설서', text: txt, url: shareUrl }, txt + '\n\n' + shareUrl);
+          shareWith({ title: '꽃길 생활 만능 쉼터 · 종합 해설서', text: txt, url: shareUrl }, txt + '\n\n' + shareUrl);
         });
         $('[data-copy]', out).addEventListener('click', function () {
           copyText(txt).then(function (ok) { toast(ok ? '해설서 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.'); });
         });
-        $('[data-reset]', out).addEventListener('click', function () {
-          $('#form-report').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        wireResetButtons(out, 'form-report');
         wireReportTools(out);
         setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
       } catch (err) {
@@ -22027,6 +22094,78 @@ window.DH_DATA = {
         showError('err-numluck', err.message || '계산할 수 없습니다.');
       }
     });
+
+    /* ---------- 사주 입력·결과 전체 초기화 ----------
+       조회 뒤에 값이 화면·뒤로가기·자동완성에 남지 않게 입력칸과 결과를 모두 비웁니다.
+       즐겨찾기·글씨 크기처럼 기기에 기억하는 설정은 그대로 둡니다. */
+    var SAJU_PREFIXES = ['s1', 'td', 'wl', 'hl', 'la', 'lb', 'ra', 'rb', 'yw', 'dw', 'rp', 'lt', 'tj', 'nl'];
+    var RESULT_IDS = ['out-saju', 'out-report', 'out-today', 'out-wealth', 'out-health', 'out-love',
+      'out-relation', 'out-year', 'out-daewoon', 'out-move', 'out-lotto', 'out-tojeong', 'out-numluck'];
+    var ERROR_IDS = ['err-saju', 'err-report', 'err-today', 'err-wealth', 'err-health', 'err-love',
+      'err-relation', 'err-year', 'err-daewoon', 'err-move', 'err-lotto', 'err-tojeong', 'err-numluck'];
+
+    function clearPerson(prefix) {
+      ['-y', '-m', '-d', '-h', '-mi'].forEach(function (s) {
+        var el = document.getElementById(prefix + s);
+        if (!el) return;
+        el.value = '';
+        el.disabled = false;
+        el.classList.remove('is-ok', 'is-bad');
+      });
+      var nt = document.getElementById(prefix + '-notime');
+      if (nt) nt.checked = false;
+      var radios = $$('input[name="' + prefix + '-g"]');
+      radios.forEach(function (r) { r.checked = r.value === ''; });
+      if (repainters[prefix]) repainters[prefix]();
+      if (radios.length) {
+        var card = radios[0].closest('.card');
+        if (card) card.removeAttribute('data-gender');
+      }
+    }
+
+    function resetAll(formId) {
+      SAJU_PREFIXES.forEach(clearPerson);
+      clearPerson('mv');
+      var nm = document.getElementById('rp-name');
+      if (nm) nm.value = '';
+      ['nl-phone', 'nl-car'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.value = '';
+        el.classList.remove('is-ok', 'is-bad');
+      });
+      RESULT_IDS.forEach(function (id) {
+        var out = document.getElementById(id);
+        if (!out) return;
+        out.hidden = true;
+        out.innerHTML = '';
+      });
+      ERROR_IDS.forEach(function (id) { clearError(id); });
+      summaries.length = 0;
+      lastReport = null;
+      lastLotto = null;
+      lastLottoRes = null;
+      lottoNonce = 0;
+      if (!formId) return true;
+      var form = document.getElementById(formId);
+      if (form) {
+        var panel = form.closest ? form.closest('.panel') : null;
+        if (panel && panel.hidden) {
+          var name = (panel.id || '').replace(/^panel-/, '');
+          if (name) showTab(name, true);
+        }
+        var top = form.getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo({ top: Math.max(0, Math.round(top)), left: 0, behavior: 'smooth' });
+      }
+      return true;
+    }
+    resetAllFn = resetAll;
+
+    /* 창을 닫거나 다른 화면으로 떠날 때, 뒤로가기로 돌아왔을 때도 빈 상태로 시작합니다. */
+    window.addEventListener('pageshow', function () { resetAll(''); });
+    window.addEventListener('pagehide', function () { resetAll(''); });
+    window.addEventListener('beforeunload', function () { resetAll(''); });
+    resetAll('');
   });
 })();
 
@@ -22103,7 +22242,47 @@ window.DH_DATA = {
     window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: far ? 'auto' : 'smooth' });
     el.classList.add('hh-flash');
     setTimeout(function () { el.classList.remove('hh-flash'); }, 1900);
+    holdScroll(el);
   }
+
+  /* 질병분류코드 코너는 화면에 들어올 때 자료를 붙이면서 그 아래가 3,000px쯤 길어집니다.
+     그래서 목표를 먼저 잡아 두고, 아래 내용이 자리를 잡은 뒤(kcd:ready)에 위치를 다시 맞춥니다.
+     새로고침·직접 링크(#food-finder)로 들어와도 첫 화면에서 정확히 도착합니다. */
+  var anchorTarget = null, anchorTimers = [];
+
+  function reanchor(target) {
+    if (!target || !target.getBoundingClientRect) return;
+    var y = target.getBoundingClientRect().top + window.scrollY - 18;
+    window.scrollTo({ top: Math.max(0, Math.round(y)), left: 0, behavior: 'auto' });
+  }
+
+  function holdScroll(el) {
+    anchorTarget = el;
+    anchorTimers.forEach(clearTimeout);
+    anchorTimers = [];
+    /* 자료가 늦게 붙는 경우까지 몇 번 다시 맞춥니다(사용자가 스크롤하면 그만둡니다). */
+    [120, 400, 900, 1600, 2600].forEach(function (ms) {
+      anchorTimers.push(setTimeout(function () {
+        if (anchorTarget === el) reanchor(el);
+      }, ms));
+    });
+  }
+
+  function dropAnchor() {
+    anchorTarget = null;
+    anchorTimers.forEach(clearTimeout);
+    anchorTimers = [];
+  }
+
+  document.addEventListener('kcd:ready', function () {
+    if (anchorTarget) reanchor(anchorTarget);
+  });
+  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) {
+      if (ev === 'keydown' && e.key && !/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key)) return;
+      dropAnchor();
+    }, { passive: true });
+  });
   function panelOf(el) {
     var p = el.closest ? el.closest('.panel') : null;
     return p && p.id ? p.id.replace(/^panel-/, '') : '';
@@ -22738,7 +22917,17 @@ window.DH_DATA = {
     initGreet();
     initInstall();
     initAnchorFolds();
+    initHashJump();
   });
+
+  /* 주소 끝에 #food-finder 같은 곳을 달고 들어온 첫 화면도 늦게 그려지는 코너에 밀리지 않게 맞춥니다. */
+  function initHashJump() {
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    scrollFlash(el);
+  }
 })();
 
 
