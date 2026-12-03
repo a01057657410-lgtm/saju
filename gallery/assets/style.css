@@ -144,10 +144,11 @@ img{display:block;max-width:100%}
 }
 .lb-figure{
   position:absolute;inset:0;margin:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:10px;padding:0;
+  align-items:center;justify-content:center;gap:10px;
+  padding:56px 0 max(18px, env(safe-area-inset-bottom));
 }
 #lbImg{
-  max-width:100vw;max-height:calc(100vh - 132px);object-fit:contain;
+  max-width:100vw;max-height:calc(100vh - 190px);object-fit:contain;
   box-shadow:0 14px 40px rgba(0,0,0,.5);
 }
 .lb-cap{
@@ -188,14 +189,14 @@ img{display:block;max-width:100%}
   .hero h1{font-size:34px}
   .wrap{padding:20px 22px 56px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .card--feature{grid-column:span 2}
+  .card--feature{grid-column:span 1}
   .tabs-inner{padding:12px 24px;justify-content:center}
   .card-title{font-size:14.5px}
   .post-title{font-size:17px}
 }
 @media (min-width:960px){
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .card--feature{grid-column:span 2}
+  .card--feature{grid-column:span 1}
   .lb-prev{left:26px}
   .lb-next{right:26px}
   .lb-btn{width:44px;height:44px}
