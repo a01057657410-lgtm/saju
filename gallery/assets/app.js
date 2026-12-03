@@ -60,7 +60,7 @@
     lbDesc.textContent = c.dataset.desc || "";
     lbCount.textContent = (pos + 1) + " / " + list.length;
     lbDl.href = c.dataset.dl;
-    lbDl.setAttribute("download", (c.dataset.name || "image") + ".webp");
+    lbDl.setAttribute("download", c.dataset.fname || "image.png");
     var single = list.length < 2;
     lbPrev.disabled = single;
     lbNext.disabled = single;
