@@ -6196,6 +6196,143 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
   .rst-note { font-size: 14px; }
 }
 
+/* ==========================================================
+   2026-12-05 — 사장님 요청
+   ① 카드·금융 안 '여신금융협회 · 카드분실신고 연락처' 버튼 강조
+      — 선명한 파란 글씨·굵게·파란 테두리·은은한 파란 배경 + 깜빡임
+   ② 사이트 전체 '펼치기 / 펼쳐 보기 / 설명 보기 / 번호 보기' 토글 강조
+      — 파란 버튼 + 은은한 깜빡임(파란 빛 번짐)
+   ========================================================== */
+
+/* ---------- ① 여신금융협회 · 카드분실신고 연락처 ---------- */
+.phone-panel .crefia-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 2px;
+  padding: 12px 13px;
+  text-decoration: none;
+  color: #0A3BB5;
+  background: linear-gradient(168deg, #F3F8FF 0%, #E3EDFF 55%, #D6E5FF 100%);
+  border: 2px solid #2B65E8;
+  border-radius: 15px;
+  animation: crefiaBlink 1.7s ease-in-out infinite;
+  word-break: keep-all;
+}
+.phone-panel .crefia-btn:hover {
+  background: linear-gradient(168deg, #EBF3FF 0%, #D9E7FF 55%, #CCE0FF 100%);
+  border-color: #1D53D8;
+}
+.phone-panel .crefia-btn:focus-visible { outline: 3px solid #2B65E8; outline-offset: 3px; }
+.phone-panel .crefia-finger {
+  flex: 0 0 auto;
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 4px rgba(20, 60, 170, .3));
+  animation: crefiaFinger 1.1s ease-in-out infinite;
+}
+.phone-panel .crefia-tx { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.phone-panel .crefia-tx b {
+  font-size: calc(17.5px + var(--fs-add, 0px));
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  color: #0A3BB5;
+}
+.phone-panel .crefia-tx span {
+  margin-top: 1px;
+  font-size: calc(13.5px + var(--fs-add, 0px));
+  font-weight: 800;
+  line-height: 1.35;
+  color: #2158CE;
+}
+.phone-panel .crefia-click {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 5px 11px 6px;
+  border-radius: 999px;
+  font-size: calc(12.5px + var(--fs-add, 0px));
+  font-weight: 900;
+  letter-spacing: .02em;
+  color: #FFFFFF;
+  background: linear-gradient(165deg, #3A78F2 0%, #1D53D8 60%, #123CAC 100%);
+  border: 1px solid #0E3391;
+  box-shadow: 0 6px 12px -8px rgba(10, 40, 130, .9);
+  animation: crefiaClickBlink 1.3s ease-in-out infinite;
+}
+@keyframes crefiaBlink {
+  0%, 100% {
+    border-color: #2B65E8;
+    background: linear-gradient(168deg, #F3F8FF 0%, #E3EDFF 55%, #D6E5FF 100%);
+    box-shadow: 0 10px 20px -16px rgba(16, 56, 160, .85), 0 0 0 0 rgba(43, 101, 232, .45), inset 0 1px 0 #FFFFFF;
+  }
+  50% {
+    border-color: #1B4FD6;
+    background: linear-gradient(168deg, #E9F2FF 0%, #D6E5FF 55%, #C8DBFF 100%);
+    box-shadow: 0 10px 22px -14px rgba(16, 56, 160, .9), 0 0 0 8px rgba(43, 101, 232, 0), 0 0 24px 4px rgba(43, 101, 232, .45), inset 0 1px 0 #FFFFFF;
+  }
+}
+@keyframes crefiaFinger {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes crefiaClickBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.97); }
+}
+@media (max-width: 380px) {
+  .phone-panel .crefia-btn { gap: 7px; padding: 11px 10px; }
+  .phone-panel .crefia-finger { font-size: 19px; }
+  .phone-panel .crefia-tx b { font-size: calc(16px + var(--fs-add, 0px)); }
+  .phone-panel .crefia-tx span { font-size: calc(12.6px + var(--fs-add, 0px)); }
+  .phone-panel .crefia-click { padding: 4px 9px 5px; font-size: calc(11.5px + var(--fs-add, 0px)); }
+}
+
+/* ---------- ② 사이트 전체 펼치기·접기 토글 — 파란 버튼 + 깜빡임 ---------- */
+.fold-cue, .phone-sum-open, .note-cue,
+.dh-sum-strong .fold-cue, .shop-sum-strong .fold-cue {
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #3B78F0 0%, #1F55D6 58%, #163FAE 100%) !important;
+  border: 1.5px solid #12379B !important;
+  font-weight: 900 !important;
+  animation: cueBlink 2s ease-in-out infinite;
+}
+@keyframes cueBlink {
+  0%, 100% { box-shadow: 0 8px 16px -12px rgba(12, 46, 130, .95), 0 0 0 0 rgba(59, 120, 240, .42); }
+  50% { box-shadow: 0 8px 16px -12px rgba(12, 46, 130, .95), 0 0 0 6px rgba(59, 120, 240, 0), 0 0 16px 1px rgba(59, 120, 240, .48); }
+}
+.fold-cue:hover, .phone-sum-open:hover, .note-cue:hover { filter: brightness(1.07); }
+/* 이미 펼쳐진 상태(접기)는 차분한 회색 — 깜빡임 없음 */
+details[open] > summary .fold-cue,
+.phone-dir[open] .phone-sum-open,
+.note-fold[open] .note-cue,
+#dh-fold[open] .dh-sum-strong .fold-cue,
+#hh-shop[open] .shop-sum-strong .fold-cue,
+#shop-sec[open] .shop-sum-strong .fold-cue {
+  animation: none;
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #78868F 0%, #5A6870 100%) !important;
+  border-color: #4C5A63 !important;
+  box-shadow: none !important;
+}
+/* 보험 백과 FAQ 줄 안 작은 ▾ — 파란 화살표로 또렷하게, 은은한 깜빡임 */
+.iw-qa-cue {
+  color: #1D53D8 !important;
+  font-weight: 900 !important;
+  font-size: 14px !important;
+  animation: qaCueBlink 2.2s ease-in-out infinite;
+}
+@keyframes qaCueBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .32; }
+}
+.iw-qa[open] .iw-qa-cue { animation: none; opacity: 1; color: #5A6870 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-panel .crefia-btn, .phone-panel .crefia-finger, .phone-panel .crefia-click,
+  .fold-cue, .phone-sum-open, .note-cue, .iw-qa-cue { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -7094,7 +7231,12 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
             <a class="phone-item" href="tel:15881788"><b>KB국민</b><span>1588-1788</span></a>
             <a class="phone-item" href="tel:16444000"><b>농협</b><span>1644-4000</span></a>
           </div>
-          <p class="phone-note phone-note-card"><b>1332(금융감독원)는 카드 분실신고 번호가 아닙니다.</b> 카드를 잃어버렸다면 <b>분실한 카드사 중 한 곳</b>에 전화해 분실신고를 하면서 <b>‘타사 카드 일괄신고’</b>를 요청하세요. 신고를 받은 카드사가 나머지 카드사에 함께 신고하고, 각 카드사가 접수 확인 문자를 보냅니다(여신금융협회 카드 분실일괄신고 · 카드사 8곳·은행 15곳 참여). 본인 명의 신용·체크·가족카드만 되고 법인카드는 빠지며, 공과금을 자동이체로 걸어 둔 카드도 사용이 멈추니 재발급 뒤 결제수단을 확인하세요. <a href="https://gongsi.crefia.or.kr/portal/financialConInfo/reportLostCards" target="_blank" rel="noopener">여신금융협회 안내 보기 ↗</a></p>
+          <p class="phone-note phone-note-card"><b>1332(금융감독원)는 카드 분실신고 번호가 아닙니다.</b> 카드를 잃어버렸다면 <b>분실한 카드사 중 한 곳</b>에 전화해 분실신고를 하면서 <b>‘타사 카드 일괄신고’</b>를 요청하세요. 신고를 받은 카드사가 나머지 카드사에 함께 신고하고, 각 카드사가 접수 확인 문자를 보냅니다(여신금융협회 카드 분실일괄신고 · 카드사 8곳·은행 15곳 참여). 본인 명의 신용·체크·가족카드만 되고 법인카드는 빠지며, 공과금을 자동이체로 걸어 둔 카드도 사용이 멈추니 재발급 뒤 결제수단을 확인하세요.</p>
+          <a class="crefia-btn" href="https://gongsi.crefia.or.kr/portal/financialConInfo/reportLostCards" target="_blank" rel="noopener">
+            <span class="crefia-finger" aria-hidden="true">👆</span>
+            <span class="crefia-tx"><b>여신금융협회</b><span>카드분실신고 연락처</span></span>
+            <span class="crefia-click">클릭</span>
+          </a>
         </div>
         <p class="phone-note">표시된 번호는 각 기관·회사의 공식 대표번호(카드사는 분실신고 접수 번호)입니다. 개인 연락처는 넣지 않았습니다.</p>
       </div>
