@@ -6439,8 +6439,6 @@ details[open] > summary .fold-cue,
     inset 0 0 26px rgba(255, 210, 130, .35),
     0 0 32px -8px rgba(255, 198, 108, .6);
 }
-.hero.xmas-on h1 { filter: drop-shadow(0 0 16px rgba(255, 208, 124, .6)); }
-.hero.xmas-on .hero-sub { filter: drop-shadow(0 0 10px rgba(255, 228, 166, .7)); }
 .hero.xmas-on .hero-rule { filter: drop-shadow(0 0 6px rgba(255, 210, 120, .8)); }
 
 /* 따뜻한 조명 빛무리 */
@@ -7005,9 +7003,630 @@ details[open] > summary .fold-cue,
   .mk-tel-grid .mk-tel:nth-child(7) { grid-column: span 2; }
 }
 
+/* ==========================================================
+   2026-12-06 — 상단 연락처 · 크리스마스 대문(이미지) · 📂 서류·양식·절차
+   ========================================================== */
+
+/* ---------- ① 상단 연락처 — 신후선 팀장 · 전화 · 모바일팩스 ---------- */
+.hero-contact {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px; margin: 10px auto 4px; max-width: 560px;
+  padding: 8px; border-radius: 16px;
+  background: rgba(255, 253, 247, .82);
+  border: 1px solid rgba(191, 152, 66, .5);
+  box-shadow: 0 14px 26px -22px rgba(90, 60, 20, .8), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hc-name {
+  justify-self: center; align-self: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 3px 13px 4px; border-radius: 999px;
+  font-size: calc(14.6px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  color: #6B4708;
+  background: linear-gradient(160deg, #FFF8E4 0%, #FBE7B4 52%, #EFCF87 100%);
+  border: 1px solid rgba(176, 137, 47, .62);
+  box-shadow: inset 0 1px 0 #FFFDF4, 0 6px 12px -10px rgba(140, 100, 20, .9);
+  white-space: nowrap;
+}
+.hc-spark { font-size: .8em; color: #C79A2E; line-height: 1; }
+.hc-item {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0;
+  padding: 8px 9px 9px; border-radius: 12px; text-decoration: none; font: inherit;
+  font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  color: #1B4238; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(162deg, #FFFFFF, #FBF6EA 60%, #F5EFE0);
+  border: 1px solid rgba(176, 137, 47, .42);
+  box-shadow: inset 0 1.5px 0 #fff, 0 8px 14px -13px rgba(90, 60, 20, .9);
+  transition: transform .12s, border-color .16s, filter .16s;
+}
+.hc-item:hover { border-color: rgba(176, 137, 47, .8); filter: brightness(1.03); }
+.hc-item:active { transform: translateY(1px); }
+.hc-ico { font-size: 1.08em; line-height: 1; }
+.hc-num { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.hc-fax {
+  grid-column: 1 / -1;
+  background: linear-gradient(162deg, #FFFDF6, #F7F3E6 60%, #EFE7D2);
+}
+.hc-lb {
+  font-size: .86em; font-weight: 800; color: #8A6A1E;
+  padding: 1px 5px 2px; border-radius: 6px; background: rgba(197, 155, 50, .14);
+}
+.hc-copy {
+  font-size: .78em; font-weight: 900; color: #FFFFFF;
+  padding: 2px 6px 3px; border-radius: 999px;
+  background: linear-gradient(165deg, #D0A03C, #A87C1F);
+  border: 1px solid #8E6614;
+}
+@media (max-width: 599px) {
+  .hc-item { font-size: calc(12.6px + var(--fs-add, 0px)); padding: 8px 8px 9px; }
+  .hc-lb { font-size: .8em; padding: 1px 4px 2px; }
+  .hc-copy { font-size: .72em; padding: 2px 5px 3px; }
+}
+@media (max-width: 360px) {
+  .hc-item { font-size: calc(11.8px + var(--fs-add, 0px)); }
+  .hc-num { letter-spacing: -.02em; }
+}
+@media (min-width: 600px) {
+  .hero-contact { grid-template-columns: auto 1fr 1fr; max-width: 660px; gap: 7px; }
+  .hc-fax { grid-column: auto; }
+}
+
+/* ---------- ② 12월 크리스마스 대문 — 생성 이미지 + 눈·불빛 ---------- */
+.xmas .xm-art {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: url("assets/christmas-hero-tall.webp") center top / cover no-repeat;
+  opacity: .98;
+}
+@media (min-width: 760px) {
+  .xmas .xm-art { background-image: url("assets/christmas-hero-wide.webp"); background-position: center center; }
+}
+/* 글씨가 놓이는 가운데는 밝게 — 가장자리 그림은 그대로 살립니다 */
+.xm-veil {
+  position: absolute; inset: 0; border-radius: inherit;
+  background:
+    radial-gradient(78% 62% at 50% 56%, rgba(255, 253, 247, .92) 0%, rgba(255, 252, 245, .84) 42%, rgba(255, 250, 242, .38) 72%, rgba(255, 249, 240, 0) 100%),
+    linear-gradient(180deg, rgba(255, 252, 246, .32) 0%, rgba(255, 251, 243, .16) 40%, rgba(255, 249, 240, .5) 100%);
+}
+@media (max-width: 760px) {
+  .xm-veil { background:
+    radial-gradient(96% 48% at 50% 64%, rgba(255, 253, 248, .95) 0%, rgba(255, 252, 246, .88) 46%, rgba(255, 250, 242, .42) 76%, rgba(255, 249, 240, 0) 100%),
+    linear-gradient(180deg, rgba(255, 252, 246, .28) 0%, rgba(255, 251, 244, .18) 38%, rgba(255, 249, 240, .46) 100%); }
+}
+.hero.xmas-on {
+  background: linear-gradient(180deg, #FFFCF4, #FFFAF1 52%, #FFF6EE);
+}
+/* 트리 전구가 반짝이는 느낌 — 좌우 트리 위에 작은 불빛 */
+.xm-twinkle {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 9% 18%, rgba(255, 240, 176, 1) 0 2.4px, rgba(255, 214, 110, .55) 4.4px, transparent 8px),
+    radial-gradient(circle at 15% 30%, rgba(255, 226, 150, .95) 0 2px, rgba(255, 196, 96, .45) 4px, transparent 7px),
+    radial-gradient(circle at 6% 40%, rgba(255, 245, 205, .95) 0 2.2px, rgba(255, 214, 120, .45) 4.2px, transparent 7.5px),
+    radial-gradient(circle at 19% 46%, rgba(255, 232, 168, .95) 0 2px, rgba(255, 200, 100, .4) 4px, transparent 7px),
+    radial-gradient(circle at 11% 56%, rgba(255, 240, 190, .9) 0 2.2px, rgba(255, 208, 110, .4) 4.2px, transparent 7.5px),
+    radial-gradient(circle at 88% 34%, rgba(255, 240, 180, .95) 0 2.2px, rgba(255, 208, 104, .45) 4.2px, transparent 7.5px),
+    radial-gradient(circle at 93% 44%, rgba(255, 232, 160, .9) 0 2px, rgba(255, 198, 96, .4) 4px, transparent 7px),
+    radial-gradient(circle at 85% 50%, rgba(255, 246, 210, .9) 0 2px, rgba(255, 206, 110, .4) 4px, transparent 7px);
+  animation: xmTwinkleLights 3.2s ease-in-out infinite;
+}
+@keyframes xmTwinkleLights {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+/* 눈 — 크게, 촘촘하게 */
+.xm-snow {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .98) 0 2.1px, transparent 3.3px),
+    radial-gradient(circle, rgba(214, 234, 255, .9) 0 1.5px, transparent 2.6px),
+    radial-gradient(circle, rgba(255, 255, 255, .9) 0 2.6px, transparent 4px);
+  background-size: 92px 92px, 148px 148px, 196px 196px;
+  background-position: 0 0, 38px 22px, 90px 60px;
+  animation: xmSnowFallHeavy 18s linear infinite;
+}
+@keyframes xmSnowFallHeavy {
+  from { background-position: 0 0, 38px 22px, 90px 60px; }
+  to { background-position: 26px 92px, 62px 170px, 118px 256px; }
+}
+.xm-flake {
+  color: #FFFFFF;
+  font-size: 22px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .95)) drop-shadow(0 0 16px rgba(186, 214, 255, .8));
+  animation: xmFlakeFallHeavy 14s linear infinite;
+}
+@keyframes xmFlakeFallHeavy {
+  0% { transform: translate3d(0, -16px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  88% { opacity: .85; }
+  100% { transform: translate3d(26px, 560px, 0) rotate(200deg); opacity: 0; }
+}
+.xm-f1 { left: 6%; font-size: 24px; animation-duration: 12s; }
+.xm-f2 { left: 16%; font-size: 15px; animation-duration: 16s; animation-delay: 2.2s; }
+.xm-f3 { left: 27%; font-size: 20px; animation-duration: 13.5s; animation-delay: 4.4s; }
+.xm-f4 { left: 38%; font-size: 13px; animation-duration: 19s; animation-delay: 1.1s; }
+.xm-f5 { left: 47%; font-size: 22px; animation-duration: 15s; animation-delay: 6.6s; }
+.xm-f6 { left: 58%; font-size: 14px; animation-duration: 18s; animation-delay: 3.3s; }
+.xm-f7 { left: 66%; font-size: 19px; animation-duration: 13s; animation-delay: 8.1s; }
+.xm-f8 { left: 74%; font-size: 26px; animation-duration: 17s; animation-delay: 5.2s; }
+.xm-f9 { left: 82%; font-size: 14px; animation-duration: 14.5s; animation-delay: 9.4s; }
+.xm-f10 { left: 90%; font-size: 21px; animation-duration: 16.5s; animation-delay: 2.9s; }
+.xm-f11 { left: 22%; font-size: 12px; animation-duration: 21s; animation-delay: 10.5s; }
+.xm-f12 { left: 52%; font-size: 16px; animation-duration: 20s; animation-delay: 12s; }
+.xm-f13 { left: 70%; font-size: 12px; animation-duration: 22s; animation-delay: 7.4s; }
+.xm-f14 { left: 96%; font-size: 18px; animation-duration: 15.5s; animation-delay: 11.2s; }
+.xm-star { color: #F6C64B; font-size: 18px; text-shadow: 0 0 12px rgba(255, 206, 96, .95), 0 0 24px rgba(255, 220, 140, .7); }
+.xm-s1 { left: 30%; top: 22px; font-size: 18px; }
+.xm-s2 { right: 28%; top: 34px; font-size: 15px; animation-delay: .8s; }
+.xm-s3 { left: 4%; bottom: 120px; font-size: 16px; animation-delay: 1.4s; }
+.xm-s4 { right: 5%; bottom: 150px; font-size: 20px; animation-delay: .4s; }
+.xm-s5 { left: 50%; top: 14px; font-size: 14px; animation-delay: 1.9s; transform: translateX(-50%); }
+.xm-s6 { right: 12%; top: 12px; font-size: 13px; animation-delay: 2.3s; }
+@media (min-width: 760px) {
+  .xm-flake { font-size: 26px; }
+  .xm-f1 { font-size: 30px; }
+  .xm-f8 { font-size: 32px; }
+}
+
+/* ---------- ③ 📂 자주 쓰는 서류 · 양식 · 절차 안내 ---------- */
+.doc {
+  margin: 26px auto 0; max-width: 1120px; padding: 20px 14px 22px; border-radius: 22px;
+  background: linear-gradient(158deg, #FFFBF2 0%, #F7FAF6 46%, #FFF8F3 100%);
+  border: 1.5px solid rgba(168, 140, 74, .3);
+  box-shadow: 0 22px 44px -36px rgba(80, 60, 30, .55), inset 0 1px 0 #fff;
+}
+.doc-flash, .doc.hh-flash { animation: docFlash 1.7s ease-out 1; }
+@keyframes docFlash {
+  0%, 100% { box-shadow: 0 22px 44px -36px rgba(80, 60, 30, .55), inset 0 1px 0 #fff; }
+  30% { box-shadow: 0 0 0 4px rgba(186, 148, 60, .42), 0 22px 44px -36px rgba(80, 60, 30, .55), inset 0 1px 0 #fff; }
+}
+.doc-head { text-align: center; margin: 0 0 12px; }
+.doc-head h2 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
+  margin: 0 0 6px; font-size: clamp(21px, 5.2vw, 28px); font-weight: 900;
+  color: #3A3218; letter-spacing: -.04em; line-height: 1.3; word-break: keep-all;
+}
+.doc-ico {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  font-size: 23px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFF9E9, #FBE7B8 55%, #EFCF8C);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px -8px rgba(150, 110, 30, .45), 0 7px 12px -9px rgba(140, 100, 20, .8);
+}
+.doc-lead {
+  margin: 0 auto; max-width: 660px; font-size: calc(13.4px + var(--fs-add, 0px));
+  line-height: 1.66; color: #5A5342; word-break: keep-all;
+}
+.doc-lead b { color: #7A5A14; font-weight: 800; }
+
+/* 서류 보내실 곳 — 모바일팩스 */
+.doc-fax {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: 0 0 12px; padding: 12px 12px 13px; border-radius: 16px;
+  background: linear-gradient(150deg, #FFFBEE 0%, #FFF6E3 55%, #F7FBF3 100%);
+  border: 1.5px solid rgba(186, 148, 60, .46);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 22px -20px rgba(140, 100, 20, .7);
+}
+.doc-fax-em {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  font-size: 21px; background: #fff; border: 1px solid rgba(186, 148, 60, .4);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.doc-fax-tx { flex: 1 1 120px; min-width: 0; display: grid; gap: 1px; }
+.doc-fax-tx b { font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 900; color: #7A5A14; letter-spacing: -.01em; }
+.doc-fax-num {
+  font-size: calc(21px + var(--fs-add, 0px)); font-weight: 900; color: #23352B;
+  letter-spacing: .01em; font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.doc-fax-tx small { font-size: calc(11.6px + var(--fs-add, 0px)); color: #6E6A55; line-height: 1.45; }
+.doc-fax-copy {
+  flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font: inherit;
+  padding: 8px 11px 9px; border-radius: 999px; cursor: pointer;
+  font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 900; color: #FFFDF4;
+  background: linear-gradient(165deg, #2F7A5F 0%, #1E6449 58%, #14503A 100%);
+  border: 1px solid #124834;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .3), 0 8px 16px -12px rgba(20, 70, 50, .9);
+}
+.doc-fax-copy:hover { filter: brightness(1.08); }
+.doc-fax-copy:active { transform: translateY(1px); }
+
+.doc-nav, .doc-subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 13px; }
+.doc-nav a, .doc-subnav a {
+  flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 9px 11px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; color: #4A3E1C;
+  background: rgba(255, 255, 255, .95); border: 1px solid rgba(168, 140, 74, .38);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 14px -13px rgba(90, 70, 20, .8);
+}
+.doc-nav a:hover, .doc-subnav a:hover { background: #FFF8E6; border-color: rgba(168, 130, 40, .6); }
+.doc-subnav { margin: 0 0 10px; }
+
+.doc-corner {
+  margin-top: 12px; padding: 14px 12px 15px; border-radius: 18px;
+  background: rgba(255, 255, 255, .94); border: 1.5px solid rgba(168, 140, 74, .26);
+  box-shadow: 0 18px 34px -32px rgba(70, 55, 20, .5), inset 0 1px 0 #fff;
+  scroll-margin-top: 14px;
+}
+.doc-ch { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 10px; }
+.doc-em {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  font-size: 22px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFFBF0, #FBE9C0 55%, #F0D394);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px -8px rgba(150, 110, 30, .4), 0 7px 12px -9px rgba(140, 100, 20, .7);
+}
+.doc-ch-tx { min-width: 0; }
+.doc-ch h3 {
+  margin: 0 0 3px; font-size: clamp(17px, 4.4vw, 21px); font-weight: 900; color: #352C12;
+  letter-spacing: -.03em; line-height: 1.32; word-break: keep-all;
+}
+.doc-ch p { margin: 0; font-size: calc(12.8px + var(--fs-add, 0px)); line-height: 1.62; color: #5D5745; word-break: keep-all; }
+.doc-ch p b { color: #7A5A14; font-weight: 800; }
+
+/* 안내 상자 */
+.doc-note {
+  margin: 0 0 11px; padding: 11px 12px 12px; border-radius: 14px;
+  background: linear-gradient(160deg, #F8FBF7, #F4FAF8); border: 1px solid rgba(46, 130, 100, .24);
+  font-size: calc(12.6px + var(--fs-add, 0px)); line-height: 1.62; color: #33463C; word-break: keep-all;
+}
+.doc-note > b {
+  display: inline-flex; align-items: center; gap: 5px; margin-bottom: 5px;
+  font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900; color: #1E6B51;
+}
+.doc-note ul, .doc-note ol { margin: 0; padding-left: 19px; display: grid; gap: 5px; }
+.doc-note li { line-height: 1.6; }
+.doc-note li b { color: #1E6B51; font-weight: 800; }
+.doc-note-sub { margin: 7px 0 0; font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.55; color: #6B7A72; }
+.doc-note-warn { background: linear-gradient(160deg, #FFFBF0, #FEF5E4); border-color: rgba(186, 148, 60, .34); color: #4A3D1E; }
+.doc-note-warn > b { color: #8A5C10; }
+.doc-note-warn li b { color: #8A5C10; }
+.doc-note-warn .doc-note-sub { color: #7C6E4E; }
+
+/* 챙길 것 3종 */
+.doc-prep { margin: 0 0 12px; padding: 11px 11px 12px; border-radius: 14px; background: #FBF8F0; border: 1px dashed rgba(168, 140, 74, .45); }
+.doc-prep-h { margin: 0 0 7px; font-size: calc(13.2px + var(--fs-add, 0px)); font-weight: 900; color: #6B5314; }
+.doc-prep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.doc-prep-item {
+  min-width: 0; display: grid; gap: 2px; padding: 8px 8px 9px; border-radius: 11px; text-align: center;
+  background: #fff; border: 1px solid rgba(176, 148, 84, .34);
+}
+.doc-prep-item b { font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 900; color: #3E3A28; word-break: keep-all; line-height: 1.3; }
+.doc-prep-item span { font-size: calc(10.8px + var(--fs-add, 0px)); color: #7E7660; line-height: 1.35; word-break: keep-all; }
+
+/* 서식 접기 */
+.doc-fold { margin: 0 0 10px; }
+.doc-sum { padding: 10px 11px; }
+.doc-sum .fold-tx b { font-size: calc(14.4px + var(--fs-add, 0px)); }
+.doc-sum .fold-tx small { font-size: calc(11.4px + var(--fs-add, 0px)); color: #8A7A55; }
+.doc-btnrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 7px; }
+.doc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0;
+  padding: 11px 10px 12px; border-radius: 12px; text-decoration: none; font: inherit; cursor: pointer;
+  font-size: calc(13.2px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; text-align: center;
+  word-break: keep-all; line-height: 1.3;
+}
+.doc-btn-main {
+  color: #FFFDF6; background: linear-gradient(165deg, #C79A2E 0%, #A87C1F 56%, #8A6514 100%);
+  border: 1px solid #7F5E10;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .35), 0 10px 18px -14px rgba(130, 95, 15, .95);
+}
+.doc-btn-main:hover { filter: brightness(1.06); }
+.doc-btn-alt {
+  color: #1E4F3D; background: linear-gradient(162deg, #FFFFFF, #F2F8F4);
+  border: 1px solid rgba(40, 120, 90, .45);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 14px -13px rgba(30, 90, 70, .8);
+}
+.doc-btn-alt:hover { border-color: rgba(30, 110, 80, .8); }
+.doc-btn:active { transform: translateY(1px); }
+.doc-tip { margin: 0 0 10px; font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.55; color: #7A7358; word-break: keep-all; }
+.doc-tip b { color: #8A5C10; }
+
+/* ---------- 법정 서식 종이(A4) 미리보기 ---------- */
+.doc-sheet {
+  padding: 13px 11px 12px; border-radius: 6px;
+  background: #FFFFFF; border: 1px solid #C8C2B4;
+  box-shadow: 0 12px 24px -20px rgba(50, 45, 30, .85), inset 0 0 0 1px rgba(255, 255, 255, .8);
+  color: #111; font-size: calc(10.4px + var(--fs-add, 0px) * .5); line-height: 1.45;
+  word-break: keep-all;
+}
+.ds-mark { margin: 0 0 6px; font-size: .92em; color: #222; letter-spacing: -.01em; }
+.ds-title { margin: 0 0 8px; text-align: center; font-size: 1.62em; font-weight: 800; letter-spacing: .06em; color: #111; line-height: 1.3; }
+.ds-tb { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ds-tb th, .ds-tb td { border: 1px solid #333; padding: 3px 4px; vertical-align: middle; font-weight: 400; text-align: left; }
+.ds-side { width: 12%; text-align: center; font-weight: 800; font-size: .98em; line-height: 1.25; word-break: keep-all; }
+.ds-lb { width: 22%; font-weight: 700; font-size: .96em; line-height: 1.3; color: #111; word-break: keep-all; }
+.ds-lb.ds-w3 { width: 18%; }
+.ds-in { height: 24px; }
+.ds-in.ds-w2 { width: 20%; }
+.ds-tall { height: 30px; }
+.ds-big { height: 54px; }
+.ds-wide { font-size: .98em; }
+.ds-small { font-size: .88em; color: #444; font-weight: 400; }
+.ds-body { margin: 9px 0 0; font-size: .96em; line-height: 1.7; text-align: justify; }
+.ds-sign { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin: 9px 0 0; font-size: .96em; }
+.ds-sign span { letter-spacing: .04em; }
+.ds-foot { margin: 10px 0 0; text-align: right; font-size: .78em; color: #555; }
+@media (min-width: 620px) {
+  .doc-sheet { padding: 22px 20px 18px; font-size: 12px; }
+  .ds-in { height: 34px; }
+  .ds-tall { height: 40px; }
+  .ds-big { height: 76px; }
+}
+
+/* ---------- 자동차 등록 ---------- */
+.doc-car {
+  margin: 0 0 11px; padding: 11px 11px 12px; border-radius: 14px;
+  background: #FCFBF7; border: 1px solid rgba(168, 140, 74, .28);
+  scroll-margin-top: 14px;
+}
+.doc-h4 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+  margin: 0 0 7px; font-size: calc(14.8px + var(--fs-add, 0px)); font-weight: 900;
+  color: #3A3218; letter-spacing: -.02em; line-height: 1.35; word-break: keep-all;
+}
+.doc-h4-sub { font-size: .76em; font-weight: 700; color: #8A7E5E; }
+.doc-check { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.doc-check li { font-size: calc(12.6px + var(--fs-add, 0px)); line-height: 1.6; color: #3F3A28; word-break: keep-all; }
+.doc-check li b { color: #1E5B45; font-weight: 800; }
+.doc-warn {
+  margin: 8px 0 0; padding: 8px 10px 9px; border-radius: 10px;
+  font-size: calc(12px + var(--fs-add, 0px)); line-height: 1.58; color: #6B3413;
+  background: #FFF6EF; border: 1px solid rgba(190, 110, 50, .3); word-break: keep-all;
+}
+.doc-warn b { color: #A33F12; }
+.doc-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: ds; }
+.doc-steps li {
+  display: grid; gap: 2px; padding: 9px 10px 10px; border-radius: 11px;
+  background: #fff; border: 1px solid rgba(168, 140, 74, .3);
+}
+.doc-steps li b { font-size: calc(13px + var(--fs-add, 0px)); font-weight: 900; color: #1E5B45; letter-spacing: -.02em; }
+.doc-steps li span { font-size: calc(12.2px + var(--fs-add, 0px)); line-height: 1.6; color: #4A4433; word-break: keep-all; }
+.doc-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 8px; }
+.doc-links a {
+  display: grid; gap: 2px; min-width: 0; padding: 9px 10px 10px; border-radius: 11px; text-decoration: none;
+  background: #fff; border: 1px solid rgba(40, 120, 90, .35);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 14px -13px rgba(30, 90, 70, .7);
+}
+.doc-links a:hover { border-color: rgba(30, 110, 80, .75); background: #F7FCF9; }
+.doc-links b { font-size: calc(13.2px + var(--fs-add, 0px)); font-weight: 900; color: #1E5B45; }
+.doc-links small { font-size: calc(10.8px + var(--fs-add, 0px)); color: #6E7A66; line-height: 1.4; word-break: keep-all; }
+.doc-offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.doc-office {
+  display: grid; gap: 1px; padding: 8px 9px 9px; border-radius: 11px; min-width: 0;
+  background: #fff; border: 1px solid rgba(168, 140, 74, .3);
+}
+.doc-office b { font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 900; color: #4A3E1C; }
+.doc-office span { font-size: calc(11px + var(--fs-add, 0px)); color: #6E6852; line-height: 1.4; word-break: keep-all; }
+.doc-office a { font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 900; color: #1E5B45; text-decoration: none; font-variant-numeric: tabular-nums; }
+.doc-office a:hover { text-decoration: underline; }
+.doc-src { margin: 10px 0 0; font-size: calc(11px + var(--fs-add, 0px)); line-height: 1.6; color: #7C7660; word-break: keep-all; }
+.doc-src b { color: #5A543E; }
+@media (min-width: 620px) {
+  .doc-offices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- 인쇄 — 고른 서식 한 장만 A4로 ---------- */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body > *:not(.doc-print-only) { display: none !important; }
+  body { background: #fff !important; }
+  .doc-print-only {
+    display: block !important; position: static !important; inset: auto !important;
+    width: auto !important; max-width: none !important; margin: 0 !important;
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; background: #fff !important; color: #000 !important;
+    font-size: 11.5px !important;
+  }
+  .doc-print-only .ds-title { font-size: 20px; }
+  .doc-print-only .ds-in { height: 34px; }
+  .doc-print-only .ds-tall { height: 42px; }
+  .doc-print-only .ds-big { height: 80px; }
+  .doc-print-only .ds-tb th, .doc-print-only .ds-tb td { border: 1px solid #000; }
+}
+
+/* 히어로 글씨 — 그림 위에서도 또렷하게, 반투명 유리 카드 */
+.hero-glass {
+  position: relative; z-index: 2;
+  margin: 0 auto; max-width: 720px; padding: 12px 10px 8px;
+  border-radius: 22px;
+  background: rgba(255, 253, 248, .6);
+  border: 1px solid rgba(255, 255, 255, .58);
+  box-shadow: 0 20px 44px -34px rgba(90, 60, 20, .7), inset 0 1px 0 rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(4px) saturate(1.02); backdrop-filter: blur(4px) saturate(1.02);
+}
+@media (max-width: 600px) {
+  .hero-glass { background: rgba(255, 253, 247, .74); padding: 10px 8px 6px; border-radius: 20px; }
+}
+@media (min-width: 900px) {
+  .hero-glass { max-width: 760px; padding: 14px 16px 10px; background: rgba(255, 253, 248, .52); }
+}
+.hero-glass .hero-contact { margin-top: 12px; }
+
+/* 서식 종이 — 좁은 화면에서는 좌우로 넘겨 보기(문서 모양 유지) */
+.doc-sheetwrap { position: relative; }
+.doc-swipe { display: none; }
+@media (max-width: 560px) {
+  .doc-sheetwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 3px; position: relative; }
+  .doc-sheetwrap .doc-sheet { min-width: 500px; }
+  .doc-sheetwrap::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 26px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92));
+    border-radius: 0 6px 6px 0;
+  }
+  .doc-swipe {
+    display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0 0 6px;
+    padding: 5px 10px 6px; border-radius: 999px; text-align: center;
+    font-size: calc(11.2px + var(--fs-add, 0px)); font-weight: 800; color: #7A6A38;
+    background: #FFF8E4; border: 1px solid rgba(186, 148, 60, .45); letter-spacing: -.01em;
+  }
+  .doc-swipe::before { content: "👉"; font-size: .95em; }
+  .doc-swipe::after { content: "👈"; font-size: .95em; }
+  .doc-fax-tx small { display: none; }
+  .doc-fax-num { font-size: calc(19px + var(--fs-add, 0px)); }
+}
+
+/* ==========================================================
+   2026-12-06 — 겨울 대문 한껏 꾸미기
+   ① 페이지 전체: 은은한 연말 파스텔 빛무리 + 눈 + 별빛 (고정 레이어)
+   ② 히어로: 생성 이미지를 넓게 보여 주고 가운데는 유리 카드로
+   ========================================================== */
+.winter-page {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(40% 30% at 5% 4%, rgba(255, 196, 210, .42), rgba(255, 214, 224, 0) 72%),
+    radial-gradient(36% 28% at 96% 6%, rgba(176, 228, 200, .4), rgba(198, 238, 216, 0) 74%),
+    radial-gradient(52% 34% at 50% -2%, rgba(255, 236, 182, .5), rgba(255, 244, 208, 0) 76%),
+    radial-gradient(42% 32% at 92% 92%, rgba(196, 216, 255, .38), rgba(214, 228, 255, 0) 74%),
+    radial-gradient(44% 32% at 6% 96%, rgba(255, 220, 190, .36), rgba(255, 236, 214, 0) 76%);
+}
+.wrap { position: relative; z-index: 1; }
+.wp-glow {
+  position: absolute; inset: -6% -4% auto; height: 52%;
+  background:
+    radial-gradient(26% 40% at 12% 18%, rgba(255, 226, 156, .5), rgba(255, 232, 170, 0) 72%),
+    radial-gradient(22% 34% at 88% 12%, rgba(255, 178, 196, .42), rgba(255, 196, 210, 0) 72%),
+    radial-gradient(30% 44% at 62% 2%, rgba(176, 226, 198, .34), rgba(190, 234, 208, 0) 74%);
+  filter: blur(2px);
+  animation: wpGlow 9s ease-in-out infinite;
+}
+@keyframes wpGlow { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+.wp-snow {
+  position: absolute; inset: -12% -6%;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 2.2px, transparent 3.4px),
+    radial-gradient(circle, rgba(178, 208, 250, .68) 0 1.6px, transparent 2.8px),
+    radial-gradient(circle, rgba(255, 250, 232, .9) 0 2px, transparent 3.2px);
+  background-size: 148px 148px, 214px 214px, 292px 292px;
+  background-position: 0 0, 46px 30px, 120px 74px;
+  opacity: .5;
+  animation: wpSnowFall 34s linear infinite;
+}
+@keyframes wpSnowFall {
+  from { background-position: 0 0, 46px 30px, 120px 74px; }
+  to { background-position: 30px 148px, 74px 214px, 150px 292px; }
+}
+.wp-stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 8% 22%, rgba(255, 214, 120, .85) 0 2.4px, rgba(255, 226, 150, 0) 9px),
+    radial-gradient(circle at 21% 12%, rgba(255, 236, 178, .8) 0 2px, rgba(255, 240, 190, 0) 8px),
+    radial-gradient(circle at 79% 18%, rgba(255, 214, 120, .8) 0 2.2px, rgba(255, 226, 150, 0) 9px),
+    radial-gradient(circle at 92% 30%, rgba(255, 236, 178, .75) 0 2px, rgba(255, 240, 190, 0) 8px),
+    radial-gradient(circle at 34% 6%, rgba(255, 246, 210, .7) 0 1.8px, rgba(255, 248, 214, 0) 7px),
+    radial-gradient(circle at 66% 9%, rgba(255, 246, 210, .7) 0 1.8px, rgba(255, 248, 214, 0) 7px);
+  animation: wpStars 4.6s ease-in-out infinite;
+}
+@keyframes wpStars { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+.wp-fk {
+  position: absolute; top: -30px; font-style: normal; color: #FFFFFF; opacity: .75;
+  text-shadow: 0 0 10px rgba(255, 255, 255, .95), 0 0 18px rgba(186, 214, 255, .85);
+  animation: wpFlake linear infinite;
+}
+.wp-fk1 { left: 5%; font-size: 20px; animation-duration: 34s; animation-delay: -3s; }
+.wp-fk2 { left: 16%; font-size: 13px; animation-duration: 44s; animation-delay: -12s; }
+.wp-fk3 { left: 28%; font-size: 17px; animation-duration: 38s; animation-delay: -22s; }
+.wp-fk4 { left: 39%; font-size: 12px; animation-duration: 50s; animation-delay: -8s; }
+.wp-fk5 { left: 51%; font-size: 19px; animation-duration: 40s; animation-delay: -30s; }
+.wp-fk6 { left: 62%; font-size: 14px; animation-duration: 47s; animation-delay: -16s; }
+.wp-fk7 { left: 73%; font-size: 22px; animation-duration: 36s; animation-delay: -26s; }
+.wp-fk8 { left: 84%; font-size: 13px; animation-duration: 45s; animation-delay: -5s; }
+.wp-fk9 { left: 92%; font-size: 18px; animation-duration: 39s; animation-delay: -19s; }
+.wp-fk10 { left: 46%; font-size: 15px; animation-duration: 52s; animation-delay: -35s; }
+@keyframes wpFlake {
+  0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  100% { transform: translate3d(34px, 108vh, 0) rotate(220deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-glow, .wp-snow, .wp-stars, .wp-fk { animation: none !important; }
+}
+@media (max-width: 600px) {
+  .wp-snow { opacity: .42; }
+  .wp-fk { opacity: .6; }
+  .wp-fk7 { font-size: 18px; }
+}
+
+/* 히어로 — 그림이 위아래로 넉넉히 보이게 */
+.hero { padding-top: 34px; padding-bottom: 40px; }
+@media (max-width: 600px) {
+  .hero { padding: 118px 12px 46px; }
+  .hero-glass { background: rgba(255, 253, 247, .64); -webkit-backdrop-filter: blur(8px) saturate(1.04); backdrop-filter: blur(8px) saturate(1.04); }
+}
+@media (min-width: 900px) {
+  .hero { padding-top: 42px; padding-bottom: 52px; }
+}
+
+/* ---------- 눈·전구를 더 또렷하게 (연말 대문) ---------- */
+.xmas .xm-garland { z-index: 3; top: 2px; height: 26px; opacity: .95; }
+.xmas .xm-garland-b { top: auto; bottom: 3px; }
+.xmas .xm-string { z-index: 3; opacity: .8; }
+.xmas .xm-string-l { left: 4px; top: 54px; height: 190px; }
+.xmas .xm-string-r { right: 4px; top: 62px; height: 190px; }
+.xmas .xm-snow {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 1) 0 2.4px, rgba(214, 232, 255, .5) 4px, transparent 5px),
+    radial-gradient(circle, rgba(196, 220, 255, .9) 0 1.8px, rgba(255, 255, 255, .45) 3.2px, transparent 4.2px),
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 3px, rgba(206, 228, 255, .4) 4.8px, transparent 6px);
+  background-size: 96px 96px, 152px 152px, 208px 208px;
+  opacity: .95;
+}
+.xmas .xm-flake {
+  color: #F4FAFF;
+  text-shadow: 0 0 6px rgba(120, 170, 235, .9), 0 0 14px rgba(255, 255, 255, .85);
+  filter: drop-shadow(0 0 8px rgba(140, 186, 245, .9));
+}
+.xm-twinkle {
+  background-image:
+    radial-gradient(circle at 9% 18%, rgba(255, 240, 176, 1) 0 3px, rgba(255, 214, 110, .6) 5.4px, transparent 9.5px),
+    radial-gradient(circle at 15% 30%, rgba(255, 226, 150, 1) 0 2.6px, rgba(255, 196, 96, .5) 5px, transparent 8.6px),
+    radial-gradient(circle at 6% 40%, rgba(255, 245, 205, 1) 0 2.8px, rgba(255, 214, 120, .5) 5.2px, transparent 9px),
+    radial-gradient(circle at 19% 46%, rgba(255, 232, 168, 1) 0 2.6px, rgba(255, 200, 100, .45) 5px, transparent 8.6px),
+    radial-gradient(circle at 11% 56%, rgba(255, 240, 190, .95) 0 2.8px, rgba(255, 208, 110, .45) 5.2px, transparent 9px),
+    radial-gradient(circle at 88% 34%, rgba(255, 240, 180, 1) 0 2.8px, rgba(255, 208, 104, .5) 5.2px, transparent 9px),
+    radial-gradient(circle at 93% 44%, rgba(255, 232, 160, .95) 0 2.6px, rgba(255, 198, 96, .45) 5px, transparent 8.6px),
+    radial-gradient(circle at 85% 50%, rgba(255, 246, 210, .95) 0 2.6px, rgba(255, 206, 110, .45) 5px, transparent 8.6px),
+    radial-gradient(circle at 24% 24%, rgba(255, 250, 226, 1) 0 2.4px, rgba(255, 216, 130, .4) 4.6px, transparent 8px),
+    radial-gradient(circle at 80% 26%, rgba(255, 250, 226, 1) 0 2.4px, rgba(255, 216, 130, .4) 4.6px, transparent 8px);
+  animation: xmTwinkleLights 2.6s ease-in-out infinite;
+}
+.xmas .xm-star { font-size: 22px; animation-duration: 2.2s; }
+.xm-s1 { left: 27%; top: 26px; }
+.xm-s2 { right: 24%; top: 40px; }
+.xm-s4 { right: 3%; bottom: 170px; font-size: 24px; }
+.xm-s6 { right: 16%; top: 16px; font-size: 16px; }
+
+/* 페이지 전체 — 눈송이 무늬를 아주 옅게 */
+.wp-snow::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23BFA8D8' stroke-width='1.1' stroke-linecap='round' opacity='.5'%3E%3Cpath d='M30 12v36M14 21l32 18M46 21L14 39'/%3E%3Cpath d='M30 12l-3 4M30 12l3 4M30 48l-3-4M30 48l3-4M14 21l5 1M14 21l-1 5M46 39l-5-1M46 39l1-5M46 21l-5 1M46 21l1-5M14 39l5-1M14 39l-1-5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .16;
+}
+@media (max-width: 600px) { .wp-snow::after { opacity: .12; } }
+
+/* 아래쪽 전구 줄에도 줄을 걸어 준다 */
+.xmas .xm-garland-b::before { display: block; top: 11px; opacity: .8; }
+
+/* 모바일팩스 번호는 한 줄로 */
+.doc-fax-num, .hc-num { white-space: nowrap; }
+
+/* 아주 좁은 화면(320~359px) — 연락처를 한 줄에 하나씩 */
+@media (max-width: 359px) {
+  .hero-contact { grid-template-columns: minmax(0, 1fr); }
+  .hc-name { grid-column: 1 / -1; justify-self: center; }
+  .hc-fax { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .doc-fax { gap: 6px 8px; padding: 10px 10px 11px; }
+  .doc-fax-copy { padding: 7px 12px 8px; font-size: calc(11.8px + var(--fs-add, 0px)); }
+}
+
 </style>
 </head>
 <body>
+
+<div class="winter-page" aria-hidden="true">
+  <span class="wp-glow"></span>
+  <span class="wp-snow"></span>
+  <span class="wp-stars"></span>
+  <i class="wp-fk wp-fk1">❄</i><i class="wp-fk wp-fk2">❄</i><i class="wp-fk wp-fk3">❄</i><i class="wp-fk wp-fk4">❄</i><i class="wp-fk wp-fk5">❄</i><i class="wp-fk wp-fk6">❄</i><i class="wp-fk wp-fk7">❄</i><i class="wp-fk wp-fk8">❄</i><i class="wp-fk wp-fk9">❄</i><i class="wp-fk wp-fk10">❄</i>
+</div>
 <div class="wrap">
   <header class="hero">
     <div class="font-ctrl" role="group" aria-label="화면 글씨 크기">
@@ -7016,23 +7635,33 @@ details[open] > summary .fold-cue,
       <button type="button" class="fc-b" data-font="large" aria-pressed="false">크게</button>
       <button type="button" class="fc-b" data-font="xlarge" aria-pressed="false">아주 크게</button>
     </div>
+    <div class="hero-glass">
     <p class="hero-brand"><span class="hb-spark" aria-hidden="true">✨</span><span class="hb-name">매일그대와</span><span class="hb-lotus" aria-hidden="true">🪷</span><span class="hb-spark hb-spark-2" aria-hidden="true">✨</span></p>
     <h1>꽃길 <em>생활 만능 쉼터</em></h1>
     <p class="hero-sub">오늘도 행복하세요 · 좋은 일만 가득하세요</p>
     <p class="hero-tag">命理 · 四柱八字 · 運勢 · 生活</p>
+    <div class="hero-contact" role="group" aria-label="상담 전화와 모바일팩스">
+      <span class="hc-name"><span class="hc-spark" aria-hidden="true">✦</span>신후선 팀장<span class="hc-spark" aria-hidden="true">✦</span></span>
+      <a class="hc-item hc-tel" href="tel:01057657410" title="010-5765-7410로 전화 걸기"><span class="hc-ico" aria-hidden="true">📞</span><span class="hc-num">010-5765-7410</span></a>
+      <button type="button" class="hc-item hc-fax" data-copy-fax title="모바일팩스 번호 복사"><span class="hc-ico" aria-hidden="true">📠</span><span class="hc-lb">모바일팩스</span><span class="hc-num">0504-010-7410</span><span class="hc-copy" aria-hidden="true">복사</span></button>
+    </div>
     <div class="hero-share">
       <button type="button" class="hero-share-b" id="share-site-top" data-share-site>
         <span class="hs-ico" aria-hidden="true">🔗</span> 이 페이지 공유하기
       </button>
       <span class="hero-share-sign">매일그대와<span class="hs-lotus" aria-hidden="true">🪷</span></span>
     </div>
+    </div>
     <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-fleur" aria-hidden="true"></div>
     <div class="xmas" id="xmas" aria-hidden="true" hidden>
+      <span class="xm-art"></span>
+      <span class="xm-veil"></span>
       <span class="xm-glow"></span>
       <span class="xm-bokeh"></span>
       <span class="xm-sweep"></span>
       <span class="xm-snow"></span>
+      <span class="xm-twinkle"></span>
       <span class="xm-garland xm-garland-a"></span>
       <span class="xm-garland xm-garland-b"></span>
       <span class="xm-string xm-string-l"></span>
@@ -7043,15 +7672,20 @@ details[open] > summary .fold-cue,
       <span class="xm-flake xm-f4">❄</span>
       <span class="xm-flake xm-f5">❄</span>
       <span class="xm-flake xm-f6">❄</span>
+      <span class="xm-flake xm-f7">❄</span>
+      <span class="xm-flake xm-f8">❄</span>
+      <span class="xm-flake xm-f9">❄</span>
+      <span class="xm-flake xm-f10">❄</span>
+      <span class="xm-flake xm-f11">❄</span>
+      <span class="xm-flake xm-f12">❄</span>
+      <span class="xm-flake xm-f13">❄</span>
+      <span class="xm-flake xm-f14">❄</span>
       <span class="xm-star xm-s1">✦</span>
       <span class="xm-star xm-s2">✦</span>
-      <span class="xm-star xm-s3">✧</span>
+      <span class="xm-star xm-s3">✦</span>
       <span class="xm-star xm-s4">✦</span>
-      <span class="xm-star xm-s5">✧</span>
-      <span class="xm-tree xm-t1">🎄</span>
-      <span class="xm-tree xm-t2">🎄</span>
-      <span class="xm-bell">🔔</span>
-      <span class="xm-gift">🎁</span>
+      <span class="xm-star xm-s5">✦</span>
+      <span class="xm-star xm-s6">✦</span>
     </div>
   </header>
 
@@ -7119,6 +7753,10 @@ details[open] > summary .fold-cue,
       <div class="hh-tile" role="button" tabindex="0" data-hh-go="#phone-sec" data-hh-keys="전화 전화번호 보험사 카드 긴급 민원">
         <span class="hh-em" aria-hidden="true">📞</span>
         <span class="hh-tx"><b>생활전화</b><small>보험사 · 카드 · 긴급 번호</small></span>
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#doc-forms" data-hh-keys="위임장 동의서 진료기록 사본 병원 서류 자동차 등록 이전등록 신규등록 서식 양식 절차 팩스">
+        <span class="hh-em" aria-hidden="true">📂</span>
+        <span class="hh-tx"><b>서류·양식·절차</b><small>위임장 · 동의서 · 자동차 등록</small></span>
       </div>
     </div>
   </section>
@@ -8134,6 +8772,285 @@ details[open] > summary .fold-cue,
       </div>
       </details>
     </div>
+  </section>
+
+  <!-- ==========================================================
+       2026-12-06 — 📂 자주 쓰는 서류 · 양식 · 절차 안내
+        ① 🏥 병원 진료기록 사본발급 법정 서식 2종
+           · [별지 제9호의2서식] 진료기록의 열람, 사본 발급, 전송·송부 동의서 (개정 2025. 6. 20.)
+           · [별지 제9호의3서식] 진료기록 열람 및 사본발급 위임장 (개정 2024. 11. 7.)
+        ② 🚗 자동차 등록 필요 서류 & 발급·등록 절차
+       · 공식 원본 PDF(법제처 국가법령정보센터)도 함께 내려받을 수 있습니다.
+       ========================================================== -->
+  <section class="doc" id="doc-forms" aria-labelledby="doc-h">
+    <div class="doc-head">
+      <h2 id="doc-h"><span class="doc-ico" aria-hidden="true">📂</span>자주 쓰는 서류 · 양식 · 절차 안내</h2>
+      <p class="doc-lead">병원에서 <b>진료기록 사본</b>을 받을 때 쓰는 법정 서식 두 가지와, <b>자동차 등록(신차·중고차)</b>에 필요한 서류와 순서를 한곳에 모았습니다. 화면에서 바로 <b>인쇄하거나 PDF로 저장</b>할 수 있습니다.</p>
+    </div>
+
+    <div class="doc-fax" aria-label="서류 보내실 곳">
+      <span class="doc-fax-em" aria-hidden="true">📠</span>
+      <div class="doc-fax-tx">
+        <b>서류 보내실 곳 · 모바일팩스</b>
+        <span class="doc-fax-num">0504-010-7410</span>
+        <small>준비한 서류를 사진·스캔으로 보내실 때 이용하세요</small>
+      </div>
+      <button type="button" class="doc-fax-copy" data-copy-fax><span aria-hidden="true">📋</span> 번호 복사</button>
+    </div>
+
+    <nav class="doc-nav" aria-label="서류·절차 안내 바로가기">
+      <a href="#doc-hospital"><span aria-hidden="true">🏥</span> 병원 서류 2종</a>
+      <a href="#doc-car"><span aria-hidden="true">🚗</span> 자동차 등록</a>
+    </nav>
+
+    <!-- ① 병원 진료기록 서식 -->
+    <article class="doc-corner" id="doc-hospital" aria-labelledby="doc-hosp-h">
+      <header class="doc-ch">
+        <span class="doc-em" aria-hidden="true">🏥</span>
+        <div class="doc-ch-tx">
+          <h3 id="doc-hosp-h">병원 진료기록 사본발급 — 법정 서식 2종</h3>
+          <p>「의료법」 제21조와 같은 법 시행규칙 제13조의3이 정한 서식입니다. <b>환자 본인</b>이 가도 되지만, <b>가족이나 지정한 대리인</b>이 대신 받을 때는 이 두 장이 꼭 필요합니다.</p>
+        </div>
+      </header>
+
+      <div class="doc-note">
+        <b>누가 받을 수 있나요?</b>
+        <ul>
+          <li><b>환자 본인</b> — 본인 신분증만 있으면 됩니다.</li>
+          <li><b>친족</b>(배우자, 직계존속·비속, 배우자의 직계존속, 형제자매) — 요청자 신분증 사본, 가족관계증명서·주민등록등본 등 친족관계 서류, <b>환자가 자필서명한 동의서</b>. 형제자매는 환자의 배우자·직계존속·비속과 배우자의 직계존속이 모두 없음을 증명하는 자료를 더 냅니다.</li>
+          <li><b>환자가 지정한 대리인</b> — 대리인 신분증 사본, <b>동의서 + 위임장</b>, 환자 신분증 사본(주민등록증이 없는 만 17세 미만은 제외).</li>
+          <li><b>환자가 사망·의식불명 등으로 동의를 받을 수 없을 때</b> — 요청자 신분증 사본, 친족관계 서류에 사망진단서·제적등본 또는 의식불명·중증 진단서 등을 더합니다(시행규칙 별표 2의2).</li>
+        </ul>
+        <p class="doc-note-sub">만 14세 미만 아이는 법정대리인이 작성하고, 가족관계증명서 등 법정대리인임을 확인하는 서류를 붙입니다.</p>
+      </div>
+
+      <div class="doc-prep">
+        <p class="doc-prep-h"><span aria-hidden="true">🎒</span> 가기 전에 챙길 것</p>
+        <div class="doc-prep-grid">
+          <div class="doc-prep-item"><b>환자 신분증 사본</b><span>신분증 앞·뒷면</span></div>
+          <div class="doc-prep-item"><b>대리인 신분증</b><span>원본 지참(사본 제출)</span></div>
+          <div class="doc-prep-item"><b>가족관계증명서</b><span>또는 주민등록등본</span></div>
+        </div>
+      </div>
+
+      <!-- ①-1 동의서 -->
+      <details class="fold doc-fold" id="doc-form-dongui">
+        <summary class="fold-sum doc-sum">
+          <span class="fold-em" aria-hidden="true">📝</span>
+          <span class="fold-tx"><b>① 진료기록의 열람, 사본 발급, 전송·송부 동의서</b><small>별지 제9호의2서식 · 환자 본인이 자필서명</small></span>
+          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="doc-btnrow">
+            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-dongui"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
+            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-consent.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
+          </div>
+          <p class="doc-tip">인쇄가 안 되면 공식 PDF를 내려받아 인쇄하세요. 휴대폰에서는 인쇄 화면에서 <b>‘PDF로 저장’</b>을 고르면 됩니다.</p>
+
+          <div class="doc-sheetwrap">
+            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
+            <div class="doc-sheet" id="sheet-dongui" data-sheet="dongui">
+            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의2서식] &lt;개정 2025. 6. 20.&gt;</p>
+            <h4 class="ds-title">진료기록의 열람, 사본 발급, 전송·송부 동의서</h4>
+            <table class="ds-tb">
+              <colgroup><col style="width:13%"><col style="width:19%"><col style="width:21%"><col style="width:24%"><col style="width:23%"></colgroup>
+              <tbody>
+                <tr>
+                  <th class="ds-side" rowspan="3">환자<br>본인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in ds-w2"></td>
+                  <th class="ds-lb ds-w3">생년월일</th><td class="ds-in ds-w2"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="3">신청인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">환자와의 관계</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="5">동의<br>내용</th>
+                  <td class="ds-wide" colspan="4"><b>01. 열람 [  ] / 02. 사본 발급 [  ] / 03. 다른 의료기관에 대한 전송·송부 [  ]</b> <span class="ds-small">(동의할 사항 [ ]에 “√” 표시)</span></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">의료기관 명칭</th><td class="ds-in"></td>
+                  <th class="ds-lb">전송·송부 받을 의료기관 명칭<span class="ds-small">(진료기록 전송·송부의 경우만 적습니다)</span></th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">진료기간</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">발급(전송·송부) 사유</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">발급(전송·송부) 범위<span class="ds-small">(환자 본인이 직접 적습니다)</span></th><td class="ds-in ds-big" colspan="3"></td>
+                </tr>
+                <tr>
+                  <td class="ds-wide ds-small" colspan="5">예시) 진료기록부 사본, 처방전 사본, 수술기록 사본, 검사내용 및 검사 소견기록의 사본, 방사선 사진(영상물 포함), 간호기록부 사본, 조산기록부 사본, 진단서 사본, 사망진단서 또는 시체검안서 사본 등</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ds-body">본인(또는 법정대리인)은 위 신청인(                                              )이 「의료법」 제21조제3항 및 제21조의3제2항과 같은 법 시행규칙 제13조의3제1항·제2항 및 제13조의5제2항에 따라 위의 동의 내용과 같이 본인 진료기록의 열람, 사본 발급 또는 전송·송부를 요청하는 데 동의합니다.</p>
+            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>본인(또는 법정대리인)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(서명)</span></p>
+            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
+          </div>
+            </div>
+        </div>
+      </details>
+
+      <!-- ①-2 위임장 -->
+      <details class="fold doc-fold" id="doc-form-wiim">
+        <summary class="fold-sum doc-sum">
+          <span class="fold-em" aria-hidden="true">✍️</span>
+          <span class="fold-tx"><b>② 진료기록 열람 및 사본발급 위임장</b><small>별지 제9호의3서식 · 환자가 지정한 대리인용</small></span>
+          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="doc-btnrow">
+            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-wiim"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
+            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-authorization.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
+          </div>
+          <p class="doc-tip">환자가 <b>지정한 대리인</b>이 갈 때 씁니다. 동의서와 위임장 <b>두 장 모두</b> 환자가 직접 서명해야 합니다.</p>
+
+          <div class="doc-sheetwrap">
+            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
+            <div class="doc-sheet" id="sheet-wiim" data-sheet="wiim">
+            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의3서식] &lt;개정 2024. 11. 7.&gt;</p>
+            <h4 class="ds-title">진료기록 열람 및 사본발급 위임장</h4>
+            <table class="ds-tb">
+              <colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:23%"><col style="width:22%"></colgroup>
+              <tbody>
+                <tr>
+                  <th class="ds-side" rowspan="3">수임인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in"></td>
+                  <th class="ds-lb">위임인과의 관계</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="3">위임인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ds-body">위임인은 「의료법」 제21조제3항 및 같은 법 시행규칙 제13조의3에 따라 「진료기록 등 열람 및 사본발급 동의서」에 기재된 사항에 대하여 일체 권한을 상기 수임인에게 위임합니다.</p>
+            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>위임인&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(자필서명)</span></p>
+            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
+          </div>
+            </div>
+        </div>
+      </details>
+
+      <div class="doc-note doc-note-warn">
+        <b>이렇게 쓰면 됩니다</b>
+        <ol>
+          <li>동의서·위임장을 인쇄해 <b>환자가 직접 자필로 서명</b>합니다(도장·대필 불가).</li>
+          <li>환자와 대리인의 <b>신분증</b>, 친족이면 <b>가족관계증명서·주민등록등본</b>을 챙깁니다.</li>
+          <li>병원 원무·의무기록팀에 내고 <b>수수료</b>를 냅니다. 병원마다 자체 양식을 쓰는 곳도 있어, 가기 전에 원무과에 한 번 확인하면 좋습니다.</li>
+          <li>사본은 방문 수령 외에 우편·팩스로 받는 병원도 있습니다. <b>모바일팩스 0504-010-7410</b>으로 준비 서류를 먼저 보내 두면 편합니다.</li>
+        </ol>
+        <p class="doc-note-sub">진료기록 사본 발급 수수료와 소요 시간은 병원마다 다르고, “진료기록의 열람, 사본 발급, 전송·송부”는 2025년 6월 20일 개정된 서식입니다. 병원이 예전 서식을 쓰는 경우에는 그 병원 양식으로 작성하세요.</p>
+      </div>
+    </article>
+
+    <!-- ② 자동차 등록 -->
+    <article class="doc-corner" id="doc-car" aria-labelledby="doc-car-h">
+      <header class="doc-ch">
+        <span class="doc-em" aria-hidden="true">🚗</span>
+        <div class="doc-ch-tx">
+          <h3 id="doc-car-h">자동차 등록 — 필요 서류와 등록 절차</h3>
+          <p>신차를 샀을 때(<b>신규 등록</b>)와 중고차를 넘겨받았을 때(<b>이전 등록</b>)로 나눠 정리했습니다. 대구는 <b>차량등록사업소</b>에서 처리합니다.</p>
+        </div>
+      </header>
+
+      <nav class="doc-subnav" aria-label="자동차 등록 종류">
+        <a href="#doc-car-new"><span aria-hidden="true">🆕</span> 신차 신규 등록</a>
+        <a href="#doc-car-used"><span aria-hidden="true">🔄</span> 중고차 이전 등록</a>
+        <a href="#doc-car-step"><span aria-hidden="true">🧾</span> 방문 절차 5단계</a>
+        <a href="#doc-car-office"><span aria-hidden="true">🏢</span> 대구 등록사업소</a>
+      </nav>
+
+      <div class="doc-car" id="doc-car-new">
+        <h4 class="doc-h4"><span aria-hidden="true">🆕</span> 신차 · 신규 등록에 필요한 서류 <span class="doc-h4-sub">(자가용 기준)</span></h4>
+        <ul class="doc-check">
+          <li><b>신규등록신청서</b>·<b>취득세 신고서</b> — 등록관청에 비치, 자동차365에서 서식 내려받기</li>
+          <li><b>자동차제작증</b> — 수입차는 수입신고필증 또는 수입사실증명서</li>
+          <li><b>세금계산서</b></li>
+          <li><b>의무보험 가입증명</b> — 반드시 <b>명의자를 피보험자</b>로 가입, 전산으로 확인</li>
+          <li><b>임시운행허가증</b>과 <b>임시운행허가번호판 1조</b> — 접수할 때 반납</li>
+          <li><b>사용본거지 확인 서류</b> — 개인은 주민등록등본·운전면허</li>
+          <li><b>대리인이 갈 때</b> — 차주 신분증 사본, <b>위임장(도장 날인)</b>, 대리인 신분증</li>
+        </ul>
+      </div>
+
+      <div class="doc-car" id="doc-car-used">
+        <h4 class="doc-h4"><span aria-hidden="true">🔄</span> 중고차 · 이전 등록에 필요한 서류 <span class="doc-h4-sub">(매매 기준)</span></h4>
+        <ul class="doc-check">
+          <li><b>이전등록신청서</b>·<b>취득세 신고서</b>·<b>양도증명서</b></li>
+          <li><b>의무보험 가입증명</b> — <b>양수인(살 사람)을 피보험자</b>로 가입</li>
+          <li><b>자동차세 완납 확인</b> — 전산 확인</li>
+          <li><b>양도인이 안 올 때</b> — 자동차 <b>매도용 인감증명서</b> 또는 본인서명사실확인서(용도: 자동차 매도용), 양도증명서에 양도인 도장 날인</li>
+          <li><b>양수인이 안 올 때</b> — 양수인 신분증 사본, 양도증명서·이전등록신청서 위임장·취득세 신고서에 양수인 도장 날인</li>
+          <li><b>양쪽 다 안 오고 대리인이 갈 때</b> — 위 서류 전부와 <b>대리인 신분증</b></li>
+        </ul>
+        <p class="doc-warn"><b>기한을 꼭 지키세요.</b> 매매는 <b>15일 이내</b>, 증여는 20일 이내, 상속은 6개월 이내에 이전 등록을 해야 합니다. 늦으면 최고 50만 원의 과태료가 나옵니다(기한 후 10일까지 10만 원, 그 뒤 1일마다 1만 원).</p>
+      </div>
+
+      <div class="doc-car" id="doc-car-step">
+        <h4 class="doc-h4"><span aria-hidden="true">🧾</span> 방문 등록 절차 — 이 순서대로</h4>
+        <ol class="doc-steps">
+          <li><b>① 의무보험 가입</b><span>등록할 사람을 피보험자로 미리 가입합니다. 보험가입 사실이 확인되지 않으면 등록이 안 됩니다.</span></li>
+          <li><b>② 서류 준비 · 접수</b><span>차량등록사업소에 서류를 냅니다. 신차는 임시운행허가증과 임시번호판을 반납합니다.</span></li>
+          <li><b>③ 번호 선택</b><span>새 번호판을 달거나 번호를 바꿀 때 번호를 고릅니다. 기존 번호를 그대로 쓰면 생략되는 경우도 있습니다.</span></li>
+          <li><b>④ 취득세 · 채권 납부</b><span>취득세(승용 7%·승합·화물 5%·영업용 4%)와 지역 채권, 수입증지 1,000원(다른 지역 1,500원), 인지세 3,000원을 냅니다. 대구는 <b>도시철도채권</b>이며 비사업용 승용 소형·중형 신규와 이전 등록은 면제, 대형 신규만 5%입니다(2026. 12. 31.까지 적용).</span></li>
+          <li><b>⑤ 번호판 교부 · 등록증 수령</b><span>번호판 교부소에서 번호판을 받아 부착·봉인하고, 자동차등록증을 받습니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="doc-car" id="doc-car-online">
+        <h4 class="doc-h4"><span aria-hidden="true">💻</span> 집에서 온라인으로 등록하기</h4>
+        <div class="doc-links">
+          <a href="https://www.car365.go.kr" target="_blank" rel="noopener"><b>자동차365</b><small>신규·이전 등록 신청, 서식 내려받기 · 국토교통부</small></a>
+          <a href="https://www.gov.kr" target="_blank" rel="noopener"><b>정부24</b><small>자동차 이전등록 신청 · 민원 안내</small></a>
+        </div>
+        <p class="doc-tip">온라인은 <b>평일 09:00~18:00</b>에 처리되고 접수는 24시간 됩니다. 공동명의, 증여·상속, 공채 매입, 감면 대상(장애인·국가유공자·다자녀 등)은 온라인으로 안 되니 등록관청을 방문해야 합니다.</p>
+      </div>
+
+      <div class="doc-car" id="doc-car-office">
+        <h4 class="doc-h4"><span aria-hidden="true">🏢</span> 대구 차량등록사업소</h4>
+        <div class="doc-offices">
+          <div class="doc-office"><b>본소</b><span>수성구 동원로 84 (만촌동)</span><a href="tel:0537491112">053-749-1112</a></div>
+          <div class="doc-office"><b>서부분소</b><span>달서구 성서로 400 (이곡동) · 전 업무</span><a href="tel:0537491336">053-749-1336</a></div>
+          <div class="doc-office"><b>동부민원분소</b><span>동구 안심로 100 · 이전·변경</span><a href="tel:0537491171">053-749-1171</a></div>
+          <div class="doc-office"><b>북부민원분소</b><span>서구 문화로 37 · 이전·변경</span><a href="tel:0537491371">053-749-1371</a></div>
+        </div>
+        <p class="doc-tip">평일 <b>09:00~18:00</b>(토·일·공휴일 휴무). 동부·북부 분소는 점심 12:00~13:00에 접수를 쉬고, 서부분소는 신규·말소까지 모두 처리합니다. 방문 전에 압류·저당과 고속도로 미납 통행료를 확인하세요.</p>
+      </div>
+
+      <p class="doc-src"><b>출처</b> — 국가법령정보센터 「의료법 시행규칙」 별지 제9호의2·9호의3서식·제13조의3, 대구광역시 교통(신규등록·이전등록 구비서류·취득세·도시철도채권), 자동차365, 정부24. 제도와 요율은 바뀔 수 있으니 방문 전 등록관청에 한 번 더 확인하세요.</p>
+    </article>
   </section>
 
 
@@ -22886,6 +23803,104 @@ window.DH_DATA = {
 
 
 
+/* ---- forms.js ---- */
+/* ==========================================================================
+   자주 쓰는 서류 · 양식 · 절차 안내 (2026-12-06)
+   · 모바일팩스 번호 복사 + 복사 안내 토스트
+   · 법정 서식 인쇄 · PDF 저장 (서식만 골라 인쇄)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var FAX = '0504-010-7410';
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyFax() {
+    var done = function (ok) {
+      toast(ok ? '모바일팩스 ' + FAX + ' 번호를 복사했습니다' : '번호를 길게 눌러 복사해 주세요 · ' + FAX);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FAX).then(function () { done(true); }, function () { done(legacyCopy(FAX)); });
+    } else {
+      done(legacyCopy(FAX));
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy-fax]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    copyFax();
+  });
+
+  /* ---------- 서식만 골라 인쇄 · PDF 저장 ---------- */
+  var moved = null, movedFrom = null, movedNext = null;
+
+  function restoreSheet() {
+    if (!moved) return;
+    if (movedNext && movedNext.parentNode === movedFrom) movedFrom.insertBefore(moved, movedNext);
+    else movedFrom.appendChild(moved);
+    moved.classList.remove('doc-print-only');
+    moved = null; movedFrom = null; movedNext = null;
+  }
+
+  function printSheet(id) {
+    var sheet = document.getElementById(id);
+    if (!sheet) return;
+    var d = sheet.closest ? sheet.closest('details') : null;
+    if (d && !d.open) d.open = true;
+    moved = sheet;
+    movedFrom = sheet.parentNode;
+    movedNext = sheet.nextSibling;
+    document.body.appendChild(sheet);
+    sheet.classList.add('doc-print-only');
+    window.addEventListener('afterprint', restoreSheet, { once: true });
+    setTimeout(function () {
+      window.print();
+      setTimeout(restoreSheet, 1200);
+    }, 60);
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-print-sheet]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    printSheet(btn.getAttribute('data-print-sheet'));
+  });
+})();
+
+
+
 /* ---- ui.js ---- */
 /* ============================================================
    화면 조작 — 입력 폼, 탭, 결과 표시, 복사
@@ -24443,7 +25458,13 @@ window.DH_DATA = {
     '예방접종·영유아 건강검진 계산기': '접종 BCG B형간염 DTaP 폴리오 Hib 폐렴구균 로타 MMR 수두 A형간염 일본뇌염 독감 영유아검진 건강검진',
     '아기 개월 수·100일·돌 계산기': '백일 200일 첫돌 두돌 만나이 개월 띠 기념일 디데이',
     '학교·놀이터 사고 & 일배책': '어린이보험 학교안전공제회 가족일상생활배상책임 일배책 배상 자기부담금 전동킥보드 골절 상해수술',
-    '대구 아이 전문 병원·달빛어린이병원': '소아과 아동병원 소아전문병원 달빛어린이병원 야간소아과 야간 소아과 응급실 휴일 일요일 칠곡경북대 어린이병원'
+    '대구 아이 전문 병원·달빛어린이병원': '소아과 아동병원 소아전문병원 달빛어린이병원 야간소아과 야간 소아과 응급실 휴일 일요일 칠곡경북대 어린이병원',
+    '서류·양식·절차': '위임장 동의서 진료기록 사본발급 병원 서류 자동차 등록 이전등록 신규등록 취득세 공채 번호판 팩스 모바일팩스 서식 양식',
+    '자주 쓰는 서류 · 양식 · 절차 안내': '위임장 동의서 진료기록 사본발급 병원 서류 자동차 등록 이전등록 신규등록 취득세 공채 번호판 팩스 모바일팩스 서식 양식',
+    '병원 진료기록 사본발급 — 법정 서식 2종': '위임장 동의서 진료기록 사본 병원 의무기록 원무과',
+    '진료기록의 열람, 사본 발급, 전송·송부 동의서': '동의서 별지 제9호의2서식 의료법 시행규칙 진료기록 열람 사본',
+    '진료기록 열람 및 사본발급 위임장': '위임장 별지 제9호의3서식 대리인 지정 의료법',
+    '자동차 등록 — 필요 서류와 등록 절차': '자동차 신규등록 이전등록 중고차 신차 서류 절차 취득세 번호판'
   };
 
   function push(arr, label, sub, keys, act, el, em) {
@@ -24531,7 +25552,9 @@ window.DH_DATA = {
      ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부'],
      ['kid-gijil', '아이 기질·진로 풀이'], ['kid-vaccine', '예방접종·영유아 건강검진 계산기'],
      ['kid-safety', '학교·놀이터 사고 & 일배책'], ['kid-anniv', '아기 개월 수·100일·돌 계산기'],
-     ['kid-hosp', '대구 아이 전문 병원·달빛어린이병원']
+     ['kid-hosp', '대구 아이 전문 병원·달빛어린이병원'],
+     ['doc-forms', '자주 쓰는 서류 · 양식 · 절차 안내'], ['doc-hospital', '병원 진료기록 사본발급 법정 서식 2종'],
+     ['doc-car', '자동차 등록 — 필요 서류와 등록 절차']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
       if (el) push(out, pair[1], '바로 가기', pair[1] + ' 코너', '#' + pair[0], el, '📍');
