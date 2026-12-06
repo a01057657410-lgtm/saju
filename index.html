@@ -8161,6 +8161,135 @@ details[open] > summary .fold-cue,
 .doc-1206 .doc-note, .doc-1206 .doc-warn, .doc-1206 .doc-car, .doc-1206 .doc-corner { font-size: calc(16.5px + var(--fs-add, 0px)); }
 .doc-1206 .doc-note-sub { font-size: calc(15.5px + var(--fs-add, 0px)); }
 
+/* ==========================================================
+   2026-12-06 — 🌸 매일그대와 닉네임 다시 단장
+   ① 좌우 반짝이(✨)·쉬머(brandShine)·숨쉬는 후광 애니메이션 제거
+   ② 맑은 크림-로즈골드 글자 + 다층 text-shadow 입체감(어두운 유리 위에서도 또렷)
+   ③ 연꽃 🪷 하나만 남겨 브랜드 표시 (반짝임 없이 차분하게)
+   ========================================================== */
+.hb-name {
+  background: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  color: #C9633F; -webkit-text-fill-color: #C9633F;
+  animation: none;
+  padding: .16em .02em .2em;
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, .95),
+    0 1px 0 #F6C0A6,
+    0 2px 0 #E9A184,
+    0 3px 0 #D4825F,
+    0 4px 0 #B26243,
+    0 6px 3px rgba(110, 55, 35, .32),
+    0 10px 18px rgba(90, 45, 30, .22);
+}
+.hero-brand::before { animation: none; opacity: .82; }
+
+.hero.xhero .hero-brand {
+  display: flex; align-items: center; justify-content: center; gap: 0;
+}
+.hero.xhero .hb-deco {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: .16em; font-size: .5em; line-height: 1;
+  animation: none;
+  filter: drop-shadow(0 3px 6px rgba(40, 16, 8, .5));
+}
+.hero.xhero.xmas-on .hb-deco-r { filter: drop-shadow(0 3px 7px rgba(0, 0, 0, .55)); }
+
+/* 어두운 유리(12월 대문) 위 — 크림빛 글자 + 로즈골드 입체 */
+.hero.xhero.xmas-on .hb-name {
+  color: #FFF4E8; -webkit-text-fill-color: #FFF4E8;
+  filter: none;
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, .8),
+    0 .5px 0 #FFEDDD,
+    0 1px 0 #FFDFCA,
+    0 1.5px 0 #FDD0B6,
+    0 2px 0 #F9BFA2,
+    0 2.5px 0 #F4AC8D,
+    0 3px 0 #ED9877,
+    0 3.5px 0 #E48564,
+    0 4px 0 #D67453,
+    0 4.5px 0 #C46546,
+    0 5.5px 0 #AD553A,
+    0 6.5px 0 #92462F,
+    0 8px 4px rgba(40, 15, 8, .38),
+    0 13px 22px rgba(0, 0, 0, .52),
+    0 0 20px rgba(255, 176, 138, .26);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-name, .hero-brand::before, .hero.xhero .hb-deco { animation: none !important; }
+}
+
+/* ==========================================================
+   2026-12-06 — 보케어 · 매일그대와 카톡 상담 카드 높이 약 1/3 축소
+   · 아이콘·여백·줄 간격을 줄여 슬림하게 (글씨는 잘리지 않게)
+   ========================================================== */
+.top-cta { gap: 8px; margin-top: 10px; }
+.cta-card {
+  min-height: 0; padding: 11px 11px 10px; gap: 3px; border-radius: 16px;
+  justify-content: center;
+}
+.cta-ico { width: 28px; height: 28px; font-size: 16px; border-radius: 9px; }
+.cta-tx { gap: 1px; }
+.cta-tx b { font-size: calc(15.2px + var(--fs-add, 0px)); line-height: 1.24; }
+.cta-tx small { font-size: calc(11.4px + var(--fs-add, 0px)); line-height: 1.3; }
+.cta-go { display: none; }
+
+@media (min-width: 720px) {
+  .top-cta { gap: 12px; margin-top: 11px; }
+  .cta-card {
+    flex-direction: row; align-items: center; gap: 12px;
+    min-height: 0; padding: 12px 16px; border-radius: 18px;
+  }
+  .cta-ico { width: 44px; height: 44px; font-size: 26px; border-radius: 13px; }
+  .cta-tx b { font-size: calc(19px + var(--fs-add, 0px)); }
+  .cta-tx small { font-size: calc(12.6px + var(--fs-add, 0px)); }
+  .cta-go {
+    display: inline-flex; margin: 0 0 0 auto; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .8); border: 1px solid rgba(176, 137, 47, .38);
+    font-size: calc(12.4px + var(--fs-add, 0px));
+  }
+  .cta-kakao .cta-go { border-color: rgba(196, 160, 20, .42); }
+}
+
+/* ==========================================================
+   2026-12-06 — 🛡️ 보험사 타일 다시 단장 (사용자 지시)
+   ① 타일 안 '손해/생명' 배지·글씨 제거 (위 탭이 이미 구분)
+   ② 회사 이름은 390px 2열에서도 무조건 한 줄 (넘치면 글자만 살짝 줄임)
+   ③ 회사마다 고유 브랜드 색 — 왼쪽 포인트 바 · 파스텔 바탕 · 테두리 · 번호 색
+   ========================================================== */
+.ip-card {
+  background: linear-gradient(160deg, #FFFFFF 0%, var(--ipc-soft, #F5FBFF) 100%);
+  border-color: var(--ipc-bd, rgba(56, 150, 214, .26));
+}
+.ip-card::before,
+.ip-card.ip-life::before {
+  background: linear-gradient(180deg, var(--ipc-bd, #8FD3F2) 0%, var(--ipc, #2A93DA) 100%);
+}
+.ip-card:hover {
+  background: linear-gradient(160deg, #FFFFFF 0%, var(--ipc-soft, #F5FBFF) 55%, var(--ipc-wash, #E7F4FC) 100%);
+  border-color: var(--ipc, rgba(40, 132, 198, .6));
+}
+.ip-card.ip-life:hover {
+  background: linear-gradient(160deg, #FFFFFF 0%, var(--ipc-soft, #F5FBFF) 55%, var(--ipc-wash, #E7F4FC) 100%);
+  border-color: var(--ipc, rgba(242, 121, 92, .58));
+}
+.ip-nm { color: var(--ipc-ink, #10394B); }
+.ip-num,
+.ip-card.ip-life .ip-num { color: var(--ipc-ink, #1B77BE); }
+.ip-go,
+.ip-card.ip-life .ip-go { color: var(--ipc-ink, #2A93DA); opacity: .55; }
+
+#ins-phone .ip-card { display: block; padding: 9px 10px 10px 14px; border-radius: 13px; line-height: 1.25; }
+#ins-phone .ip-card::before { top: 9px; bottom: 9px; width: 4px; }
+#ins-phone .ip-nm {
+  padding-right: 0; white-space: nowrap; overflow: hidden;
+  font-size: calc(15.4px + var(--fs-add, 0px)); line-height: 1.26; letter-spacing: -.04em;
+}
+#ins-phone .ip-nm.ip-long { font-size: calc(12.8px + var(--fs-add, 0px)); letter-spacing: -.055em; }
+#ins-phone .ip-num { display: block; margin-top: 1px; padding-right: 22px; font-size: calc(16px + var(--fs-add, 0px)); }
+#ins-phone .ip-go { right: 9px; bottom: 10px; }
+
 </style>
 </head>
 <body>
@@ -8188,7 +8317,7 @@ details[open] > summary .fold-cue,
     </div>
     <div class="hero-glass xh-card">
       <span class="xh-bulbs" aria-hidden="true"></span>
-      <p class="hero-brand"><span class="hb-deco hb-deco-l" aria-hidden="true">&#10024;</span><span class="hb-name">매일그대와</span><span class="hb-deco hb-deco-r" aria-hidden="true">&#129704;</span></p>
+      <p class="hero-brand"><span class="hb-name">매일그대와</span><span class="hb-deco hb-deco-r" aria-hidden="true">&#129719;</span></p>
       <h1>꽃길 <em>생활 만능 쉼터</em></h1>
       <p class="hero-sub">오늘도 행복하세요 · 좋은 일만 가득하세요</p>
       <p class="hero-tag">命理 · 四柱八字 · 運勢 · 生活</p>
@@ -23306,54 +23435,56 @@ window.DH_DATA = {
 /* ==========================================================
    2026-12-06 — 보험사 콜센터 39곳 (손해 17 · 생명 22)
    · 회사 이름·초성·번호로 바로 찾고, 누르면 tel: 로 전화
-   · 앞글자 배지 없이 회사 이름만 (사용자 지시)
+   · 타일 안 '손해/생명' 배지 없음 (위 탭이 구분) — 사용자 지시
+   · 회사마다 고유 브랜드 색: 왼쪽 포인트 바 · 은은한 파스텔 바탕 · 테두리 · 번호 색
+   · 회사 이름은 어느 폭에서도 한 줄 (넘치면 글자만 살짝 줄임)
    ========================================================== */
 (function () {
   'use strict';
 
   var DATA = [
     /* 손해보험 17 */
-    { n: '삼성화재', t: '1588-5114', k: 'n', e: 'samsungfire' },
-    { n: '현대해상', t: '1588-5656', k: 'n', e: 'hyundaimarine' },
-    { n: 'DB손해보험', t: '1588-0100', k: 'n', e: 'dbins' },
-    { n: 'KB손해보험', t: '1544-0114', k: 'n', e: 'kbinsure' },
-    { n: '메리츠화재', t: '1566-7711', k: 'n', e: 'meritzfire' },
-    { n: '한화손해보험', t: '1566-8000', k: 'n', e: 'hanwhains' },
-    { n: '롯데손해보험', t: '1588-3344', k: 'n', e: 'lotteins' },
-    { n: '흥국화재', t: '1688-1688', k: 'n', e: 'heungkukfire' },
-    { n: 'NH농협손해보험', t: '1644-9000', k: 'n', e: 'nhfire' },
-    { n: 'MG손해보험', t: '1588-5959', k: 'n', e: 'mgins' },
-    { n: '하나손해보험', t: '1566-3000', k: 'n', e: 'hanains' },
-    { n: '캐롯손해보험', t: '1566-0300', k: 'n', e: 'carrotins' },
-    { n: 'AXA손해보험', t: '1566-1566', k: 'n', e: 'axa' },
-    { n: 'AIG손해보험', t: '1544-2792', k: 'n', e: 'aig' },
-    { n: '처브손해보험', t: '1566-5800', k: 'n', e: 'chubb' },
-    { n: 'SGI서울보증', t: '1670-7000', k: 'n', e: 'sgic' },
-    { n: '신한EZ손해보험', t: '1544-2580', k: 'n', e: 'shinhanez' },
+    { n: '삼성화재', t: '1588-5114', k: 'n', e: 'samsungfire', c: '#1B4FA0' },
+    { n: '현대해상', t: '1588-5656', k: 'n', e: 'hyundaimarine', c: '#F07A22' },
+    { n: 'DB손해보험', t: '1588-0100', k: 'n', e: 'dbins', c: '#00965E' },
+    { n: 'KB손해보험', t: '1544-0114', k: 'n', e: 'kbinsure', c: '#E0A211' },
+    { n: '메리츠화재', t: '1566-7711', k: 'n', e: 'meritzfire', c: '#E01F2D' },
+    { n: '한화손해보험', t: '1566-8000', k: 'n', e: 'hanwhains', c: '#F47C20' },
+    { n: '롯데손해보험', t: '1588-3344', k: 'n', e: 'lotteins', c: '#D6002B' },
+    { n: '흥국화재', t: '1688-1688', k: 'n', e: 'heungkukfire', c: '#E0007A' },
+    { n: 'NH농협손해보험', t: '1644-9000', k: 'n', e: 'nhfire', c: '#0B8F45' },
+    { n: 'MG손해보험', t: '1588-5959', k: 'n', e: 'mgins', c: '#0F7B8A' },
+    { n: '하나손해보험', t: '1566-3000', k: 'n', e: 'hanains', c: '#00A19A' },
+    { n: '캐롯손해보험', t: '1566-0300', k: 'n', e: 'carrotins', c: '#FF6A13' },
+    { n: 'AXA손해보험', t: '1566-1566', k: 'n', e: 'axa', c: '#1A1A8C' },
+    { n: 'AIG손해보험', t: '1544-2792', k: 'n', e: 'aig', c: '#1B3A6B' },
+    { n: '처브손해보험', t: '1566-5800', k: 'n', e: 'chubb', c: '#0A4E8C' },
+    { n: 'SGI서울보증', t: '1670-7000', k: 'n', e: 'sgic', c: '#0057A0' },
+    { n: '신한EZ손해보험', t: '1544-2580', k: 'n', e: 'shinhanez', c: '#1B6DE0' },
 
     /* 생명보험 22 */
-    { n: '삼성생명', t: '1588-3114', k: 'l', e: 'samsunglife' },
-    { n: '한화생명', t: '1588-6363', k: 'l', e: 'hanwhalife' },
-    { n: '교보생명', t: '1588-1001', k: 'l', e: 'kyobo' },
-    { n: '신한라이프', t: '1588-5580', k: 'l', e: 'shinhanlife' },
-    { n: 'NH농협생명', t: '1544-4000', k: 'l', e: 'nhlife' },
-    { n: '미래에셋생명', t: '1588-0220', k: 'l', e: 'miraeassetlife' },
-    { n: '동양생명', t: '1577-1004', k: 'l', e: 'tongyang' },
-    { n: '흥국생명', t: '1588-2288', k: 'l', e: 'heungkuklife' },
-    { n: 'DB생명', t: '1588-3131', k: 'l', e: 'dblife' },
-    { n: 'KDB생명', t: '1588-4040', k: 'l', e: 'kdblife' },
-    { n: 'KB라이프생명', t: '1588-3374', k: 'l', e: 'kblife' },
-    { n: 'ABL생명', t: '1588-6500', k: 'l', e: 'abllife' },
-    { n: 'AIA생명', t: '1588-9898', k: 'l', e: 'aia' },
-    { n: '라이나생명', t: '1588-0058', k: 'l', e: 'lina' },
-    { n: '메트라이프생명', t: '1588-9600', k: 'l', e: 'metlife' },
-    { n: '처브라이프생명', t: '1599-4600', k: 'l', e: 'chubblife' },
-    { n: '푸본현대생명', t: '1577-3311', k: 'l', e: 'fubonhyundai' },
-    { n: '하나생명', t: '1577-1112', k: 'l', e: 'hanalife' },
-    { n: 'IBK연금보험', t: '1577-4117', k: 'l', e: 'ibk' },
-    { n: 'iM라이프생명', t: '1588-4770', k: 'l', e: 'imlife' },
-    { n: 'BNP파리바카디프생명', t: '1688-1118', k: 'l', e: 'bnpparibas' },
-    { n: '교보라이프플래닛', t: '1566-0999', k: 'l', e: 'lifeplanet' }
+    { n: '삼성생명', t: '1588-3114', k: 'l', e: 'samsunglife', c: '#1428A0' },
+    { n: '한화생명', t: '1588-6363', k: 'l', e: 'hanwhalife', c: '#F47C20' },
+    { n: '교보생명', t: '1588-1001', k: 'l', e: 'kyobo', c: '#00857C' },
+    { n: '신한라이프', t: '1588-5580', k: 'l', e: 'shinhanlife', c: '#0046FF' },
+    { n: 'NH농협생명', t: '1544-4000', k: 'l', e: 'nhlife', c: '#0B8F45' },
+    { n: '미래에셋생명', t: '1588-0220', k: 'l', e: 'miraeassetlife', c: '#F26522' },
+    { n: '동양생명', t: '1577-1004', k: 'l', e: 'tongyang', c: '#00A5DE' },
+    { n: '흥국생명', t: '1588-2288', k: 'l', e: 'heungkuklife', c: '#E0007A' },
+    { n: 'DB생명', t: '1588-3131', k: 'l', e: 'dblife', c: '#00965E' },
+    { n: 'KDB생명', t: '1588-4040', k: 'l', e: 'kdblife', c: '#0B3C8C' },
+    { n: 'KB라이프생명', t: '1588-3374', k: 'l', e: 'kblife', c: '#E0A211' },
+    { n: 'ABL생명', t: '1588-6500', k: 'l', e: 'abllife', c: '#1D8FCB' },
+    { n: 'AIA생명', t: '1588-9898', k: 'l', e: 'aia', c: '#D6001C' },
+    { n: '라이나생명', t: '1588-0058', k: 'l', e: 'lina', c: '#00B8D9' },
+    { n: '메트라이프생명', t: '1588-9600', k: 'l', e: 'metlife', c: '#00857D' },
+    { n: '처브라이프생명', t: '1599-4600', k: 'l', e: 'chubblife', c: '#0A4E8C' },
+    { n: '푸본현대생명', t: '1577-3311', k: 'l', e: 'fubonhyundai', c: '#E4572E' },
+    { n: '하나생명', t: '1577-1112', k: 'l', e: 'hanalife', c: '#00A19A' },
+    { n: 'IBK연금보험', t: '1577-4117', k: 'l', e: 'ibk', c: '#0B5FA5' },
+    { n: 'iM라이프생명', t: '1588-4770', k: 'l', e: 'imlife', c: '#C2185B' },
+    { n: 'BNP파리바카디프생명', t: '1688-1118', k: 'l', e: 'bnpparibas', c: '#00965E' },
+    { n: '교보라이프플래닛', t: '1566-0999', k: 'l', e: 'lifeplanet', c: '#00A88E' }
   ];
 
   var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
@@ -23370,19 +23501,55 @@ window.DH_DATA = {
 
   function digits(s) { return (s || '').replace(/[^0-9]/g, ''); }
 
+  /* 회사 색 → 파스텔 바탕·테두리·진한 글자색 만들기 */
+  function rgb(h) {
+    h = h.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function mixColor(a, b, p) {
+    var A = rgb(a), B = rgb(b), out = '#';
+    for (var i = 0; i < 3; i++) {
+      var v = Math.round(A[i] * (1 - p) + B[i] * p);
+      v = Math.max(0, Math.min(255, v));
+      out += ('0' + v.toString(16)).slice(-2);
+    }
+    return out;
+  }
+  function vars(d) {
+    return ' style="--ipc:' + d.c +
+      ';--ipc-soft:' + mixColor(d.c, '#FFFFFF', 0.88) +
+      ';--ipc-wash:' + mixColor(d.c, '#FFFFFF', 0.76) +
+      ';--ipc-bd:' + mixColor(d.c, '#FFFFFF', 0.42) +
+      ';--ipc-ink:' + mixColor(d.c, '#0E2230', 0.45) + '"';
+  }
+
   var state = { tab: 'all', q: '' };
 
   function cardsHTML(list) {
     return list.map(function (d) {
-      var isLife = d.k === 'l';
-      return '<a class="ip-card' + (isLife ? ' ip-life' : ' ip-nonlife') + '" href="tel:' + digits(d.t) + '"' +
+      return '<a class="ip-card"' + vars(d) + ' href="tel:' + digits(d.t) + '"' +
         ' aria-label="' + d.n + ' ' + d.t + ' 전화 걸기">' +
-        '<span class="ip-tag">' + (isLife ? '생명' : '손해') + '</span>' +
-        '<b class="ip-nm' + (d.n.length >= 10 ? ' ip-long' : '') + '">' + d.n + '</b>' +
+        '<b class="ip-nm' + (d.n.length >= 9 ? ' ip-long' : '') + '">' + d.n + '</b>' +
         '<span class="ip-num">' + d.t + '</span>' +
         '<span class="ip-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.5 3.9-2.1 1.4a12.4 12.4 0 0 0 5.4 5.4l1.4-2.1 3.9 1.5v2.9a2.2 2.2 0 0 1-2.4 2.2A17.6 17.6 0 0 1 4.4 5.9 2.2 2.2 0 0 1 6.6 3.5Z"/></svg></span>' +
         '</a>';
     }).join('');
+  }
+
+  /* 회사 이름이 두 줄로 끊기지 않게 — 넘칠 때만 글자를 조금씩 줄여 한 줄 유지 */
+  function fitNames() {
+    var grid = document.getElementById('ip-grid');
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll('.ip-nm'), function (el) {
+      el.style.fontSize = '';
+      var guard = 0;
+      while (el.scrollWidth > el.clientWidth + 1 && guard < 16) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = (fs - 0.4) + 'px';
+        guard++;
+      }
+    });
   }
 
   function render() {
@@ -23406,6 +23573,7 @@ window.DH_DATA = {
       : '<p class="ip-empty">찾는 보험사가 없습니다. 이름을 줄여 보세요. (예: 삼성, ㅅㅅㅅ, 1588)</p>';
     var cnt = document.getElementById('ip-count');
     if (cnt) cnt.textContent = list.length + '곳';
+    fitNames();
   }
 
   function init() {
@@ -23430,6 +23598,11 @@ window.DH_DATA = {
         });
         render();
       });
+    });
+
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt); rt = setTimeout(fitNames, 120);
     });
 
     render();
