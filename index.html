@@ -8351,6 +8351,210 @@ html.fs-xlarge .hero-sub {
   font-size: calc(18px + var(--fs-add, 0px));
 }
 
+/* ==========================================================
+   2026-12-07 — 🏥 병원 카드 · 네이버 지도 버튼 · 네모칸 박스 다듬기
+   ① 병원 이름·본문 글씨를 선명한 검정으로 (이름은 크고 굵게)
+   ② '네이버 지도' 버튼 — 연민트 바탕 + 초록 테두리 + 검정 글씨
+   ③ 네모칸 박스를 KCD-9 카드처럼
+      : 은은한 파스텔 바탕 · 같은 색 얇은 테두리 · 왼쪽 두꺼운 색 띠
+   ========================================================== */
+
+/* ---------- ①·③ 병원 카드 (아이 병원 16곳 · 대구 병원 87곳) ---------- */
+.dh-list > .dh-card {
+  gap: 6px;
+  padding: 12px 12px 11px 13px;
+  border-radius: 15px;
+  background: var(--hpc-bg, #F2F7FF);
+  border: 1.4px solid var(--hpc-ln, rgba(18, 71, 196, .24));
+  border-left: 6px solid var(--hpc-c, #1247C4);
+  box-shadow: 0 1px 2px rgba(40, 60, 90, .07);
+}
+/* 카드마다 파스텔 6색을 차례로 — KCD-9 카드와 같은 색조 */
+.dh-list > .dh-card:nth-child(6n+1) { --hpc-c: #1247C4; --hpc-bg: #EEF4FF; --hpc-ln: rgba(18, 71, 196, .24); }
+.dh-list > .dh-card:nth-child(6n+2) { --hpc-c: #0A6E68; --hpc-bg: #E9F8F5; --hpc-ln: rgba(10, 110, 104, .24); }
+.dh-list > .dh-card:nth-child(6n+3) { --hpc-c: #B3215A; --hpc-bg: #FDEEF4; --hpc-ln: rgba(179, 33, 90, .22); }
+.dh-list > .dh-card:nth-child(6n+4) { --hpc-c: #8A5508; --hpc-bg: #FEF5E4; --hpc-ln: rgba(138, 85, 8, .24); }
+.dh-list > .dh-card:nth-child(6n+5) { --hpc-c: #4B33A8; --hpc-bg: #F1EDFE; --hpc-ln: rgba(75, 51, 168, .24); }
+.dh-list > .dh-card:nth-child(6n+6) { --hpc-c: #37661A; --hpc-bg: #EEF8E6; --hpc-ln: rgba(55, 102, 26, .24); }
+
+/* 병원 이름 — 크고 굵은 검정 */
+.dh-name,
+.dh-card .dh-name {
+  font-size: calc(18px + var(--fs-add, 0px));
+  font-weight: 800;
+  line-height: 1.32;
+  color: #111111;
+  letter-spacing: -.03em;
+}
+#mom-kids .dh-name { font-size: calc(18.5px + var(--fs-add, 0px)); }
+
+/* 주소·진료시간·안내 문구 — 흐린 회색 대신 진한 검정 */
+.dh-card .dh-sub { color: #2B2B2B; font-weight: 600; }
+.dh-card .dh-addr { color: #111111; font-weight: 500; font-size: calc(13px + var(--fs-add, 0px) * .5); }
+.dh-card .kh-hours { color: #1A1A1A; font-weight: 500; }
+.dh-card .kh-hours b { color: #111111; font-weight: 800; }
+.dh-card .kh-hint { color: #A82A16; font-weight: 800; }
+#mom-kids .dh-card .dh-addr { font-size: calc(16px + var(--fs-add, 0px)); }
+
+/* ---------- ② '네이버 지도' 버튼 — 한눈에 버튼으로 보이게 ---------- */
+.kh-map,
+.dh-map,
+.dh-card .kh-map,
+.dh-card .dh-map,
+#mom-kids .kh-map,
+#mom-kids .dh-map {
+  color: #111111;
+  font-weight: 700;
+  background: #ECFDF5;
+  border: 1.5px solid #03C75A;
+  box-shadow: 0 2px 6px -2px rgba(3, 199, 90, .32), inset 0 1px 0 #FFFFFF;
+}
+.kh-map:hover,
+.dh-map:hover,
+#mom-kids .kh-map:hover,
+#mom-kids .dh-map:hover {
+  color: #111111;
+  background: #D8FAE5;
+  border-color: #02B052;
+}
+#mom-kids .kh-map, #mom-kids .dh-map { font-size: calc(15px + var(--fs-add, 0px)); }
+#daegu-hospitals .dh-map { font-size: calc(13.5px + var(--fs-add, 0px)); }
+
+/* 전화·지도 버튼 — 같은 높이로 나란히, 좁은 화면에서는 한 줄씩 꽉 차게 */
+.kh-actions { gap: 5px; }
+.kh-actions a { flex: 1 1 auto; justify-content: center; min-width: 0; min-height: 42px; padding: 7px 9px 8px; }
+.dh-actions a { min-height: 40px; }
+
+/* ---------- ③ 서류·절차 안내 네모칸 (진료기록 · 자동차 등록) ---------- */
+.doc-note,
+.doc-1206 .doc-note {
+  background: #F3FBF7;
+  border: 1.4px solid rgba(46, 130, 100, .28);
+  border-left: 5px solid #2E8264;
+  border-radius: 5px 14px 14px 5px;
+}
+.doc-note-warn,
+.doc-1206 .doc-note-warn {
+  background: #FEF9EE;
+  border-color: rgba(190, 148, 40, .36);
+  border-left-color: #C08A22;
+}
+.doc-car,
+.doc-1206 .doc-car {
+  background: #FFFCF3;
+  border: 1.4px solid rgba(168, 140, 74, .32);
+  border-left: 5px solid #C08A22;
+  border-radius: 5px 14px 14px 5px;
+}
+.doc-warn,
+.doc-1206 .doc-warn {
+  background: #FFF5EC;
+  border: 1.4px solid rgba(190, 110, 50, .32);
+  border-left: 4px solid #D2661F;
+  border-radius: 4px 10px 10px 4px;
+}
+.doc-steps li,
+.doc-1206 .doc-steps li {
+  background: #F5FBF8;
+  border: 1.4px solid rgba(46, 130, 100, .26);
+  border-left: 4px solid #4E9C6E;
+  border-radius: 4px 11px 11px 4px;
+}
+.doc-links a,
+.doc-1206 .doc-links a {
+  background: #F4FBF7;
+  border: 1.4px solid rgba(40, 120, 90, .32);
+  border-left: 4px solid #2E8264;
+  border-radius: 4px 11px 11px 4px;
+}
+.doc-office,
+.doc-1206 .doc-office {
+  background: #FEFBF2;
+  border: 1.4px solid rgba(168, 140, 74, .32);
+  border-left: 3px solid #C08A22;
+  border-radius: 3px 11px 11px 3px;
+}
+.doc-prep-item,
+.doc-1206 .doc-prep-item {
+  background: #FEFBF2;
+  border: 1.4px solid rgba(176, 148, 84, .34);
+  border-left: 3px solid #C08A22;
+  border-radius: 3px 11px 11px 3px;
+}
+.doc-fax,
+.doc-1206 .doc-fax {
+  border: 1.5px solid rgba(186, 148, 60, .46);
+  border-left: 5px solid #C08A22;
+  border-radius: 5px 16px 16px 5px;
+}
+
+/* 큰 코너 상자도 같은 방식으로 — 왼쪽에 색 띠 하나 */
+.kid-corner {
+  border: 1.5px solid rgba(186, 138, 172, .26);
+  border-left: 6px solid rgba(204, 120, 158, .5);
+  border-radius: 6px 18px 18px 6px;
+}
+details.doc-1206 {
+  border-left: 6px solid rgba(176, 137, 47, .55);
+  border-radius: 6px 16px 16px 6px;
+}
+
+/* 보험 안내 카드도 파스텔 바탕으로 (띠 색은 이미 카드마다 다름) */
+.iw-card { background: #F7FBFA; }
+.iw-card[data-tone="ca"] { background: #FDF3F6; }
+.iw-card[data-tone="yu"] { background: #FEF9EC; }
+.iw-card[data-tone="so"] { background: #FEF4ED; }
+.iw-card[data-tone="sz"] { background: #FDF9EC; }
+.iw-card[data-tone="br"] { background: #F2F6FE; }
+.iw-card[data-tone="jo"] { background: #F3F4FE; }
+.iw-card[data-tone="ch"] { background: #FBF2FA; }
+.iw-card[data-tone="hd"] { background: #FDF2F3; }
+.iw-card[data-tone="mi"] { background: #FDF2F3; }
+.iw-card[data-tone="et"] { background: #F6F3FE; }
+.iw-card[data-tone="info"] { background: #EFF9F7; }
+
+@media (max-width: 380px) {
+  .dh-name, .dh-card .dh-name { font-size: calc(17.5px + var(--fs-add, 0px)); }
+  #mom-kids .dh-name { font-size: calc(18px + var(--fs-add, 0px)); }
+}
+
+/* ==========================================================
+   2026-12-07 — 🏥 병원 바로가기 4카드 (E-Gen · 심평원 · 나의건강기록 · 건강e음)
+   위아래 여백·아이콘·카드 높이를 줄여 한눈에 들어오게
+   아이콘은 왼쪽, 이름은 오른쪽 — 좌우 간격도 더 좁게
+   ========================================================== */
+.hf-cards { gap: 6px; margin: 9px 0 11px; }
+.hf-cards .hub-link {
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 7px; padding: 6px 8px; border-radius: 12px; min-height: 0;
+  box-shadow: 0 6px 13px -11px rgba(24, 78, 62, .55), inset 0 1px 0 #fff;
+}
+.hf-cards .hub-link::before { height: 40%; opacity: .55; }
+.hf-cards .app-badge,
+.hf-cards .app-ico { width: 34px; height: 34px; border-radius: 10px; }
+.hf-cards .app-ico svg { width: 34px; height: 34px; filter: drop-shadow(0 3px 4px rgba(35, 95, 125, .3)); }
+.hf-cards .app-badge {
+  box-shadow: 0 4px 9px -6px rgba(30, 120, 95, .8), inset 0 1px 0 #fff;
+}
+.hf-cards .app-badge i,
+.hf-cards .app-badge-emg i { font-size: 21px; filter: none; }
+.hf-cards .app-glitz::after {
+  left: 2px; right: 2px; top: 2px;
+  border-radius: 8px 8px 60% 60% / 8px 8px 14px 14px;
+}
+.hf-cards .hub-link b {
+  margin-top: 0; font-size: 13.5px; font-weight: 900; line-height: 1.24;
+  text-align: left; letter-spacing: -.03em;
+}
+.hf-cards .hub-tag {
+  position: static; margin-left: auto; padding: 1px 4px 2px;
+  font-size: 9px; border-radius: 5px; white-space: nowrap;
+}
+@media (min-width: 721px) {
+  .hf-cards { gap: 8px; }
+  .hf-cards .hub-link { padding: 7px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -22335,7 +22539,7 @@ window.DH_DATA = {
     m.target = '_blank';
     m.rel = 'noopener';
     m.appendChild(el('span', 'dh-ico', '📍'));
-    m.appendChild(el('span', null, '지도'));
+    m.appendChild(el('span', null, '네이버 지도'));
     m.title = name + ' 네이버 지도에서 찾기';
     box.appendChild(m);
     return box;
