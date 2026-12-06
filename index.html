@@ -1071,20 +1071,6 @@ footer {
 .foot-link .foot-point { animation-duration: 1.5s; }
 .foot-arrow { font-size: .88em; opacity: .95; }
 
-.foot-share {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  flex: 0 1 auto; padding: 14px 26px;
-  font: inherit; font-size: 19px; font-weight: 700; letter-spacing: -.01em;
-  color: #0F5148;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F0FAF5 100%);
-  border: 1.5px solid rgba(15, 81, 72, .42);
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 12px 24px -18px rgba(15, 76, 66, .7), inset 0 1px 0 #fff;
-  transition: background .18s, border-color .18s, transform .16s;
-}
-.foot-share:hover { background: linear-gradient(180deg, #FFFFFF 0%, #E3F6EC 100%); border-color: rgba(15, 81, 72, .62); transform: translateY(-1px); }
-.foot-share .btn-ico { width: 22px; height: 22px; color: #0F5148; filter: none; }
 .foot-note {
   margin: 16px auto 0; max-width: 40ch;
   font-size: 15.5px; line-height: 1.65; color: #3F4C45;
@@ -1093,9 +1079,8 @@ footer {
 @media (max-width: 640px) {
   .foot-blog { padding: 20px 14px 22px; border-radius: 18px; }
   .foot-actions { flex-direction: column; gap: 10px; }
-  .foot-link, .foot-wt, .foot-share { width: 100%; max-width: none; flex: 0 0 auto; }
+  .foot-link, .foot-wt { width: 100%; max-width: none; flex: 0 0 auto; }
   .foot-link, .foot-wt { font-size: 19px; padding: 15px 12px; }
-  .foot-share { font-size: 18px; padding: 14px 16px; }
 }
 
 /* ---------- 토스트 ---------- */
@@ -1282,7 +1267,7 @@ footer {
   .hero h1, .hero-sub, .panel-head h2, .panel-head p, .foot-mark, .foot-note { color: #221D17 !important; text-shadow: none !important; }
   .hero h1 em { background: none !important; color: #7A5A18 !important; -webkit-text-fill-color: #7A5A18 !important; filter: none; }
   .privacy { background: #fff !important; border-color: #ccc !important; color: #333 !important; backdrop-filter: none; }
-  .tabs, .result-actions, .result-resetbar, .form-foot, .toast, .dock, .foot-share, .quote-actions, .quote-lower { display: none !important; }
+  .tabs, .result-actions, .result-resetbar, .form-foot, .toast, .dock, .quote-actions, .quote-lower { display: none !important; }
   .foot-link, .foot-wt { color: #0F4C42 !important; background: #fff !important; border-color: #bbb !important; box-shadow: none !important; }
   .quote-card { break-inside: avoid; box-shadow: none; }
   .card { box-shadow: none; break-inside: avoid; }
@@ -5063,24 +5048,6 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
   .jump-tx { font-size: 10.5px; }
 }
 
-/* ---------- 상단 공유 버튼 ---------- */
-.hero-share { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; margin: 8px 0 2px; }
-.hero-share-b {
-  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-  padding: 9px 16px; border-radius: 999px;
-  font-family: inherit; font-size: calc(14.5px + var(--fs-add, 0px)); font-weight: 800; color: #4A3A12;
-  background: linear-gradient(160deg, #FFF8EC 0%, #FDEBCB 55%, #F7D9A8 100%);
-  border: 1.5px solid rgba(176, 137, 47, .55);
-  box-shadow: 0 14px 24px -20px rgba(80, 60, 40, .85), inset 0 1px 0 #fff;
-}
-.hero-share-b:hover { border-color: #A07C33; }
-.hero-share-b:active { transform: scale(.98); }
-.hero-share-b:focus-visible { outline: 3px solid #B5913D; outline-offset: 2px; }
-.hs-ico { font-size: 15px; }
-.hero-share-sign { font-size: 12.5px; font-weight: 700; color: #8A7333; letter-spacing: .01em; }
-.hs-lotus { margin-left: 2px; }
-.foot-share-sign { font-size: 11.5px; font-weight: 700; opacity: .8; margin-left: 4px; }
-
 /* ---------- 상단 여백 줄이기 (사주·운세 메뉴가 빨리 보이도록) ---------- */
 .hero { margin-top: 8px; padding: 16px 16px 14px; border-radius: 22px; }
 .hero h1 { margin: 6px 0 2px; }
@@ -5088,7 +5055,6 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
 .hero-tag { margin: 4px 0 0; }
 .hero-rule { margin: 3px auto 4px; }
 .hero-fleur { height: 62px; margin: 2px -4px -8px; }
-.hero-share { margin: 6px 0 0; }
 .top-cta { margin-top: 9px; }
 .cta-card { min-height: 108px; padding: 12px 13px 11px; }
 .home-hub { margin-top: 10px; padding: 12px 12px 11px; }
@@ -7813,7 +7779,7 @@ details[open] > summary .fold-cue,
 /* 연락처 — 큰 박스 대신 작은 알약 한 줄, 색으로만 눈에 띄게 */
 .hero.xhero .hero-contact {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 5px 6px; margin: 10px 0 0; padding: 0; max-width: none;
+  gap: 5px 6px; margin: 12px 0 3px; padding: 0; max-width: none;
   border: 0; background: none; box-shadow: none; border-radius: 0;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
@@ -7837,17 +7803,6 @@ details[open] > summary .fold-cue,
 .hero.xhero.xmas-on .hc-fax { color: #FFB4BC; }
 .hero.xhero.xmas-on .hc-copy {
   background: rgba(255, 206, 140, .18); border: 1px solid rgba(255, 206, 140, .5); color: #FFE6BC;
-}
-
-/* 공유 버튼 — 단독 가운데 정렬 */
-.hero.xhero .hero-share { display: flex; justify-content: center; align-items: center; margin: 9px 0 0; }
-.hero.xhero .hero-share-b {
-  padding: 7px 18px 8px; border-radius: 999px; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800;
-}
-.hero.xhero.xmas-on .hero-share-b {
-  background: linear-gradient(180deg, rgba(255, 214, 140, .26), rgba(255, 180, 80, .16));
-  border: 1px solid rgba(255, 214, 150, .62); color: #FFEDC9;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 8px 18px -12px rgba(0, 0, 0, .9);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7883,50 +7838,61 @@ details[open] > summary .fold-cue,
 
 /* ==========================================================
    2026-12-06 — 🛡️ 전국 보험사 콜센터 (손해 17 · 생명 22)
-   밤빛 네이비 + 민트/골드 · 앞글자 배지 없이 이름만
+   기본은 접힘 · 밝은 크림·스카이·민트 / 손해=블루 · 생명=코랄
    ========================================================== */
-.ip {
-  margin: 26px auto 0; max-width: 1120px; padding: 20px 14px 18px; border-radius: 24px;
-  background:
-    radial-gradient(120% 70% at 50% -12%, #16394B 0%, rgba(22, 57, 75, 0) 60%),
-    radial-gradient(80% 60% at 100% 100%, rgba(90, 240, 200, .12), rgba(90, 240, 200, 0) 62%),
-    linear-gradient(180deg, #0B2432 0%, #081A26 58%, #06131D 100%);
-  border: 1px solid rgba(111, 243, 206, .22);
-  box-shadow: 0 30px 60px -42px rgba(3, 16, 24, .95), inset 0 1px 0 rgba(255, 255, 255, .08);
-  color: #EAF7F2;
+.ip-fold { margin: 26px auto 0; max-width: 1120px; }
+.ip-sum {
+  padding: 13px 13px;
+  background: linear-gradient(150deg, #FFFFFF 0%, #ECF8FF 46%, #EAFBF4 100%);
+  border: 1.7px solid rgba(56, 150, 214, .42);
+  border-radius: 20px;
+  box-shadow: 0 20px 38px -32px rgba(20, 80, 110, .55), inset 0 1px 0 #fff;
 }
-.ip-head { text-align: center; margin: 0 0 14px; }
-.ip-head h2 {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
-  margin: 0 0 6px; font-size: clamp(20px, 5vw, 27px); font-weight: 900; letter-spacing: -.03em;
-  color: #FFFFFF; word-break: keep-all;
+.ip-sum:hover {
+  background: linear-gradient(150deg, #FFFFFF 0%, #E2F4FF 46%, #E1FAF0 100%);
+  border-color: rgba(40, 132, 198, .72);
 }
-.ip-h-ico {
-  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
-  font-size: 21px; line-height: 1;
-  background: linear-gradient(160deg, rgba(111, 243, 206, .28), rgba(111, 243, 206, .1));
-  border: 1px solid rgba(111, 243, 206, .45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 22px -16px rgba(90, 240, 200, .9);
+.ip-sum .fold-em {
+  width: 44px; height: 44px; border-radius: 14px; font-size: 24px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #D3ECFF 55%, #AADCFF 100%);
+  border: 1px solid rgba(56, 150, 214, .42);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 18px -14px rgba(30, 120, 180, .8);
 }
-.ip-lead { margin: 0 auto; max-width: 640px; font-size: calc(13px + var(--fs-add, 0px)); line-height: 1.6; color: #9FC6C6; }
-.ip-lead b { color: #6FF3CE; }
+.ip-sum .fold-tx b {
+  color: #0D4A66; font-size: clamp(18px, 4.6vw, 24px); font-weight: 900; letter-spacing: -.03em;
+}
+.ip-sum .fold-tx small {
+  margin-top: 3px; color: #3C7E93; font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 800;
+}
+/* 펼치기·접기 색은 사이트 공통 규칙(굵은 파란 버튼 / 펼치면 차분한 회색)을 그대로 씁니다 */
+.ip-sum .fold-cue { padding: 9px 14px; font-size: calc(13.2px + var(--fs-add, 0px)); }
+.ip-fold[open] > .ip-sum { border-radius: 20px 20px 0 0; box-shadow: none; }
+
+.ip-body {
+  padding: 13px 12px 15px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FBFF 46%, #F2FCF8 100%);
+  border: 1.7px solid rgba(56, 150, 214, .42);
+  border-top: 1px dashed rgba(56, 150, 214, .42);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 26px 46px -38px rgba(20, 80, 110, .5), inset 0 1px 0 #fff;
+}
 
 .ip-find {
   display: flex; align-items: center; gap: 8px;
-  margin: 0 auto 10px; max-width: 640px; padding: 6px 8px 6px 12px;
-  border-radius: 999px; background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(111, 243, 206, .3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  margin: 2px auto 10px; max-width: 640px; padding: 6px 10px 6px 13px;
+  border-radius: 999px; background: #FFFFFF;
+  border: 1.5px solid rgba(56, 150, 214, .42);
+  box-shadow: 0 8px 18px -16px rgba(30, 100, 140, .7), inset 0 1px 0 #fff;
 }
-.ip-find-ico { font-size: 15px; opacity: .9; }
+.ip-find-ico { font-size: 15px; }
 .ip-q {
-  flex: 1; min-width: 0; padding: 8px 2px; border: 0; background: transparent; color: #F2FFFA;
+  flex: 1; min-width: 0; padding: 8px 2px; border: 0; background: transparent; color: #123C4E;
   font: inherit; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 700; outline: none;
 }
-.ip-q::placeholder { color: #7FA5A5; font-weight: 600; }
+.ip-q::placeholder { color: #7FA8B8; font-weight: 600; }
 .ip-count {
-  flex: none; padding: 4px 10px 5px; border-radius: 999px; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 900;
-  color: #06232B; background: linear-gradient(180deg, #8BF6D8, #4FD9B6);
+  flex: none; padding: 4px 11px 5px; border-radius: 999px; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 900;
+  color: #FFFFFF; background: linear-gradient(180deg, #4CB8F2, #2A93DA);
   font-variant-numeric: tabular-nums;
 }
 
@@ -7935,16 +7901,17 @@ details[open] > summary .fold-cue,
   display: inline-flex; align-items: center; gap: 5px;
   padding: 8px 14px 9px; border-radius: 999px; cursor: pointer;
   font: inherit; font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 800; letter-spacing: -.01em;
-  color: #BFE6E0; background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .16);
+  color: #2A6478; background: #FFFFFF;
+  border: 1.5px solid rgba(56, 150, 214, .3);
+  box-shadow: 0 8px 16px -16px rgba(30, 100, 140, .7);
   transition: background .15s, color .15s, border-color .15s;
 }
-.ip-tab:hover { border-color: rgba(111, 243, 206, .5); }
+.ip-tab:hover { border-color: rgba(40, 132, 198, .62); background: #F3FAFF; }
 .ip-tab.on {
-  color: #05222A; background: linear-gradient(180deg, #9BF7DC, #4FDDB9);
-  border-color: #6FF3CE; box-shadow: 0 8px 18px -14px rgba(90, 240, 200, 1);
+  color: #FFFFFF; background: linear-gradient(165deg, #4CB8F2 0%, #2A93DA 58%, #1B77BE 100%);
+  border-color: #1A70B3; box-shadow: 0 10px 18px -14px rgba(20, 90, 140, .85);
 }
-.ip-tab:focus-visible { outline: 3px solid #6FF3CE; outline-offset: 2px; }
+.ip-tab:focus-visible { outline: 3px solid #2A93DA; outline-offset: 2px; }
 
 .ip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 @media (min-width: 700px) { .ip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
@@ -7953,55 +7920,64 @@ details[open] > summary .fold-cue,
 .ip-card {
   position: relative; min-width: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: 1px 6px; padding: 9px 10px 10px 12px; border-radius: 13px;
-  text-decoration: none; color: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .035));
-  border: 1px solid rgba(255, 255, 255, .11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  gap: 1px 6px; padding: 9px 10px 10px 13px; border-radius: 13px;
+  text-decoration: none; color: #123C4E;
+  background: #FFFFFF;
+  border: 1.4px solid rgba(56, 150, 214, .26);
+  box-shadow: 0 10px 20px -20px rgba(20, 80, 110, .6), inset 0 1px 0 #fff;
   transition: transform .12s, border-color .12s, background .12s;
 }
 .ip-card::before {
-  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px;
-  background: #4FE0BE;
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 4px;
+  background: linear-gradient(180deg, #5FC2F5, #2A93DA);
 }
-.ip-card.ip-life::before { background: #FFD37A; }
-.ip-card:hover { transform: translateY(-1px); border-color: rgba(111, 243, 206, .55); background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .06)); }
-.ip-card:focus-visible { outline: 3px solid #6FF3CE; outline-offset: 2px; }
+.ip-card.ip-life::before { background: linear-gradient(180deg, #FFB59E, #F2795C); }
+.ip-card:hover {
+  transform: translateY(-1px); border-color: rgba(40, 132, 198, .6); background: #F7FCFF;
+  box-shadow: 0 14px 26px -22px rgba(20, 80, 110, .7);
+}
+.ip-card.ip-life:hover { border-color: rgba(242, 121, 92, .58); background: #FFF9F6; }
+.ip-card:focus-visible { outline: 3px solid #2A93DA; outline-offset: 2px; }
 
 .ip-tag {
   grid-row: 1; grid-column: 2; justify-self: end;
   padding: 1px 6px 2px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: .02em;
-  color: #073A38; background: rgba(111, 243, 206, .85);
+  color: #0B4E70; background: #DCEEFC; border: 1px solid rgba(56, 150, 214, .38);
 }
-.ip-card.ip-life .ip-tag { color: #4A3306; background: rgba(255, 211, 122, .9); }
+.ip-card.ip-life .ip-tag { color: #9C3B22; background: #FFE3D8; border-color: rgba(242, 121, 92, .42); }
 .ip-nm {
   grid-row: 1; grid-column: 1; min-width: 0;
-  font-size: calc(13.6px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em; color: #FFFFFF;
+  font-size: calc(13.6px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em; color: #10394B;
   line-height: 1.22; word-break: keep-all;
 }
 .ip-num {
   grid-row: 2; grid-column: 1; font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900;
-  letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #7CF3CE;
+  letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #1B77BE;
 }
-.ip-card.ip-life .ip-num { color: #FFE0A6; }
+.ip-card.ip-life .ip-num { color: #D95E41; }
 .ip-nm.ip-long { font-size: calc(11.9px + var(--fs-add, 0px)); letter-spacing: -.05em; }
-.ip-go { grid-row: 2; grid-column: 2; justify-self: end; display: inline-flex; color: #6FF3CE; opacity: .9; }
-.ip-card.ip-life .ip-go { color: #FFD37A; }
-.ip-go svg { width: 14px; height: 14px; filter: drop-shadow(0 0 5px rgba(111, 243, 206, .7)); }
+.ip-go { grid-row: 2; grid-column: 2; justify-self: end; display: inline-flex; color: #2A93DA; opacity: 1; }
+.ip-card.ip-life .ip-go { color: #F2795C; }
+.ip-go svg { width: 14px; height: 14px; }
 
 .ip-empty {
   grid-column: 1 / -1; margin: 6px 0 2px; padding: 16px 10px; text-align: center;
-  font-size: calc(13px + var(--fs-add, 0px)); font-weight: 700; color: #9FC6C6;
-  border-radius: 13px; background: rgba(255, 255, 255, .05); border: 1px dashed rgba(111, 243, 206, .32);
+  font-size: calc(13px + var(--fs-add, 0px)); font-weight: 700; color: #5B7F8E;
+  border-radius: 13px; background: #F6FBFF; border: 1px dashed rgba(56, 150, 214, .42);
 }
 .ip-note {
   margin: 12px 0 0; font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.6;
-  color: #8FB6B6; word-break: keep-all;
+  color: #64828F; word-break: keep-all;
 }
-.ip-note b { color: #CFF3E8; }
-@media (max-width: 420px) {
-  .ip { padding: 16px 10px 14px; border-radius: 20px; }
-  .ip-card { padding: 8px 8px 9px 11px; }
+.ip-note b { color: #1B6485; }
+@media (max-width: 430px) {
+  .ip-sum { padding: 11px 11px; align-items: flex-start; }
+  .ip-sum .fold-em { width: 38px; height: 38px; font-size: 21px; border-radius: 12px; }
+  .ip-sum .fold-em { margin-top: 1px; }
+  .ip-sum .fold-cue { padding: 8px 11px; margin-top: 1px; }
+  .ip-body { padding: 12px 10px 14px; border-radius: 0 0 18px 18px; }
+  .ip-sum { border-radius: 18px; }
+  .ip-card { padding: 8px 9px 9px 12px; }
   .ip-nm { font-size: calc(13.2px + var(--fs-add, 0px)); }
   .ip-num { font-size: calc(12.6px + var(--fs-add, 0px)); }
 }
@@ -8041,11 +8017,6 @@ details[open] > summary .fold-cue,
         <span class="hc-name"><span class="hc-spark" aria-hidden="true">&#10022;</span>신후선 팀장<span class="hc-spark" aria-hidden="true">&#10022;</span></span>
         <a class="hc-item hc-tel" href="tel:01057657410" title="010-5765-7410로 전화 걸기"><span class="hc-ico" aria-hidden="true">&#128222;</span><span class="hc-num">010-5765-7410</span></a>
         <button type="button" class="hc-item hc-fax" data-copy-fax title="모바일팩스 번호 복사"><span class="hc-ico" aria-hidden="true">&#128224;</span><span class="hc-lb">모바일팩스</span><span class="hc-num">0504-010-7410</span><span class="hc-copy" aria-hidden="true">복사</span></button>
-      </div>
-      <div class="hero-share">
-        <button type="button" class="hero-share-b" id="share-site-top" data-share-site>
-          <span class="hs-ico" aria-hidden="true">&#128279;</span> 이 페이지 공유하기
-        </button>
       </div>
     </div>
   </header>
@@ -9463,12 +9434,14 @@ details[open] > summary .fold-cue,
   </div>
 
   <!-- 🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 — 생활 법률 바로 위 -->
-  <!-- 🛡️ 2026-12-06 — 전국 보험사 콜센터 (손해 17 · 생명 22) -->
-  <section class="ip" id="ins-phone" aria-labelledby="ip-h">
-    <div class="ip-head">
-      <h2 id="ip-h"><span class="ip-h-ico" aria-hidden="true">🛡️</span>전국 보험사 콜센터 39곳</h2>
-      <p class="ip-lead">손해보험 17곳 · 생명보험 22곳 — 이름·초성·번호로 찾고, 누르면 바로 전화가 걸립니다.</p>
-    </div>
+  <!-- 🛡️ 2026-12-06 — 전국 보험사 콜센터 (손해 17 · 생명 22) — 기본은 접힌 채로 -->
+  <details class="fold ip-fold" id="ins-phone" aria-labelledby="ip-h">
+    <summary class="fold-sum ip-sum">
+      <span class="fold-em" aria-hidden="true">🛡️</span>
+      <span class="fold-tx"><b id="ip-h">전국 보험사 콜센터 39곳</b><small>손해보험 17곳 · 생명보험 22곳 · 이름·초성 검색 및 바로 전화</small></span>
+      <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+    </summary>
+    <div class="fold-body ip-body">
     <div class="ip-find">
       <span class="ip-find-ico" aria-hidden="true">🔎</span>
       <input type="search" id="ip-q" class="ip-q" placeholder="이름 · 초성 · 번호 (예: 삼성, ㅁㄹㅊ)" aria-label="보험사 이름·초성·전화번호 검색" autocomplete="off">
@@ -9481,7 +9454,8 @@ details[open] > summary .fold-cue,
     </div>
     <div class="ip-grid" id="ip-grid"></div>
     <p class="ip-note">※ 각 사 공식 홈페이지와 손해보험협회·생명보험협회 안내(2026년 12월) 기준 대표번호입니다. 손해보험사는 <b>긴급출동·사고접수</b>도 같은 번호로 연결되고, 24시간 운영 여부는 회사마다 다릅니다.</p>
-  </section>
+    </div>
+  </details>
 
   <section class="iw" id="ins-wiki" aria-labelledby="iw-h">
     <div class="iw-head">
@@ -9903,7 +9877,6 @@ details[open] > summary .fold-cue,
         <a class="foot-link" href="https://blog.naver.com/hooo2000" target="_blank" rel="noopener noreferrer"><span class="foot-point">👉</span> 네이버 블로그 바로가기 <span class="foot-arrow">↗</span></a>
         <a class="foot-wt" href="https://blog.naver.com/PostList.naver?blogId=hooo2000&amp;categoryNo=46" target="_blank" rel="noopener noreferrer"><span class="wt-emoji" aria-hidden="true">🎨</span> 감성 웹툰 보러가기 <span class="foot-arrow">↗</span></a>
         <a class="foot-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> 1:1 카톡 문의 · 상담하기 <span class="foot-arrow">↗</span></a>
-        <button class="foot-share" type="button" id="share-site" data-share-site><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기 <span class="foot-share-sign">매일그대와🪷</span></button>
       </div>
     </div>
     <div class="font-ctrl foot-font" role="group" aria-label="화면 글씨 크기">
@@ -25378,14 +25351,6 @@ window.DH_DATA = {
         while (next === cur && n > 1) next = Math.floor(Math.random() * n);
         paintQuote(next);
       }
-    });
-
-    /* 푸터·상단 — 페이지 공유 (모바일은 공유 시트, PC는 링크 복사) */
-    $$('[data-share-site]').forEach(function (siteShare) {
-      siteShare.addEventListener('click', function () {
-        shareWith({ title: '꽃길 · 생활 만능 쉼터', text: '꽃길 생활 만능 쉼터 — 생년월일로 보는 사주·궁합·오늘의 운세·신년·대운·토정비결에 행운의 로또·타로·꿈해몽·띠별 운세, 건강백과·산행 준비·세대별 실비 계산기·병원 찾기·생활 도구합까지 한곳에 (매일그대와🪷)', url: SITE_URL },
-          '꽃길 생활 만능 쉼터 — 사주·궁합·오늘의 운세·신년·대운·토정비결, 로또·타로·꿈해몽·띠별 운세, 건강백과·세대별 실비 계산기·병원 찾기·생활 도구합 (매일그대와🪷)\n' + SITE_URL);
-      });
     });
 
     /* 오른쪽 아래 — 맨 위·맨 아래로 즉시 이동 */
