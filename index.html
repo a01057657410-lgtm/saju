@@ -8556,6 +8556,64 @@ details.doc-1206 {
   .hf-cards .hub-link { padding: 7px 9px; }
 }
 
+/* ==========================================================
+   2026-12-07 — 📰 보케어 · 💬 매일그대와 카톡 카드
+   아이콘 오른쪽 옆에 이름이 나란히 오게, 아이콘은 조금 크고 화사하게
+   ========================================================== */
+.cta-ico {
+  width: 35px; height: 35px; border-radius: 11px; font-size: 20px;
+  border: 1.5px solid #FFFFFF;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, .98) 0 10%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(158deg, #EAF9FF 0%, #A8E1FC 52%, #63BFEC 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -6px 10px -8px rgba(20, 90, 130, .38),
+    0 5px 10px -7px rgba(20, 90, 130, .55);
+}
+.cta-kakao .cta-ico {
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, .99) 0 10%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(158deg, #FFE895 0%, #FFCE32 52%, #F2A600 100%);
+  border-color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -6px 10px -8px rgba(180, 130, 0, .38),
+    0 5px 10px -7px rgba(180, 130, 0, .55);
+}
+
+/* 좁은 화면(2열 카드) — 아이콘 옆에 이름, 설명은 아래 한 줄, 바로가기는 오른쪽 아래 */
+@media (max-width: 719px) {
+  .cta-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "ico b b" "sm sm go";
+    column-gap: 6px; row-gap: 5px; align-items: center;
+    padding: 10px 10px 10px;
+  }
+  .cta-tx { display: contents; }
+  .cta-tx b {
+    grid-area: b; align-self: center;
+    font-size: calc(16.5px + var(--fs-add, 0px)); line-height: 1.22; letter-spacing: -.03em;
+  }
+  .cta-tx small {
+    grid-area: sm; font-size: calc(11.4px + var(--fs-add, 0px)); line-height: 1.34;
+  }
+  .cta-go {
+    grid-area: go; justify-self: end; align-self: end; margin: 0;
+    padding: 3px 7px 4px; font-size: calc(10px + var(--fs-add, 0px)); white-space: nowrap;
+  }
+}
+@media (min-width: 720px) {
+  .cta-ico { width: 46px; height: 46px; border-radius: 14px; font-size: 25px; }
+}
+
+/* 아주 좁은 화면 — 바로가기는 화살표만 남겨 이름·설명 자리를 넓게 */
+@media (max-width: 359px) {
+  .cta-go { font-size: 0; padding: 3px 6px 4px; }
+  .cta-go span { font-size: calc(12.5px + var(--fs-add, 0px)); }
+  .cta-card { padding: 9px 9px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -8603,7 +8661,7 @@ details.doc-1206 {
     </a>
     <a class="cta-card cta-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" title="매일그대와 카카오톡 1:1 상담 — 보험·실비 청구 상담">
       <span class="cta-ico" aria-hidden="true">💬</span>
-      <span class="cta-tx"><b>매일그대와 카톡 상담</b><small>1:1 보험·실비 상담</small></span>
+      <span class="cta-tx"><b>매일그대와</b><small>1:1 보험·실비 상담</small></span>
       <span class="cta-go">상담하기 <span aria-hidden="true">↗</span></span>
     </a>
   </section>
