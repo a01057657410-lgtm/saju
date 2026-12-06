@@ -23807,7 +23807,7 @@ window.DH_DATA = {
 /* ==========================================================================
    자주 쓰는 서류 · 양식 · 절차 안내 (2026-12-06)
    · 모바일팩스 번호 복사 + 복사 안내 토스트
-   · 법정 서식 인쇄 · PDF 저장 (서식만 골라 인쇄)
+   · 법정 서식 인쇄 · PDF 저장 (고른 서식 한 장만 인쇄)
    ========================================================================== */
 (function () {
   'use strict';
@@ -23863,14 +23863,19 @@ window.DH_DATA = {
     copyFax();
   });
 
-  /* ---------- 서식만 골라 인쇄 · PDF 저장 ---------- */
-  var moved = null, movedFrom = null, movedNext = null;
+  /* ---------- 고른 서식 한 장만 인쇄 · PDF 저장 ----------
+     인쇄하는 동안에만 서식을 body 로 옮겨 그 한 장만 찍고,
+     인쇄가 끝나면(afterprint·창 복귀·20초) 원래 자리로 돌려놓습니다. */
+  var moved = null, movedFrom = null, movedNext = null, timer = null, onFocus = null;
 
   function restoreSheet() {
     if (!moved) return;
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (onFocus) { window.removeEventListener('focus', onFocus); onFocus = null; }
     if (movedNext && movedNext.parentNode === movedFrom) movedFrom.insertBefore(moved, movedNext);
     else movedFrom.appendChild(moved);
     moved.classList.remove('doc-print-only');
+    movedFrom.style.minHeight = '';
     moved = null; movedFrom = null; movedNext = null;
   }
 
@@ -23879,15 +23884,19 @@ window.DH_DATA = {
     if (!sheet) return;
     var d = sheet.closest ? sheet.closest('details') : null;
     if (d && !d.open) d.open = true;
+    if (moved) restoreSheet();
     moved = sheet;
     movedFrom = sheet.parentNode;
     movedNext = sheet.nextSibling;
+    movedFrom.style.minHeight = Math.round(sheet.getBoundingClientRect().height) + 'px';
     document.body.appendChild(sheet);
     sheet.classList.add('doc-print-only');
     window.addEventListener('afterprint', restoreSheet, { once: true });
+    onFocus = function () { setTimeout(restoreSheet, 1200); };
+    window.addEventListener('focus', onFocus);
+    timer = setTimeout(restoreSheet, 20000);
     setTimeout(function () {
-      window.print();
-      setTimeout(restoreSheet, 1200);
+      try { window.print(); } catch (err) { /* 인쇄창을 못 열어도 서식은 되돌립니다 */ }
     }, 60);
   }
 
