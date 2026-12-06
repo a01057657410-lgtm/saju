@@ -5237,7 +5237,7 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
 }
 .hf-chips .hf-chip-dh:hover { filter: brightness(1.04); }
 .hf-chips .hf-chip-dh:active { transform: translateY(1px); }
-.hf-chips .hf-chip-dh .hf-dh-ar { font-size: 12px; opacity: .9; }
+.hf-chips .hf-chip-dh .hf-dh-ar { font-size: 15px; font-weight: 900; line-height: 1; opacity: 1; }
 
 /* ==========================================================
    2026-12-02 — 🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 검색
@@ -5439,8 +5439,10 @@ details[open] > summary .fold-cue { background: rgba(201, 162, 39, .16); }
 .iw-qa > summary:focus-visible { outline: 3px solid rgba(31, 143, 168, .5); outline-offset: -3px; }
 .iw-qa-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; font-size: 12.5px; font-weight: 900; color: #0B5E6B; background: #DDF3F1; border-radius: 8px; }
 .iw-qa-t { min-width: 0; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 800; line-height: 1.45; color: #1B3A38; letter-spacing: -.02em; word-break: keep-all; }
-.iw-qa-cue { flex: none; margin-left: auto; font-size: 12px; color: #4E8A82; transition: transform .16s; }
-.iw-qa[open] .iw-qa-cue { transform: rotate(180deg); }
+.iw-qa-cue { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; transition: filter .16s; }
+.iw-qa-cue .iqc-close { display: none; }
+.iw-qa[open] .iw-qa-cue .iqc-open { display: none; }
+.iw-qa[open] .iw-qa-cue .iqc-close { display: inline-flex; align-items: center; gap: 4px; }
 .iw-a { padding: 3px 13px 12px; }
 .iw-a p { margin: 8px 0 0; font-size: calc(13.2px + var(--fs-add, 0px)); line-height: 1.72; color: #37493F; word-break: keep-all; }
 .iw-a p b { color: #12564A; font-weight: 800; }
@@ -6249,7 +6251,7 @@ html.fs-xlarge .fd-grp .fd-chip .fd-em { font-size: 25px; }
 .phone-panel .crefia-click {
   flex: 0 0 auto;
   margin-left: auto;
-  padding: 5px 11px 6px;
+  padding: 4px 9px 5px;
   border-radius: 999px;
   font-size: calc(12.5px + var(--fs-add, 0px));
   font-weight: 900;
@@ -6315,22 +6317,39 @@ details[open] > summary .fold-cue,
   border-color: #4C5A63 !important;
   box-shadow: none !important;
 }
-/* 보험 백과 FAQ 줄 안 작은 ▾ — 파란 화살표로 또렷하게, 은은한 깜빡임 */
+/* 보험 백과 FAQ 줄 안 펼치기 — 굵은 버튼 배지 + 은은한 깜빡임
+   (12-06: 작은 ▾ 화살표가 눈에 안 보인다는 요청으로 '펼치기 ▾' 버튼 배지로 교체) */
+.iw-qa > summary { padding-right: 10px; }
 .iw-qa-cue {
-  color: #1D53D8 !important;
+  color: #FFFFFF !important;
   font-weight: 900 !important;
-  font-size: 14px !important;
-  animation: qaCueBlink 2.2s ease-in-out infinite;
+  font-size: calc(12.6px + var(--fs-add, 0px) * .5);
+  letter-spacing: -.02em;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+  background: linear-gradient(165deg, #3B78F0 0%, #1F55D6 58%, #163FAE 100%);
+  border: 1.5px solid #12379B;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(10, 30, 90, .35);
+  animation: cueBlink 2s ease-in-out infinite;
 }
-@keyframes qaCueBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .32; }
+.iw-qa-cue .iqc-ar { margin-left: 3px; font-size: .8em; line-height: 1; font-weight: 900; letter-spacing: 0; }
+
+.iw-qa > summary:hover .iw-qa-cue { filter: brightness(1.12); }
+/* 펼쳐진 줄은 차분한 회색 '접기' — 깜빡임 없음 */
+.iw-qa[open] .iw-qa-cue {
+  animation: none;
+  color: #FFFFFF !important;
+  background: linear-gradient(165deg, #78868F 0%, #5A6870 100%) !important;
+  border-color: #4C5A63 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .2);
 }
-.iw-qa[open] .iw-qa-cue { animation: none; opacity: 1; color: #5A6870 !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .phone-panel .crefia-btn, .phone-panel .crefia-finger, .phone-panel .crefia-click,
-  .fold-cue, .phone-sum-open, .note-cue, .iw-qa-cue { animation: none !important; }
+  .fold-cue, .phone-sum-open, .note-cue, .iw-qa-cue { animation: none !important; filter: none !important; }
 }
 
 /* ==========================================================
@@ -7693,7 +7712,7 @@ details[open] > summary .fold-cue,
         <div class="iw-faqs">
 
           <details class="iw-qa" id="iw-faq-0">
-            <summary><span class="iw-qa-n" aria-hidden="true">1</span><span class="iw-qa-t">실손보험 청구서류 — 1~5세대 한눈에</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">1</span><span class="iw-qa-t">실손보험 청구서류 — 1~5세대 한눈에</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p><b>세대별로 보장 범위가 다릅니다.</b> 1세대(2009년 9월까지 가입)는 손해보험사 상품이 자기부담 0%로 사실상 전액, 생명보험사 상품은 20% 자기부담이었습니다. 2세대(2009.10~2017.3)는 급여 90%·비급여 80~90%, 3세대(2017.4~2021.6)는 급여 90%·비급여 80%에 특정 비급여 제한, 4세대(2021.7~)는 급여 80%·비급여 70%입니다.</p>
               <p class="iw-caveat"><b>1세대도 '무조건 100%'는 아닙니다.</b> 1세대 안에서도 가입한 상품·시기·약관에 따라 통원 공제금액(건당 5천 원·1만 원 등)이나 보상하지 않는 항목이 있어, 실제로는 일부를 내는 경우가 있습니다. 금액은 내 증권에 붙은 약관의 자기부담금·보상 제외 조항으로 확인하세요.</p>
@@ -7708,7 +7727,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-1">
-            <summary><span class="iw-qa-n" aria-hidden="true">2</span><span class="iw-qa-t">운전자보험과 자동차보험은 무엇이 다른가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">2</span><span class="iw-qa-t">운전자보험과 자동차보험은 무엇이 다른가요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p><b>자동차보험</b>은 차와 사람의 피해를 보상합니다. 대인배상·대물배상·자기신체사고(자손)가 핵심이고, 상대방 치료비와 차량 수리비가 여기서 나갑니다.</p>
               <p><b>운전자보험</b>은 형사·행정 책임을 덮습니다. 교통사고처리지원금(형사합의금), 변호사 선임비, 벌금, 방어비용, 자동차사고 부상등급(후유장해) 등이 대표적입니다.</p>
@@ -7721,7 +7740,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-2">
-            <summary><span class="iw-qa-n" aria-hidden="true">3</span><span class="iw-qa-t">가족간병과 간호간병통합서비스는 어떻게 다른가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">3</span><span class="iw-qa-t">가족간병과 간호간병통합서비스는 어떻게 다른가요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p><b>가족간병</b>은 가족이 직접 병원에 붙어 간병하는 것입니다. 간병 관련 보장은 이름이 비슷해도 <b>두 가지가 전혀 다릅니다.</b></p>
               <ul>
@@ -7734,7 +7753,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-3">
-            <summary><span class="iw-qa-n" aria-hidden="true">4</span><span class="iw-qa-t">장기요양등급은 어떻게 신청하나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">4</span><span class="iw-qa-t">장기요양등급은 어떻게 신청하나요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p>국민건강보험공단(1577-1000)이나 주민센터에 <b>장기요양인정 신청서</b>를 내면, 공단 직원이 집으로 방문조사를 나옵니다. 의사소견서를 함께 내면 판정이 빨라집니다.</p>
               <p>조사 결과로 <b>등급판정위원회</b>가 1~5등급 또는 인지지원등급을 정합니다. 등급을 받으면 방문요양·방문목욕·주야간보호·시설급여 같은 서비스를 쓸 수 있습니다.</p>
@@ -7747,7 +7766,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-4">
-            <summary><span class="iw-qa-n" aria-hidden="true">5</span><span class="iw-qa-t">시민안전보험, 나도 들어 있나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">5</span><span class="iw-qa-t">시민안전보험, 나도 들어 있나요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p>시민안전보험은 <b>지자체가 주민을 위해 무료로 가입해 두는 보험</b>입니다. 내가 따로 신청하지 않아도 그 지역에 주민등록이 있으면 대개 자동으로 적용됩니다.</p>
               <p>자연재해, 화재·폭발·붕괴, 대중교통사고, 강력범죄 피해, 스쿨존 교통사고 등으로 사망하거나 후유장해가 남았을 때 보장합니다.</p>
@@ -7760,7 +7779,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-5">
-            <summary><span class="iw-qa-n" aria-hidden="true">6</span><span class="iw-qa-t">보험금을 거절당하거나 삭감당하면 어떻게 하나요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">6</span><span class="iw-qa-t">보험금을 거절당하거나 삭감당하면 어떻게 하나요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <ol>
                 <li><b>사유서를 받으세요.</b> 어떤 조항 때문에 거절·삭감했는지 서면으로 요구합니다.</li>
@@ -7774,7 +7793,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-6">
-            <summary><span class="iw-qa-n" aria-hidden="true">7</span><span class="iw-qa-t">보험금 청구 소멸시효가 3년이라던데요</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">7</span><span class="iw-qa-t">보험금 청구 소멸시효가 3년이라던데요</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p>상법 제662조에 따라 <b>보험금 청구권은 3년 동안 행사하지 않으면 소멸</b>합니다. 3년은 원칙적으로 보험금 지급사유(진단·사고)가 <b>발생한 때</b>부터 세고, 사고가 난 사실을 과실 없이 알 수 없었던 때에는 <b>안 날</b>부터 셉니다.</p>
               <ul>
@@ -7788,7 +7807,7 @@ details[open] > summary .fold-cue,
           </details>
 
           <details class="iw-qa" id="iw-faq-7">
-            <summary><span class="iw-qa-n" aria-hidden="true">8</span><span class="iw-qa-t">계약 전 알릴 의무(고지의무)란 무엇인가요?</span><span class="iw-qa-cue" aria-hidden="true">▾</span></summary>
+            <summary><span class="iw-qa-n" aria-hidden="true">8</span><span class="iw-qa-t">계약 전 알릴 의무(고지의무)란 무엇인가요?</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
             <div class="iw-a">
               <p>보험에 들 때 <b>병력·진찰·입원·수술·투약</b> 같은 중요한 사실을 보험사에 알려야 합니다. 고의나 중대한 과실로 알리지 않거나 거짓으로 알리면 계약이 해지되거나 보험금이 줄어들 수 있습니다.</p>
               <ul>
