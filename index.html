@@ -8614,6 +8614,47 @@ details.doc-1206 {
   .cta-card { padding: 9px 9px 9px; }
 }
 
+/* ==========================================================
+   2026-12-07 — 🌱 엄마·아이 행복 쉼터 히어로 일러스트
+   · 아이들이 뛰어노는 파스텔 그림을 섹션 맨 위에 크게 보여 주고
+   · 제목·안내 문구는 그림 아래로 살짝 겹치는 얇은 반투명 카드에 담아
+     검정 글씨 가독성을 그대로 지킨다.
+   ========================================================== */
+#mom-kids .mk-hero {
+  position: relative; margin: 0 0 0; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(160deg, #EAF6EC 0%, #FFF3F9 58%, #FFF8E9 100%);
+  border: 1px solid #fff;
+  box-shadow: 0 20px 38px -30px rgba(52, 92, 70, .6), inset 0 0 0 1px rgba(255, 255, 255, .55);
+}
+#mom-kids .mk-hero-art {
+  display: block; width: 100%; height: auto; max-width: 100%;
+}
+#mom-kids .mk-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+  background: linear-gradient(to top, rgba(255, 251, 247, .42) 0%, rgba(255, 251, 247, .18) 55%, rgba(255, 251, 247, 0) 100%);
+  pointer-events: none;
+}
+#mom-kids .mk-head {
+  position: relative; z-index: 2; text-align: center;
+  margin: -42px auto 14px; width: calc(100% - 14px); max-width: 680px;
+  padding: 15px 14px 14px; border-radius: 16px;
+  background: rgba(255, 253, 250, .95);
+  border: 1px solid rgba(255, 255, 255, .96);
+  box-shadow: 0 18px 32px -26px rgba(90, 50, 80, .7), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+#mom-kids .mk-head h2 { margin: 0 0 7px; }
+#mom-kids .mk-head .mk-lead { max-width: 620px; color: #4F4257; }
+
+@media (min-width: 720px) {
+  #mom-kids .mk-hero-art { height: 400px; object-fit: cover; object-position: center 52%; }
+  #mom-kids .mk-head { margin-top: -54px; margin-bottom: 18px; max-width: 740px; padding: 19px 24px 17px; }
+  #mom-kids .mk-head h2 { margin-bottom: 9px; }
+}
+@media (min-width: 1000px) {
+  #mom-kids .mk-hero-art { height: 440px; }
+}
+
 </style>
 </head>
 <body>
@@ -9405,6 +9446,13 @@ details.doc-1206 {
        · 입력은 브라우저 안에서만 계산하고 저장·전송하지 않습니다.
        ========================================================== -->
   <section class="mk" id="mom-kids" aria-labelledby="mk-h">
+    <div class="mk-hero">
+      <img class="mk-hero-art" src="assets/kids-park-hero-1100.webp"
+           srcset="assets/kids-park-hero-720.webp 720w, assets/kids-park-hero-1100.webp 1100w, assets/kids-park-hero-1536.webp 1536w"
+           sizes="(max-width: 420px) 94vw, (max-width: 720px) 96vw, 1080px"
+           width="1536" height="1024" loading="lazy" decoding="async"
+           alt="맑은 하늘 아래 꽃이 핀 초록 잔디밭에서 연과 바람개비를 들고 아이들이 신나게 뛰어놀고, 엄마가 아기를 안고 앉아 있는 따뜻한 파스텔 그림">
+    </div>
     <div class="mk-head">
       <h2 id="mk-h"><span class="mk-ico" aria-hidden="true">🌱</span>엄마·아이 행복 쉼터</h2>
       <p class="mk-lead">아이 기질과 진로, <b>예방접종·건강검진</b>, <b>100일·첫돌</b>, 학교·놀이터 <b>사고와 배상책임</b>, 대구 <b>아이 전문 병원</b>까지 — 아이 키우며 자주 찾는 다섯 가지를 한곳에 모았습니다. 생년월일은 이 화면 안에서만 계산하고 어디에도 저장하지 않습니다.</p>
