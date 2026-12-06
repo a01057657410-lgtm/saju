@@ -21709,15 +21709,10 @@ window.DH_DATA = {
   /* ---------- 결과 표시 ---------- */
   function mount(outId, formId, res) {
     var out = document.getElementById(outId);
-    var kind = outId.replace('out-', '');
-    var shareUrl = SITE_URL + '#' + kind;
     out.innerHTML = resetBarHTML(formId) + res.html + actionButtons(true, false, formId);
     out.hidden = false;
     summaries.push({ el: out, text: res.text });
 
-    $('[data-share]', out).addEventListener('click', function () {
-      shareWith({ title: '꽃길 생활 만능 쉼터', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
-    });
     $('[data-copy]', out).addEventListener('click', function () {
       copyText(res.text).then(function (ok) {
         toast(ok ? '결과 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.');
@@ -21752,7 +21747,6 @@ window.DH_DATA = {
   /* ---------- 결과 그리기(새 메뉴용) ---------- */
   function actionButtons(withReset, hideCopy, formId) {
     return '<div class="result-actions">' +
-      '<button class="btn btn-share" type="button" data-share><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>' +
       (hideCopy ? '' : '<button class="btn btn-outline" type="button" data-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>결과 요약 복사하기</button>') +
       (withReset === false ? '' : resetButtonHTML(formId)) +
       '</div>';
@@ -21760,11 +21754,7 @@ window.DH_DATA = {
 
   function wireResultButtons(out, res, opts) {
     opts = opts || {};
-    var shareUrl = SITE_URL + '#' + (opts.kind || 'saju');
-    var sb = $('[data-share]', out), cb = $('[data-copy]', out);
-    if (sb) sb.addEventListener('click', function () {
-      shareWith({ title: opts.title || '꽃길 생활 만능 쉼터', text: res.text, url: shareUrl }, res.text + '\n\n' + shareUrl);
-    });
+    var cb = $('[data-copy]', out);
     if (cb) cb.addEventListener('click', function () {
       copyText(res.text).then(function (ok) {
         toast(ok ? '결과 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.');
@@ -22420,18 +22410,13 @@ window.DH_DATA = {
         var rr = SAJU.compute(input);
         lastReport = REPORT.build(rr, nm);
         var out = document.getElementById('out-report');
-        var shareUrl = SITE_URL + '#report';
         var txt = REPORT.text(lastReport);
         out.innerHTML = resetBarHTML('form-report') + REPORT.html(lastReport) +
           '<div class="result-actions">' +
-          '<button class="btn btn-share" type="button" data-share><span class="btn-ico ico-share" aria-hidden="true"></span>친구에게 공유하기</button>' +
           '<button class="btn btn-outline" type="button" data-copy><span class="btn-ico ico-copy" aria-hidden="true"></span>요약 복사하기</button>' +
           resetButtonHTML('form-report') +
           '</div>';
         out.hidden = false;
-        $('[data-share]', out).addEventListener('click', function () {
-          shareWith({ title: '꽃길 생활 만능 쉼터 · 종합 해설서', text: txt, url: shareUrl }, txt + '\n\n' + shareUrl);
-        });
         $('[data-copy]', out).addEventListener('click', function () {
           copyText(txt).then(function (ok) { toast(ok ? '해설서 요약을 복사했습니다' : '복사가 되지 않았습니다. 화면을 길게 눌러 복사해 주세요.'); });
         });
