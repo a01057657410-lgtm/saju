@@ -6647,6 +6647,359 @@ details[open] > summary .fold-cue,
   .xmas *, .hero-brand, .hb-name, .hero-brand .hb-lotus, .hero-brand .hb-spark { animation: none !important; }
 }
 
+/* ==========================================================
+   2026-12-06 — 👶 엄마·아이 코너 (기질·진로 / 예방접종 / 기념일 /
+   학교·놀이터 사고·일배책 / 대구 아이 전문 병원·달빛어린이병원)
+   · 크림·연보라·연분홍 파스텔, 고딕체 큰 글씨, 390px 가로 넘침 없음
+   · 모든 입력은 브라우저 안에서만 계산 (저장·전송 없음)
+   ========================================================== */
+.mk {
+  margin: 26px auto 0; max-width: 1120px; padding: 20px 15px 22px; border-radius: 22px;
+  background: linear-gradient(158deg, #FFF6FA 0%, #F7F3FF 48%, #FFFBF1 100%);
+  border: 1.5px solid rgba(186, 138, 172, .26);
+  box-shadow: 0 22px 44px -36px rgba(90, 50, 80, .55), inset 0 1px 0 #fff;
+}
+.mk-flash { animation: mkFlash 1.7s ease-out 1; }
+@keyframes mkFlash {
+  0%, 100% { box-shadow: 0 22px 44px -36px rgba(90, 50, 80, .55), inset 0 1px 0 #fff; }
+  30% { box-shadow: 0 0 0 4px rgba(176, 106, 150, .38), 0 22px 44px -36px rgba(90, 50, 80, .55), inset 0 1px 0 #fff; }
+}
+.mk-head { text-align: center; margin: 0 0 12px; }
+.mk-head h2 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
+  margin: 0 0 6px; font-size: clamp(22px, 5.4vw, 28px); font-weight: 900;
+  color: #4A2742; letter-spacing: -.04em; line-height: 1.28; word-break: keep-all;
+}
+.mk-ico {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  font-size: 24px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFF2F8, #FBCFE3 55%, #EFA6C6);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px -8px rgba(150, 60, 110, .45), 0 7px 12px -9px rgba(140, 60, 100, .8);
+}
+.mk-lead {
+  margin: 0 auto; max-width: 620px; font-size: calc(13.6px + var(--fs-add, 0px));
+  line-height: 1.66; color: #5A4B62; word-break: keep-all;
+}
+.mk-lead b { color: #8E3E70; font-weight: 800; }
+
+/* 원터치 전화 */
+.mk-phone { margin: 0 0 14px; padding: 12px 11px 13px; border-radius: 16px;
+  background: linear-gradient(160deg, #FFFDF7, #FFF4F7 60%, #F7F1FF);
+  border: 1px solid rgba(186, 138, 172, .24); box-shadow: inset 0 1px 0 #fff; }
+.mk-phone-h { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 4px;
+  font-size: calc(14.4px + var(--fs-add, 0px)); font-weight: 900; color: #5A2E4C; letter-spacing: -.02em; }
+.mk-phone-note { margin: 0 0 9px; text-align: center; font-size: calc(11.8px + var(--fs-add, 0px)); color: #77687C; }
+.mk-tel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.mk-tel {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 9px 10px 10px; border-radius: 13px; text-decoration: none;
+  background: linear-gradient(162deg, #FFFFFF, #FFF9FB 62%, #FBEEF5);
+  border: 1px solid rgba(178, 120, 158, .34);
+  box-shadow: inset 0 1.5px 0 #fff, 0 8px 14px -12px rgba(120, 50, 90, .7);
+  transition: transform .12s, box-shadow .16s, border-color .16s;
+}
+.mk-tel:hover { border-color: rgba(160, 70, 125, .6); transform: translateY(-1px); }
+.mk-tel:active { transform: translateY(0); }
+.mk-tel-n { flex: none; display: grid; place-items: center; min-width: 46px; height: 40px; padding: 0 6px;
+  border-radius: 11px; font-size: calc(17px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  color: #fff; background: linear-gradient(165deg, #D4648F 0%, #B0406F 58%, #8D2C55 100%);
+  border: 1px solid #7E2449; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .38), 0 6px 11px -9px rgba(120, 30, 70, .9);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mk-tel-tx { min-width: 0; display: grid; gap: 1px; }
+.mk-tel-tx b { font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900; color: #4C2B44; line-height: 1.25; letter-spacing: -.02em; word-break: keep-all; }
+.mk-tel-tx small { font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 700; color: #7A6B80; line-height: 1.4; word-break: keep-all; }
+.mk-tel-re { background: linear-gradient(165deg, #E2574C 0%, #BE3327 58%, #9C2119 100%); border-color: #8A1D15; }
+.mk-tel-po { background: linear-gradient(165deg, #4E6BA8 0%, #33528F 58%, #243F77 100%); border-color: #1E3667; }
+.mk-tel-saf { background: linear-gradient(165deg, #3F8E86 0%, #2A716B 58%, #1D5854 100%); border-color: #174A46; }
+
+/* 코너 바로가기 */
+.mk-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px; }
+.mk-nav a {
+  flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 9px 11px 10px; border-radius: 999px; text-decoration: none;
+  font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; color: #5A3350;
+  background: rgba(255, 255, 255, .94); border: 1px solid rgba(178, 120, 158, .36);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 14px -13px rgba(120, 50, 90, .7);
+  white-space: nowrap;
+}
+.mk-nav a:hover { background: #FFF3F8; border-color: rgba(160, 70, 125, .55); }
+.mk-nav a span[aria-hidden] { font-size: 1.08em; line-height: 1; }
+
+/* 코너 카드 */
+.kid-corner {
+  margin-top: 13px; padding: 14px 12px 15px; border-radius: 18px;
+  background: rgba(255, 255, 255, .9); border: 1.5px solid rgba(186, 138, 172, .24);
+  box-shadow: 0 18px 34px -32px rgba(90, 50, 80, .5), inset 0 1px 0 #fff;
+  scroll-margin-top: 14px;
+}
+.kid-ch { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 9px; }
+.kid-em {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  font-size: 22px; line-height: 1; border: 1px solid #fff;
+  background: linear-gradient(160deg, #FFF7FB, #FBD9E9 55%, #F0B2CE);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px -8px rgba(150, 60, 110, .4), 0 7px 12px -9px rgba(140, 60, 100, .7);
+}
+.kid-ch-tx { min-width: 0; }
+.kid-ch h3 {
+  margin: 0 0 3px; font-size: clamp(17.5px, 4.5vw, 21px); font-weight: 900; color: #3E2A46;
+  letter-spacing: -.035em; line-height: 1.3; word-break: keep-all;
+}
+.kid-ch p { margin: 0; font-size: calc(12.8px + var(--fs-add, 0px)); line-height: 1.6; color: #63586C; word-break: keep-all; }
+.kid-ch p b { color: #8E3E70; font-weight: 800; }
+
+.kid-privacy {
+  display: flex; gap: 6px; margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
+  font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.55; color: #2F6B55;
+  background: #F2FBF6; border: 1px solid rgba(46, 130, 100, .22); word-break: keep-all;
+}
+.kid-privacy b { font-weight: 800; }
+
+/* 입력 폼 */
+.kid-form {
+  display: grid; gap: 12px; padding: 12px 11px 13px; border-radius: 15px;
+  background: linear-gradient(170deg, #FFFDFB, #FFF8FB 70%, #FBF6FF);
+  border: 1px solid rgba(178, 120, 158, .22);
+}
+.kid-form .form-row { margin-bottom: 0; gap: 9px; }
+.kid-form .field-label { margin-bottom: 0; font-size: calc(15.4px + var(--fs-add, 0px)); color: #4B3350; }
+.kid-form .field-label span { font-weight: 600; color: #8A7C90; font-size: .92em; }
+.kid-form .date-row { grid-template-columns: 1.6fr 1fr 1fr; max-width: 460px; }
+.kid-form .date-row input.year-input { padding: 12px 28px 12px 12px; font-size: 20px; }
+.kid-form .date-row input.year-input::placeholder { font-size: 15px; }
+.kid-form .date-row input.md-input { padding: 12px 26px 12px 10px; font-size: 19px; }
+.kid-form .date-row input.md-input::placeholder { font-size: 15.4px; }
+.kid-form .year-unit { right: 9px; font-size: 14.6px; }
+.kid-form .md-unit { right: 8px; font-size: 14.6px; }
+.kid-form .time-row { max-width: 230px; }
+.kid-form .year-hint { margin: 0; font-size: calc(11.8px + var(--fs-add, 0px)); }
+.kid-form .year-hint.is-ok::before { content: "✓ "; }
+.kid-time-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.kid-form .time-row { grid-template-columns: 1fr 1fr; max-width: 260px; }
+.kid-form .notime-chip span { font-size: calc(12.4px + var(--fs-add, 0px)); }
+.kid-form .year-wrap input:disabled { background: #F3EFF5; color: #A79CAE; }
+.kid-go {
+  width: 100%; padding: 14px 12px; border-radius: 13px; font: inherit;
+  font-size: calc(16.4px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em; color: #FFF9FD;
+  background: linear-gradient(165deg, #C2658F 0%, #A4456F 56%, #852F58 100%);
+  border: 1px solid #7A274C; cursor: pointer;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .34), 0 12px 20px -14px rgba(110, 30, 70, .9);
+  -webkit-tap-highlight-color: transparent; transition: transform .12s, filter .16s;
+}
+.kid-go:hover { filter: brightness(1.06); }
+.kid-go:active { transform: translateY(1px); }
+.kid-go:focus-visible { outline: 3px solid rgba(176, 106, 150, .55); outline-offset: 2px; }
+.kid-err { margin: 0; font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 800; color: #B3261E; line-height: 1.55; }
+.kid-err[hidden] { display: none; }
+
+/* 결과 */
+.kid-out { display: grid; gap: 10px; margin-top: 12px; }
+.kid-out[hidden] { display: none; }
+.kid-card {
+  padding: 12px 12px 13px; border-radius: 14px; background: #FFFFFF;
+  border: 1px solid rgba(160, 130, 168, .26); box-shadow: 0 12px 22px -22px rgba(70, 45, 90, .7);
+}
+.kid-card-h {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 7px;
+  font-size: calc(15px + var(--fs-add, 0px)); font-weight: 900; color: #43264A; letter-spacing: -.02em;
+}
+.kid-card-h .kid-card-em { font-size: 1.05em; line-height: 1; }
+.kid-p { margin: 6px 0 0; font-size: calc(13px + var(--fs-add, 0px)); line-height: 1.72; color: #3F3A48; word-break: keep-all; }
+.kid-p b { color: #8E3E70; font-weight: 800; }
+.kid-p:first-of-type { margin-top: 0; }
+.kid-sub { margin: 10px 0 0; font-size: calc(11.8px + var(--fs-add, 0px)); line-height: 1.6; color: #786E80; word-break: keep-all; }
+
+.kid-hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 11px; padding: 12px; border-radius: 15px;
+  background: linear-gradient(150deg, #FFF7FB, #F6F1FF 56%, #FFFBF2);
+  border: 1px solid rgba(176, 126, 166, .3);
+}
+.kid-hero-ch {
+  flex: none; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px;
+  font-size: 30px; font-weight: 900; color: #6B2D53; line-height: 1;
+  background: linear-gradient(160deg, #FFFFFF, #FBE3EF 60%, #F3C3DA);
+  border: 1px solid #EBB2CC; box-shadow: inset 0 2px 0 #fff, 0 8px 14px -12px rgba(120, 40, 80, .8);
+}
+.kid-hero-tx { min-width: 0; flex: 1 1 160px; }
+.kid-hero-tx b { display: block; font-size: calc(17.5px + var(--fs-add, 0px)); font-weight: 900; color: #46284E; letter-spacing: -.03em; line-height: 1.3; }
+.kid-hero-tx small { display: block; margin-top: 3px; font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 700; color: #75647C; line-height: 1.5; }
+.kid-keys { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.kid-key { padding: 2px 8px 3px; border-radius: 999px; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 900;
+  color: #8A335F; background: #FFF0F7; border: 1px solid rgba(180, 100, 145, .3); }
+.kid-pillars { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.kid-pillar { display: grid; place-items: center; gap: 1px; min-width: 46px; padding: 5px 7px 6px; border-radius: 10px;
+  background: #FFFDFE; border: 1px solid rgba(160, 130, 168, .3); }
+.kid-pillar small { font-size: 10.5px; font-weight: 800; color: #8A7C90; letter-spacing: 0; }
+.kid-pillar b { font-size: calc(15px + var(--fs-add, 0px)); font-weight: 900; color: #42263F; letter-spacing: -.02em; }
+.kid-pillar-day { background: #FFF3F9; border-color: rgba(180, 100, 145, .45); }
+
+/* 오행 막대 */
+.kid-oh { display: grid; gap: 5px; }
+.kid-oh-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46px; align-items: center; gap: 7px; }
+.kid-oh-k { font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 900; color: #4C3550; white-space: nowrap; }
+.kid-oh-bar { position: relative; height: 12px; border-radius: 999px; background: #F1EBF4; overflow: hidden; }
+.kid-oh-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; }
+.kid-oh-v { font-size: calc(11.8px + var(--fs-add, 0px)); font-weight: 800; color: #6E6076; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 예방접종·건강검진 */
+.kv-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 11px; border-radius: 13px;
+  background: linear-gradient(150deg, #F2FBF7, #F4F6FF 60%, #FFFBF2); border: 1px solid rgba(60, 140, 120, .26);
+}
+.kv-age { font-size: calc(14.6px + var(--fs-add, 0px)); font-weight: 900; color: #1E5450; letter-spacing: -.02em; }
+.kv-age b { color: #0F6F60; }
+.kv-today { font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 700; color: #5D7078; }
+.kv-group-h {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 12px 0 6px;
+  font-size: calc(14.2px + var(--fs-add, 0px)); font-weight: 900; color: #3B2F52; letter-spacing: -.02em;
+}
+.kv-group-h small { font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 700; color: #7E7188; }
+.kv-group-h.kv-now-h { color: #9A2D5C; }
+.kv-group-h.kv-soon-h { color: #28568C; }
+.kv-group-h.kv-past-h { color: #6F6676; }
+.kv-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.kv-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: start;
+  padding: 8px 10px 9px; border-radius: 11px; background: #FFFDFE;
+  border: 1px solid rgba(160, 130, 168, .22); border-left: 3px solid #CFC3D6;
+}
+.kv-row.kv-now { border-left-color: #D0528A; background: #FFF8FB; }
+.kv-row.kv-soon { border-left-color: #4A7FBF; }
+.kv-row.kv-past { border-left-color: #BDB6C2; background: #FBFAFC; }
+.kv-n { font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900; color: #3D3247; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+.kv-n small { display: block; margin-top: 2px; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 700; color: #766A80; line-height: 1.5; word-break: keep-all; }
+.kv-badge {
+  flex: none; align-self: start; padding: 3px 8px 4px; border-radius: 999px; white-space: nowrap;
+  font-size: calc(10.8px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.01em;
+  color: #7A4A16; background: #FFF4DF; border: 1px solid #EED3A2;
+}
+.kv-badge.kv-b-now { color: #FFF9FD; background: linear-gradient(165deg, #CE669A, #A83F73); border-color: #8C315E; }
+.kv-badge.kv-b-soon { color: #FFFDF8; background: linear-gradient(165deg, #5D8FCB, #2F65A6); border-color: #26568E; }
+.kv-badge.kv-b-past { color: #6D6473; background: #F0EDF3; border-color: #D8D2DE; }
+.kv-when { grid-column: 1 / -1; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 700; color: #6B6178; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.kv-when b { color: #42344E; font-weight: 800; }
+.kv-empty { margin: 2px 0; font-size: calc(12.4px + var(--fs-add, 0px)); color: #7A7080; }
+.kv-note { margin: 10px 0 0; padding: 9px 10px; border-radius: 10px; background: #FBF8FF;
+  border: 1px dashed rgba(140, 120, 160, .4); font-size: calc(11.4px + var(--fs-add, 0px)); line-height: 1.62; color: #5E5468; word-break: keep-all; }
+.kv-note b { color: #5B3A63; }
+.kid-fold { margin-top: 10px; border: 1px solid rgba(160, 130, 168, .28); border-radius: 12px; background: #FFFDFE; overflow: hidden; }
+.kid-fold > summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 11px; cursor: pointer;
+  font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 900; color: #4A3A54; list-style: none;
+}
+.kid-fold > summary::-webkit-details-marker { display: none; }
+.kid-fold > summary::marker { content: ""; }
+.kid-fold > summary:hover { background: #FBF6FF; }
+.kid-fold-b { padding: 0 10px 11px; }
+
+/* 기념일 */
+.ka-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ka-box { padding: 11px 10px 12px; border-radius: 13px; background: linear-gradient(160deg, #FFF9FC, #F8F2FF);
+  border: 1px solid rgba(176, 126, 166, .28); text-align: center; }
+.ka-box small { display: block; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 800; color: #7C6C86; }
+.ka-box b { display: block; margin-top: 3px; font-size: calc(23px + var(--fs-add, 0px)); font-weight: 900; color: #6B2D58; letter-spacing: -.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ka-box em { display: block; margin-top: 2px; font-style: normal; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 700; color: #7D6E86; }
+.ka-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ka-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 10px 9px; border-radius: 11px;
+  background: #FFFDFE; border: 1px solid rgba(160, 130, 168, .24); }
+.ka-row-k { font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 900; color: #453350; }
+.ka-row-d { font-size: calc(12.8px + var(--fs-add, 0px)); font-weight: 800; color: #2F4F6E; font-variant-numeric: tabular-nums; }
+.ka-row-w { margin-left: auto; font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 800; color: #7A6A86; }
+.ka-row.is-past { opacity: .62; }
+.ka-dday { display: inline-block; padding: 2px 7px 3px; border-radius: 999px; font-size: calc(10.8px + var(--fs-add, 0px)); font-weight: 900;
+  color: #FFF9FD; background: linear-gradient(165deg, #CE669A, #A83F73); border: 1px solid #8C315E; }
+.ka-dday.ka-dday-soon { color: #FFFDF8; background: linear-gradient(165deg, #5D8FCB, #2F65A6); border-color: #26568E; }
+
+/* 학교·놀이터 사고 · 일배책 */
+.kid-qa-wrap { display: grid; gap: 7px; }
+.kid-qa-note { margin: 8px 0 0; font-size: calc(11.4px + var(--fs-add, 0px)); line-height: 1.62; color: #5E5468; word-break: keep-all; }
+.kid-qa-note b { color: #5B3A63; }
+.kid-tips { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.kid-tips li { position: relative; padding-left: 17px; font-size: calc(12.6px + var(--fs-add, 0px)); line-height: 1.68; color: #3C3744; word-break: keep-all; }
+.kid-tips li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #D48AAF; }
+.kid-tips li b { color: #8E3E70; font-weight: 800; }
+
+/* 대구 아이 병원 */
+.kh-flags { display: flex; flex-wrap: wrap; gap: 4px; }
+.kh-flag { padding: 2px 7px 3px; border-radius: 999px; font-size: 10.8px; font-weight: 900; white-space: nowrap; border: 1px solid transparent; }
+.kh-flag-moon { color: #3B2C63; background: #EFE7FF; border-color: #CFBDF2; }
+.kh-flag-er { color: #FFFDF8; background: linear-gradient(180deg, #E2574C, #BE3327); }
+.kh-flag-kid { color: #1B5D4B; background: #E8F8F0; border-color: #A9DFC8; }
+.kh-flag-night { color: #23496F; background: #E8F2FB; border-color: #B7D4EC; }
+.kh-hours { display: grid; gap: 2px; margin: 1px 0 0; font-size: 11.6px; line-height: 1.5; color: #4B5663; word-break: keep-all; }
+.kh-hours b { color: #2C4A63; font-weight: 800; }
+.kh-hint { margin: 4px 0 0; font-size: 11.2px; font-weight: 700; color: #A0503F; }
+.kh-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.kh-actions a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px 7px; border-radius: 9px;
+  font-size: 12.4px; font-weight: 800; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.kh-tel { color: #FFFDF8; background: linear-gradient(180deg, #2F856B, #1C5E4C); border-color: rgba(20, 90, 70, .7); }
+.kh-map { color: #1B4F7A; background: #EDF6FE; border-color: #B9D7EF; }
+.kh-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.kh-tools a { display: inline-flex; align-items: center; gap: 5px; padding: 9px 11px 10px; border-radius: 11px;
+  font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 900; text-decoration: none; }
+.kh-tools .kh-egen { color: #FFFDF8; background: linear-gradient(165deg, #3D7FC4, #245E9C); border: 1px solid #1F5288; }
+.kh-tools .kh-call { color: #FFFDF8; background: linear-gradient(165deg, #E2574C, #BE3327); border: 1px solid #9E261C; }
+.kh-src { margin: 9px 0 0; font-size: 11.4px; line-height: 1.65; color: #5F6672; word-break: keep-all; }
+.kh-src b { color: #34495C; }
+
+/* 390 이하 미세 조정 */
+@media (max-width: 420px) {
+  .mk { padding: 16px 10px 18px; border-radius: 18px; }
+  .kid-corner { padding: 12px 10px 13px; border-radius: 16px; }
+  .kid-em { width: 36px; height: 36px; font-size: 20px; }
+  .mk-tel-grid { gap: 6px; }
+  .mk-tel { padding: 8px 8px 9px; gap: 6px; }
+  .mk-tel-n { min-width: 42px; height: 37px; font-size: calc(15.4px + var(--fs-add, 0px)); }
+  .mk-tel-tx b { font-size: calc(12.6px + var(--fs-add, 0px)); }
+  .mk-tel-tx small { font-size: calc(10.8px + var(--fs-add, 0px)); }
+  .mk-nav a { flex: 1 1 44%; }
+  .kv-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .kv-badge { justify-self: end; }
+  .kid-oh-row { grid-template-columns: 54px minmax(0, 1fr) 44px; }
+}
+@media (max-width: 360px) {
+  .mk-tel-grid { grid-template-columns: minmax(0, 1fr); }
+  .mk-nav a { flex: 1 1 100%; }
+  .ka-hero { grid-template-columns: minmax(0, 1fr); }
+  .kid-hero-ch { width: 54px; height: 54px; font-size: 26px; }
+}
+@media (min-width: 720px) {
+  .mk { padding: 24px 22px 26px; }
+  .mk-tel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kid-corner { padding: 18px 18px 19px; }
+  .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ka-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kid-qa-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .kid-qa-wrap .kid-qa-wide { grid-column: 1 / -1; }
+}
+
+/* 예방접종 '지난 항목' 접기 배지 */
+.mk-fold-cue {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px 4px; border-radius: 999px; white-space: nowrap;
+  font-size: calc(11.2px + var(--fs-add, 0px) * .5); font-weight: 900; color: #FFFDF8;
+  background: linear-gradient(165deg, #3B78F0 0%, #1F55D6 58%, #163FAE 100%);
+  border: 1.5px solid #12379B;
+}
+.mk-fold-cue .mk-fc-close { display: none; }
+.kid-fold[open] > summary .mk-fold-cue .mk-fc-open { display: none; }
+.kid-fold[open] > summary .mk-fold-cue .mk-fc-close { display: inline; }
+.kid-fold[open] > summary .mk-fold-cue {
+  background: linear-gradient(165deg, #78868F 0%, #5A6870 100%); border-color: #4C5A63;
+}
+
+/* 아~주 좁은 화면(320~360px) — 생년월일 칸 글자를 줄여 '예: 2020'이 잘리지 않게 */
+@media (max-width: 360px) {
+  .kid-form .date-row { grid-template-columns: 1.75fr 1fr 1fr; }
+  .kid-form .date-row input.year-input { padding-right: 20px; font-size: 18px; }
+  .kid-form .date-row input.year-input::placeholder { font-size: 13px; }
+  .kid-form .year-unit { right: 6px; font-size: 12px; }
+  .kid-form .date-row input.md-input { padding-right: 14px; font-size: 16px; }
+  .kid-form .date-row input.md-input::placeholder { font-size: 12.6px; }
+  .kid-form .md-unit { right: 4px; font-size: 10.8px; }
+}
+
 </style>
 </head>
 <body>
@@ -6753,6 +7106,10 @@ details[open] > summary .fold-cue,
       <div class="hh-tile" role="button" tabindex="0" data-hh-tab="tools" data-hh-keys="계산기 만능 계산 생활 계산 실비 계산기 세대별 실손">
         <span class="hh-em" aria-hidden="true">🧮</span>
         <span class="hh-tx"><b>만능계산기</b><small>생활 계산 20여 가지</small></span>
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#mom-kids" data-hh-keys="육아 아이 아기 엄마 소아과 소아청소년과 아동병원 달빛어린이병원 예방접종 접종 건강검진 기질 진로 100일 돌 개월수 기념일 학교 사고 일배책">
+        <span class="hh-em" aria-hidden="true">👶</span>
+        <span class="hh-tx"><b>엄마·아이</b><small>기질 · 예방접종 · 기념일 · 아이병원</small></span>
       </div>
       <div class="hh-tile" role="button" tabindex="0" data-hh-go="#phone-sec" data-hh-keys="전화 전화번호 보험사 카드 긴급 민원">
         <span class="hh-em" aria-hidden="true">📞</span>
@@ -7249,6 +7606,269 @@ details[open] > summary .fold-cue,
       </section>
     </main>
   </div>
+
+  <!-- ==========================================================
+       2026-12-06 — 👶 엄마·아이 코너 (5가지)
+        ① 아이 기질·진로 풀이  ② 예방접종·영유아 건강검진 계산기
+        ③ 학교·놀이터 사고 & 일배책 가이드  ④ 개월 수·100일·돌 계산기
+        ⑤ 대구 아이 전문 병원·달빛어린이병원
+       · 입력은 브라우저 안에서만 계산하고 저장·전송하지 않습니다.
+       ========================================================== -->
+  <section class="mk" id="mom-kids" aria-labelledby="mk-h">
+    <div class="mk-head">
+      <h2 id="mk-h"><span class="mk-ico" aria-hidden="true">👶</span>엄마·아이 코너</h2>
+      <p class="mk-lead">아이 기질과 진로, <b>예방접종·건강검진</b>, <b>100일·첫돌</b>, 학교·놀이터 <b>사고와 배상책임</b>, 대구 <b>아이 전문 병원</b>까지 — 아이 키우며 자주 찾는 다섯 가지를 한곳에 모았습니다. 생년월일은 이 화면 안에서만 계산하고 어디에도 저장하지 않습니다.</p>
+    </div>
+
+    <!-- 🚨 원터치 전화 -->
+    <div class="mk-phone" aria-labelledby="mk-ph-h">
+      <p class="mk-phone-h" id="mk-ph-h"><span aria-hidden="true">🚨</span>급할 때 원터치 전화</p>
+      <p class="mk-phone-note">번호를 누르면 바로 전화가 걸립니다. 숨이 힘들거나 의식이 흐리면 망설이지 말고 119부터.</p>
+      <div class="mk-tel-grid">
+        <a class="mk-tel" href="tel:119"><span class="mk-tel-n mk-tel-re" aria-hidden="true">119</span><span class="mk-tel-tx"><b>응급·구급차</b><small>야간 병원·약국 안내</small></span></a>
+        <a class="mk-tel" href="tel:112"><span class="mk-tel-n mk-tel-po" aria-hidden="true">112</span><span class="mk-tel-tx"><b>경찰</b><small>아이 실종·미아 신고</small></span></a>
+        <a class="mk-tel" href="tel:1339"><span class="mk-tel-n mk-tel-saf" aria-hidden="true">1339</span><span class="mk-tel-tx"><b>질병관리청</b><small>예방접종·감염병 상담</small></span></a>
+        <a class="mk-tel" href="tel:129"><span class="mk-tel-n" aria-hidden="true">129</span><span class="mk-tel-tx"><b>보건복지부</b><small>육아·긴급복지 상담</small></span></a>
+        <a class="mk-tel" href="tel:110"><span class="mk-tel-n" aria-hidden="true">110</span><span class="mk-tel-tx"><b>정부 민원</b><small>지원금·행정 안내</small></span></a>
+        <a class="mk-tel" href="tel:117"><span class="mk-tel-n" aria-hidden="true">117</span><span class="mk-tel-tx"><b>학교폭력 신고</b><small>아이 안전 상담</small></span></a>
+        <a class="mk-tel" href="tel:1332"><span class="mk-tel-n" aria-hidden="true">1332</span><span class="mk-tel-tx"><b>금융감독원</b><small>보험·보이스피싱</small></span></a>
+      </div>
+    </div>
+
+    <nav class="mk-nav" aria-label="엄마·아이 코너 바로가기">
+      <a href="#kid-gijil"><span aria-hidden="true">🎨</span>기질·진로</a>
+      <a href="#kid-vaccine"><span aria-hidden="true">💉</span>예방접종·검진</a>
+      <a href="#kid-safety"><span aria-hidden="true">🩹</span>사고·일배책</a>
+      <a href="#kid-anniv"><span aria-hidden="true">🎂</span>개월·기념일</a>
+      <a href="#kid-hosp"><span aria-hidden="true">🏥</span>아이 병원</a>
+    </nav>
+
+    <!-- ① 기질·진로 -->
+    <article class="kid-corner" id="kid-gijil" aria-labelledby="kg-h">
+      <header class="kid-ch">
+        <span class="kid-em" aria-hidden="true">🎨</span>
+        <div class="kid-ch-tx">
+          <h3 id="kg-h">우리 아이 기질 · 진로 풀이</h3>
+          <p>태어난 날(과 시간)로 <b>오행·일간 기질</b>을 읽고, 학습 성향 · 부모가 대하는 팁 · 어울리는 진로를 따뜻하게 풀어 드립니다.</p>
+        </div>
+      </header>
+      <p class="kid-privacy"><span aria-hidden="true">🔒</span><span><b>생년월일·시간은 이 브라우저 안에서만 계산</b>하고 저장하거나 보내지 않습니다. 참고용 이야기이니 아이의 실제 성향이 언제나 먼저입니다.</span></p>
+      <form class="kid-form" id="kg-form" novalidate autocomplete="off">
+        <div class="form-row">
+          <label class="field-label" for="kg-y">아이 생년월일 <span>(양력)</span></label>
+          <div class="date-row">
+            <span class="year-wrap">
+              <input type="text" id="kg-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 2020" aria-label="아이 출생 연도 (숫자 4자리)" enterkeyhint="next" autocomplete="off">
+              <span class="year-unit" aria-hidden="true">년</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="kg-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 3" aria-label="아이 출생 월 (1~12)" enterkeyhint="next" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">월</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="kg-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 15" aria-label="아이 출생 일 (1~31)" enterkeyhint="done" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">일</span>
+            </span>
+          </div>
+          <p class="year-hint" id="kg-yhint">숫자 4자리로 적어 주세요 (예: 2020)</p>
+        </div>
+        <div class="form-row">
+          <div class="kid-time-head">
+            <label class="field-label" for="kg-th">태어난 시간 <span>(선택)</span></label>
+            <label class="notime-chip" title="태어난 시간을 모르면 눌러 주세요"><input type="checkbox" id="kg-notime" checked><span>시간 모름</span></label>
+          </div>
+          <div class="time-row">
+            <span class="year-wrap">
+              <input type="text" id="kg-th" class="md-input time-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 14" aria-label="태어난 시 (0~23시)" enterkeyhint="next" autocomplete="off" disabled>
+              <span class="md-unit" aria-hidden="true">시</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="kg-tm" class="md-input time-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 30" aria-label="태어난 분 (0~59분)" enterkeyhint="done" autocomplete="off" disabled>
+              <span class="md-unit" aria-hidden="true">분</span>
+            </span>
+          </div>
+          <p class="year-hint" id="kg-thint">모르면 ‘시간 모름’ 그대로 두세요. 시주 없이 여섯 글자로 봅니다.</p>
+        </div>
+        <button type="submit" class="kid-go">🎨 우리 아이 기질 보기</button>
+        <p class="kid-err" id="kg-err" hidden></p>
+      </form>
+      <div class="kid-out" id="out-kid-gijil" hidden></div>
+    </article>
+
+    <!-- ② 예방접종·영유아 건강검진 -->
+    <article class="kid-corner" id="kid-vaccine" aria-labelledby="kv-h">
+      <header class="kid-ch">
+        <span class="kid-em" aria-hidden="true">💉</span>
+        <div class="kid-ch-tx">
+          <h3 id="kv-h">예방접종 · 영유아 건강검진 계산기</h3>
+          <p>생년월일만 넣으면 <b>국가필수예방접종</b>과 <b>영유아 건강검진(1~8차)</b>의 표준 시기를 오늘 날짜로 계산해, 지금 챙길 것과 다가오는 일정을 보여 드립니다.</p>
+        </div>
+      </header>
+      <p class="kid-privacy"><span aria-hidden="true">🔒</span><span><b>생년월일은 이 화면에서만</b> 쓰고 저장하지 않습니다. 개별 아이의 접종 일정은 지연·누락에 따라 달라질 수 있으니 최종 확인은 병원·보건소에서 하세요.</span></p>
+      <form class="kid-form" id="kv-form" novalidate autocomplete="off">
+        <div class="form-row">
+          <label class="field-label" for="kv-y">아이 생년월일 <span>(양력)</span></label>
+          <div class="date-row">
+            <span class="year-wrap">
+              <input type="text" id="kv-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 2024" aria-label="아이 출생 연도 (숫자 4자리)" enterkeyhint="next" autocomplete="off">
+              <span class="year-unit" aria-hidden="true">년</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="kv-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 3" aria-label="아이 출생 월 (1~12)" enterkeyhint="next" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">월</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="kv-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 15" aria-label="아이 출생 일 (1~31)" enterkeyhint="done" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">일</span>
+            </span>
+          </div>
+          <p class="year-hint" id="kv-yhint">숫자 4자리로 적어 주세요 (예: 2024)</p>
+        </div>
+        <button type="submit" class="kid-go">💉 예방접종·검진 일정 보기</button>
+        <p class="kid-err" id="kv-err" hidden></p>
+      </form>
+      <div class="kid-out" id="out-kid-vaccine" hidden></div>
+    </article>
+
+    <!-- ③ 학교·놀이터 사고 & 일배책 -->
+    <article class="kid-corner" id="kid-safety" aria-labelledby="ks-h">
+      <header class="kid-ch">
+        <span class="kid-em" aria-hidden="true">🩹</span>
+        <div class="kid-ch-tx">
+          <h3 id="ks-h">학교 · 놀이터 사고 &amp; 일배책 가이드</h3>
+          <p>아이가 다쳤을 때, 남의 물건·사람을 다치게 했을 때 — <b>어린이보험·학교안전공제회·가족일상생활배상책임</b>에서 무엇이 되고 무엇이 안 되는지 한눈에 정리했습니다.</p>
+        </div>
+      </header>
+      <div class="kid-qa-wrap" aria-labelledby="ks-h">
+        <details class="iw-qa" id="kid-qa-1">
+          <summary><span class="iw-qa-n" aria-hidden="true">1</span><span class="iw-qa-t">아이가 다쳤을 때 — 먼저 무엇부터</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
+          <div class="iw-a">
+            <ul class="kid-tips">
+              <li><b>숨이 힘들거나 경련·의식 저하</b>라면 망설이지 말고 <b>119</b>. 대구의 소아전문응급의료센터는 <b>칠곡경북대학교병원</b>(북구 호국로 807, 24시간, 053-200-2100) 한 곳입니다.</li>
+              <li><b>열·설사·가벼운 상처</b>는 응급실보다 <b>달빛어린이병원·야간 소아과</b>가 대기와 비용 모두 가볍습니다. 아래 ‘아이 전문 병원’에서 바로 찾을 수 있습니다.</li>
+              <li>학교·어린이집에서 다쳤다면 그날 <b>담임·원장에게 사고를 알리고 학교안전사고 통지</b>를 요청하세요. 통지는 사고 후 <b>14일 이내</b>, 공제급여 청구는 사고일로부터 <b>3년 이내</b>입니다.</li>
+            </ul>
+            <p><b>학교안전공제회가 보상하는 것</b> — 수업·특별활동·수학여행·현장체험학습·등하교·휴식시간·기숙사 등 교육활동 중 생긴 생명·신체 피해입니다. 요양급여(치료비)는 실제 치료기간 2년 이내에서 학생 2,000만 원 한도, 장해·유족급여는 각 2억 원, 1사고당 최대 10억 원까지입니다.</p>
+            <p><b>보상되지 않는 것</b> — 위로금·교통비·간병비(별도 급여 제외), 이미 있던 질병·장애의 치료, 자동차손해배상보장법으로 보상받은 사고는 공제급여에서 빠집니다.</p>
+            <p><b>어린이보험</b>은 상해입원일당·수술비·골절진단비·화상·후유장해처럼 정해진 금액을 주는 담보가 중심입니다. 실손보험과 달리 <b>여러 보험에서 각각 지급</b>될 수 있으니, 가입한 담보를 한 번 펼쳐 확인해 두세요.</p>
+            <p><b>놀이터·공원 시설</b>이 부실해 다쳤다면 시설 관리 주체(지자체·관리단체)의 배상책임 문제입니다. 사진과 진료기록을 남기고 관리 주체에 사고를 접수하세요.</p>
+          </div>
+        </details>
+
+        <details class="iw-qa" id="kid-qa-2">
+          <summary><span class="iw-qa-n" aria-hidden="true">2</span><span class="iw-qa-t">남의 물건·사람을 다치게 했을 때 (일배책)</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
+          <div class="iw-a">
+            <p><b>가족일상생활배상책임(일배책)</b>은 배우자·생계를 같이하는 동거친족·별거 중 미혼자녀까지 보장하는 <b>가족형</b>이 흔합니다. 아이가 친구 안경·휴대폰을 망가뜨리거나, 놀이터에서 다른 아이를 다치게 했을 때 법률상 배상책임을 보상합니다.</p>
+            <ul class="kid-tips">
+              <li>보상한도는 보통 <b>1사고당 1억 원</b>(상품별 차이), 그 안에서 대인·대물을 합산합니다.</li>
+              <li>자기부담금은 <b>대물 20만 원 · 누수 50만 원 · 대인 없음</b>이 2020년 4월 이후 가입 기준의 일반적 형태입니다(보험사 약관별 차이).</li>
+              <li>예: 친구 휴대폰 수리비 45만 원 → 자기부담 20만 원을 빼고 25만 원을 보상받는 구조입니다.</li>
+            </ul>
+            <p><b>보상되지 않는 대표 사례</b> — 배우자·같이 사는 친족에게 입힌 손해(가족 간 사고), 직무수행 중 사고, <b>자동차·전동킥보드 등 차량</b>으로 낸 손해, 고의·폭행, 내 물건·내 아이 치료비.</p>
+            <p><b>청구 서류</b> — 사고경위서, 피해자 진단서·진료비 영수증, 견적서·수리비 내역, 합의서(합의한 경우), 통장 사본. 상대와 합의하기 전에 보험사에 먼저 알리는 편이 안전합니다.</p>
+          </div>
+        </details>
+
+        <details class="iw-qa" id="kid-qa-3">
+          <summary><span class="iw-qa-n" aria-hidden="true">3</span><span class="iw-qa-t">전동킥보드·자전거 — 차량인가 아닌가</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
+          <div class="iw-a">
+            <p><b>전동킥보드·전동이륜평행차·전동기 힘만으로 가는 자전거</b>는 도로교통법상 <b>개인형 이동장치(PM)</b>이고, 보험에서는 ‘차량’으로 봅니다. 그래서 일배책에서는 <b>보상하지 않는 손해</b>이고, 자동차보험(책임보험·무보험자동차상해) 영역입니다.</p>
+            <ul class="kid-tips">
+              <li>PM은 <b>만 16세 이상 + 원동기 면허</b>, 안전모 착용이 의무입니다. 아이가 타면 보호자 책임이 따릅니다.</li>
+              <li><b>자전거(무동력)</b>는 일배책으로 보상됩니다. 페달을 밟아야 가는 <b>전기자전거(PAS)</b>도 자전거로 보지만, 손잡이만 돌리면 가는 <b>스로틀형</b>은 PM 취급입니다.</li>
+              <li>PM 사고로 <b>피해자</b>가 됐다면 본인·가족의 자동차보험 <b>무보험자동차상해</b>로 치료비를 받을 수 있습니다(경찰 교통사고사실확인원 필요).</li>
+            </ul>
+            <p class="kid-qa-note">※ 약관과 사고 내용에 따라 결론이 달라집니다. 아이가 타는 이동수단이 있다면 보험사에 <b>PM 전용 담보</b>가 있는지 먼저 물어보세요.</p>
+          </div>
+        </details>
+
+        <details class="iw-qa" id="kid-qa-4">
+          <summary><span class="iw-qa-n" aria-hidden="true">4</span><span class="iw-qa-t">청구할 때 챙기는 서류와 기한</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
+          <div class="iw-a">
+            <ul class="kid-tips">
+              <li><b>공통</b> — 진단서(또는 진료확인서), 진료비 영수증·세부내역서, 입·퇴원확인서, 사고경위서, 통장 사본, 신분증.</li>
+              <li><b>학교안전공제회</b> — 학교가 사고를 통지한 뒤 <b>schoolsafe.or.kr</b>에서 학부모 휴대폰 인증으로 청구서를 작성합니다. 50만 원 이상이면 진단서·등본을 더하고, 접수 뒤 <b>14일 이내</b> 지급 결정이 납니다.</li>
+              <li><b>보험금 청구권 소멸시효는 3년</b>(상법·학교안전사고 예방 및 보상에 관한 법률)입니다. 사고 당일 진료기록부터 차곡차곡 남겨 두세요.</li>
+              <li>실손보험은 실제 부담한 치료비를 <b>비례보상</b>하지만, 입원일당·수술비·골절진단비 같은 <b>정액 담보는 각 보험에서 따로</b> 받을 수 있습니다.</li>
+            </ul>
+            <p class="kid-qa-note">※ 지급 여부와 금액은 사고 내용·약관·진단에 따라 달라집니다. 큰 사고라면 보험사 접수 전에 손해사정 상담을 받아 두면 좋습니다.</p>
+          </div>
+        </details>
+
+        <details class="iw-qa kid-qa-wide" id="kid-qa-5">
+          <summary><span class="iw-qa-n" aria-hidden="true">5</span><span class="iw-qa-t">바로 거는 번호 · 공식 안내</span><span class="iw-qa-cue" aria-hidden="true"><span class="iqc-open">펼치기<b class="iqc-ar">▼</b></span><span class="iqc-close">접기<b class="iqc-ar">▲</b></span></span></summary>
+          <div class="iw-a">
+            <ul>
+              <li><b>119</b> — 응급·구급차, 야간 문 연 병원·약국 안내 · <a href="tel:119">전화</a></li>
+              <li><b>112</b> — 경찰, 아이 실종·미아 신고 · <a href="tel:112">전화</a></li>
+              <li><b>117</b> — 학교폭력 신고·상담 · <a href="tel:117">전화</a></li>
+              <li><b>학교안전공제중앙회</b> 1688-4900 · <a href="https://www.schoolsafe24.or.kr" target="_blank" rel="noopener">schoolsafe24.or.kr</a></li>
+              <li><b>응급의료포털 E-Gen</b> — 지금 문 연 응급실·달빛어린이병원 · <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">e-gen.or.kr</a></li>
+              <li><b>금융감독원 파인</b> — 내 보험 가입내역·중복 확인 · <a href="https://fine.fss.or.kr" target="_blank" rel="noopener">fine.fss.or.kr</a></li>
+            </ul>
+            <p class="kid-qa-note">이 코너는 일반 안내입니다. 개별 사고의 보상 여부는 가입한 약관과 사고 내용으로 판단해야 하므로, 금액이 걸린 일은 보험사·손해사정사와 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- ④ 개월 수·기념일 -->
+    <article class="kid-corner" id="kid-anniv" aria-labelledby="ka-h">
+      <header class="kid-ch">
+        <span class="kid-em" aria-hidden="true">🎂</span>
+        <div class="kid-ch-tx">
+          <h3 id="ka-h">아기 개월 수 · 100일 · 돌 기념일 계산기</h3>
+          <p>태어난 날만 넣으면 <b>생후 일수·만 개월·만 나이·띠</b>와 <b>100일·200일·300일·첫돌·두 돌</b> 날짜를 오늘 기준으로 계산합니다.</p>
+        </div>
+      </header>
+      <p class="kid-privacy"><span aria-hidden="true">🔒</span><span><b>태어난 날은 이 화면에서만</b> 계산하고 저장하지 않습니다. 100일·돌은 출생일을 1일로 세는 우리 방식(출생일 포함)으로 계산합니다.</span></p>
+      <form class="kid-form" id="ka-form" novalidate autocomplete="off">
+        <div class="form-row">
+          <label class="field-label" for="ka-y">아이가 태어난 날 <span>(양력)</span></label>
+          <div class="date-row">
+            <span class="year-wrap">
+              <input type="text" id="ka-y" class="year-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 2025" aria-label="태어난 연도 (숫자 4자리)" enterkeyhint="next" autocomplete="off">
+              <span class="year-unit" aria-hidden="true">년</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="ka-m" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 3" aria-label="태어난 월 (1~12)" enterkeyhint="next" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">월</span>
+            </span>
+            <span class="year-wrap">
+              <input type="text" id="ka-d" class="md-input" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="예: 15" aria-label="태어난 일 (1~31)" enterkeyhint="done" autocomplete="off">
+              <span class="md-unit" aria-hidden="true">일</span>
+            </span>
+          </div>
+          <p class="year-hint" id="ka-yhint">숫자 4자리로 적어 주세요 (예: 2025)</p>
+        </div>
+        <button type="submit" class="kid-go">🎂 개월 수·기념일 계산하기</button>
+        <p class="kid-err" id="ka-err" hidden></p>
+      </form>
+      <div class="kid-out" id="out-kid-anniv" hidden></div>
+    </article>
+
+    <!-- ⑤ 대구 아이 전문 병원 -->
+    <article class="kid-corner" id="kid-hosp" aria-labelledby="kh-h">
+      <header class="kid-ch">
+        <span class="kid-em" aria-hidden="true">🏥</span>
+        <div class="kid-ch-tx">
+          <h3 id="kh-h">대구 아이 전문 병원 · 달빛어린이병원</h3>
+          <p>밤·주말에 문을 여는 <b>달빛어린이병원</b>과 권역별 <b>아동병원</b>을 구·군으로 찾아보세요. 24시간 소아 응급은 <b>칠곡경북대학교병원</b>입니다.</p>
+        </div>
+      </header>
+      <div class="kh-tools">
+        <a class="kh-egen" href="https://www.e-gen.or.kr/egen/egenmain.do" target="_blank" rel="noopener"><span aria-hidden="true">🚑</span>E-Gen 지금 문 연 곳</a>
+        <a class="kh-call" href="tel:119"><span aria-hidden="true">📞</span>119</a>
+      </div>
+      <div class="dh-find">
+        <input type="search" id="kh-q" class="dh-q" placeholder="병원 이름·구로 찾기 (예: 수성구, 달빛)" aria-label="아이 병원 이름·주소 검색" autocomplete="off">
+        <div class="dh-dist" id="kh-dist" role="group" aria-label="구·군 선택"></div>
+      </div>
+      <p class="dh-count" id="kh-count" aria-live="polite"></p>
+      <div class="dh-list" id="kh-list"></div>
+      <p class="kh-src"><b>출처</b> — 대구광역시 「소아 야간·휴일 진료기관」 안내(2026.11.19 최근수정), 응급의료포털 E-Gen 달빛어린이병원, 건강보험심사평가원·국립중앙의료원 병원 정보. <b>방문 전 전화</b>로 진료 여부·접수 마감을 꼭 확인하세요. 우리허브병원은 달빛 지정기간(2024.12.1~2026.11.30)이 끝나 재지정 여부 확인이 필요합니다.</p>
+    </article>
+  </section>
 
   <section class="life-hub" id="life-hub" aria-labelledby="hub-h">
     <div class="hub-head">
@@ -21269,6 +21889,998 @@ window.DH_DATA = {
 
 
 
+/* ---- kids.js ---- */
+/* ==========================================================================
+   👶 엄마·아이 코너 (2026-12-06)
+   ① 아이 기질·진로 풀이       — 사주 엔진(SAJU)으로 오행·일간을 읽어 아이 눈높이로 풀이
+   ② 예방접종·영유아 건강검진 계산기 — 표준예방접종일정표(2026)·영유아 건강검진 1~8차를
+                                     생년월일 기준 실제 날짜로 계산해 지금/예정/지남으로 나눔
+   ③ 학교·놀이터 사고 & 일배책  — 안내 문구(정적)
+   ④ 개월 수·100일·돌 계산기    — 생후 일수·만 개월·만 나이·띠·기념일
+   ⑤ 대구 아이 전문 병원·달빛어린이병원 — 대구시·E-Gen·심평원 공개 정보
+   · 모든 입력은 브라우저 안에서만 계산하며 저장·전송하지 않습니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var S = window.SAJU;
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------------- 날짜 도우미 ---------------- */
+  function today0() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function mkDate(y, m, d) {
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function dateStr(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dateKo(d) {
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function dowKo(d) { return DOW[d.getDay()] + '요일'; }
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    var last = daysInMonth(y, m + 1);
+    return new Date(y, m, Math.min(day, last));
+  }
+  function diffDays(a, b) {
+    return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) -
+      Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+  }
+  function fullMonths(from, to) {
+    var m = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) m -= 1;
+    return m;
+  }
+  function addYears(d, n) {
+    var y = d.getFullYear() + n, m = d.getMonth(), day = d.getDate();
+    var last = daysInMonth(y, m + 1);
+    return new Date(y, m, Math.min(day, last));
+  }
+  function ageText(birth, today) {
+    var m = fullMonths(birth, today);
+    if (m < 0) return '';
+    var anchor = addMonths(birth, m);
+    var dd = diffDays(anchor, today);
+    if (m < 12) return m + '개월' + (dd ? ' ' + dd + '일' : '');
+    var y = Math.floor(m / 12), mm = m % 12;
+    return y + '세' + (mm ? ' ' + mm + '개월' : '') + (dd ? ' ' + dd + '일' : '') + ' (통 ' + m + '개월)';
+  }
+
+  /* ---------------- 숫자 입력칸(년·월·일) ---------------- */
+  function digits(el) { return String(el.value || '').replace(/[^0-9]/g, ''); }
+
+  function wireTrio(p, hintId, hintDefault) {
+    var y = document.getElementById(p + '-y'), m = document.getElementById(p + '-m'), d = document.getElementById(p + '-d');
+    var hint = document.getElementById(hintId);
+    if (!y || !m || !d) return null;
+    var api = {};
+
+    function paint() {
+      [y, m, d].forEach(function (el) { el.classList.remove('is-ok', 'is-bad'); });
+      if (hint) { hint.classList.remove('is-ok', 'is-bad'); hint.textContent = hintDefault; }
+      var yd = digits(y), md = digits(m), dd = digits(d);
+      if (yd.length === 4) y.classList.add('is-ok');
+      if (md) {
+        var mv = +md;
+        if (mv >= 1 && mv <= 12) m.classList.add('is-ok'); else { m.classList.add('is-bad'); if (hint) { hint.textContent = '월은 1~12 사이로 적어 주세요'; hint.classList.add('is-bad'); } }
+      }
+      if (dd) {
+        var dv = +dd, maxd = (yd.length === 4 && md && +md >= 1 && +md <= 12) ? daysInMonth(+yd, +md) : 31;
+        if (dv >= 1 && dv <= maxd) d.classList.add('is-ok');
+        else { d.classList.add('is-bad'); if (hint) { hint.textContent = '일은 1~' + maxd + ' 사이로 적어 주세요'; hint.classList.add('is-bad'); } }
+      }
+      if (yd.length === 4 && hint && !hint.classList.contains('is-bad')) {
+        var yr = +yd;
+        if (yr < 1900 || yr > today0().getFullYear()) {
+          y.classList.add('is-bad');
+          hint.textContent = '연도는 1900년부터 올해까지 적을 수 있습니다';
+          hint.classList.add('is-bad');
+        } else if (md && dd) {
+          hint.textContent = yd + '년 ' + (+md) + '월 ' + (+dd) + '일로 읽습니다';
+          hint.classList.add('is-ok');
+        }
+      }
+      api.ready = !!(yd.length === 4 && md && dd && !hint.classList.contains('is-bad'));
+    }
+
+    function focusNext(el, next) {
+      if (!next) return;
+      try { next.focus(); next.select(); } catch (e) { /* 무시 */ }
+    }
+
+    y.addEventListener('input', function () {
+      var v = digits(y).slice(0, 4);
+      if (v !== y.value) y.value = v;
+      paint();
+      if (v.length === 4) focusNext(y, m);
+    });
+    m.addEventListener('input', function () {
+      var v = digits(m).slice(0, 2);
+      if (v !== m.value) m.value = v;
+      paint();
+      if (v.length === 2) focusNext(m, d);
+    });
+    d.addEventListener('input', function () {
+      var v = digits(d).slice(0, 2);
+      if (v !== d.value) d.value = v;
+      paint();
+    });
+    [m, d].forEach(function (el) {
+      el.addEventListener('blur', function () { if (digits(el)) el.value = String(+digits(el)); paint(); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); paint(); } });
+    });
+    y.addEventListener('blur', function () { paint(); });
+
+    api.get = function () {
+      var yd = digits(y), md = digits(m), dd = digits(d);
+      if (yd.length !== 4 || !md || !dd) return null;
+      var dt = mkDate(+yd, +md, +dd);
+      if (!dt) return null;
+      if (dt.getFullYear() < 1900 || dt > today0()) return null;
+      return dt;
+    };
+    api.clear = function () {
+      [y, m, d].forEach(function (el) { el.value = ''; el.classList.remove('is-ok', 'is-bad'); });
+      if (hint) { hint.classList.remove('is-ok', 'is-bad'); hint.textContent = hintDefault; }
+      api.ready = false;
+    };
+    api.paint = paint;
+    return api;
+  }
+
+  function showErr(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function resetBar() {
+    return '<div class="result-resetbar">' +
+      '<button class="btn btn-reset-now" type="button" data-mk-reset="1">' +
+      '<span class="rst-ico" aria-hidden="true">🔄</span>새로 입력 (초기화)</button>' +
+      '<span class="rst-note">입력한 생년월일과 결과는 이 화면에만 있고, 누르면 한 번에 지웁니다</span>' +
+      '</div>';
+  }
+
+  /* ======================================================================
+     ① 아이 기질 · 진로 풀이
+     ====================================================================== */
+  var STEM_KID = {
+    '甲': {
+      image: '큰 소나무', keys: ['정직', '추진력', '책임감'],
+      trait: '한번 마음먹은 일은 쉽게 굽히지 않는 아이입니다. 또래 사이에서도 앞장서려는 힘이 있고, 약속을 가볍게 여기지 않아 어른들이 믿고 맡기는 편입니다. 다만 자기 방식이 굳으면 고집으로 보일 수 있어요.',
+      learn: '조각조각 암기하기보다 큰 그림을 먼저 잡을 때 잘 따라옵니다. “왜 그런지”를 설명해 주면 눈이 반짝이고, 목표를 눈에 보이게 붙여 두면 끝까지 해내는 힘이 납니다.',
+      tips: [
+        '결과보다 “끝까지 해 본 것”을 먼저 알아봐 주세요. 성취를 인정받은 아이가 다음에도 스스로 나섭니다.',
+        '고집을 꺾으려 하기보다 “네 생각은 이렇구나” 하고 한 번 받아 준 뒤 함께 방법을 골라 주세요.',
+        '혼자 잘하는 것도 좋지만, 친구에게 양보하고 역할을 나누는 경험을 자주 만들어 주면 훨씬 부드러워집니다.'
+      ],
+      jobs: '교육·기획, 건축·설계, 연구·개발, 법·행정, 체육 지도, 조경·환경'
+    },
+    '乙': {
+      image: '담장을 타고 오르는 덩굴', keys: ['유연', '친화력', '끈기'],
+      trait: '부러지기보다 휘어서 이겨내는 아이입니다. 낯선 곳에도 금세 어울리고, 친구의 기분을 먼저 알아채는 다정함이 있습니다. 자기 주장을 잘 드러내지 않아 속마음을 놓칠 때가 있어요.',
+      learn: '사람과 함께할 때 배우는 힘이 큽니다. 짝 활동·모둠 숙제·이야기로 풀어 주는 학습에 잘 흡수되고, 혼자 시작해야 하는 일은 옆에서 같이 첫발을 떼 주면 금방 따라옵니다.',
+      tips: [
+        '싫은 것을 “싫어”라고 말할 수 있게 연습시켜 주세요. 배려와 참는 것은 다릅니다.',
+        '형이나 친구와 비교하지 말고, 이 아이만의 속도와 장점을 말로 짚어 주세요.',
+        '작은 선택(오늘 입을 옷, 간식)을 스스로 고르게 해 주면 자기 목소리가 자랍니다.'
+      ],
+      jobs: '상담·교육, 디자인·예술, 서비스·간호, 글쓰기·번역, 원예·플로리스트'
+    },
+    '丙': {
+      image: '한낮의 태양', keys: ['열정', '솔직함', '리더십'],
+      trait: '밝고 시원시원해서 사람을 끄는 아이입니다. 기분이 얼굴에 그대로 드러나고, 모임의 분위기를 끌어올리는 힘이 있습니다. 반대로 감정이 빨리 달아올라 참기 어려울 때가 있어요.',
+      learn: '재미와 칭찬이 연료입니다. 짧고 굵게, 게임·발표·퀴즈를 섞으면 집중이 살아나고, 지루한 반복은 한 번에 몰아 하기보다 토막 내어 주는 편이 좋습니다.',
+      tips: [
+        '화가 났을 때 “지금 어떤 기분인지” 이름을 붙여 주면 감정 조절이 훨씬 빨라집니다.',
+        '에너지가 남으면 말로 풀다가 부딪히니, 운동·야외 활동으로 몸을 먼저 쓰게 해 주세요.',
+        '잘했을 때의 결과보다 “먼저 나서서 해 본 것”을 칭찬해 주세요.'
+      ],
+      jobs: '방송·공연, 마케팅·영업, 교육, 스포츠, 요식·서비스, 이벤트 기획'
+    },
+    '丁': {
+      image: '어둠을 밝히는 촛불', keys: ['섬세', '다정함', '집중력'],
+      trait: '작은 것을 오래 들여다보는 아이입니다. 말수가 많지 않아도 상대의 기분을 먼저 알아채고, 좋아하는 것에는 깊이 빠져듭니다. 새로운 자리에서는 적응에 시간이 조금 필요합니다.',
+      learn: '조용하고 정돈된 환경에서 힘을 냅니다. 좋아하는 주제에서 시작해 넓혀 가면 오래 집중하고, 큰 소리·급한 분위기는 오히려 위축시킵니다.',
+      tips: [
+        '낯선 자리에서는 옆에 있어 주며 적응할 시간을 주세요. “왜 이렇게 소심해”는 금물입니다.',
+        '감정을 알아채 주고 “그랬구나” 하고 받아 주면 마음을 열고 이야기합니다.',
+        '완벽하지 않아도 괜찮다는 것을 자주 말해 주세요. 잘하려는 마음이 큰 아이입니다.'
+      ],
+      jobs: '의료·돌봄, 연구·실험, 공예·디자인, 음악, 상담, 글쓰기'
+    },
+    '戊': {
+      image: '구름도 머무는 큰 산', keys: ['든든함', '신용', '포용'],
+      trait: '쉽게 흔들리지 않는 듬직한 아이입니다. 친구들이 힘들 때 기대는 자리가 되고, 서두르지 않아도 제자리를 지켜 냅니다. 다만 변화에 적응하는 속도가 느리고 표현이 서툴 수 있어요.',
+      learn: '정해진 순서와 반복이 있는 공부에 강합니다. 시간을 넉넉히 주고 계획을 함께 세우면 안정적으로 해내며, 몰아붙이면 오히려 굳어 버립니다.',
+      tips: [
+        '새로운 환경(이사·전학·새 학원)은 미리 이야기해 주고 적응할 시간을 주세요.',
+        '무뚝뚝해 보여도 속은 다정합니다. “사랑해”를 말로 자주 들려주세요.',
+        '스스로 계획을 세우고 지키는 경험을 만들어 주면 자기 관리가 단단해집니다.'
+      ],
+      jobs: '건설·부동산, 행정·공무, 농업·식품, 물류·유통, 관리·중재'
+    },
+    '己': {
+      image: '곡식이 여무는 텃밭', keys: ['실속', '배려', '관리'],
+      trait: '사람과 일을 키워 내는 아이입니다. 겉으로 드러내지 않으면서도 주변을 챙기고, 맡은 자리를 조용히 지킵니다. 생각이 많아 걱정을 혼자 담아 두기도 해요.',
+      learn: '차곡차곡 쌓는 학습에 강합니다. 정리 노트·체크리스트를 만들어 주면 스스로 해내고, 칭찬과 안심이 다음 공부의 연료가 됩니다.',
+      tips: [
+        '걱정을 말로 꺼낼 수 있게 “무슨 걱정인지 들려줄래?” 하고 물어봐 주세요.',
+        '작은 성취도 구체적으로 알아봐 주세요. “네가 정리해서 찾기 쉬웠어” 같은 말이 힘이 됩니다.',
+        '혼자 다 짊어지지 않도록, 도움을 청하는 것도 잘하는 일이라고 알려 주세요.'
+      ],
+      jobs: '회계·금융, 보육·교육, 의료·영양, 유통·관리, 원예·조리'
+    },
+    '庚': {
+      image: '깎여 나간 단단한 바위', keys: ['결단', '의리', '실행력'],
+      trait: '결정하면 곧바로 행동하는 아이입니다. 맺고 끊음이 분명하고 힘든 자리에서도 물러서지 않아 친구들이 믿습니다. 반대로 말이 직설적이고 참을성이 짧아 부딪힐 수 있어요.',
+      learn: '목표와 보상이 분명할 때 폭발적인 힘을 냅니다. 몸으로 익히는 활동·실험·만들기를 좋아하고, 긴 설명보다 직접 해 보게 하는 편이 잘 맞습니다.',
+      tips: [
+        '규칙은 미리 정하고 한결같이 지켜 주세요. 즉흥적으로 바뀌면 아이가 더 거칠어집니다.',
+        '화가 치밀 때는 10초 세기·자리 비우기 같은 “진정 방법”을 함께 정해 두세요.',
+        '사과하고 화해하는 연습을 시켜 주세요. 의리는 있으니 방법만 배우면 됩니다.'
+      ],
+      jobs: '스포츠, 기계·엔지니어, 경찰·소방·군, 외과·응급, 건설·현장'
+    },
+    '辛': {
+      image: '빛을 머금은 세공된 보석', keys: ['섬세', '완벽', '감각'],
+      trait: '디테일을 놓치지 않는 아이입니다. 눈이 밝고 기준이 분명해 어설픈 것을 견디지 못하며, 그 정확함으로 주변의 신뢰를 얻습니다. 지적을 받으면 오래 마음에 담아 둘 수 있어요.',
+      learn: '감각과 손끝을 쓰는 활동에서 빛납니다. 그림·음악·실험·만들기로 개념을 붙여 주면 흡수가 빠르고, “틀려도 괜찮아”를 자주 말해 줄수록 시도가 늘어납니다.',
+      tips: [
+        '실수는 “배운 것”으로 말해 주세요. 결과 평가가 많으면 시작 자체를 피하게 됩니다.',
+        '아이의 취향과 기준을 존중해 주세요. 사소한 선택을 존중받은 아이가 자신감을 갖습니다.',
+        '완벽하게 끝내려다 지치지 않도록 시간을 정해 두고 “여기까지”를 함께 정해 주세요.'
+      ],
+      jobs: '디자인·미용, 예술, 의료(치과·피부), 연구·분석, 요리·제과'
+    },
+    '壬': {
+      image: '넓게 트인 바다', keys: ['호기심', '포용', '활동력'],
+      trait: '호기심이 많고 넓게 보고 움직이는 아이입니다. 새로운 곳·새로운 것을 좋아하고 친구를 가리지 않습니다. 다만 여러 가지를 벌여 놓고 마무리가 약할 수 있어요.',
+      learn: '궁금증에서 시작하는 탐구형 학습이 잘 맞습니다. 실험·여행·관찰·질문으로 연결해 주고, 끝까지 마무리하는 작은 루틴을 붙여 주세요.',
+      tips: [
+        '안전 경계는 분명하게 정해 주세요. 자유롭게 뛰놀되 위험한 곳은 “안 돼”를 흔들리지 않게 말해 주세요.',
+        '시작한 일을 끝내는 경험을 작게 자주 만들어 주세요. 마무리 뒤의 뿌듯함을 알게 해 주세요.',
+        '잠·식사 시간이 흐트러지면 기운이 흩어집니다. 생활 리듬을 잡아 주세요.'
+      ],
+      jobs: '무역·물류, 여행·관광, 연구·해양, 스포츠, 기획·방송'
+    },
+    '癸': {
+      image: '조용히 내리는 비', keys: ['총명함', '상상력', '섬세함'],
+      trait: '부드럽고 생각이 깊은 아이입니다. 상상력이 풍부하고 조용히 관찰하다가 엉뚱하고 기발한 말을 합니다. 속상한 일을 오래 담아 두고 결정을 미룰 수 있어요.',
+      learn: '이야기·상상으로 연결하면 쏙 빠져듭니다. 책·그림·역할놀이로 개념을 붙여 주고, 발표는 작은 것부터 성공 경험을 쌓게 해 주세요.',
+      tips: [
+        '마음을 읽어 주되 대신 결정해 주지는 마세요. “네가 고르고 싶은 건 뭐야?” 하고 물어 주세요.',
+        '선택지는 두 개로 좁혀 주면 결정이 쉬워집니다.',
+        '잠이 부족하면 예민해지니 잠자리 시간을 꼭 지켜 주세요.'
+      ],
+      jobs: '교육·연구, 상담·심리, 글·예술, 의료, 데이터·분석'
+    }
+  };
+
+  var OH_DEEP = {
+    목: { word: '생각과 시작', tip: '자연 속 산책, 식물 키우기, 책 읽기가 마음을 채워 줍니다.' },
+    화: { word: '표현과 열정', tip: '햇빛을 쬐고 몸을 많이 움직이게 해 주면 기운이 맑아집니다.' },
+    토: { word: '안정과 신중', tip: '규칙적인 식사와 잠, 요리·흙놀이가 중심을 잡아 줍니다.' },
+    금: { word: '정리와 원칙', tip: '정리정돈, 악기·만들기처럼 손끝을 쓰는 활동이 도움이 됩니다.' },
+    수: { word: '지혜와 유연', tip: '물놀이·충분한 잠·조용한 사고 시간이 아이를 편안하게 합니다.' }
+  };
+  var OH_COLOR = { 목: '#5FA57F', 화: '#E07B6E', 토: '#D3B06A', 금: '#9AA3B5', 수: '#6E9BD1' };
+
+  var kg = null;
+
+  function renderGijil(res, birth) {
+    var stem = S.STEM[res.pillars.day.stem];
+    var k = STEM_KID[stem.h];
+    var strength = res.strength;
+    var strongTxt = strength === '신강'
+      ? '기운이 단단한 편(신강)이라 자기 주도가 강합니다. 스스로 고른 일에는 끝까지 가지만, 몰아붙이면 고집으로 굳을 수 있어 선택지를 주는 편이 좋습니다.'
+      : strength === '신약'
+        ? '기운이 여린 편(신약)이라 주변의 분위기와 격려에 크게 반응합니다. 안정된 환경과 “잘하고 있어”라는 말이 힘을 만들어 줍니다.'
+        : '기운이 고르게 잡힌 편(중화)이라 상황에 따라 유연하게 적응합니다. 한쪽으로 치우치지 않아 여러 활동을 두루 경험하게 해 주면 좋습니다.';
+
+    var missing = res.missing && res.missing.length ? res.missing : [];
+    var ohRows = S.OH.map(function (o) {
+      var pct = res.pct[o] || 0;
+      return '<div class="kid-oh-row">' +
+        '<span class="kid-oh-k">' + o + '(' + S.OH_HANJA[o] + ')</span>' +
+        '<span class="kid-oh-bar"><span class="kid-oh-fill" style="width:' + Math.max(3, Math.round(pct)) + '%;background:linear-gradient(90deg,' + OH_COLOR[o] + 'AA,' + OH_COLOR[o] + ')"></span></span>' +
+        '<span class="kid-oh-v">' + (Math.round(pct * 10) / 10) + '%</span>' +
+        '</div>';
+    }).join('');
+
+    var pillars = [
+      ['년', res.pillars.year], ['월', res.pillars.month], ['일', res.pillars.day]
+    ];
+    if (res.pillars.hour) pillars.push(['시', res.pillars.hour]);
+    var pillarHtml = pillars.map(function (p) {
+      var isDay = p[0] === '일';
+      return '<span class="kid-pillar' + (isDay ? ' kid-pillar-day' : '') + '">' +
+        '<small>' + p[0] + '주</small><b>' + S.STEM[p[1].stem].k + S.BRANCH[p[1].branch].k + '</b></span>';
+    }).join('');
+
+    var tips = k.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var noTime = !res.pillars.hour;
+
+    var out = document.getElementById('out-kid-gijil');
+    out.innerHTML = resetBar() +
+      '<div class="kid-hero">' +
+        '<span class="kid-hero-ch" aria-hidden="true">' + stem.h + '</span>' +
+        '<span class="kid-hero-tx"><b>' + stem.k + '(' + stem.h + ')일간 · ' + k.image + '</b>' +
+        '<small>' + birth.getFullYear() + '년 ' + (birth.getMonth() + 1) + '월 ' + birth.getDate() + '일생 · ' +
+        (noTime ? '시간 모름(시주 없이)' : '태어난 시 포함') + '</small>' +
+        '<span class="kid-keys">' + k.keys.map(function (x) { return '<span class="kid-key">' + x + '</span>'; }).join('') + '</span>' +
+        '<span class="kid-pillars">' + pillarHtml + '</span>' +
+        '</span>' +
+      '</div>' +
+
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">🌱</span>타고난 기질</h4>' +
+        '<p class="kid-p">' + esc(k.trait) + '</p>' +
+        '<p class="kid-p">' + esc(strongTxt) + '</p>' +
+      '</div>' +
+
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">🎨</span>오행의 결</h4>' +
+        '<div class="kid-oh">' + ohRows + '</div>' +
+        '<p class="kid-p">가장 많은 기운은 <b>' + res.strongest + '</b>(' + OH_DEEP[res.strongest].word + ')입니다. ' +
+          OH_DEEP[res.strongest].tip +
+          (missing.length ? ' 비어 있는 <b>' + missing.join('·') + '</b> 기운은 ' + missing.map(function (o) { return OH_DEEP[o].tip; }).join(' ') : ' 다섯 기운이 모두 있어 균형이 좋습니다.') +
+        '</p>' +
+      '</div>' +
+
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">📚</span>학습 성향</h4>' +
+        '<p class="kid-p">' + esc(k.learn) + '</p>' +
+      '</div>' +
+
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">🤝</span>부모가 대하는 팁</h4>' +
+        '<ul class="kid-tips">' + tips + '</ul>' +
+      '</div>' +
+
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">🌟</span>어울리는 진로 · 적성</h4>' +
+        '<p class="kid-p">' + esc(k.jobs) + '</p>' +
+        '<p class="kid-sub">적성은 타고난 결보다 <b>아이가 실제로 재미있어 하는 일</b>에서 더 또렷해집니다. 위 목록은 아이의 관심을 넓혀 주는 참고로만 써 주세요.</p>' +
+      '</div>' +
+
+      '<p class="kid-sub">※ 전통 명리학의 오행·일간 풀이를 아이 눈높이로 새로 쓴 <b>참고용 이야기</b>입니다. 아이의 성향을 정해 버리는 답이 아니라, 다르게 이해해 보는 한 가지 창으로 봐 주세요.</p>' +
+      resetBar();
+    out.hidden = false;
+  }
+
+  function initGijil() {
+    if (!S) return;
+    kg = wireTrio('kg', 'kg-yhint', '숫자 4자리로 적어 주세요 (예: 2020)');
+    var form = document.getElementById('kg-form');
+    if (!form || !kg) return;
+    var notime = document.getElementById('kg-notime');
+    var h = document.getElementById('kg-th'), mi = document.getElementById('kg-tm');
+    var thint = document.getElementById('kg-thint');
+    var THINT = '모르면 ‘시간 모름’ 그대로 두세요. 시주 없이 여섯 글자로 봅니다.';
+
+    function timeMode() {
+      var off = notime.checked;
+      [h, mi].forEach(function (el) { el.disabled = off; if (off) el.value = ''; });
+      if (thint) {
+        thint.classList.remove('is-ok', 'is-bad');
+        thint.textContent = off ? '태어난 시간을 모르는 것으로 보고 시주는 뺍니다' : '24시간으로 적어 주세요 (예: 오후 2시 → 14)';
+        if (off) thint.classList.add('is-ok');
+      }
+    }
+    notime.addEventListener('change', timeMode);
+    [h, mi].forEach(function (el) {
+      el.addEventListener('input', function () {
+        var v = digits(el).slice(0, 2);
+        if (v !== el.value) el.value = v;
+        var hv = digits(h), mv = digits(mi);
+        el.classList.remove('is-bad');
+        if (el === h && hv && +hv > 23) { el.classList.add('is-bad'); if (thint) { thint.textContent = '시는 0~23 사이로 적어 주세요 (오후 2시 → 14)'; } }
+        else if (el === mi && mv && +mv > 59) { el.classList.add('is-bad'); if (thint) { thint.textContent = '분은 0~59 사이로 적어 주세요'; } }
+        else if (thint) {
+          thint.textContent = hv ? (hv + '시' + (mv ? ' ' + mv + '분' : '') + '으로 읽습니다') : '24시간으로 적어 주세요 (예: 오후 2시 → 14)';
+        }
+      });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); } });
+    });
+    timeMode();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showErr('kg-err', '');
+      var birth = kg.get();
+      if (!birth) {
+        showErr('kg-err', '생년월일을 다시 확인해 주세요 (예: 2020 · 3 · 15).');
+        var y = document.getElementById('kg-y');
+        if (y) y.focus();
+        return;
+      }
+      var hasTime = !notime.checked && !!digits(h);
+      var hv = hasTime ? +digits(h) : 0;
+      var mv = hasTime ? (+digits(mi) || 0) : 0;
+      if (hasTime && (hv > 23 || mv > 59)) {
+        showErr('kg-err', '태어난 시간을 0~23시, 0~59분 사이로 적어 주세요.');
+        return;
+      }
+      try {
+        var res = S.compute({ y: birth.getFullYear(), m: birth.getMonth() + 1, d: birth.getDate(), h: hv, mi: mv, hasTime: hasTime, gender: null });
+        renderGijil(res, birth);
+        var out = document.getElementById('out-kid-gijil');
+        setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+      } catch (err) {
+        showErr('kg-err', '이 날짜는 계산할 수 없습니다. 1900년부터 올해까지의 날짜로 다시 적어 주세요.');
+      }
+    });
+  }
+
+  /* ======================================================================
+     ② 예방접종 · 영유아 건강검진
+     ====================================================================== */
+  var VAC = [
+    { g: 'vac', name: '결핵(BCG, 피내용)', dose: '1차', u: 'd', s: 0, e: 27, note: '생후 4주 이내' },
+    { g: 'vac', name: 'B형간염', dose: '1차', u: 'd', s: 0, e: 1, note: '출생 직후 12시간 이내' },
+    { g: 'vac', name: 'B형간염', dose: '2차', u: 'm', s: 1, e: 1, note: '생후 1개월' },
+    { g: 'vac', name: 'B형간염', dose: '3차', u: 'm', s: 6, e: 6, note: '생후 6개월' },
+
+    { g: 'vac', name: 'DTaP(디프테리아·파상풍·백일해)', dose: '1차', u: 'm', s: 2, e: 2, note: '생후 2개월' },
+    { g: 'vac', name: 'DTaP', dose: '2차', u: 'm', s: 4, e: 4, note: '생후 4개월' },
+    { g: 'vac', name: 'DTaP', dose: '3차', u: 'm', s: 6, e: 6, note: '생후 6개월' },
+    { g: 'vac', name: 'DTaP', dose: '4차', u: 'm', s: 15, e: 18, note: '생후 15~18개월' },
+    { g: 'vac', name: 'DTaP', dose: '5차', u: 'm', s: 48, e: 72, note: '만 4~6세' },
+    { g: 'vac', name: 'Tdap(성인용)', dose: '6차', u: 'm', s: 132, e: 144, note: '만 11~12세' },
+
+    { g: 'vac', name: '폴리오(IPV)', dose: '1차', u: 'm', s: 2, e: 2, note: '생후 2개월' },
+    { g: 'vac', name: '폴리오(IPV)', dose: '2차', u: 'm', s: 4, e: 4, note: '생후 4개월' },
+    { g: 'vac', name: '폴리오(IPV)', dose: '3차', u: 'm', s: 6, e: 18, note: '생후 6~18개월' },
+    { g: 'vac', name: '폴리오(IPV)', dose: '4차', u: 'm', s: 48, e: 72, note: '만 4~6세' },
+
+    { g: 'vac', name: 'b형헤모필루스인플루엔자(Hib)', dose: '1차', u: 'm', s: 2, e: 2, note: '생후 2개월' },
+    { g: 'vac', name: 'Hib', dose: '2차', u: 'm', s: 4, e: 4, note: '생후 4개월' },
+    { g: 'vac', name: 'Hib', dose: '3차', u: 'm', s: 6, e: 6, note: '생후 6개월' },
+    { g: 'vac', name: 'Hib', dose: '4차', u: 'm', s: 12, e: 15, note: '생후 12~15개월' },
+
+    { g: 'vac', name: '폐렴구균(PCV)', dose: '1차', u: 'm', s: 2, e: 2, note: '생후 2개월' },
+    { g: 'vac', name: '폐렴구균(PCV)', dose: '2차', u: 'm', s: 4, e: 4, note: '생후 4개월' },
+    { g: 'vac', name: '폐렴구균(PCV)', dose: '3차', u: 'm', s: 6, e: 6, note: '생후 6개월' },
+    { g: 'vac', name: '폐렴구균(PCV)', dose: '4차', u: 'm', s: 12, e: 15, note: '생후 12~15개월' },
+
+    { g: 'vac', name: '로타바이러스', dose: '1차', u: 'm', s: 2, e: 2, note: '1가·5가 모두 생후 2개월' },
+    { g: 'vac', name: '로타바이러스', dose: '2차', u: 'm', s: 4, e: 4, note: '생후 4개월' },
+    { g: 'vac', name: '로타바이러스', dose: '3차', u: 'm', s: 6, e: 6, note: '5가 백신만 · 1가는 2회' },
+
+    { g: 'vac', name: '홍역·유행성이하선염·풍진(MMR)', dose: '1차', u: 'm', s: 12, e: 15, note: '생후 12~15개월' },
+    { g: 'vac', name: 'MMR', dose: '2차', u: 'm', s: 48, e: 72, note: '만 4~6세' },
+    { g: 'vac', name: '수두', dose: '1차', u: 'm', s: 12, e: 15, note: '생후 12~15개월' },
+
+    { g: 'vac', name: 'A형간염', dose: '1차', u: 'm', s: 12, e: 23, note: '생후 12~23개월' },
+    { g: 'vac', name: 'A형간염', dose: '2차', u: 'm', s: 18, e: 35, note: '1차 접종 6~12개월 뒤' },
+
+    { g: 'vac', name: '일본뇌염(불활성화 백신)', dose: '1차', u: 'm', s: 12, e: 23, note: '생후 12~23개월' },
+    { g: 'vac', name: '일본뇌염(불활성화)', dose: '2차', u: 'm', s: 13, e: 24, note: '1차 접종 1개월 뒤' },
+    { g: 'vac', name: '일본뇌염(불활성화)', dose: '3차', u: 'm', s: 24, e: 35, note: '생후 24~35개월' },
+    { g: 'vac', name: '일본뇌염(불활성화)', dose: '4차', u: 'm', s: 72, e: 84, note: '만 6세' },
+    { g: 'vac', name: '일본뇌염(불활성화)', dose: '5차', u: 'm', s: 144, e: 156, note: '만 12세' },
+    { g: 'vac', name: '일본뇌염(약독화 생백신)', dose: '1차', u: 'm', s: 12, e: 23, note: '생후 12~23개월' },
+    { g: 'vac', name: '일본뇌염(약독화 생백신)', dose: '2차', u: 'm', s: 24, e: 35, note: '1차 접종 12개월 뒤' },
+
+    { g: 'vac', name: '사람유두종바이러스(HPV)', dose: '1·2차', u: 'm', s: 144, e: 156, note: '국가지원은 만 12세 여성청소년(해마다 대상 확대 확인)' }
+  ];
+
+  /* 생후 6개월부터 매년 접종 — 별도 규칙 */
+  var FLU = { g: 'vac', name: '인플루엔자(독감)', dose: '매년', note: '생후 6개월부터 해마다 가을(9~12월) · 첫해는 1개월 간격 2회' };
+
+  var CHK = [
+    { g: 'chk', name: '영유아 건강검진 1차', dose: '14~35일', u: 'd', s: 14, e: 35, note: '문진·진찰·신체계측·건강교육' },
+    { g: 'chk', name: '영유아 건강검진 2차', dose: '4~6개월', u: 'm', s: 4, e: 6, note: '문진·진찰·신체계측·건강교육' },
+    { g: 'chk', name: '영유아 건강검진 3차', dose: '9~12개월', u: 'm', s: 9, e: 12, note: '발달선별검사(K-DST) 시작' },
+    { g: 'chk', name: '영유아 건강검진 4차', dose: '18~24개월', u: 'm', s: 18, e: 24, note: '발달선별검사·건강교육' },
+    { g: 'chk', name: '영유아 건강검진 5차', dose: '30~36개월', u: 'm', s: 30, e: 36, note: '발달선별검사·건강교육' },
+    { g: 'chk', name: '영유아 건강검진 6차', dose: '42~48개월', u: 'm', s: 42, e: 48, note: '귓속말검사 포함' },
+    { g: 'chk', name: '영유아 건강검진 7차', dose: '54~60개월', u: 'm', s: 54, e: 60, note: '취학 전 준비 상담' },
+    { g: 'chk', name: '영유아 건강검진 8차', dose: '66~71개월', u: 'm', s: 66, e: 71, note: '예방접종 확인 포함' },
+    { g: 'chk', name: '영유아 구강검진', dose: '18~29개월', u: 'm', s: 18, e: 29, note: '구강문진·진찰·보건교육' },
+    { g: 'chk', name: '영유아 구강검진', dose: '30~41개월', u: 'm', s: 30, e: 41, note: '구강문진·진찰·보건교육' },
+    { g: 'chk', name: '영유아 구강검진', dose: '42~53개월', u: 'm', s: 42, e: 53, note: '구강문진·진찰·보건교육' },
+    { g: 'chk', name: '영유아 구강검진', dose: '54~65개월', u: 'm', s: 54, e: 65, note: '구강문진·진찰·보건교육' }
+  ];
+
+  var kv = null;
+
+  function windowDates(birth, item) {
+    var s, e;
+    if (item.u === 'd') {
+      s = addDays(birth, item.s);
+      e = addDays(birth, item.e);
+    } else {
+      s = addMonths(birth, item.s);
+      e = addDays(addMonths(birth, item.e + 1), -1);
+    }
+    return { s: s, e: e };
+  }
+
+  function statusOf(today, w) {
+    if (today > w.e) return 'past';
+    if (today < w.s) return 'soon';
+    return 'now';
+  }
+
+  function vacRow(item, w, status, today) {
+    var badge, when, cls = 'kv-row kv-' + status;
+    if (status === 'now') {
+      var left = diffDays(today, w.e);
+      badge = '<span class="kv-badge kv-b-now">지금</span>';
+      when = '<b>' + dateKo(w.s) + ' ~ ' + dateKo(w.e) + '</b> · ' + (left === 0 ? '오늘이 마지막 날' : left + '일 남음');
+    } else if (status === 'soon') {
+      badge = '<span class="kv-badge kv-b-soon">D-' + diffDays(today, w.s) + '</span>';
+      when = '<b>' + dateKo(w.s) + '</b>부터 ~ ' + dateKo(w.e) + ' · ' + dowKo(w.s);
+    } else {
+      badge = '<span class="kv-badge kv-b-past">지남</span>';
+      when = '<b>' + dateKo(w.s) + ' ~ ' + dateKo(w.e) + '</b> · 접종 기록을 확인해 보세요';
+    }
+    return '<li class="' + cls + '">' +
+      '<span class="kv-n">' + esc(item.name) + ' <small>' + esc(item.dose) + (item.note ? ' · ' + esc(item.note) : '') + '</small></span>' +
+      badge +
+      '<span class="kv-when">' + when + '</span>' +
+      '</li>';
+  }
+
+  function renderVaccine(birth) {
+    var today = today0();
+    var ageMonths = fullMonths(birth, today);
+    var ageDays = diffDays(birth, today);
+    var list = VAC.concat(CHK);
+    var rows = { now: [], soon: [], past: [] };
+    list.forEach(function (item) {
+      var w = windowDates(birth, item);
+      var st = statusOf(today, w);
+      rows[st].push({ item: item, w: w, st: st });
+    });
+
+    /* 독감 — 6개월부터 매년 */
+    var fluStart = addMonths(birth, 6);
+    var flu = { item: FLU, w: { s: fluStart, e: addMonths(birth, 12 * 13) } };
+    var inSeason = today.getMonth() >= 8 && today.getMonth() <= 11;
+    if (today < fluStart) { flu.st = 'soon'; flu.fluStart = true; }
+    else if (inSeason) { flu.st = 'now'; }
+    else { flu.st = 'soon'; flu.offSeason = true; }
+    rows[flu.st].push(flu);
+
+    rows.now.sort(function (a, b) { return a.w.e - b.w.e; });
+    rows.soon.sort(function (a, b) { return a.w.s - b.w.s; });
+    rows.past.sort(function (a, b) { return b.w.e - a.w.e; });
+
+    function group(title, cls, arr, emptyTxt, foldable) {
+      if (!arr.length) return '<p class="kv-empty">' + emptyTxt + '</p>';
+      var body = '<ul class="kv-list">' + arr.map(function (r) {
+        if (r.item === FLU) {
+          var note = r.st === 'now'
+            ? '지금이 접종 시기(9~12월)입니다. 첫해(또는 접종력 없음)라면 1개월 간격 2회, 그 뒤로는 해마다 1회.'
+            : (r.offSeason
+              ? '올해 접종 시기는 9월부터입니다. 접종력이 없으면 1개월 간격 2회, 그 뒤로는 해마다 1회.'
+              : '생후 6개월(' + dateKo(fluStart) + ')부터 맞을 수 있습니다.');
+          var btxt = r.st === 'now' ? '지금' : (r.offSeason ? '9월부터' : 'D-' + diffDays(today, fluStart));
+          return '<li class="kv-row kv-' + r.st + '"><span class="kv-n">' + esc(FLU.name) + ' <small>' + esc(FLU.note) + '</small></span>' +
+            '<span class="kv-badge ' + (r.st === 'now' ? 'kv-b-now' : 'kv-b-soon') + '">' + btxt + '</span>' +
+            '<span class="kv-when">' + note + '</span></li>';
+        }
+        return vacRow(r.item, r.w, r.st, today);
+      }).join('') + '</ul>';
+      var head = '<h4 class="kv-group-h ' + cls + '">' + title + ' <small>' + arr.length + '건</small></h4>';
+      if (!foldable) return head + body;
+      return '<details class="kid-fold"' + (foldable === 'open' ? ' open' : '') + '><summary>' + title + ' · ' + arr.length + '건 <span class="mk-fold-cue" aria-hidden="true"><span class="mk-fc-open">펼치기 ▾</span><span class="mk-fc-close">접기 ▴</span></span></summary><div class="kid-fold-b">' + body + '</div></details>';
+    }
+
+    var out = document.getElementById('out-kid-vaccine');
+    out.innerHTML = resetBar() +
+      '<div class="kv-top">' +
+        '<span class="kv-age">생후 <b>' + ageDays + '</b>일 · ' + esc(ageText(birth, today) || (ageMonths + '개월')) + '</span>' +
+        '<span class="kv-today">' + dateStr(today) + ' 기준</span>' +
+      '</div>' +
+      group('지금 챙길 항목', 'kv-now-h', rows.now, '지금 바로 챙길 항목은 없습니다. 아래 다가오는 일정을 보세요.', false) +
+      group('다가오는 일정', 'kv-soon-h', rows.soon, '예정된 일정이 없습니다.', false) +
+      group('이미 지났을 수 있는 항목', 'kv-past-h', rows.past, '아직 지난 항목이 없습니다.', 'open') +
+      '<p class="kv-note"><b>표준예방접종일정표(2026, 질병관리청)</b>와 <b>영유아 건강검진 1~8차(국민건강보험공단)</b>를 생년월일로 계산한 것입니다. 접종을 늦게 시작했거나 누락된 차수가 있으면 다음 일정이 달라지므로, 병원·보건소에서 아이의 접종 기록으로 최종 확인하세요. 로타바이러스는 생후 8개월 0일 이전까지만 맞을 수 있고, BCG·Hib·폐렴구균은 59개월 이하 지원입니다.</p>' +
+      '<div class="kh-tools"><a class="kh-egen" href="https://nip.kdca.go.kr" target="_blank" rel="noopener"><span aria-hidden="true">💉</span>예방접종도우미에서 내 아이 기록</a><a class="kh-egen" href="tel:1339"><span aria-hidden="true">📞</span>1339</a></div>' +
+      resetBar();
+    out.hidden = false;
+  }
+
+  function initVaccine() {
+    kv = wireTrio('kv', 'kv-yhint', '숫자 4자리로 적어 주세요 (예: 2024)');
+    var form = document.getElementById('kv-form');
+    if (!form || !kv) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showErr('kv-err', '');
+      var birth = kv.get();
+      if (!birth) {
+        showErr('kv-err', '생년월일을 다시 확인해 주세요 (예: 2024 · 3 · 15).');
+        return;
+      }
+      renderVaccine(birth);
+      var out = document.getElementById('out-kid-vaccine');
+      setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+    });
+  }
+
+  /* ======================================================================
+     ③ 기념일 계산기
+     ====================================================================== */
+  var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  var ka = null;
+
+  function ddayText(target, today) {
+    var n = diffDays(today, target);
+    if (n === 0) return '오늘';
+    if (n > 0) return 'D-' + n;
+    return 'D+' + (-n);
+  }
+
+  function renderAnniv(birth) {
+    var today = today0();
+    var days = diffDays(birth, today);
+    var months = fullMonths(birth, today);
+    var years = today.getFullYear() - birth.getFullYear();
+    var hadBirthday = (today.getMonth() > birth.getMonth()) ||
+      (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
+    var manAge = hadBirthday ? years : years - 1;
+    var zodiac = ZODIAC[((birth.getFullYear() - 4) % 12 + 12) % 12];
+
+    var marks = [
+      { k: '50일', d: addDays(birth, 49) },
+      { k: '100일', d: addDays(birth, 99) },
+      { k: '200일', d: addDays(birth, 199) },
+      { k: '300일', d: addDays(birth, 299) },
+      { k: '첫돌', d: addYears(birth, 1) },
+      { k: '두 돌', d: addYears(birth, 2) },
+      { k: '세 돌', d: addYears(birth, 3) }
+    ];
+    var upcoming = marks.filter(function (m) { return diffDays(today, m.d) >= 0; })
+      .sort(function (a, b) { return a.d - b.d; })[0];
+    var rows = marks.map(function (m) {
+      var past = diffDays(today, m.d) < 0;
+      return '<li class="ka-row' + (past ? ' is-past' : '') + '">' +
+        '<span class="ka-row-k">' + m.k + '</span>' +
+        '<span class="ka-row-d">' + dateKo(m.d) + ' <small>(' + dowKo(m.d) + ')</small></span>' +
+        '<span class="ka-row-w"><span class="ka-dday' + (m === upcoming ? '' : ' ka-dday-soon') + '">' + ddayText(m.d, today) + '</span></span>' +
+        '</li>';
+    }).join('');
+
+    var out = document.getElementById('out-kid-anniv');
+    out.innerHTML = resetBar() +
+      '<div class="ka-hero">' +
+        '<div class="ka-box"><small>태어난 지</small><b>' + days + '일</b><em>' + (days >= 0 ? 'D+' + days : '') + '</em></div>' +
+        '<div class="ka-box"><small>만 개월</small><b>' + months + '개월</b><em>' + esc(ageText(birth, today)) + '</em></div>' +
+        '<div class="ka-box"><small>만 나이</small><b>' + manAge + '세</b><em>' + birth.getFullYear() + '년생</em></div>' +
+        '<div class="ka-box"><small>띠</small><b>' + zodiac + '띠</b><em>태어난 해 기준</em></div>' +
+      '</div>' +
+      '<div class="kid-card">' +
+        '<h4 class="kid-card-h"><span class="kid-card-em" aria-hidden="true">🎉</span>기념일 날짜</h4>' +
+        (upcoming ? '<p class="kid-p">가장 가까운 기념일은 <b>' + upcoming.k + '</b> · ' + ddayText(upcoming.d, today) + '입니다.</p>' : '<p class="kid-p">모든 기념일이 지났습니다. 다음 생일을 준비해 보세요.</p>') +
+        '<ul class="ka-list" style="margin-top:8px">' + rows + '</ul>' +
+        '<p class="kid-sub">100일·200일·돌은 <b>출생일을 1일로 세는</b> 우리 방식으로 계산했습니다(출생일 + 99일 = 백일). 2월 29일생은 2월 말일로 맞춥니다. 음력 생일로 챙긴다면 음력 날짜를 양력으로 바꿔 넣어 주세요.</p>' +
+      '</div>' +
+      '<p class="kid-sub">※ 띠는 태어난 해(양력) 기준입니다. 입춘·설날 기준으로 보면 앞뒤 해로 달라질 수 있습니다.</p>' +
+      resetBar();
+    out.hidden = false;
+  }
+
+  function initAnniv() {
+    ka = wireTrio('ka', 'ka-yhint', '숫자 4자리로 적어 주세요 (예: 2025)');
+    var form = document.getElementById('ka-form');
+    if (!form || !ka) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showErr('ka-err', '');
+      var birth = ka.get();
+      if (!birth) {
+        showErr('ka-err', '태어난 날을 다시 확인해 주세요 (예: 2025 · 3 · 15).');
+        return;
+      }
+      renderAnniv(birth);
+      var out = document.getElementById('out-kid-anniv');
+      setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+    });
+  }
+
+  /* ======================================================================
+     ④ 대구 아이 전문 병원 · 달빛어린이병원
+     ====================================================================== */
+  var DISTRICTS = ['전체', '중구', '동구', '서구', '남구', '북구', '수성구', '달서구', '달성군', '군위군'];
+
+  var HOSP = [
+    {
+      name: '한영한마음아동병원', kind: '병원', dist: '남구',
+      addr: '남구 월배로 468 (대명동, 한영유니죤병원)', tel: '053-260-7777',
+      flags: ['moon', 'kid'], hours: [['평일', '09:00~23:00'], ['토·일·공휴일', '09:00~18:00']],
+      memo: '달빛 지정 2025.1.1~2026.12.31 · 평일 밤 11시까지', keys: '남구 대명동 월배 아동 소아 야간'
+    },
+    {
+      name: '열린아동병원', kind: '병원', dist: '달서구',
+      addr: '달서구 달구벌대로 1542, 3·4·5층 (감삼동)', tel: '053-269-7000',
+      flags: ['moon', 'kid'], hours: [['평일', '09:00~21:00'], ['토', '09:00~19:00'], ['일·공휴일', '09:00~18:00']],
+      memo: '달빛 지정 2025.3.1~2027.2.28 · 달빛 야간 18:00~21:00', keys: '달서구 감삼동 달구벌대로 아동 소아 야간'
+    },
+    {
+      name: '바른연합소아청소년과의원', kind: '의원', dist: '달서구',
+      addr: '달서구 조암로 149, 302·502호 (대천동)', tel: '053-637-2200',
+      flags: ['moon'], hours: [['평일', '08:30~20:30'], ['토', '08:30~18:00'], ['일·공휴일', '09:00~18:00']],
+      memo: '달빛 지정 2026.3.7~2028.3.6', keys: '달서구 대천동 조암로 소아 야간 주말'
+    },
+    {
+      name: '율하연합소아청소년과의원', kind: '의원', dist: '동구',
+      addr: '동구 안심로16길 47, 5층 (율하동, 타임스퀘어)', tel: '053-965-1175',
+      flags: ['moon'], hours: [['평일', '09:00~21:00'], ['토', '08:30~18:00'], ['일·공휴일', '09:00~18:00']],
+      memo: '달빛 지정 2025.9.1~2027.8.31', keys: '동구 율하동 안심로 소아 야간 주말'
+    },
+    {
+      name: '우리아이아동병원', kind: '병원', dist: '북구',
+      addr: '북구 동북로 244, 7·8층 (복현동, 복현비엘타워)', tel: '053-953-9900',
+      flags: ['moon', 'kid'], hours: [['평일', '09:00~20:00'], ['토·일·공휴일', '09:00~18:00']],
+      memo: '달빛 지정 2025.3.15~2027.3.14 · 주말·휴일 중심', keys: '북구 복현동 동북로 아동 소아 야간'
+    },
+    {
+      name: '우리허브병원', kind: '병원', dist: '달성군',
+      addr: '달성군 현풍읍 테크노상업로 30 (테크노폴리스)', tel: '0507-1316-6330',
+      flags: ['moon', 'kid'], hours: [['평일', '09:00~24:00'], ['토·일·공휴일', '09:00~24:00']],
+      memo: '달빛 지정 2024.12.1~2026.11.30 (기간 종료 · 재지정 확인 필요)', hint: '지정 기간이 끝나 재지정 여부를 꼭 전화로 확인하세요.',
+      keys: '달성군 현풍 테크노폴리스 소아 야간 주말'
+    },
+    {
+      name: '21세기연합소아과의원', kind: '의원', dist: '수성구',
+      addr: '수성구 화랑로 122 (만촌동)', tel: '053-752-3101',
+      flags: ['night'], hours: [['평일', '09:00~20:00'], ['토', '09:00~17:00'], ['일', '09:00~15:00']],
+      memo: '취약지 소아 야간·휴일 진료기관 (달빛 전 단계)', keys: '수성구 만촌동 화랑로 소아 야간 일요일'
+    },
+    {
+      name: '칠곡경북대학교병원 · 경북대학교 어린이병원', kind: '상급종합', dist: '북구',
+      addr: '북구 호국로 807', tel: '053-200-2100',
+      flags: ['er'], hours: [['응급', '24시간 (소아전문응급의료센터)']],
+      memo: '대구 유일 소아전문응급의료센터 · 중증이면 119', keys: '북구 칠곡 경북대 어린이병원 응급 소아 중증'
+    },
+    {
+      name: '시지열린아동병원', kind: '병원', dist: '수성구',
+      addr: '수성구 달구벌대로 3188, 4·5층 (신매동)', tel: '053-791-3700',
+      flags: ['kid', 'night'], hours: [['평일', '09:00~20:00'], ['토', '09:00~19:00'], ['일·공휴일', '09:00~17:00']],
+      hint: '진료시간은 전화로 확인하세요.', memo: '소아청소년과 전문의 4명 · 시지·신매 권역', keys: '수성구 시지 신매동 아동 소아 일요일'
+    },
+    {
+      name: '수성아동병원', kind: '병원', dist: '수성구',
+      addr: '수성구 명덕로 424, 진명빌딩 (수성동2가)', tel: '053-721-7114',
+      flags: ['kid'], hours: [['평일·토', '09:00~18:00'], ['일', '전화 확인']],
+      hint: '일요일 진료 여부는 병원에 확인하세요.', memo: '수성시장역 인근 · 소아청소년과 전문의', keys: '수성구 수성동 명덕로 아동 소아'
+    },
+    {
+      name: '해피아이병원', kind: '병원', dist: '북구',
+      addr: '북구 팔거천동로 213, 3~6층 (동천동)', tel: '053-219-1133',
+      flags: ['kid', 'night'], hours: [['평일', '14:00~20:00'], ['토·일', '09:00~17:00']],
+      hint: '진료시간이 바뀐 경우가 많아 전화 확인이 필요합니다.', memo: '팔거역 3번 출구 도보 2분 · 소아청소년과 전문의 3명', keys: '북구 동천동 팔거 아동 소아 야간 주말'
+    },
+    {
+      name: '웰키즈아동병원', kind: '병원', dist: '동구',
+      addr: '동구 안심로 389, 3~6층 (신서동)', tel: '053-961-5959',
+      flags: ['kid'], hours: [['평일', '09:00~20:00'], ['토·일', '09:00~17:00'], ['공휴일', '09:00~12:30']],
+      memo: '안심·율하 권역 아동병원', keys: '동구 신서동 안심로 아동 소아 주말'
+    },
+    {
+      name: '시지연합소아청소년과의원', kind: '의원', dist: '수성구',
+      addr: '수성구 달구벌대로 3231, 2층 (신매동, 보광빌딩)', tel: '053-793-6633',
+      flags: ['night'], hours: [['평일', '08:30~21:30'], ['토', '08:30~17:00'], ['일·공휴일', '09:00~17:00']],
+      memo: '시지 권역 야간 소아과', keys: '수성구 시지 신매동 소아 야간 일요일'
+    },
+    {
+      name: '제일연합소아청소년과의원', kind: '의원', dist: '동구',
+      addr: '동구 안심로 54 (율하동)', tel: '053-986-8275',
+      flags: ['night'], hours: [['평일', '08:30~21:00'], ['토', '08:30~17:00'], ['일', '09:00~15:30']],
+      memo: '율하 권역 야간 소아과', keys: '동구 율하동 소아 야간 일요일'
+    },
+    {
+      name: '성서한마음연합소아청소년과의원', kind: '의원', dist: '달서구',
+      addr: '달서구 이곡공원로 32 (이곡동)', tel: '053-586-7766',
+      flags: ['night'], hours: [['평일', '09:00~20:00'], ['토', '09:00~17:00'], ['일·공휴일', '09:00~16:00']],
+      memo: '성서 권역 주말·일요일 소아과', keys: '달서구 성서 이곡동 소아 일요일'
+    },
+    {
+      name: '아이마음소아청소년과의원', kind: '의원', dist: '달성군',
+      addr: '달성군 다사읍 대실역남로 2 (메가타운 3층)', tel: '053-592-6555',
+      flags: [], hours: [['평일', '09:00~19:00'], ['토', '09:00~15:30'], ['일·공휴일', '09:00~13:00']],
+      memo: '다사·대실역 권역 주말 소아과', keys: '달성군 다사읍 대실 소아 일요일'
+    }
+  ];
+
+  var FLAG_INFO = {
+    moon: { cls: 'kh-flag-moon', t: '🌙 달빛' },
+    er: { cls: 'kh-flag-er', t: '🚑 소아응급 24시' },
+    kid: { cls: 'kh-flag-kid', t: '🧸 아동병원' },
+    night: { cls: 'kh-flag-night', t: '🌜 야간·휴일' }
+  };
+
+  var khState = { dist: '전체', q: '' };
+
+  function mapUrl(h) {
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(h.name + ' ' + h.addr);
+  }
+  function telUrl(t) { return 'tel:' + String(t).replace(/[^0-9+]/g, ''); }
+
+  function hospMatch(h) {
+    if (khState.dist !== '전체' && h.dist !== khState.dist) return false;
+    var q = khState.q.replace(/\s+/g, '');
+    if (!q) return true;
+    var hay = (h.name + h.addr + h.dist + (h.keys || '') + (h.memo || '')).replace(/\s+/g, '');
+    return hay.indexOf(q) >= 0;
+  }
+
+  function renderHosp() {
+    var list = $('#kh-list');
+    var count = $('#kh-count');
+    if (!list) return;
+    var items = HOSP.filter(hospMatch);
+    items.sort(function (a, b) {
+      var da = DISTRICTS.indexOf(a.dist), db = DISTRICTS.indexOf(b.dist);
+      if (da !== db) return da - db;
+      return (a.flags.indexOf('moon') >= 0 ? 0 : 1) - (b.flags.indexOf('moon') >= 0 ? 0 : 1);
+    });
+    if (count) {
+      count.textContent = (khState.dist === '전체' ? '' : khState.dist + ' · ') + items.length + '곳 · 방문 전 전화 확인';
+    }
+    if (!items.length) {
+      list.innerHTML = '<p class="dh-empty">찾는 병원이 없습니다. 다른 구·군을 골라 보시거나 <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">E-Gen</a>에서 지금 문 연 곳을 확인하세요.<br>중구·서구·군위군은 달빛어린이병원이 없어 가까운 구의 병원을 이용해야 합니다.</p>';
+      return;
+    }
+    list.innerHTML = items.map(function (h) {
+      var flags = h.flags.map(function (f) {
+        var info = FLAG_INFO[f];
+        if (!info) return '';
+        return '<span class="kh-flag ' + info.cls + '">' + info.t + '</span>';
+      }).join('');
+      var hours = '<div class="kh-hours">' + h.hours.map(function (x) {
+        return '<span><b>' + esc(x[0]) + '</b> ' + esc(x[1]) + '</span>';
+      }).join('') + '</div>';
+      return '<div class="dh-card">' +
+        '<div class="dh-line"><p class="dh-name">' + esc(h.name) + '</p></div>' +
+        '<div class="kh-flags">' + flags + '<span class="dh-badge dh-type-g">' + esc(h.dist) + '</span><span class="dh-badge dh-type-b">' + esc(h.kind) + '</span></div>' +
+        (h.memo ? '<p class="dh-sub">' + esc(h.memo) + '</p>' : '') +
+        hours +
+        (h.hint ? '<p class="kh-hint">' + esc(h.hint) + '</p>' : '') +
+        '<p class="dh-addr">' + esc(h.addr) + '</p>' +
+        '<div class="kh-actions">' +
+          '<a class="kh-tel" href="' + telUrl(h.tel) + '"><span aria-hidden="true">📞</span>' + esc(h.tel) + '</a>' +
+          '<a class="kh-map" href="' + mapUrl(h) + '" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span>네이버 지도</a>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function initHosp() {
+    var chips = $('#kh-dist');
+    var q = $('#kh-q');
+    if (chips) {
+      chips.innerHTML = DISTRICTS.map(function (d) {
+        return '<button type="button" class="dh-chip" data-kh-dist="' + d + '" aria-pressed="' + (d === khState.dist ? 'true' : 'false') + '">' + d + '</button>';
+      }).join('');
+      chips.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-kh-dist]') : null;
+        if (!b) return;
+        khState.dist = b.getAttribute('data-kh-dist');
+        $$('[data-kh-dist]', chips).forEach(function (x) {
+          x.setAttribute('aria-pressed', x.getAttribute('data-kh-dist') === khState.dist ? 'true' : 'false');
+        });
+        renderHosp();
+      });
+    }
+    if (q) {
+      q.addEventListener('input', function () {
+        khState.q = q.value.trim();
+        renderHosp();
+      });
+    }
+    renderHosp();
+  }
+
+  /* ======================================================================
+     초기화 · 시작
+     ====================================================================== */
+  function clearOut(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+
+  function resetKids() {
+    if (kg) kg.clear();
+    if (kv) kv.clear();
+    if (ka) ka.clear();
+
+    var notime = document.getElementById('kg-notime');
+    if (notime) notime.checked = true;
+    ['kg-th', 'kg-tm'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.value = ''; el.disabled = true; el.classList.remove('is-bad', 'is-ok'); }
+    });
+    var thint = document.getElementById('kg-thint');
+    if (thint) {
+      thint.classList.remove('is-ok', 'is-bad');
+      thint.textContent = '모르면 ‘시간 모름’ 그대로 두세요. 시주 없이 여섯 글자로 봅니다.';
+    }
+
+    showErr('kg-err', '');
+    showErr('kv-err', '');
+    showErr('ka-err', '');
+    clearOut('out-kid-gijil');
+    clearOut('out-kid-vaccine');
+    clearOut('out-kid-anniv');
+
+    var q = document.getElementById('kh-q');
+    if (q) q.value = '';
+    khState.q = '';
+    khState.dist = '전체';
+    var chips = document.getElementById('kh-dist');
+    if (chips) {
+      $$('[data-kh-dist]', chips).forEach(function (x) {
+        x.setAttribute('aria-pressed', x.getAttribute('data-kh-dist') === '전체' ? 'true' : 'false');
+      });
+    }
+    renderHosp();
+    return true;
+  }
+
+  window.Kids = { reset: resetKids };
+
+  function init() {
+    initGijil();
+    initVaccine();
+    initAnniv();
+    initHosp();
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-mk-reset]') : null;
+      if (!b) return;
+      e.preventDefault();
+      resetKids();
+      var sec = document.getElementById('mom-kids');
+      if (sec) {
+        var y = sec.getBoundingClientRect().top + window.scrollY - 14;
+        window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'smooth' });
+      }
+    });
+
+    /* 창을 닫거나 다른 화면으로 떠날 때, 뒤로가기로 돌아왔을 때도 빈 상태로 */
+    window.addEventListener('pageshow', resetKids);
+    window.addEventListener('pagehide', resetKids);
+    window.addEventListener('beforeunload', resetKids);
+    resetKids();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+
 /* ---- ui.js ---- */
 /* ============================================================
    화면 조작 — 입력 폼, 탭, 결과 표시, 복사
@@ -22609,6 +24221,7 @@ window.DH_DATA = {
         out.innerHTML = '';
       });
       ERROR_IDS.forEach(function (id) { clearError(id); });
+      if (window.Kids && window.Kids.reset) window.Kids.reset();
       summaries.length = 0;
       lastReport = null;
       lastLotto = null;
@@ -22818,7 +24431,13 @@ window.DH_DATA = {
     '경조사': '인사말 축하 조문 위로 부고',
     '생활 법률': '법률 법 상속 교통사고 보이스피싱',
     '병원·약국 찾기': '병원 약국 응급실',
-    '대구 병원': '병원 대구 간호간병'
+    '대구 병원': '병원 대구 간호간병',
+    '엄마·아이': '육아 자녀 아이 아기 소아과 소아청소년과 아동병원 달빛어린이병원 예방접종 접종 건강검진 기질 진로 기념일 개월수',
+    '아이 기질·진로 풀이': '사주 오행 일간 기질 적성 진로 학습 부모팁 아이 아기',
+    '예방접종·영유아 건강검진 계산기': '접종 BCG B형간염 DTaP 폴리오 Hib 폐렴구균 로타 MMR 수두 A형간염 일본뇌염 독감 영유아검진 건강검진',
+    '아기 개월 수·100일·돌 계산기': '백일 200일 첫돌 두돌 만나이 개월 띠 기념일 디데이',
+    '학교·놀이터 사고 & 일배책': '어린이보험 학교안전공제회 가족일상생활배상책임 일배책 배상 자기부담금 전동킥보드 골절 상해수술',
+    '대구 아이 전문 병원·달빛어린이병원': '소아과 아동병원 소아전문병원 달빛어린이병원 야간소아과 야간 소아과 응급실 휴일 일요일 칠곡경북대 어린이병원'
   };
 
   function push(arr, label, sub, keys, act, el, em) {
@@ -22903,7 +24522,10 @@ window.DH_DATA = {
     [['quick-fun', '영화·노래방·웹툰'], ['life-hub', '정부·공공 바로가기'], ['legal-corner', '생활 법률'],
      ['official-agencies', '공식 기관'], ['health-finder', '병원·약국 찾기'], ['daegu-hospitals', '대구 병원'],
      ['kcd-corner', '질병분류코드'], ['ins-wiki', '암·심·뇌 보장범위·보험 백과'], ['silbi-calc', '세대별 실비 계산기 (1~5세대·유병력자)'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
-     ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부']
+     ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부'],
+     ['kid-gijil', '아이 기질·진로 풀이'], ['kid-vaccine', '예방접종·영유아 건강검진 계산기'],
+     ['kid-safety', '학교·놀이터 사고 & 일배책'], ['kid-anniv', '아기 개월 수·100일·돌 계산기'],
+     ['kid-hosp', '대구 아이 전문 병원·달빛어린이병원']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
       if (el) push(out, pair[1], '바로 가기', pair[1] + ' 코너', '#' + pair[0], el, '📍');
@@ -23083,7 +24705,8 @@ window.DH_DATA = {
     { sel: '#food-finder', name: '맛집·카페·찜질방', act: '#food-finder', em: '🍽️' },
     { sel: '#life-help', name: '사고·혜택·경조사', act: '#life-help', em: '🚗' },
     { sel: '#hh-shop', name: '쇼핑몰 10곳', act: '#hh-shop', em: '🛍️' },
-    { sel: '#phone-sec', name: '생활 전화번호부', act: '#phone-sec', em: '📞' }
+    { sel: '#phone-sec', name: '생활 전화번호부', act: '#phone-sec', em: '📞' },
+    { sel: '#mom-kids', name: '엄마·아이 코너', act: '#mom-kids', em: '👶' }
   ];
 
   function favButton(id, name, act, em) {
