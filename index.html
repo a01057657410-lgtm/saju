@@ -7617,6 +7617,395 @@ details[open] > summary .fold-cue,
   .doc-fax-copy { padding: 7px 12px 8px; font-size: calc(11.8px + var(--fs-add, 0px)); }
 }
 
+/* ==========================================================
+   2026-12-06 (2) 대문 — 크리스마스 트리 여러 그루가 시원하게 보이는 밤 풍경
+   · 위쪽은 트리·별·눈이 그대로 보이고, 아래쪽에만 작고 반투명한 카드
+   · 닉네임은 grid 1fr auto 1fr 로 글자 중심을 정확히 가운데에
+   ========================================================== */
+.hero.xhero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column;
+  margin-top: 8px; padding: 18px 12px 14px; border-radius: 26px;
+  background: linear-gradient(180deg, #FFFCF4, #FFF6EC);
+  border: 1px solid rgba(200, 168, 110, .45);
+  box-shadow: 0 24px 54px -38px rgba(70, 50, 26, .6), inset 0 1px 0 #fff;
+}
+.hero.xhero .xh-stage { display: none; }
+.hero.xhero.xmas-on {
+  padding: clamp(238px, 67vw, 340px) 12px 13px;
+  background: #06131F;
+  border-color: rgba(255, 214, 150, .42);
+  box-shadow: 0 26px 62px -32px rgba(2, 12, 22, .92), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+@media (min-width: 760px) {
+  .hero.xhero.xmas-on { padding: 300px 30px 24px; }
+}
+@media (min-width: 1140px) {
+  .hero.xhero.xmas-on { padding-top: 336px; }
+}
+
+/* 하늘·트리 그림 */
+.hero.xhero.xmas-on .xh-stage {
+  display: block;
+  position: absolute !important; inset: 0 !important; z-index: 0 !important;
+  pointer-events: none; overflow: hidden; border-radius: inherit;
+}
+.hero.xhero .xh-art {
+  position: absolute; inset: -2px;
+  background: #06131F url("assets/xmas-1206-tall.webp") 50% 0 / cover no-repeat;
+}
+@media (min-width: 760px) {
+  .hero.xhero .xh-art {
+    background-image: url("assets/xmas-1206-wide.webp");
+    background-position: 50% 12%;
+  }
+}
+/* 위쪽 하늘은 살짝만 어둡게 — 카드 글씨가 놓이는 아래쪽만 진하게 */
+.hero.xhero .xh-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(92% 46% at 50% 104%, rgba(3, 12, 20, .82) 0%, rgba(4, 14, 24, .5) 46%, rgba(4, 14, 24, 0) 78%),
+    radial-gradient(58% 30% at 50% 0%, rgba(255, 214, 140, .16), rgba(255, 214, 140, 0) 76%);
+}
+
+/* 눈 내리기 */
+.hero.xhero .xh-snow {
+  position: absolute; inset: -16% -2% -2%;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .98) 0 2.2px, rgba(214, 236, 255, .5) 3.6px, transparent 4.8px),
+    radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.5px, transparent 2.8px),
+    radial-gradient(circle, rgba(228, 244, 255, .95) 0 2.8px, rgba(190, 220, 255, .35) 4.6px, transparent 6.2px);
+  background-size: 96px 96px, 152px 152px, 208px 208px;
+  background-position: 0 0, 40px 26px, 96px 64px;
+  opacity: .92;
+  animation: xhSnowFall 17s linear infinite;
+}
+@keyframes xhSnowFall {
+  from { background-position: 0 0, 40px 26px, 96px 64px; }
+  to { background-position: 24px 96px, 66px 178px, 120px 272px; }
+}
+.hero.xhero .xh-fk {
+  position: absolute; top: -34px; font-style: normal; color: #FFFFFF; opacity: .92;
+  text-shadow: 0 0 8px rgba(255, 255, 255, .95), 0 0 18px rgba(150, 200, 255, .85);
+  animation-name: xhFlakeFall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.hero.xhero .xh-fk1 { left: 6%;  font-size: 20px; animation-duration: 15s; animation-delay: -2s; }
+.hero.xhero .xh-fk2 { left: 17%; font-size: 14px; animation-duration: 19s; animation-delay: -9s; }
+.hero.xhero .xh-fk3 { left: 29%; font-size: 18px; animation-duration: 17s; animation-delay: -14s; }
+.hero.xhero .xh-fk4 { left: 41%; font-size: 13px; animation-duration: 21s; animation-delay: -5s; }
+.hero.xhero .xh-fk5 { left: 53%; font-size: 21px; animation-duration: 16s; animation-delay: -18s; }
+.hero.xhero .xh-fk6 { left: 64%; font-size: 15px; animation-duration: 20s; animation-delay: -11s; }
+.hero.xhero .xh-fk7 { left: 75%; font-size: 23px; animation-duration: 14s; animation-delay: -7s; }
+.hero.xhero .xh-fk8 { left: 85%; font-size: 14px; animation-duration: 18s; animation-delay: -16s; }
+.hero.xhero .xh-fk9 { left: 92%; font-size: 18px; animation-duration: 22s; animation-delay: -3s; }
+.hero.xhero .xh-fk10 { left: 48%; font-size: 16px; animation-duration: 24s; animation-delay: -21s; }
+@keyframes xhFlakeFall {
+  0%   { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  100% { transform: translate3d(36px, 105%, 0) rotate(240deg); }
+}
+
+/* 전구 반짝임 — 트리 위 불빛이 번갈아 켜지는 느낌 */
+.hero.xhero .xh-twinkle {
+  position: absolute; inset: 0; mix-blend-mode: screen;
+  background-image:
+    radial-gradient(circle at 11% 17%, rgba(255, 232, 158, 1) 0 3px, rgba(255, 196, 92, .55) 6.6px, transparent 12px),
+    radial-gradient(circle at 22% 31%, rgba(255, 214, 128, 1) 0 2.6px, rgba(255, 176, 70, .5) 6px, transparent 11px),
+    radial-gradient(circle at 34% 12%, rgba(255, 246, 210, 1) 0 2.6px, rgba(255, 214, 130, .45) 6px, transparent 11px),
+    radial-gradient(circle at 46% 26%, rgba(255, 222, 140, 1) 0 3px, rgba(255, 186, 80, .5) 6.4px, transparent 11.6px),
+    radial-gradient(circle at 58% 14%, rgba(255, 240, 190, 1) 0 2.6px, rgba(255, 200, 110, .45) 6px, transparent 11px),
+    radial-gradient(circle at 69% 29%, rgba(255, 226, 150, 1) 0 2.8px, rgba(255, 190, 84, .5) 6.2px, transparent 11.2px),
+    radial-gradient(circle at 81% 18%, rgba(255, 246, 206, 1) 0 2.6px, rgba(255, 210, 124, .45) 6px, transparent 11px),
+    radial-gradient(circle at 91% 32%, rgba(255, 232, 158, 1) 0 3px, rgba(255, 196, 92, .5) 6.4px, transparent 11.6px);
+  animation: xhTwinkleA 2.8s ease-in-out infinite;
+}
+.hero.xhero .xh-twinkle::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 16% 23%, rgba(255, 214, 128, 1) 0 2.8px, rgba(255, 170, 70, .5) 6.2px, transparent 11px),
+    radial-gradient(circle at 27% 15%, rgba(255, 240, 190, 1) 0 2.6px, rgba(255, 206, 116, .45) 6px, transparent 11px),
+    radial-gradient(circle at 40% 30%, rgba(255, 226, 150, 1) 0 3px, rgba(255, 188, 84, .5) 6.4px, transparent 11.6px),
+    radial-gradient(circle at 52% 11%, rgba(255, 246, 210, 1) 0 2.6px, rgba(255, 214, 130, .45) 6px, transparent 11px),
+    radial-gradient(circle at 63% 25%, rgba(255, 232, 158, 1) 0 2.8px, rgba(255, 196, 92, .5) 6.2px, transparent 11.2px),
+    radial-gradient(circle at 74% 12%, rgba(255, 240, 190, 1) 0 2.6px, rgba(255, 200, 110, .45) 6px, transparent 11px),
+    radial-gradient(circle at 86% 27%, rgba(255, 222, 140, 1) 0 3px, rgba(255, 186, 80, .5) 6.4px, transparent 11.6px),
+    radial-gradient(circle at 95% 16%, rgba(255, 238, 176, 1) 0 2.6px, rgba(255, 202, 112, .45) 6px, transparent 11px);
+  animation: xhTwinkleB 2.8s ease-in-out infinite;
+}
+@keyframes xhTwinkleA { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes xhTwinkleB { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* 글씨 크기 바 — 사진 위에서도 잘 보이게 */
+.hero.xhero .font-ctrl {
+  position: absolute; top: 12px; right: 12px; z-index: 4;
+  margin: 0; padding: 4px 5px;
+  background: rgba(6, 20, 30, .55);
+  border: 1px solid rgba(255, 220, 160, .45);
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .9);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+}
+.hero.xhero .fc-label { color: #FFE3B0; }
+.hero.xhero .fc-b { color: #F2E9D8; }
+.hero.xhero .fc-b.on { color: #4A3408; background: linear-gradient(180deg, #F8E0A2, #E2B963); }
+
+/* 카드 — 작고 반투명하게, 트리를 가리지 않도록 */
+.hero.xhero .hero-glass {
+  position: relative !important; z-index: 2 !important;
+  margin: 0 auto; width: 100%; max-width: 620px;
+  padding: 15px 14px 12px; border-radius: 20px;
+  background: rgba(255, 253, 247, .78);
+  border: 1px solid rgba(200, 168, 110, .38);
+  box-shadow: 0 16px 36px -26px rgba(80, 60, 30, .6), inset 0 1px 0 #fff;
+}
+.hero.xhero.xmas-on .hero-glass {
+  background: linear-gradient(180deg, rgba(7, 27, 36, .48) 0%, rgba(4, 15, 24, .70) 100%);
+  border: 1px solid rgba(255, 220, 160, .44);
+  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, .88), inset 0 1px 0 rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15);
+}
+/* 카드 위 전구 줄 */
+.hero.xhero .xh-bulbs { display: none; }
+.hero.xhero.xmas-on .xh-bulbs {
+  display: block; position: absolute; left: 5%; right: 5%; top: -8px; height: 16px; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, #FFE09A 0 3px, rgba(255, 190, 80, .45) 5.4px, transparent 7.6px),
+    radial-gradient(circle at 50% 50%, #FF8FA0 0 2.8px, rgba(255, 120, 140, .45) 5px, transparent 7.2px),
+    radial-gradient(circle at 50% 50%, #7CF0C2 0 2.8px, rgba(90, 240, 190, .45) 5px, transparent 7.2px);
+  background-size: 42px 16px, 126px 16px, 126px 16px;
+  background-position: 0 0, 42px 0, 84px 0;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 7px rgba(255, 196, 96, .85));
+  animation: xhBulbs 2.2s ease-in-out infinite;
+}
+@keyframes xhBulbs { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* 닉네임 — 글자 중심을 정확히 가운데로 */
+.hero.xhero .hero-brand {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0;
+  margin: 2px 0 4px;
+  font-size: calc(clamp(30px, 8.4vw, 44px) + var(--fs-add, 0px));
+}
+.hero.xhero .hb-deco { line-height: 1; display: inline-flex; align-items: center; }
+.hero.xhero .hb-deco-l { justify-self: end; margin-right: .32em; font-size: .34em; }
+.hero.xhero .hb-deco-r { justify-self: start; margin-left: .3em; font-size: .5em; }
+.hero.xhero.xmas-on .hb-name {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .7)) drop-shadow(0 0 14px rgba(255, 196, 96, .5));
+}
+.hero.xhero.xmas-on .hb-deco-l { filter: drop-shadow(0 0 8px rgba(255, 214, 120, .95)); }
+.hero.xhero.xmas-on .hb-deco-r { filter: drop-shadow(0 0 10px rgba(255, 150, 190, .8)); }
+
+/* 제목·부제·태그 */
+.hero.xhero h1 { margin: 2px 0 2px; }
+.hero.xhero.xmas-on h1 {
+  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF;
+  background: none !important; filter: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .72);
+}
+.hero.xhero.xmas-on h1 em {
+  color: #FFE1A0 !important; -webkit-text-fill-color: #FFE1A0 !important;
+  background: none !important; filter: none; text-shadow: 0 2px 12px rgba(0, 0, 0, .72);
+}
+.hero.xhero.xmas-on .hero-sub {
+  color: #D9F8EC; -webkit-text-fill-color: #D9F8EC; text-shadow: 0 1px 10px rgba(0, 0, 0, .68);
+  font-size: calc(15px + var(--fs-add, 0px)); margin: 2px 0 0;
+}
+.hero.xhero.xmas-on .hero-tag { color: #F6DDA6; margin-top: 4px; font-size: calc(11.6px + var(--fs-add, 0px)); opacity: .95; }
+
+/* 연락처 — 큰 박스 대신 작은 알약 한 줄, 색으로만 눈에 띄게 */
+.hero.xhero .hero-contact {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 5px 6px; margin: 10px 0 0; padding: 0; max-width: none;
+  border: 0; background: none; box-shadow: none; border-radius: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hero.xhero .hero-contact > * {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin: 0; padding: 3px 9px 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: none;
+  font-size: calc(12.2px + var(--fs-add, 0px)); font-weight: 800; letter-spacing: 0; white-space: nowrap;
+  text-decoration: none;
+}
+.hero.xhero .hero-contact > * + *::before { content: none; }
+.hero.xhero .hc-ico { font-size: .96em; }
+.hero.xhero .hc-lb { padding: 0; background: none; font-size: .9em; font-weight: 800; color: inherit; opacity: .82; }
+.hero.xhero .hc-copy {
+  font-size: .74em; font-weight: 900; padding: 1px 5px 2px; border-radius: 999px;
+  background: rgba(160, 124, 31, .16); border: 1px solid rgba(160, 124, 31, .4); color: #7A5A14;
+}
+.hero.xhero.xmas-on .hc-name { color: #FFD37A; }
+.hero.xhero.xmas-on .hc-tel { color: #7DF3C8; }
+.hero.xhero.xmas-on .hc-fax { color: #FFB4BC; }
+.hero.xhero.xmas-on .hc-copy {
+  background: rgba(255, 206, 140, .18); border: 1px solid rgba(255, 206, 140, .5); color: #FFE6BC;
+}
+
+/* 공유 버튼 — 단독 가운데 정렬 */
+.hero.xhero .hero-share { display: flex; justify-content: center; align-items: center; margin: 9px 0 0; }
+.hero.xhero .hero-share-b {
+  padding: 7px 18px 8px; border-radius: 999px; font-size: calc(13px + var(--fs-add, 0px)); font-weight: 800;
+}
+.hero.xhero.xmas-on .hero-share-b {
+  background: linear-gradient(180deg, rgba(255, 214, 140, .26), rgba(255, 180, 80, .16));
+  border: 1px solid rgba(255, 214, 150, .62); color: #FFEDC9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 8px 18px -12px rgba(0, 0, 0, .9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.xhero .xh-snow, .hero.xhero .xh-fk, .hero.xhero .xh-twinkle,
+  .hero.xhero .xh-twinkle::after, .hero.xhero .xh-bulbs { animation: none !important; }
+}
+@media (max-width: 420px) {
+  .hero.xhero.xmas-on { padding: 62vw 10px 12px; }
+  .hero.xhero .hero-glass { padding: 13px 11px 11px; border-radius: 18px; }
+  .hero.xhero .hero-contact > * { font-size: calc(11.8px + var(--fs-add, 0px)); }
+  .hero.xhero .hero-contact { gap: 2px 4px; }
+}
+
+/* ==========================================================
+   2026-12-06 — 서류 안내를 병원 코너 / 자동차 코너로 나눠 기본 접힘 카드로
+   ========================================================== */
+.doc-1206 {
+  margin: 14px auto 4px; max-width: 1120px;
+  padding: 0; border-radius: 18px;
+  background: linear-gradient(158deg, #FFFBF2 0%, #F7FAF6 46%, #FFF8F3 100%);
+  border: 1.5px solid rgba(168, 140, 74, .3);
+  box-shadow: 0 18px 38px -32px rgba(80, 60, 30, .55), inset 0 1px 0 #fff;
+}
+.doc-1206 > summary.doc-1206-sum { padding: 11px 12px; border-radius: 18px; }
+.doc-1206[open] > summary.doc-1206-sum { border-radius: 18px 18px 0 0; border-bottom: 1px dashed rgba(168, 140, 74, .38); }
+.doc-1206 > .fold-body { padding: 12px 12px 14px; }
+.doc-1206 .doc-1206-lead {
+  margin: 0 0 10px; font-size: calc(13px + var(--fs-add, 0px)); line-height: 1.66; color: #5A5342; word-break: keep-all;
+}
+.doc-1206 .doc-1206-lead b { color: #7A5A14; font-weight: 800; }
+.doc-1206 .doc-subnav { margin: 0 0 10px; }
+.doc-1206 .doc-fax { margin: 0 0 11px; }
+
+/* ==========================================================
+   2026-12-06 — 🛡️ 전국 보험사 콜센터 (손해 17 · 생명 22)
+   밤빛 네이비 + 민트/골드 · 앞글자 배지 없이 이름만
+   ========================================================== */
+.ip {
+  margin: 26px auto 0; max-width: 1120px; padding: 20px 14px 18px; border-radius: 24px;
+  background:
+    radial-gradient(120% 70% at 50% -12%, #16394B 0%, rgba(22, 57, 75, 0) 60%),
+    radial-gradient(80% 60% at 100% 100%, rgba(90, 240, 200, .12), rgba(90, 240, 200, 0) 62%),
+    linear-gradient(180deg, #0B2432 0%, #081A26 58%, #06131D 100%);
+  border: 1px solid rgba(111, 243, 206, .22);
+  box-shadow: 0 30px 60px -42px rgba(3, 16, 24, .95), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: #EAF7F2;
+}
+.ip-head { text-align: center; margin: 0 0 14px; }
+.ip-head h2 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
+  margin: 0 0 6px; font-size: clamp(20px, 5vw, 27px); font-weight: 900; letter-spacing: -.03em;
+  color: #FFFFFF; word-break: keep-all;
+}
+.ip-h-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+  font-size: 21px; line-height: 1;
+  background: linear-gradient(160deg, rgba(111, 243, 206, .28), rgba(111, 243, 206, .1));
+  border: 1px solid rgba(111, 243, 206, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 22px -16px rgba(90, 240, 200, .9);
+}
+.ip-lead { margin: 0 auto; max-width: 640px; font-size: calc(13px + var(--fs-add, 0px)); line-height: 1.6; color: #9FC6C6; }
+.ip-lead b { color: #6FF3CE; }
+
+.ip-find {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 auto 10px; max-width: 640px; padding: 6px 8px 6px 12px;
+  border-radius: 999px; background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(111, 243, 206, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.ip-find-ico { font-size: 15px; opacity: .9; }
+.ip-q {
+  flex: 1; min-width: 0; padding: 8px 2px; border: 0; background: transparent; color: #F2FFFA;
+  font: inherit; font-size: calc(14px + var(--fs-add, 0px)); font-weight: 700; outline: none;
+}
+.ip-q::placeholder { color: #7FA5A5; font-weight: 600; }
+.ip-count {
+  flex: none; padding: 4px 10px 5px; border-radius: 999px; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 900;
+  color: #06232B; background: linear-gradient(180deg, #8BF6D8, #4FD9B6);
+  font-variant-numeric: tabular-nums;
+}
+
+.ip-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.ip-tab {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 14px 9px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 800; letter-spacing: -.01em;
+  color: #BFE6E0; background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .16);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ip-tab:hover { border-color: rgba(111, 243, 206, .5); }
+.ip-tab.on {
+  color: #05222A; background: linear-gradient(180deg, #9BF7DC, #4FDDB9);
+  border-color: #6FF3CE; box-shadow: 0 8px 18px -14px rgba(90, 240, 200, 1);
+}
+.ip-tab:focus-visible { outline: 3px solid #6FF3CE; outline-offset: 2px; }
+
+.ip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (min-width: 700px) { .ip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+@media (min-width: 1000px) { .ip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ip-card {
+  position: relative; min-width: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 1px 6px; padding: 9px 10px 10px 12px; border-radius: 13px;
+  text-decoration: none; color: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .035));
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .12s, border-color .12s, background .12s;
+}
+.ip-card::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px;
+  background: #4FE0BE;
+}
+.ip-card.ip-life::before { background: #FFD37A; }
+.ip-card:hover { transform: translateY(-1px); border-color: rgba(111, 243, 206, .55); background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .06)); }
+.ip-card:focus-visible { outline: 3px solid #6FF3CE; outline-offset: 2px; }
+
+.ip-tag {
+  grid-row: 1; grid-column: 2; justify-self: end;
+  padding: 1px 6px 2px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: .02em;
+  color: #073A38; background: rgba(111, 243, 206, .85);
+}
+.ip-card.ip-life .ip-tag { color: #4A3306; background: rgba(255, 211, 122, .9); }
+.ip-nm {
+  grid-row: 1; grid-column: 1; min-width: 0;
+  font-size: calc(13.6px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.03em; color: #FFFFFF;
+  line-height: 1.22; word-break: keep-all;
+}
+.ip-num {
+  grid-row: 2; grid-column: 1; font-size: calc(13.4px + var(--fs-add, 0px)); font-weight: 900;
+  letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #7CF3CE;
+}
+.ip-card.ip-life .ip-num { color: #FFE0A6; }
+.ip-nm.ip-long { font-size: calc(11.9px + var(--fs-add, 0px)); letter-spacing: -.05em; }
+.ip-go { grid-row: 2; grid-column: 2; justify-self: end; display: inline-flex; color: #6FF3CE; opacity: .9; }
+.ip-card.ip-life .ip-go { color: #FFD37A; }
+.ip-go svg { width: 14px; height: 14px; filter: drop-shadow(0 0 5px rgba(111, 243, 206, .7)); }
+
+.ip-empty {
+  grid-column: 1 / -1; margin: 6px 0 2px; padding: 16px 10px; text-align: center;
+  font-size: calc(13px + var(--fs-add, 0px)); font-weight: 700; color: #9FC6C6;
+  border-radius: 13px; background: rgba(255, 255, 255, .05); border: 1px dashed rgba(111, 243, 206, .32);
+}
+.ip-note {
+  margin: 12px 0 0; font-size: calc(11.6px + var(--fs-add, 0px)); line-height: 1.6;
+  color: #8FB6B6; word-break: keep-all;
+}
+.ip-note b { color: #CFF3E8; }
+@media (max-width: 420px) {
+  .ip { padding: 16px 10px 14px; border-radius: 20px; }
+  .ip-card { padding: 8px 8px 9px 11px; }
+  .ip-nm { font-size: calc(13.2px + var(--fs-add, 0px)); }
+  .ip-num { font-size: calc(12.6px + var(--fs-add, 0px)); }
+}
+
 </style>
 </head>
 <body>
@@ -7628,64 +8017,36 @@ details[open] > summary .fold-cue,
   <i class="wp-fk wp-fk1">❄</i><i class="wp-fk wp-fk2">❄</i><i class="wp-fk wp-fk3">❄</i><i class="wp-fk wp-fk4">❄</i><i class="wp-fk wp-fk5">❄</i><i class="wp-fk wp-fk6">❄</i><i class="wp-fk wp-fk7">❄</i><i class="wp-fk wp-fk8">❄</i><i class="wp-fk wp-fk9">❄</i><i class="wp-fk wp-fk10">❄</i>
 </div>
 <div class="wrap">
-  <header class="hero">
+  <header class="hero xhero">
     <div class="font-ctrl" role="group" aria-label="화면 글씨 크기">
       <span class="fc-label" aria-hidden="true">글씨</span>
       <button type="button" class="fc-b on" data-font="normal" aria-pressed="true">보통</button>
       <button type="button" class="fc-b" data-font="large" aria-pressed="false">크게</button>
       <button type="button" class="fc-b" data-font="xlarge" aria-pressed="false">아주 크게</button>
     </div>
-    <div class="hero-glass">
-    <p class="hero-brand"><span class="hb-spark" aria-hidden="true">✨</span><span class="hb-name">매일그대와</span><span class="hb-lotus" aria-hidden="true">🪷</span><span class="hb-spark hb-spark-2" aria-hidden="true">✨</span></p>
-    <h1>꽃길 <em>생활 만능 쉼터</em></h1>
-    <p class="hero-sub">오늘도 행복하세요 · 좋은 일만 가득하세요</p>
-    <p class="hero-tag">命理 · 四柱八字 · 運勢 · 生活</p>
-    <div class="hero-contact" role="group" aria-label="상담 전화와 모바일팩스">
-      <span class="hc-name"><span class="hc-spark" aria-hidden="true">✦</span>신후선 팀장<span class="hc-spark" aria-hidden="true">✦</span></span>
-      <a class="hc-item hc-tel" href="tel:01057657410" title="010-5765-7410로 전화 걸기"><span class="hc-ico" aria-hidden="true">📞</span><span class="hc-num">010-5765-7410</span></a>
-      <button type="button" class="hc-item hc-fax" data-copy-fax title="모바일팩스 번호 복사"><span class="hc-ico" aria-hidden="true">📠</span><span class="hc-lb">모바일팩스</span><span class="hc-num">0504-010-7410</span><span class="hc-copy" aria-hidden="true">복사</span></button>
+    <div class="xh-stage" aria-hidden="true">
+      <span class="xh-art"></span>
+      <span class="xh-glow"></span>
+      <span class="xh-twinkle"></span>
+      <span class="xh-snow"></span>
+      <i class="xh-fk xh-fk1">&#10052;</i><i class="xh-fk xh-fk2">&#10052;</i><i class="xh-fk xh-fk3">&#10052;</i><i class="xh-fk xh-fk4">&#10052;</i><i class="xh-fk xh-fk5">&#10052;</i><i class="xh-fk xh-fk6">&#10052;</i><i class="xh-fk xh-fk7">&#10052;</i><i class="xh-fk xh-fk8">&#10052;</i><i class="xh-fk xh-fk9">&#10052;</i><i class="xh-fk xh-fk10">&#10052;</i>
     </div>
-    <div class="hero-share">
-      <button type="button" class="hero-share-b" id="share-site-top" data-share-site>
-        <span class="hs-ico" aria-hidden="true">🔗</span> 이 페이지 공유하기
-      </button>
-      <span class="hero-share-sign">매일그대와<span class="hs-lotus" aria-hidden="true">🪷</span></span>
-    </div>
-    </div>
-    <div class="hero-rule" aria-hidden="true"></div>
-    <div class="hero-fleur" aria-hidden="true"></div>
-    <div class="xmas" id="xmas" aria-hidden="true" hidden>
-      <span class="xm-art"></span>
-      <span class="xm-veil"></span>
-      <span class="xm-glow"></span>
-      <span class="xm-bokeh"></span>
-      <span class="xm-sweep"></span>
-      <span class="xm-snow"></span>
-      <span class="xm-twinkle"></span>
-      <span class="xm-garland xm-garland-a"></span>
-      <span class="xm-garland xm-garland-b"></span>
-      <span class="xm-string xm-string-l"></span>
-      <span class="xm-string xm-string-r"></span>
-      <span class="xm-flake xm-f1">❄</span>
-      <span class="xm-flake xm-f2">❄</span>
-      <span class="xm-flake xm-f3">❄</span>
-      <span class="xm-flake xm-f4">❄</span>
-      <span class="xm-flake xm-f5">❄</span>
-      <span class="xm-flake xm-f6">❄</span>
-      <span class="xm-flake xm-f7">❄</span>
-      <span class="xm-flake xm-f8">❄</span>
-      <span class="xm-flake xm-f9">❄</span>
-      <span class="xm-flake xm-f10">❄</span>
-      <span class="xm-flake xm-f11">❄</span>
-      <span class="xm-flake xm-f12">❄</span>
-      <span class="xm-flake xm-f13">❄</span>
-      <span class="xm-flake xm-f14">❄</span>
-      <span class="xm-star xm-s1">✦</span>
-      <span class="xm-star xm-s2">✦</span>
-      <span class="xm-star xm-s3">✦</span>
-      <span class="xm-star xm-s4">✦</span>
-      <span class="xm-star xm-s5">✦</span>
-      <span class="xm-star xm-s6">✦</span>
+    <div class="hero-glass xh-card">
+      <span class="xh-bulbs" aria-hidden="true"></span>
+      <p class="hero-brand"><span class="hb-deco hb-deco-l" aria-hidden="true">&#10024;</span><span class="hb-name">매일그대와</span><span class="hb-deco hb-deco-r" aria-hidden="true">&#129704;</span></p>
+      <h1>꽃길 <em>생활 만능 쉼터</em></h1>
+      <p class="hero-sub">오늘도 행복하세요 · 좋은 일만 가득하세요</p>
+      <p class="hero-tag">命理 · 四柱八字 · 運勢 · 生活</p>
+      <div class="hero-contact" role="group" aria-label="상담 전화와 모바일팩스">
+        <span class="hc-name"><span class="hc-spark" aria-hidden="true">&#10022;</span>신후선 팀장<span class="hc-spark" aria-hidden="true">&#10022;</span></span>
+        <a class="hc-item hc-tel" href="tel:01057657410" title="010-5765-7410로 전화 걸기"><span class="hc-ico" aria-hidden="true">&#128222;</span><span class="hc-num">010-5765-7410</span></a>
+        <button type="button" class="hc-item hc-fax" data-copy-fax title="모바일팩스 번호 복사"><span class="hc-ico" aria-hidden="true">&#128224;</span><span class="hc-lb">모바일팩스</span><span class="hc-num">0504-010-7410</span><span class="hc-copy" aria-hidden="true">복사</span></button>
+      </div>
+      <div class="hero-share">
+        <button type="button" class="hero-share-b" id="share-site-top" data-share-site>
+          <span class="hs-ico" aria-hidden="true">&#128279;</span> 이 페이지 공유하기
+        </button>
+      </div>
     </div>
   </header>
 
@@ -7754,7 +8115,7 @@ details[open] > summary .fold-cue,
         <span class="hh-em" aria-hidden="true">📞</span>
         <span class="hh-tx"><b>생활전화</b><small>보험사 · 카드 · 긴급 번호</small></span>
       </div>
-      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#doc-forms" data-hh-keys="위임장 동의서 진료기록 사본 병원 서류 자동차 등록 이전등록 신규등록 서식 양식 절차 팩스">
+      <div class="hh-tile" role="button" tabindex="0" data-hh-go="#doc-hospital" data-hh-keys="위임장 동의서 진료기록 사본 병원 서류 자동차 등록 이전등록 신규등록 서식 양식 절차 팩스">
         <span class="hh-em" aria-hidden="true">📂</span>
         <span class="hh-tx"><b>서류·양식·절차</b><small>위임장 · 동의서 · 자동차 등록</small></span>
       </div>
@@ -7828,6 +8189,189 @@ details[open] > summary .fold-cue,
       </div>
       </details>
     </div>
+
+    <!-- 🏥 병원 서류 — 2026-12-06 병원·청구 코너로 옮기고 기본은 접어 둡니다 -->
+    <details class="fold doc-1206" id="doc-hospital">
+      <summary class="fold-sum doc-1206-sum">
+        <span class="fold-em" aria-hidden="true">🏥</span>
+        <span class="fold-tx"><b>진료기록 사본발급 서류 2종</b><small>동의서 · 위임장 · 모바일팩스 0504-010-7410</small></span>
+        <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+      </summary>
+      <div class="fold-body">
+        <p class="doc-1206-lead">「의료법」 제21조와 같은 법 시행규칙 제13조의3이 정한 서식입니다. <b>환자 본인</b>이 가도 되지만, <b>가족이나 지정한 대리인</b>이 대신 받을 때는 이 두 장이 꼭 필요합니다.</p>
+    <div class="doc-fax" aria-label="서류 보내실 곳">
+      <span class="doc-fax-em" aria-hidden="true">📠</span>
+      <div class="doc-fax-tx">
+        <b>서류 보내실 곳 · 모바일팩스</b>
+        <span class="doc-fax-num">0504-010-7410</span>
+        <small>준비한 서류를 사진·스캔으로 보내실 때 이용하세요</small>
+      </div>
+      <button type="button" class="doc-fax-copy" data-copy-fax><span aria-hidden="true">📋</span> 번호 복사</button>
+    </div>
+
+      <div class="doc-note">
+        <b>누가 받을 수 있나요?</b>
+        <ul>
+          <li><b>환자 본인</b> — 본인 신분증만 있으면 됩니다.</li>
+          <li><b>친족</b>(배우자, 직계존속·비속, 배우자의 직계존속, 형제자매) — 요청자 신분증 사본, 가족관계증명서·주민등록등본 등 친족관계 서류, <b>환자가 자필서명한 동의서</b>. 형제자매는 환자의 배우자·직계존속·비속과 배우자의 직계존속이 모두 없음을 증명하는 자료를 더 냅니다.</li>
+          <li><b>환자가 지정한 대리인</b> — 대리인 신분증 사본, <b>동의서 + 위임장</b>, 환자 신분증 사본(주민등록증이 없는 만 17세 미만은 제외).</li>
+          <li><b>환자가 사망·의식불명 등으로 동의를 받을 수 없을 때</b> — 요청자 신분증 사본, 친족관계 서류에 사망진단서·제적등본 또는 의식불명·중증 진단서 등을 더합니다(시행규칙 별표 2의2).</li>
+        </ul>
+        <p class="doc-note-sub">만 14세 미만 아이는 법정대리인이 작성하고, 가족관계증명서 등 법정대리인임을 확인하는 서류를 붙입니다.</p>
+      </div>
+
+      <div class="doc-prep">
+        <p class="doc-prep-h"><span aria-hidden="true">🎒</span> 가기 전에 챙길 것</p>
+        <div class="doc-prep-grid">
+          <div class="doc-prep-item"><b>환자 신분증 사본</b><span>신분증 앞·뒷면</span></div>
+          <div class="doc-prep-item"><b>대리인 신분증</b><span>원본 지참(사본 제출)</span></div>
+          <div class="doc-prep-item"><b>가족관계증명서</b><span>또는 주민등록등본</span></div>
+        </div>
+      </div>
+
+      <!-- ①-1 동의서 -->
+      <details class="fold doc-fold" id="doc-form-dongui">
+        <summary class="fold-sum doc-sum">
+          <span class="fold-em" aria-hidden="true">📝</span>
+          <span class="fold-tx"><b>① 진료기록의 열람, 사본 발급, 전송·송부 동의서</b><small>별지 제9호의2서식 · 환자 본인이 자필서명</small></span>
+          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="doc-btnrow">
+            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-dongui"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
+            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-consent.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
+          </div>
+          <p class="doc-tip">인쇄가 안 되면 공식 PDF를 내려받아 인쇄하세요. 휴대폰에서는 인쇄 화면에서 <b>‘PDF로 저장’</b>을 고르면 됩니다.</p>
+
+          <div class="doc-sheetwrap">
+            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
+            <div class="doc-sheet" id="sheet-dongui" data-sheet="dongui">
+            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의2서식] &lt;개정 2025. 6. 20.&gt;</p>
+            <h4 class="ds-title">진료기록의 열람, 사본 발급, 전송·송부 동의서</h4>
+            <table class="ds-tb">
+              <colgroup><col style="width:13%"><col style="width:19%"><col style="width:21%"><col style="width:24%"><col style="width:23%"></colgroup>
+              <tbody>
+                <tr>
+                  <th class="ds-side" rowspan="3">환자<br>본인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in ds-w2"></td>
+                  <th class="ds-lb ds-w3">생년월일</th><td class="ds-in ds-w2"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="3">신청인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">환자와의 관계</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="5">동의<br>내용</th>
+                  <td class="ds-wide" colspan="4"><b>01. 열람 [  ] / 02. 사본 발급 [  ] / 03. 다른 의료기관에 대한 전송·송부 [  ]</b> <span class="ds-small">(동의할 사항 [ ]에 “√” 표시)</span></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">의료기관 명칭</th><td class="ds-in"></td>
+                  <th class="ds-lb">전송·송부 받을 의료기관 명칭<span class="ds-small">(진료기록 전송·송부의 경우만 적습니다)</span></th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">진료기간</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">발급(전송·송부) 사유</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">발급(전송·송부) 범위<span class="ds-small">(환자 본인이 직접 적습니다)</span></th><td class="ds-in ds-big" colspan="3"></td>
+                </tr>
+                <tr>
+                  <td class="ds-wide ds-small" colspan="5">예시) 진료기록부 사본, 처방전 사본, 수술기록 사본, 검사내용 및 검사 소견기록의 사본, 방사선 사진(영상물 포함), 간호기록부 사본, 조산기록부 사본, 진단서 사본, 사망진단서 또는 시체검안서 사본 등</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ds-body">본인(또는 법정대리인)은 위 신청인(                                              )이 「의료법」 제21조제3항 및 제21조의3제2항과 같은 법 시행규칙 제13조의3제1항·제2항 및 제13조의5제2항에 따라 위의 동의 내용과 같이 본인 진료기록의 열람, 사본 발급 또는 전송·송부를 요청하는 데 동의합니다.</p>
+            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>본인(또는 법정대리인)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(서명)</span></p>
+            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
+          </div>
+            </div>
+        </div>
+      </details>
+
+      <!-- ①-2 위임장 -->
+      <details class="fold doc-fold" id="doc-form-wiim">
+        <summary class="fold-sum doc-sum">
+          <span class="fold-em" aria-hidden="true">✍️</span>
+          <span class="fold-tx"><b>② 진료기록 열람 및 사본발급 위임장</b><small>별지 제9호의3서식 · 환자가 지정한 대리인용</small></span>
+          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+        </summary>
+        <div class="fold-body">
+          <div class="doc-btnrow">
+            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-wiim"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
+            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-authorization.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
+          </div>
+          <p class="doc-tip">환자가 <b>지정한 대리인</b>이 갈 때 씁니다. 동의서와 위임장 <b>두 장 모두</b> 환자가 직접 서명해야 합니다.</p>
+
+          <div class="doc-sheetwrap">
+            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
+            <div class="doc-sheet" id="sheet-wiim" data-sheet="wiim">
+            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의3서식] &lt;개정 2024. 11. 7.&gt;</p>
+            <h4 class="ds-title">진료기록 열람 및 사본발급 위임장</h4>
+            <table class="ds-tb">
+              <colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:23%"><col style="width:22%"></colgroup>
+              <tbody>
+                <tr>
+                  <th class="ds-side" rowspan="3">수임인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in"></td>
+                  <th class="ds-lb">위임인과의 관계</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-side" rowspan="3">위임인</th>
+                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
+                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in" colspan="3"></td>
+                </tr>
+                <tr>
+                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ds-body">위임인은 「의료법」 제21조제3항 및 같은 법 시행규칙 제13조의3에 따라 「진료기록 등 열람 및 사본발급 동의서」에 기재된 사항에 대하여 일체 권한을 상기 수임인에게 위임합니다.</p>
+            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>위임인&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(자필서명)</span></p>
+            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
+          </div>
+            </div>
+        </div>
+      </details>
+
+      <div class="doc-note doc-note-warn">
+        <b>이렇게 쓰면 됩니다</b>
+        <ol>
+          <li>동의서·위임장을 인쇄해 <b>환자가 직접 자필로 서명</b>합니다(도장·대필 불가).</li>
+          <li>환자와 대리인의 <b>신분증</b>, 친족이면 <b>가족관계증명서·주민등록등본</b>을 챙깁니다.</li>
+          <li>병원 원무·의무기록팀에 내고 <b>수수료</b>를 냅니다. 병원마다 자체 양식을 쓰는 곳도 있어, 가기 전에 원무과에 한 번 확인하면 좋습니다.</li>
+          <li>사본은 방문 수령 외에 우편·팩스로 받는 병원도 있습니다. <b>모바일팩스 0504-010-7410</b>으로 준비 서류를 먼저 보내 두면 편합니다.</li>
+        </ol>
+        <p class="doc-note-sub">진료기록 사본 발급 수수료와 소요 시간은 병원마다 다르고, “진료기록의 열람, 사본 발급, 전송·송부”는 2025년 6월 20일 개정된 서식입니다. 병원이 예전 서식을 쓰는 경우에는 그 병원 양식으로 작성하세요.</p>
+      </div>
+    
+      </div>
+    </details>
   </section>
 
       <details class="hh-shop fold" id="hh-shop" aria-label="쇼핑 바로가기">
@@ -8772,219 +9316,16 @@ details[open] > summary .fold-cue,
       </div>
       </details>
     </div>
-  </section>
 
-  <!-- ==========================================================
-       2026-12-06 — 📂 자주 쓰는 서류 · 양식 · 절차 안내
-        ① 🏥 병원 진료기록 사본발급 법정 서식 2종
-           · [별지 제9호의2서식] 진료기록의 열람, 사본 발급, 전송·송부 동의서 (개정 2025. 6. 20.)
-           · [별지 제9호의3서식] 진료기록 열람 및 사본발급 위임장 (개정 2024. 11. 7.)
-        ② 🚗 자동차 등록 필요 서류 & 발급·등록 절차
-       · 공식 원본 PDF(법제처 국가법령정보센터)도 함께 내려받을 수 있습니다.
-       ========================================================== -->
-  <section class="doc" id="doc-forms" aria-labelledby="doc-h">
-    <div class="doc-head">
-      <h2 id="doc-h"><span class="doc-ico" aria-hidden="true">📂</span>자주 쓰는 서류 · 양식 · 절차 안내</h2>
-      <p class="doc-lead">병원에서 <b>진료기록 사본</b>을 받을 때 쓰는 법정 서식 두 가지와, <b>자동차 등록(신차·중고차)</b>에 필요한 서류와 순서를 한곳에 모았습니다. 화면에서 바로 <b>인쇄하거나 PDF로 저장</b>할 수 있습니다.</p>
-    </div>
-
-    <div class="doc-fax" aria-label="서류 보내실 곳">
-      <span class="doc-fax-em" aria-hidden="true">📠</span>
-      <div class="doc-fax-tx">
-        <b>서류 보내실 곳 · 모바일팩스</b>
-        <span class="doc-fax-num">0504-010-7410</span>
-        <small>준비한 서류를 사진·스캔으로 보내실 때 이용하세요</small>
-      </div>
-      <button type="button" class="doc-fax-copy" data-copy-fax><span aria-hidden="true">📋</span> 번호 복사</button>
-    </div>
-
-    <nav class="doc-nav" aria-label="서류·절차 안내 바로가기">
-      <a href="#doc-hospital"><span aria-hidden="true">🏥</span> 병원 서류 2종</a>
-      <a href="#doc-car"><span aria-hidden="true">🚗</span> 자동차 등록</a>
-    </nav>
-
-    <!-- ① 병원 진료기록 서식 -->
-    <article class="doc-corner" id="doc-hospital" aria-labelledby="doc-hosp-h">
-      <header class="doc-ch">
-        <span class="doc-em" aria-hidden="true">🏥</span>
-        <div class="doc-ch-tx">
-          <h3 id="doc-hosp-h">병원 진료기록 사본발급 — 법정 서식 2종</h3>
-          <p>「의료법」 제21조와 같은 법 시행규칙 제13조의3이 정한 서식입니다. <b>환자 본인</b>이 가도 되지만, <b>가족이나 지정한 대리인</b>이 대신 받을 때는 이 두 장이 꼭 필요합니다.</p>
-        </div>
-      </header>
-
-      <div class="doc-note">
-        <b>누가 받을 수 있나요?</b>
-        <ul>
-          <li><b>환자 본인</b> — 본인 신분증만 있으면 됩니다.</li>
-          <li><b>친족</b>(배우자, 직계존속·비속, 배우자의 직계존속, 형제자매) — 요청자 신분증 사본, 가족관계증명서·주민등록등본 등 친족관계 서류, <b>환자가 자필서명한 동의서</b>. 형제자매는 환자의 배우자·직계존속·비속과 배우자의 직계존속이 모두 없음을 증명하는 자료를 더 냅니다.</li>
-          <li><b>환자가 지정한 대리인</b> — 대리인 신분증 사본, <b>동의서 + 위임장</b>, 환자 신분증 사본(주민등록증이 없는 만 17세 미만은 제외).</li>
-          <li><b>환자가 사망·의식불명 등으로 동의를 받을 수 없을 때</b> — 요청자 신분증 사본, 친족관계 서류에 사망진단서·제적등본 또는 의식불명·중증 진단서 등을 더합니다(시행규칙 별표 2의2).</li>
-        </ul>
-        <p class="doc-note-sub">만 14세 미만 아이는 법정대리인이 작성하고, 가족관계증명서 등 법정대리인임을 확인하는 서류를 붙입니다.</p>
-      </div>
-
-      <div class="doc-prep">
-        <p class="doc-prep-h"><span aria-hidden="true">🎒</span> 가기 전에 챙길 것</p>
-        <div class="doc-prep-grid">
-          <div class="doc-prep-item"><b>환자 신분증 사본</b><span>신분증 앞·뒷면</span></div>
-          <div class="doc-prep-item"><b>대리인 신분증</b><span>원본 지참(사본 제출)</span></div>
-          <div class="doc-prep-item"><b>가족관계증명서</b><span>또는 주민등록등본</span></div>
-        </div>
-      </div>
-
-      <!-- ①-1 동의서 -->
-      <details class="fold doc-fold" id="doc-form-dongui">
-        <summary class="fold-sum doc-sum">
-          <span class="fold-em" aria-hidden="true">📝</span>
-          <span class="fold-tx"><b>① 진료기록의 열람, 사본 발급, 전송·송부 동의서</b><small>별지 제9호의2서식 · 환자 본인이 자필서명</small></span>
-          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
-        </summary>
-        <div class="fold-body">
-          <div class="doc-btnrow">
-            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-dongui"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
-            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-consent.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
-          </div>
-          <p class="doc-tip">인쇄가 안 되면 공식 PDF를 내려받아 인쇄하세요. 휴대폰에서는 인쇄 화면에서 <b>‘PDF로 저장’</b>을 고르면 됩니다.</p>
-
-          <div class="doc-sheetwrap">
-            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
-            <div class="doc-sheet" id="sheet-dongui" data-sheet="dongui">
-            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의2서식] &lt;개정 2025. 6. 20.&gt;</p>
-            <h4 class="ds-title">진료기록의 열람, 사본 발급, 전송·송부 동의서</h4>
-            <table class="ds-tb">
-              <colgroup><col style="width:13%"><col style="width:19%"><col style="width:21%"><col style="width:24%"><col style="width:23%"></colgroup>
-              <tbody>
-                <tr>
-                  <th class="ds-side" rowspan="3">환자<br>본인</th>
-                  <th class="ds-lb">성 명</th><td class="ds-in ds-w2"></td>
-                  <th class="ds-lb ds-w3">생년월일</th><td class="ds-in ds-w2"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-side" rowspan="3">신청인</th>
-                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
-                  <th class="ds-lb">환자와의 관계</th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">연락처(전화번호)<br>(전자우편주소)</th><td class="ds-in"></td>
-                  <th class="ds-lb">생년월일</th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-side" rowspan="5">동의<br>내용</th>
-                  <td class="ds-wide" colspan="4"><b>01. 열람 [  ] / 02. 사본 발급 [  ] / 03. 다른 의료기관에 대한 전송·송부 [  ]</b> <span class="ds-small">(동의할 사항 [ ]에 “√” 표시)</span></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">의료기관 명칭</th><td class="ds-in"></td>
-                  <th class="ds-lb">전송·송부 받을 의료기관 명칭<span class="ds-small">(진료기록 전송·송부의 경우만 적습니다)</span></th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">진료기간</th><td class="ds-in" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">발급(전송·송부) 사유</th><td class="ds-in" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">발급(전송·송부) 범위<span class="ds-small">(환자 본인이 직접 적습니다)</span></th><td class="ds-in ds-big" colspan="3"></td>
-                </tr>
-                <tr>
-                  <td class="ds-wide ds-small" colspan="5">예시) 진료기록부 사본, 처방전 사본, 수술기록 사본, 검사내용 및 검사 소견기록의 사본, 방사선 사진(영상물 포함), 간호기록부 사본, 조산기록부 사본, 진단서 사본, 사망진단서 또는 시체검안서 사본 등</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="ds-body">본인(또는 법정대리인)은 위 신청인(                                              )이 「의료법」 제21조제3항 및 제21조의3제2항과 같은 법 시행규칙 제13조의3제1항·제2항 및 제13조의5제2항에 따라 위의 동의 내용과 같이 본인 진료기록의 열람, 사본 발급 또는 전송·송부를 요청하는 데 동의합니다.</p>
-            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>본인(또는 법정대리인)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(서명)</span></p>
-            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
-          </div>
-            </div>
-        </div>
-      </details>
-
-      <!-- ①-2 위임장 -->
-      <details class="fold doc-fold" id="doc-form-wiim">
-        <summary class="fold-sum doc-sum">
-          <span class="fold-em" aria-hidden="true">✍️</span>
-          <span class="fold-tx"><b>② 진료기록 열람 및 사본발급 위임장</b><small>별지 제9호의3서식 · 환자가 지정한 대리인용</small></span>
-          <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
-        </summary>
-        <div class="fold-body">
-          <div class="doc-btnrow">
-            <button type="button" class="doc-btn doc-btn-main" data-print-sheet="sheet-wiim"><span aria-hidden="true">🖨️</span> 인쇄 · PDF 저장</button>
-            <a class="doc-btn doc-btn-alt" href="docs/forms/medical-record-authorization.pdf" download><span aria-hidden="true">📄</span> 공식 PDF 내려받기</a>
-          </div>
-          <p class="doc-tip">환자가 <b>지정한 대리인</b>이 갈 때 씁니다. 동의서와 위임장 <b>두 장 모두</b> 환자가 직접 서명해야 합니다.</p>
-
-          <div class="doc-sheetwrap">
-            <p class="doc-swipe" aria-hidden="true">서식은 좌우로 넘겨서 볼 수 있어요</p>
-            <div class="doc-sheet" id="sheet-wiim" data-sheet="wiim">
-            <p class="ds-mark">■ 의료법 시행규칙 [별지 제9호의3서식] &lt;개정 2024. 11. 7.&gt;</p>
-            <h4 class="ds-title">진료기록 열람 및 사본발급 위임장</h4>
-            <table class="ds-tb">
-              <colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:23%"><col style="width:22%"></colgroup>
-              <tbody>
-                <tr>
-                  <th class="ds-side" rowspan="3">수임인</th>
-                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
-                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in"></td>
-                  <th class="ds-lb">위임인과의 관계</th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-side" rowspan="3">위임인</th>
-                  <th class="ds-lb">성 명</th><td class="ds-in"></td>
-                  <th class="ds-lb">생년월일(외국인등록번호)</th><td class="ds-in"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">연락처(전화)<br>(전자우편)</th><td class="ds-in" colspan="3"></td>
-                </tr>
-                <tr>
-                  <th class="ds-lb">주 소</th><td class="ds-in ds-tall" colspan="3"></td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="ds-body">위임인은 「의료법」 제21조제3항 및 같은 법 시행규칙 제13조의3에 따라 「진료기록 등 열람 및 사본발급 동의서」에 기재된 사항에 대하여 일체 권한을 상기 수임인에게 위임합니다.</p>
-            <p class="ds-sign"><span>년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</span><span>위임인&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(자필서명)</span></p>
-            <p class="ds-foot">210mm×297mm[백상지 80g/㎡(재활용품)]</p>
-          </div>
-            </div>
-        </div>
-      </details>
-
-      <div class="doc-note doc-note-warn">
-        <b>이렇게 쓰면 됩니다</b>
-        <ol>
-          <li>동의서·위임장을 인쇄해 <b>환자가 직접 자필로 서명</b>합니다(도장·대필 불가).</li>
-          <li>환자와 대리인의 <b>신분증</b>, 친족이면 <b>가족관계증명서·주민등록등본</b>을 챙깁니다.</li>
-          <li>병원 원무·의무기록팀에 내고 <b>수수료</b>를 냅니다. 병원마다 자체 양식을 쓰는 곳도 있어, 가기 전에 원무과에 한 번 확인하면 좋습니다.</li>
-          <li>사본은 방문 수령 외에 우편·팩스로 받는 병원도 있습니다. <b>모바일팩스 0504-010-7410</b>으로 준비 서류를 먼저 보내 두면 편합니다.</li>
-        </ol>
-        <p class="doc-note-sub">진료기록 사본 발급 수수료와 소요 시간은 병원마다 다르고, “진료기록의 열람, 사본 발급, 전송·송부”는 2025년 6월 20일 개정된 서식입니다. 병원이 예전 서식을 쓰는 경우에는 그 병원 양식으로 작성하세요.</p>
-      </div>
-    </article>
-
-    <!-- ② 자동차 등록 -->
-    <article class="doc-corner" id="doc-car" aria-labelledby="doc-car-h">
-      <header class="doc-ch">
-        <span class="doc-em" aria-hidden="true">🚗</span>
-        <div class="doc-ch-tx">
-          <h3 id="doc-car-h">자동차 등록 — 필요 서류와 등록 절차</h3>
-          <p>신차를 샀을 때(<b>신규 등록</b>)와 중고차를 넘겨받았을 때(<b>이전 등록</b>)로 나눠 정리했습니다. 대구는 <b>차량등록사업소</b>에서 처리합니다.</p>
-        </div>
-      </header>
-
+    <!-- 🚗 자동차 등록 — 2026-12-06 자동차·교통 코너로 옮기고 기본은 접어 둡니다 -->
+    <details class="fold doc-1206" id="doc-car">
+      <summary class="fold-sum doc-1206-sum">
+        <span class="fold-em" aria-hidden="true">🚗</span>
+        <span class="fold-tx"><b>자동차 등록 필요 서류 · 절차</b><small>신차 신규 · 중고차 이전 · 대구 차량등록사업소</small></span>
+        <span class="fold-cue"><span class="fc-open">펼치기 ▼</span><span class="fc-close">접기 ▲</span></span>
+      </summary>
+      <div class="fold-body">
+        <p class="doc-1206-lead">신차를 샀을 때(<b>신규 등록</b>)와 중고차를 넘겨받았을 때(<b>이전 등록</b>)로 나눠 정리했습니다. 대구는 <b>차량등록사업소</b>에서 처리합니다.</p>
       <nav class="doc-subnav" aria-label="자동차 등록 종류">
         <a href="#doc-car-new"><span aria-hidden="true">🆕</span> 신차 신규 등록</a>
         <a href="#doc-car-used"><span aria-hidden="true">🔄</span> 중고차 이전 등록</a>
@@ -9050,8 +9391,12 @@ details[open] > summary .fold-cue,
       </div>
 
       <p class="doc-src"><b>출처</b> — 국가법령정보센터 「의료법 시행규칙」 별지 제9호의2·9호의3서식·제13조의3, 대구광역시 교통(신규등록·이전등록 구비서류·취득세·도시철도채권), 자동차365, 정부24. 제도와 요율은 바뀔 수 있으니 방문 전 등록관청에 한 번 더 확인하세요.</p>
-    </article>
+    
+      </div>
+    </details>
   </section>
+
+
 
 
   <section class="phone-sec" id="phone-sec" aria-labelledby="phone-h">
@@ -9060,7 +9405,6 @@ details[open] > summary .fold-cue,
       <div class="phone-body">
         <div class="phone-tabs" role="tablist" aria-label="전화번호 분류">
           <button class="phone-tab on" type="button" role="tab" aria-selected="true" data-phone-tab="emergency">🚨 긴급·민원</button>
-          <button class="phone-tab" type="button" role="tab" aria-selected="false" data-phone-tab="insurance">🛡 보험사</button>
           <button class="phone-tab" type="button" role="tab" aria-selected="false" data-phone-tab="card">💳 카드·금융</button>
         </div>
         <div class="phone-panel" data-phone-panel="emergency">
@@ -9075,32 +9419,6 @@ details[open] > summary .fold-cue,
             <a class="phone-item" href="tel:182"><b>경찰 민원콜센터</b><span>182</span></a>
             <a class="phone-item" href="tel:15771120"><b>교통안전교육센터</b><span>1577-1120</span></a>
             <a class="phone-item" href="tel:15444500"><b>가스안전</b><span>1544-4500</span></a>
-          </div>
-        </div>
-        <div class="phone-panel" data-phone-panel="insurance" hidden>
-          <p class="phone-sub">손해보험</p>
-          <div class="phone-grid">
-            <a class="phone-item" href="tel:15885114"><b>삼성화재</b><span>1588-5114</span></a>
-            <a class="phone-item" href="tel:15885656"><b>현대해상</b><span>1588-5656</span></a>
-            <a class="phone-item" href="tel:15880100"><b>DB손해보험</b><span>1588-0100</span></a>
-            <a class="phone-item" href="tel:15440114"><b>KB손해보험</b><span>1544-0114</span></a>
-            <a class="phone-item" href="tel:15667711"><b>메리츠화재</b><span>1566-7711</span></a>
-            <a class="phone-item" href="tel:15668000"><b>한화손해보험</b><span>1566-8000</span></a>
-            <a class="phone-item" href="tel:15883344"><b>롯데손해보험</b><span>1588-3344</span></a>
-            <a class="phone-item" href="tel:16881688"><b>흥국화재</b><span>1688-1688</span></a>
-            <a class="phone-item" href="tel:15663000"><b>하나손해보험</b><span>1566-3000</span></a>
-            <a class="phone-item" href="tel:15661566"><b>AXA손해보험</b><span>1566-1566</span></a>
-          </div>
-          <p class="phone-sub">생명보험</p>
-          <div class="phone-grid">
-            <a class="phone-item" href="tel:15883114"><b>삼성생명</b><span>1588-3114</span></a>
-            <a class="phone-item" href="tel:15886363"><b>한화생명</b><span>1588-6363</span></a>
-            <a class="phone-item" href="tel:15881001"><b>교보생명</b><span>1588-1001</span></a>
-            <a class="phone-item" href="tel:15885580"><b>신한라이프</b><span>1588-5580</span></a>
-            <a class="phone-item" href="tel:15771004"><b>동양생명</b><span>1577-1004</span></a>
-            <a class="phone-item" href="tel:15444000"><b>NH농협생명</b><span>1544-4000</span></a>
-            <a class="phone-item" href="tel:15882288"><b>흥국생명</b><span>1588-2288</span></a>
-            <a class="phone-item" href="tel:15990100"><b>우체국보험</b><span>1599-0100</span></a>
           </div>
         </div>
         <div class="phone-panel" data-phone-panel="card" hidden>
@@ -9144,6 +9462,26 @@ details[open] > summary .fold-cue,
   </div>
 
   <!-- 🏥 암·심·뇌 보장범위 & 생활 속 보험 백과 — 생활 법률 바로 위 -->
+  <!-- 🛡️ 2026-12-06 — 전국 보험사 콜센터 (손해 17 · 생명 22) -->
+  <section class="ip" id="ins-phone" aria-labelledby="ip-h">
+    <div class="ip-head">
+      <h2 id="ip-h"><span class="ip-h-ico" aria-hidden="true">🛡️</span>전국 보험사 콜센터 39곳</h2>
+      <p class="ip-lead">손해보험 17곳 · 생명보험 22곳 — 이름·초성·번호로 찾고, 누르면 바로 전화가 걸립니다.</p>
+    </div>
+    <div class="ip-find">
+      <span class="ip-find-ico" aria-hidden="true">🔎</span>
+      <input type="search" id="ip-q" class="ip-q" placeholder="이름 · 초성 · 번호 (예: 삼성, ㅁㄹㅊ)" aria-label="보험사 이름·초성·전화번호 검색" autocomplete="off">
+      <span class="ip-count" id="ip-count" aria-live="polite">39곳</span>
+    </div>
+    <div class="ip-tabs" role="tablist" aria-label="보험 종류">
+      <button type="button" class="ip-tab on" role="tab" aria-selected="true" data-ip-tab="all">전체 39</button>
+      <button type="button" class="ip-tab" role="tab" aria-selected="false" data-ip-tab="nonlife"><span aria-hidden="true">🛡</span> 손해보험 17</button>
+      <button type="button" class="ip-tab" role="tab" aria-selected="false" data-ip-tab="life"><span aria-hidden="true">💚</span> 생명보험 22</button>
+    </div>
+    <div class="ip-grid" id="ip-grid"></div>
+    <p class="ip-note">※ 각 사 공식 홈페이지와 손해보험협회·생명보험협회 안내(2026년 12월) 기준 대표번호입니다. 손해보험사는 <b>긴급출동·사고접수</b>도 같은 번호로 연결되고, 24시간 운영 여부는 회사마다 다릅니다.</p>
+  </section>
+
   <section class="iw" id="ins-wiki" aria-labelledby="iw-h">
     <div class="iw-head">
       <h3 id="iw-h"><span class="iw-ico" aria-hidden="true">🏥</span>암·심·뇌 &amp; 생활 속 보험 백과 검색</h3>
@@ -22811,6 +23149,145 @@ window.DH_DATA = {
 
 
 
+/* ---- ins-phone.js ---- */
+/* ==========================================================
+   2026-12-06 — 보험사 콜센터 39곳 (손해 17 · 생명 22)
+   · 회사 이름·초성·번호로 바로 찾고, 누르면 tel: 로 전화
+   · 앞글자 배지 없이 회사 이름만 (사용자 지시)
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var DATA = [
+    /* 손해보험 17 */
+    { n: '삼성화재', t: '1588-5114', k: 'n', e: 'samsungfire' },
+    { n: '현대해상', t: '1588-5656', k: 'n', e: 'hyundaimarine' },
+    { n: 'DB손해보험', t: '1588-0100', k: 'n', e: 'dbins' },
+    { n: 'KB손해보험', t: '1544-0114', k: 'n', e: 'kbinsure' },
+    { n: '메리츠화재', t: '1566-7711', k: 'n', e: 'meritzfire' },
+    { n: '한화손해보험', t: '1566-8000', k: 'n', e: 'hanwhains' },
+    { n: '롯데손해보험', t: '1588-3344', k: 'n', e: 'lotteins' },
+    { n: '흥국화재', t: '1688-1688', k: 'n', e: 'heungkukfire' },
+    { n: 'NH농협손해보험', t: '1644-9000', k: 'n', e: 'nhfire' },
+    { n: 'MG손해보험', t: '1588-5959', k: 'n', e: 'mgins' },
+    { n: '하나손해보험', t: '1566-3000', k: 'n', e: 'hanains' },
+    { n: '캐롯손해보험', t: '1566-0300', k: 'n', e: 'carrotins' },
+    { n: 'AXA손해보험', t: '1566-1566', k: 'n', e: 'axa' },
+    { n: 'AIG손해보험', t: '1544-2792', k: 'n', e: 'aig' },
+    { n: '처브손해보험', t: '1566-5800', k: 'n', e: 'chubb' },
+    { n: 'SGI서울보증', t: '1670-7000', k: 'n', e: 'sgic' },
+    { n: '신한EZ손해보험', t: '1544-2580', k: 'n', e: 'shinhanez' },
+
+    /* 생명보험 22 */
+    { n: '삼성생명', t: '1588-3114', k: 'l', e: 'samsunglife' },
+    { n: '한화생명', t: '1588-6363', k: 'l', e: 'hanwhalife' },
+    { n: '교보생명', t: '1588-1001', k: 'l', e: 'kyobo' },
+    { n: '신한라이프', t: '1588-5580', k: 'l', e: 'shinhanlife' },
+    { n: 'NH농협생명', t: '1544-4000', k: 'l', e: 'nhlife' },
+    { n: '미래에셋생명', t: '1588-0220', k: 'l', e: 'miraeassetlife' },
+    { n: '동양생명', t: '1577-1004', k: 'l', e: 'tongyang' },
+    { n: '흥국생명', t: '1588-2288', k: 'l', e: 'heungkuklife' },
+    { n: 'DB생명', t: '1588-3131', k: 'l', e: 'dblife' },
+    { n: 'KDB생명', t: '1588-4040', k: 'l', e: 'kdblife' },
+    { n: 'KB라이프생명', t: '1588-3374', k: 'l', e: 'kblife' },
+    { n: 'ABL생명', t: '1588-6500', k: 'l', e: 'abllife' },
+    { n: 'AIA생명', t: '1588-9898', k: 'l', e: 'aia' },
+    { n: '라이나생명', t: '1588-0058', k: 'l', e: 'lina' },
+    { n: '메트라이프생명', t: '1588-9600', k: 'l', e: 'metlife' },
+    { n: '처브라이프생명', t: '1599-4600', k: 'l', e: 'chubblife' },
+    { n: '푸본현대생명', t: '1577-3311', k: 'l', e: 'fubonhyundai' },
+    { n: '하나생명', t: '1577-1112', k: 'l', e: 'hanalife' },
+    { n: 'IBK연금보험', t: '1577-4117', k: 'l', e: 'ibk' },
+    { n: 'iM라이프생명', t: '1588-4770', k: 'l', e: 'imlife' },
+    { n: 'BNP파리바카디프생명', t: '1688-1118', k: 'l', e: 'bnpparibas' },
+    { n: '교보라이프플래닛', t: '1566-0999', k: 'l', e: 'lifeplanet' }
+  ];
+
+  var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+  function chosung(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO[Math.floor((c - 0xAC00) / 588)];
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+
+  function digits(s) { return (s || '').replace(/[^0-9]/g, ''); }
+
+  var state = { tab: 'all', q: '' };
+
+  function cardsHTML(list) {
+    return list.map(function (d) {
+      var isLife = d.k === 'l';
+      return '<a class="ip-card' + (isLife ? ' ip-life' : ' ip-nonlife') + '" href="tel:' + digits(d.t) + '"' +
+        ' aria-label="' + d.n + ' ' + d.t + ' 전화 걸기">' +
+        '<span class="ip-tag">' + (isLife ? '생명' : '손해') + '</span>' +
+        '<b class="ip-nm' + (d.n.length >= 10 ? ' ip-long' : '') + '">' + d.n + '</b>' +
+        '<span class="ip-num">' + d.t + '</span>' +
+        '<span class="ip-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.5 3.9-2.1 1.4a12.4 12.4 0 0 0 5.4 5.4l1.4-2.1 3.9 1.5v2.9a2.2 2.2 0 0 1-2.4 2.2A17.6 17.6 0 0 1 4.4 5.9 2.2 2.2 0 0 1 6.6 3.5Z"/></svg></span>' +
+        '</a>';
+    }).join('');
+  }
+
+  function render() {
+    var grid = document.getElementById('ip-grid');
+    if (!grid) return;
+    var q = state.q.trim().toLowerCase();
+    var qd = digits(q);
+    var list = DATA.filter(function (d) {
+      if (state.tab === 'nonlife' && d.k !== 'n') return false;
+      if (state.tab === 'life' && d.k !== 'l') return false;
+      if (!q) return true;
+      var name = d.n.toLowerCase();
+      if (name.indexOf(q) >= 0) return true;
+      if (chosung(d.n).indexOf(state.q.trim()) >= 0) return true;
+      if (d.e.indexOf(q) >= 0) return true;
+      if (qd && digits(d.t).indexOf(qd) >= 0) return true;
+      return false;
+    });
+    grid.innerHTML = list.length
+      ? cardsHTML(list)
+      : '<p class="ip-empty">찾는 보험사가 없습니다. 이름을 줄여 보세요. (예: 삼성, ㅅㅅㅅ, 1588)</p>';
+    var cnt = document.getElementById('ip-count');
+    if (cnt) cnt.textContent = list.length + '곳';
+  }
+
+  function init() {
+    var sec = document.getElementById('ins-phone');
+    if (!sec) return;
+
+    var q = document.getElementById('ip-q');
+    if (q) {
+      q.addEventListener('input', function () {
+        state.q = q.value || '';
+        render();
+      });
+    }
+
+    Array.prototype.forEach.call(sec.querySelectorAll('.ip-tab'), function (b) {
+      b.addEventListener('click', function () {
+        state.tab = b.getAttribute('data-ip-tab') || 'all';
+        Array.prototype.forEach.call(sec.querySelectorAll('.ip-tab'), function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+
+
 /* ---- kids.js ---- */
 /* ==========================================================================
    👶 엄마·아이 코너 (2026-12-06)
@@ -25558,11 +26035,11 @@ window.DH_DATA = {
     [['quick-fun', '영화·노래방·웹툰'], ['life-hub', '정부·공공 바로가기'], ['legal-corner', '생활 법률'],
      ['official-agencies', '공식 기관'], ['health-finder', '병원·약국 찾기'], ['daegu-hospitals', '대구 병원'],
      ['kcd-corner', '질병분류코드'], ['ins-wiki', '암·심·뇌 보장범위·보험 백과'], ['silbi-calc', '세대별 실비 계산기 (1~5세대·유병력자)'], ['food-finder', '맛집·카페·찜질방'], ['life-help', '사고·혜택·경조사'],
-     ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부'],
+     ['hh-shop', '자주 가는 쇼핑몰 10곳'], ['phone-sec', '생활 전화번호부'], ['ins-phone', '보험사 콜센터 39곳 (손해 17·생명 22)'],
      ['kid-gijil', '아이 기질·진로 풀이'], ['kid-vaccine', '예방접종·영유아 건강검진 계산기'],
      ['kid-safety', '학교·놀이터 사고 & 일배책'], ['kid-anniv', '아기 개월 수·100일·돌 계산기'],
      ['kid-hosp', '대구 아이 전문 병원·달빛어린이병원'],
-     ['doc-forms', '자주 쓰는 서류 · 양식 · 절차 안내'], ['doc-hospital', '병원 진료기록 사본발급 법정 서식 2종'],
+     ['doc-hospital', '병원 진료기록 사본발급 서류 2종 (동의서·위임장)'],
      ['doc-car', '자동차 등록 — 필요 서류와 등록 절차']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
