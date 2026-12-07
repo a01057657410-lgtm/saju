@@ -25849,7 +25849,11 @@ window.DH_DATA = {
     $$('.panel').forEach(function (p) {
       p.hidden = p.id !== 'panel-' + name;
     });
-    if (setHash && history.replaceState) history.replaceState(null, '', '#' + name);
+    if (setHash) {
+      /* 2026-12-07 뒤로 가기 기록 — 탭을 고르면 기록을 한 칸 쌓고 주소도 맞춥니다 */
+      if (window.GGNav) window.GGNav.onTab(name);
+      else if (history.replaceState) history.replaceState(null, '', '#' + name);
+    }
     ensureNew(name);
     if (name !== 'heal') {
       var heal = document.getElementById('out-heal');
@@ -26026,6 +26030,7 @@ window.DH_DATA = {
             var kq = kcdBox.querySelector('.kcd-q');
             if (kq) { try { kq.focus({ preventScroll: true }); } catch (e2) { } }
           }
+          if (window.GGNav) window.GGNav.anchor('kcd-corner');
           return;
         }
         showTab(name, true);
@@ -26062,6 +26067,7 @@ window.DH_DATA = {
     });
 
     var initial = (location.hash || '').replace('#', '');
+    window.__ggShowTab = showTab;   /* 뒤로 가기로 앞 화면을 되살릴 때 씁니다 */
     showTab(TAB_ORDER.indexOf(initial) >= 0 ? initial : 'saju', false);
 
     /* 22개 메뉴는 제목 아래 본문 흐름에 그리드로 놓았다 — 화면 위에 떠 있는 메뉴 없음 */
@@ -26572,6 +26578,7 @@ window.DH_DATA = {
     anchorTimers.forEach(clearTimeout);
     anchorTimers = [];
   }
+  window.__ggDropAnchor = dropAnchor;   /* 뒤로 가기로 화면을 되살릴 때는 잡아 둔 스크롤을 놓습니다 */
 
   document.addEventListener('kcd:ready', function () {
     if (anchorTarget) reanchor(anchorTarget);
@@ -26612,8 +26619,13 @@ window.DH_DATA = {
       if (tabName) {
         var tb = document.getElementById('tab-' + tabName);
         var panelEl = document.getElementById('panel-' + tabName);
-        if (tb && panelEl && panelEl.hidden) tb.click();
+        if (tb && panelEl && panelEl.hidden) {
+          /* 코너로 내려가며 탭까지 바뀌는 것은 한 번의 이동 — 탭 기록은 따로 쌓지 않습니다 */
+          if (window.GGNav) window.GGNav.quiet(function () { tb.click(); });
+          else tb.click();
+        }
       }
+      if (window.GGNav) window.GGNav.anchor(act.slice(1));
       setTimeout(function () { scrollFlash(t); }, tabName ? 60 : 0);
     }
   }
@@ -26794,12 +26806,19 @@ window.DH_DATA = {
     var shown = [];
     var cursor = -1;
 
+    function reveal() {
+      var was = list.hidden;
+      list.hidden = false;
+      /* 2026-12-07 — 검색 결과도 하나의 화면: 뒤로 가기로 닫히고 사이트를 벗어나지 않게 기록 */
+      if (was && window.GGNav) window.GGNav.openedSearch();
+    }
+
     function paint(items, q) {
       cursor = -1;
       if (!items.length) {
         list.innerHTML = '<p class="hh-none">사이트 안에서 찾지 못했습니다. <a href="https://search.naver.com/search.naver?query=' +
           encodeURIComponent(q) + '" target="_blank" rel="noopener">네이버에서 “' + esc(q) + '” 검색 ↗</a></p>';
-        list.hidden = false;
+        reveal();
         return;
       }
       list.innerHTML = items.map(function (it, i) {
@@ -26810,7 +26829,7 @@ window.DH_DATA = {
           '<span class="hh-item-go" aria-hidden="true">' + (it.el && it.el.tagName === 'A' ? '↗' : '›') + '</span>' +
           '</button>';
       }).join('');
-      list.hidden = false;
+      reveal();
     }
 
     function run() {
@@ -27180,14 +27199,24 @@ window.DH_DATA = {
     if (nativeBtn) nativeBtn.hidden = !installEvt;
     modal.hidden = false;
     document.body.classList.add('hh-modal-open');
+    /* 2026-12-07 — 열어 둔 창도 하나의 화면: 뒤로 가기로 닫히고 사이트를 벗어나지 않게 기록 */
+    if (window.GGNav) window.GGNav.openedModal();
     var close = $('#hh-modal-close');
     if (close) close.focus();
   }
-  function closeInstall() {
+  function closeInstallNow() {
     var modal = $('#hh-modal');
     if (modal) modal.hidden = true;
     document.body.classList.remove('hh-modal-open');
   }
+  /* 닫기·바깥 누름·Esc — 기록이 있으면 뒤로 가기로 닫아, 뒤로 가기 기록이 꼬이지 않게 합니다. */
+  function closeInstall() {
+    if (window.GGNav && window.GGNav.requestCloseModal()) return;
+    closeInstallNow();
+  }
+  window.__ggModalOpen = openInstall;
+  window.__ggModalClose = closeInstallNow;
+  window.__ggOpenDetails = openDetails;
 
   function initInstall() {
     var btn = $('#hh-install');
@@ -27254,6 +27283,297 @@ window.DH_DATA = {
     openDetails(el);
     scrollFlash(el);
   }
+})();
+
+
+
+/* ---- nav.js ---- */
+/* ==========================================================================
+   2026-12-07 — 뒤로 가기: 사이트 밖으로 나가지 않고 앞서 보던 화면으로
+   휴대폰·브라우저의 뒤로 가기를 누르면 예전에는 사이트를 아예 벗어나
+   빈 화면이 되었습니다(링크를 다시 눌러 들어와야 했음). 이제는
+   - 운세·메뉴 탭, 코너로 이동, 홈 화면 추가 안내 창, 검색 결과를 열 때마다
+     기록을 한 칸씩 쌓고,
+   - 뒤로 가기는 그 기록을 따라 앞 화면(모달·검색 결과는 닫고, 첫 화면은 맨 위)으로
+     돌아갑니다. 기록이 다 닫히면 그때는 평소처럼 사이트를 벗어납니다.
+   주의 — 복원(popstate) 중에는 새 기록을 쌓지 않고, history.back()을 되부르지
+   않습니다. 그래야 뒤로 가기가 두 번 먹거나 무한히 도는 일이 없습니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (!window.history || !history.pushState || !window.addEventListener) return;
+
+  var KEY = '__ggNav';
+  var TABS = ['saju', 'report', 'today', 'wealth', 'health', 'love', 'relation', 'year', 'daewoon', 'quote',
+    'move', 'lotto', 'tarot', 'dream', 'tojeong', 'numluck', 'zodiac', 'play', 'heal', 'tools', 'diet', 'trek'];
+
+  var ready = false;       /* 첫 화면 기록을 깔았는지 */
+  var restoring = false;   /* popstate로 화면을 되돌리는 중 */
+  var muted = 0;           /* 이 사이에 일어난 이동은 기록하지 않음 */
+
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { /* 무시 */ }
+
+  function mine(s) { return !!(s && s[KEY]); }
+  function here() { var s = history.state; return mine(s) ? s : null; }
+  function scrolled() { return Math.max(0, Math.round(window.pageYOffset || window.scrollY || 0)); }
+
+  function rememberScroll() {
+    var s = here();
+    if (!s) return;
+    var c = {}, k;
+    for (k in s) if (Object.prototype.hasOwnProperty.call(s, k)) c[k] = s[k];
+    c.y = scrolled();
+    try { history.replaceState(c, ''); } catch (e) { /* 무시 */ }
+  }
+
+  /* view: {v:'home'|'read'|'tab'|'at'|'modal'|'search', tab, id, y} — hash를 주면 주소도 함께 바꿉니다. */
+  function push(view, hash) {
+    if (!ready || restoring || muted > 0) return false;
+    var s = {}, k;
+    for (k in view) if (Object.prototype.hasOwnProperty.call(view, k)) s[k] = view[k];
+    s[KEY] = 1;
+    if (typeof s.y !== 'number') s.y = null;
+    var cur = here();
+    /* 검색 결과에서 고른 화면은 '검색을 열었던 기록' 자리에 놓습니다.
+       그래야 뒤로 가기를 한 번 눌러 바로 앞 화면으로 돌아갑니다(빈 검색 기록을 지나지 않음). */
+    var swap = !!(cur && cur.v === 'search' && (s.v === 'tab' || s.v === 'at'));
+    rememberScroll();
+    try {
+      if (swap) {
+        if (hash) history.replaceState(s, '', '#' + hash);
+        else history.replaceState(s, '');
+      } else if (hash) history.pushState(s, '', '#' + hash);
+      else history.pushState(s, '');
+    } catch (e) {
+      try { history.pushState(s, ''); } catch (e2) { return false; }
+    }
+    return true;
+  }
+
+  function activeTab() {
+    var p = document.querySelector('.panel:not([hidden])');
+    if (!p || !p.id) return 'saju';
+    return p.id.replace(/^panel-/, '');
+  }
+
+  function show(name) {
+    var f = window.__ggShowTab;
+    if (!name || typeof f !== 'function') return;
+    try { f(name, false); } catch (e) { /* 무시 */ }
+  }
+
+  function goTop(y) {
+    var top = Math.max(0, Math.round(typeof y === 'number' ? y : 0));
+    try { window.scrollTo({ top: top, left: 0, behavior: 'auto' }); }
+    catch (e) { window.scrollTo(0, top); }
+  }
+
+  /* 화면을 되살릴 때 내용이 접히고 펴지며 자리가 밀리는 일이 있어,
+     바로 한 번 맞추고 잠깐 뒤에 한 번 더 맞춥니다(그 사이 손님이 스크롤했으면 그대로 둡니다). */
+  var touched = false;
+  ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { passive: true });
+  });
+  function goTopSettled(y) {
+    var top = Math.max(0, Math.round(typeof y === 'number' ? y : 0));
+    touched = false;
+    goTop(top);
+    window.setTimeout(function () {
+      if (touched) return;
+      if (Math.abs(scrolled() - top) <= 8) return;
+      goTop(top);
+    }, 120);
+  }
+
+  function topOf(el) {
+    if (!el || !el.getBoundingClientRect) return 0;
+    return Math.max(0, el.getBoundingClientRect().top + scrolled() - 12);
+  }
+
+  function panelTop(name) {
+    var p = document.getElementById('panel-' + name);
+    if (!p) return 0;
+    var head = p.querySelector ? (p.querySelector('.panel-head') || p) : p;
+    return topOf(head);
+  }
+
+  function unfold(el) {
+    if (typeof window.__ggOpenDetails === 'function') {
+      try { window.__ggOpenDetails(el); return; } catch (e) { /* 아래로 */ }
+    }
+    var d = el.closest ? el.closest('details') : null;
+    if (!d && el.querySelector) d = el.querySelector('details');
+    if (d && !d.open) d.open = true;
+  }
+
+  function hideSearch() {
+    var list = document.getElementById('hh-list');
+    if (list && !list.hidden) list.hidden = true;
+  }
+
+  /* 검색어가 남아 있으면 결과 목록을 다시 그립니다(비어 있으면 그대로). */
+  function againSearch() {
+    var input = document.getElementById('hh-q');
+    if (!input || !String(input.value || '').trim()) return;
+    try {
+      var ev;
+      if (typeof window.Event === 'function') ev = new window.Event('input', { bubbles: true });
+      else {
+        ev = document.createEvent('Event');
+        ev.initEvent('input', true, false);
+      }
+      input.dispatchEvent(ev);
+    } catch (e) { /* 무시 */ }
+  }
+
+  function closeModalNow() {
+    if (typeof window.__ggModalClose === 'function') {
+      try { window.__ggModalClose(); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  function openModalNow() {
+    if (typeof window.__ggModalOpen === 'function') {
+      try { window.__ggModalOpen(); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  /* 기록 하나를 화면으로 되살립니다 — 새 기록은 쌓지 않습니다. */
+  function apply(s) {
+    restoring = true;
+    try {
+      /* 코너로 내려간 뒤 잠시 자리를 잡아 주던 예약 스크롤은 그만둡니다.
+         (그대로 두면 뒤로 가기로 돌아온 자리를 다시 끌어내립니다.) */
+      if (typeof window.__ggDropAnchor === 'function') {
+        try { window.__ggDropAnchor(); } catch (e) { /* 무시 */ }
+      }
+      if (s.v !== 'modal') closeModalNow();
+      if (s.v !== 'search') hideSearch();
+
+      if (s.v === 'home') {
+        /* 사이트 첫 화면 — 맨 위(히어로·통합검색·주제 타일)로 */
+        show(s.tab || 'saju');
+        goTopSettled(0);
+      } else if (s.v === 'tab') {
+        show(s.tab);
+        goTopSettled(typeof s.y === 'number' ? s.y : panelTop(s.tab));
+      } else if (s.v === 'read') {
+        if (s.tab) show(s.tab);
+        goTopSettled(typeof s.y === 'number' ? s.y : 0);
+      } else if (s.v === 'at') {
+        var el = document.getElementById(s.id);
+        if (el) {
+          var p = el.closest ? el.closest('.panel') : null;
+          if (p && p.hidden && p.id) show(p.id.replace(/^panel-/, ''));
+          unfold(el);
+          var y = typeof s.y === 'number' ? s.y : topOf(el);
+          goTopSettled(y);
+          /* 질병분류코드처럼 늦게 길어지는 코너는 자리를 잡은 뒤 한 번 더 맞춥니다.
+             (그 사이 손님이 스크롤했으면 건드리지 않습니다.) */
+          window.setTimeout(function () {
+            if (touched) return;
+            if (!el.getBoundingClientRect) return;
+            if (Math.abs(scrolled() - y) > 80) return;
+            var now = topOf(el);
+            if (Math.abs(now - y) > 60) goTop(now);
+          }, 320);
+        }
+      } else if (s.v === 'modal') {
+        openModalNow();
+      } else if (s.v === 'search') {
+        againSearch();
+      }
+    } finally {
+      window.setTimeout(function () { restoring = false; }, 40);
+    }
+  }
+
+  window.addEventListener('popstate', function (e) {
+    var s = e.state;
+    if (!mine(s)) {
+      /* 브라우저가 스스로 만든 보통 해시 이동 — 그대로 두고, 열려 있던 창만 닫습니다. */
+      restoring = true;
+      closeModalNow();
+      window.setTimeout(function () { restoring = false; }, 40);
+      return;
+    }
+    apply(s);
+  });
+
+  /* 첫 화면(맨 위)에서 한참 내려가 운세를 보다가 뒤로 가기를 눌러도
+     사이트를 벗어나지 않도록, 아래로 내려간 시점에 '읽던 자리' 기록을 한 칸 둡니다.
+     (그 위로 뒤로 가기를 누르면 첫 화면으로 올라갑니다.) */
+  var guardTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (!ready || restoring || guardTimer) return;
+    guardTimer = window.setTimeout(function () {
+      guardTimer = 0;
+      if (!ready || restoring) return;
+      var s = here();
+      if (!s || s.v !== 'home') return;
+      var y = scrolled();
+      if (y < Math.max(260, (window.innerHeight || 600) * 0.6)) return;
+      push({ v: 'read', tab: activeTab(), y: y });
+    }, 240);
+  }, { passive: true });
+
+  /* ---------------- 바깥에서 부르는 이름 ---------------- */
+  window.GGNav = {
+    /* 탭을 골랐을 때 (ui.js showTab에서) */
+    onTab: function (name) {
+      if (!name) return false;
+      return push({ v: 'tab', tab: name }, name);
+    },
+    /* 코너·질병코드처럼 한 곳으로 내려갈 때 (home.js goAction·ui.js) */
+    anchor: function (id) {
+      if (!id) return false;
+      return push({ v: 'at', id: id }, id);
+    },
+    /* 홈 화면 추가 안내 창을 열었을 때 (home.js openInstall) */
+    openedModal: function () {
+      return push({ v: 'modal' }, null);
+    },
+    /* 닫기·바깥 누름·Esc — 기록이 있으면 뒤로 가기로 닫아 기록을 소비합니다.
+       (닫으면서 기록을 지우려고 또 back()을 부르는 이중 뒤로 가기를 막습니다.) */
+    requestCloseModal: function () {
+      var s = here();
+      if (!restoring && muted === 0 && s && s.v === 'modal') {
+        try { history.back(); return true; } catch (e) { return false; }
+      }
+      return false;
+    },
+    /* 검색 결과 목록이 열렸을 때 (home.js) */
+    openedSearch: function () {
+      var s = here();
+      if (s && s.v === 'search') return false;
+      return push({ v: 'search' }, null);
+    },
+    /* 이 안에서 일어나는 이동은 기록하지 않습니다 (탭을 대신 눌러 주는 경우 등) */
+    quiet: function (fn) {
+      muted++;
+      try { fn(); }
+      finally { window.setTimeout(function () { muted = Math.max(0, muted - 1); }, 0); }
+    },
+    /* 지금 기록(시험·확인용) */
+    state: function () { return here(); }
+  };
+
+  /* ---------------- 시작 — 지금 열린 화면을 '쉼터 첫 화면' 기록으로 ---------------- */
+  (function init() {
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')); }
+    catch (e) { h = (location.hash || '').replace(/^#/, ''); }
+
+    var isTab = TABS.indexOf(h) >= 0;
+    var base = { v: 'home', tab: isTab ? h : 'saju', id: '', y: 0 };
+    base[KEY] = 1;
+    try { history.replaceState(base, ''); } catch (e) { return; }   /* 기록을 못 쓰면 손대지 않음 */
+    ready = true;
+
+    /* #today 처럼 화면을 지정한 주소로 바로 들어왔으면, 첫 화면을 아래에 두고 지금 화면을 한 칸 위에 */
+    if (isTab) push({ v: 'tab', tab: h }, null);
+    else if (h && document.getElementById(h)) push({ v: 'at', id: h }, null);
+  })();
 })();
 
 
