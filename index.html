@@ -8670,6 +8670,234 @@ details.doc-1206 {
   #mom-kids .mk-head .mk-lead { font-size: calc(14.5px + var(--fs-add, 0px)); }
 }
 
+/* ==========================================================
+   2026-12-08 — 📘 매일그대와 전자책 (크몽 판매) 카드
+   · 머리말·보케어 카드 바로 아래, 메뉴 검색보다 먼저 눈에 들어오는 한 장
+   · 카드 어디를 눌러도 크몽 판매 페이지(#885625)가 새 창으로 열립니다
+   · 50대 이상 눈높이: 큼직한 제목·가격, 손가락 👉 표시, 카드 전체가 버튼
+   ========================================================== */
+.ebook { margin: 12px 0 0; }
+.ebook-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "cover tx" "go go";
+  align-items: start;
+  gap: 4px 12px;
+  padding: 13px 13px 12px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  border: 1.6px solid rgba(176, 137, 47, .52);
+  background:
+    radial-gradient(118% 88% at 100% 0%, rgba(255, 233, 186, .82) 0%, rgba(255, 233, 186, 0) 62%),
+    linear-gradient(152deg, #FFFDF8 0%, #FFF6E6 48%, #F9E8C9 100%);
+  box-shadow: 0 26px 40px -34px rgba(90, 66, 30, .95), inset 0 1px 0 rgba(255, 255, 255, .98);
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+  overflow: hidden;
+}
+.ebook-card::after {
+  content: ""; position: absolute; right: -34px; top: -50px; width: 156px; height: 156px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, 0) 70%);
+}
+.ebook-card:hover {
+  transform: translateY(-2px); border-color: rgba(176, 137, 47, .86);
+  box-shadow: 0 30px 46px -32px rgba(90, 66, 30, .95), inset 0 1px 0 #fff;
+}
+.ebook-card:active { transform: scale(.99); }
+.ebook-card:focus-visible { outline: 3px solid #B5913D; outline-offset: 3px; }
+
+/* 책 표지 모형 — 실제 표지와 같은 짙은 초록 + 금빛 */
+.eb-cover {
+  grid-area: cover; position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: 86px; height: 120px;
+  padding: 8px 7px 7px 12px;
+  border-radius: 3px 11px 11px 3px;
+  background: linear-gradient(158deg, #1B4C3F 0%, #2A7359 52%, #3F9375 100%);
+  border: 1.5px solid #CDA856;
+  box-shadow: 0 14px 22px -14px rgba(18, 58, 44, .95), inset 0 0 0 1px rgba(255, 255, 255, .16);
+  overflow: hidden;
+}
+.eb-cover::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .38) 0%, rgba(255, 255, 255, .10) 100%);
+}
+.eb-cover::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, 0) 44%);
+}
+.eb-cv-top {
+  position: relative; z-index: 1;
+  font-size: 6.6px; font-weight: 800; letter-spacing: .04em; line-height: 1.1;
+  color: #F2D994; white-space: nowrap;
+}
+.eb-cv-tt {
+  position: relative; z-index: 1;
+  margin-top: 5px;
+  font-size: 11.6px; font-weight: 900; line-height: 1.16; letter-spacing: -.035em;
+  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 30, 20, .45);
+}
+.eb-cv-line {
+  position: relative; z-index: 1;
+  width: 20px; height: 2px; margin-top: 5px; border-radius: 2px; background: #EACB79;
+}
+.eb-cv-bt {
+  position: relative; z-index: 1;
+  margin-top: auto;
+  font-size: 7.6px; font-weight: 900; letter-spacing: -.01em;
+  color: #F2D994; white-space: nowrap;
+}
+
+.eb-tx { grid-area: tx; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.eb-badge {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid rgba(176, 137, 47, .42);
+  font-size: calc(11.4px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.01em;
+  color: #8A5B12; white-space: nowrap;
+}
+.eb-badge i { font-style: normal; font-weight: 900; color: #B3352B; }
+.eb-badge i::before { content: "·"; margin: 0 3px 0 1px; color: #C9AE72; }
+.eb-title {
+  font-size: calc(19px + var(--fs-add, 0px)); font-weight: 900;
+  line-height: 1.26; letter-spacing: -.035em; color: #3B2D10;
+  word-break: keep-all; text-wrap: balance;
+}
+.eb-title em {
+  font-style: normal; color: #6A4A06;
+  background: linear-gradient(transparent 58%, #FFE7A6 58%, #FFE7A6 94%, transparent 94%);
+  border-radius: 2px; padding: 0 1px;
+}
+.eb-sub {
+  font-size: calc(12.4px + var(--fs-add, 0px)); font-weight: 700;
+  line-height: 1.42; color: #7A6A44; word-break: keep-all;
+}
+.eb-price { display: flex; align-items: baseline; gap: 7px; margin-top: 1px; flex-wrap: wrap; }
+.eb-price b {
+  font-size: calc(20px + var(--fs-add, 0px)); font-weight: 900;
+  letter-spacing: -.03em; color: #B3352B;
+}
+.eb-price i { font-style: normal; font-size: calc(11.6px + var(--fs-add, 0px)); font-weight: 800; color: #8A7A55; }
+
+/* 책 속 차례 미리보기 — 넓은 화면에서만 */
+.eb-points { display: none; }
+
+.eb-go {
+  grid-area: go; position: relative; z-index: 1;
+  margin-top: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 52px; padding: 11px 12px;
+  border-radius: 999px;
+  background: linear-gradient(165deg, #FF8A63 0%, #F0603E 56%, #D8452C 100%);
+  color: #FFFDF4;
+  font-size: calc(16px + var(--fs-add, 0px)); font-weight: 900; letter-spacing: -.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(90, 62, 6, .45);
+  box-shadow: 0 16px 24px -16px rgba(170, 62, 28, .95), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(130, 40, 14, .26);
+}
+.eb-finger {
+  display: inline-block; font-size: 1.06em; line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(70, 45, 5, .3));
+  animation: eb-point 1.7s ease-in-out infinite;
+}
+@keyframes eb-point {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+.eb-arrow { font-size: .9em; opacity: .95; }
+
+@media (max-width: 420px) {
+  .ebook { margin-top: 10px; }
+  .ebook-card { gap: 4px 10px; padding: 12px 12px 11px; border-radius: 19px; }
+  .eb-badge { max-width: 100%; font-size: min(calc(12px + var(--fs-add, 0px)), 15.2px); }
+  .eb-cover { width: 80px; height: 112px; }
+  .eb-cv-tt { font-size: 10.9px; }
+  .eb-title { font-size: calc(18px + var(--fs-add, 0px)); }
+  .eb-go { min-height: 50px; font-size: calc(15.4px + var(--fs-add, 0px)); }
+}
+@media (max-width: 359px) {
+  .eb-badge { font-size: min(calc(11px + var(--fs-add, 0px)), 13.4px); padding: 3px 7px 4px; }
+  .eb-badge i { display: none; }
+  .eb-cover { width: 70px; height: 104px; padding-left: 11px; }
+  .eb-cv-top { font-size: 6px; }
+  .eb-cv-tt { font-size: 9.8px; }
+  .eb-cv-bt { font-size: 6.8px; }
+  .eb-go { font-size: calc(14.2px + var(--fs-add, 0px)); gap: 5px; }
+}
+@media (min-width: 720px) {
+  .ebook { margin-top: 14px; }
+  .ebook-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "cover tx go";
+    align-items: center;
+    gap: 6px 18px;
+    padding: 18px 20px;
+    border-radius: 24px;
+  }
+  .eb-cover { width: 104px; height: 146px; padding: 10px 9px 9px 14px; }
+  .eb-cv-top { font-size: 7.8px; }
+  .eb-cv-tt { font-size: 14px; margin-top: 6px; }
+  .eb-cv-line { width: 26px; margin-top: 6px; }
+  .eb-cv-bt { font-size: 9px; }
+  .eb-tx { gap: 4px; }
+  .eb-badge { font-size: calc(12.4px + var(--fs-add, 0px)); }
+  .eb-title { font-size: calc(25px + var(--fs-add, 0px)); line-height: 1.22; }
+  .eb-sub { font-size: calc(14px + var(--fs-add, 0px)); max-width: 54ch; }
+  .eb-price b { font-size: calc(24px + var(--fs-add, 0px)); }
+  .eb-price i { font-size: calc(13px + var(--fs-add, 0px)); }
+  .eb-go {
+    margin: 0; min-height: 60px; padding: 14px 24px;
+    font-size: calc(18px + var(--fs-add, 0px));
+  }
+}
+@media (min-width: 1000px) {
+  .ebook-card {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "cover tx points go";
+    gap: 6px 20px;
+  }
+  .eb-cover { width: 112px; height: 157px; }
+  .eb-cv-top { font-size: 8.2px; }
+  .eb-cv-tt { font-size: 15px; }
+  .eb-cv-bt { font-size: 9.6px; }
+  .eb-points {
+    display: flex; flex-direction: column; gap: 7px;
+    padding: 9px 14px; border-radius: 14px;
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid rgba(176, 137, 47, .26);
+    font-size: calc(12.6px + var(--fs-add, 0px)); font-weight: 800;
+    line-height: 1.3; color: #5C4B21; white-space: nowrap;
+  }
+  .eb-points span { display: flex; align-items: center; gap: 7px; }
+  .eb-points i {
+    font-style: normal; font-size: calc(10.6px + var(--fs-add, 0px)); font-weight: 900;
+    color: #A1740F; background: #FFF3D2; border: 1px solid rgba(176, 137, 47, .32);
+    border-radius: 999px; padding: 1px 6px 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-finger { animation: none !important; }
+}
+
+/* 푸터 — 전자책 한 줄 링크 */
+.foot-ebook { margin: 14px 0 0; text-align: center; }
+.foot-ebook a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 16px; border-radius: 999px;
+  font-size: 16.5px; font-weight: 800; letter-spacing: -.01em;
+  color: #6B4A0A; text-decoration: none;
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF2CE 100%);
+  border: 1.6px solid #E3C579;
+  box-shadow: 0 12px 22px -16px rgba(150, 110, 20, .8), inset 0 1px 0 #fff;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+.foot-ebook a:hover { background: #FFF8DE; border-color: #D9B65C; transform: translateY(-1px); }
+.foot-ebook a:focus-visible { outline: 3px solid rgba(180, 150, 20, .55); outline-offset: 3px; }
+
 </style>
 </head>
 <body>
@@ -8719,6 +8947,29 @@ details.doc-1206 {
       <span class="cta-ico" aria-hidden="true">💬</span>
       <span class="cta-tx"><b>매일그대와</b><small>1:1 보험·실비 상담</small></span>
       <span class="cta-go">상담하기 <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+
+  <section class="ebook" id="ebook-shop" aria-label="매일그대와 전자책 — 크몽에서 판매 중">
+    <a class="ebook-card" href="https://kmong.com/gig/885625" target="_blank" rel="noopener" title="크몽 전자책 · 고가상품 실전 세일즈 화법 182쪽 대본집 — PDF 전자책 29,000원">
+      <span class="eb-cover" aria-hidden="true">
+        <span class="eb-cv-top">매일그대와 전자책</span>
+        <span class="eb-cv-tt">고가상품<br>실전 세일즈<br>화법</span>
+        <span class="eb-cv-line"></span>
+        <span class="eb-cv-bt">182쪽 대본집</span>
+      </span>
+      <span class="eb-tx">
+        <span class="eb-badge"><span aria-hidden="true">📘</span> 매일그대와 전자책 <i>크몽 판매중</i></span>
+        <b class="eb-title">고가상품 실전 세일즈 화법 <em>182쪽 대본집</em></b>
+        <small class="eb-sub">1차·2차 미팅부터 반론 화법까지, 현장에서 바로 꺼내 쓰는 실전 대본</small>
+        <span class="eb-price"><b>29,000원</b><i>PDF 전자책 · 182쪽</i></span>
+      </span>
+      <span class="eb-points" aria-hidden="true">
+        <span><i>01</i> 1차 미팅 완전 대본</span>
+        <span><i>02</i> 2차 미팅 · 클로징 대본</span>
+        <span><i>03</i> 반론 카드 30 · 상황별 스크립트</span>
+      </span>
+      <span class="eb-go"><span class="eb-finger" aria-hidden="true">👉</span> 크몽에서 전자책 보기 <span class="eb-arrow" aria-hidden="true">↗</span></span>
     </a>
   </section>
 
@@ -10573,6 +10824,7 @@ details.doc-1206 {
         <a class="foot-wt" href="https://blog.naver.com/PostList.naver?blogId=hooo2000&amp;categoryNo=46" target="_blank" rel="noopener noreferrer"><span class="wt-emoji" aria-hidden="true">🎨</span> 감성 웹툰 보러가기 <span class="foot-arrow">↗</span></a>
         <a class="foot-kakao" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> 1:1 카톡 문의 · 상담하기 <span class="foot-arrow">↗</span></a>
       </div>
+      <p class="foot-ebook"><a href="https://kmong.com/gig/885625" target="_blank" rel="noopener noreferrer"><span class="foot-point">👉</span> 매일그대와 전자책 보러가기 <span class="foot-arrow">↗</span></a></p>
     </div>
     <div class="font-ctrl foot-font" role="group" aria-label="화면 글씨 크기">
       <span class="fc-label" aria-hidden="true">글씨</span>
@@ -26723,6 +26975,12 @@ window.DH_DATA = {
       var b = $('b', a);
       push(out, b ? b.textContent : a.textContent, '보험 자료·상담 바로가기', a.getAttribute('title'), '', a,
         $('.cta-ico', a) ? $('.cta-ico', a).textContent : '💬');
+    });
+
+    /* 매일그대와 전자책 (크몽 판매) */
+    $$('.ebook-card').forEach(function (a) {
+      push(out, '매일그대와 전자책', '고가상품 실전 세일즈 화법 182쪽 대본집 · 29,000원',
+        '전자책 책 크몽 판매 구매 보기 PDF 세일즈 화법 대본집 고가상품 구매', '', a, '📘');
     });
 
     /* 생활 허브·공식 기관 링크 */
