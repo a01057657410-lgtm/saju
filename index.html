@@ -9432,6 +9432,18 @@ details.doc-1206 {
   font-size: calc(16px + var(--st-plus)); font-weight: 900; color: #0F6B4C; white-space: nowrap;
 }
 .st-tel:hover { background: #E4F7EC; }
+
+/* 별 보는 밤 — 맨 위 바로가기 단추 */
+.st-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-jump button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px;
+  font-family: inherit; font-size: calc(15.5px + var(--st-plus)); font-weight: 900; cursor: pointer;
+  color: #333B8F; background: #fff; border: 2px solid rgba(104, 108, 226, .42);
+  box-shadow: 0 10px 18px -16px rgba(50, 50, 150, .9);
+}
+.st-jump button:hover { background: #F1F2FF; border-color: rgba(75, 84, 201, .75); }
+.st-jump button:active { transform: translateY(1px); }
+.st-card { scroll-margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -29174,8 +29186,17 @@ window.DH_DATA = {
 
     return '<div class="st-wrap">'
 
+      + '<nav class="st-jump" aria-label="별 보는 밤 바로가기">'
+      + '<button type="button" data-st-jump="st-tonight"><span aria-hidden="true">🌙</span> 오늘 밤</button>'
+      + '<button type="button" data-st-jump="st-dark"><span aria-hidden="true">🌆</span> 몇 시부터</button>'
+      + '<button type="button" data-st-jump="st-weather"><span aria-hidden="true">☁️</span> 지표 보는 법</button>'
+      + '<button type="button" data-st-jump="st-spot-sec"><span aria-hidden="true">📍</span> 관측 명당</button>'
+      + '<button type="button" data-st-jump="st-const-sec"><span aria-hidden="true">✨</span> 별자리</button>'
+      + '<button type="button" data-st-jump="st-check-sec"><span aria-hidden="true">🎒</span> 준비물</button>'
+      + '</nav>'
+
       /* ① 오늘 밤 */
-      + '<section class="st-card st-c1" aria-labelledby="st-t1">'
+      + '<section class="st-card st-c1" id="st-tonight" aria-labelledby="st-t1">'
       + '<div class="st-chead">'
       + '<h3 id="st-t1"><span class="st-chead-em" aria-hidden="true">🌙</span> 오늘 밤, 별 보기 좋을까요?</h3>'
       + '<div class="st-citybox"><label for="st-city">보는 곳</label>'
@@ -29219,7 +29240,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ② 어둠 시간대 */
-      + '<section class="st-card st-c2" aria-labelledby="st-t2">'
+      + '<section class="st-card st-c2" id="st-dark" aria-labelledby="st-t2">'
       + '<h3 id="st-t2"><span class="st-chead-em" aria-hidden="true">🌆</span> 몇 시부터 깜깜해질까요?</h3>'
       + '<p class="st-lead">해가 진 뒤에도 하늘은 한참 밝습니다. <b>천문박명이 끝나는 때</b>가 진짜 별을 볼 수 있는 시간이에요.</p>'
       + '<div class="st-times" id="st-times">'
@@ -29240,7 +29261,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ③ 기상·대기 지표 */
-      + '<section class="st-card st-c3" aria-labelledby="st-t3">'
+      + '<section class="st-card st-c3" id="st-weather" aria-labelledby="st-t3">'
       + '<h3 id="st-t3"><span class="st-chead-em" aria-hidden="true">☁️</span> 기상·대기 지표, 이렇게 보세요</h3>'
       + '<p class="st-lead">어렵게 느껴지는 숫자는 딱 네 가지만 보면 됩니다.</p>'
       + '<div class="st-guide">'
@@ -29273,7 +29294,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ④ 관측 명당 */
-      + '<section class="st-card st-c4" aria-labelledby="st-t4">'
+      + '<section class="st-card st-c4" id="st-spot-sec" aria-labelledby="st-t4">'
       + '<h3 id="st-t4"><span class="st-chead-em" aria-hidden="true">📍</span> 전국 별 관측 명당</h3>'
       + '<p class="st-lead">차로 닿는 곳부터 천문대까지 골랐어요. 지역을 눌러 좁혀 보세요.</p>'
       + '<div class="st-chips" role="group" aria-label="지역 고르기">'
@@ -29287,7 +29308,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ⑤ 별자리 찾기 */
-      + '<section class="st-card st-c5" aria-labelledby="st-t5">'
+      + '<section class="st-card st-c5" id="st-const-sec" aria-labelledby="st-t5">'
       + '<h3 id="st-t5"><span class="st-chead-em" aria-hidden="true">✨</span> 초보자 별자리 찾기</h3>'
       + '<p class="st-lead">계절마다 밝은 별이 길을 알려 줍니다. 계절을 눌러 보세요.</p>'
       + '<div class="st-chips st-chips-season" role="group" aria-label="계절 고르기">'
@@ -29300,7 +29321,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ⑥ 준비물 */
-      + '<section class="st-card st-c6" aria-labelledby="st-t6">'
+      + '<section class="st-card st-c6" id="st-check-sec" aria-labelledby="st-t6">'
       + '<h3 id="st-t6"><span class="st-chead-em" aria-hidden="true">🎒</span> 별 보러 갈 때 준비물</h3>'
       + '<p class="st-lead">누르면 체크됩니다. 다음에 열어도 그대로 남아 있어요.</p>'
       + '<p class="st-check-prog"><span aria-hidden="true">🎒</span> <b id="st-check-n">0</b> / ' + CHECK.length + '개 챙겼어요</p>'
@@ -29316,7 +29337,7 @@ window.DH_DATA = {
       + '</section>'
 
       /* ⑦ 안전·예절 */
-      + '<section class="st-card st-c7" aria-labelledby="st-t7">'
+      + '<section class="st-card st-c7" id="st-safe-sec" aria-labelledby="st-t7">'
       + '<h3 id="st-t7"><span class="st-chead-em" aria-hidden="true">🛡️</span> 안전하고 착하게 별 보기</h3>'
       + '<div class="st-safety">'
       + SAFETY.map(function (s) {
@@ -29548,6 +29569,19 @@ window.DH_DATA = {
         countChecks();
       });
     }
+
+    /* 맨 위 바로가기 — 뒤로 가기로도 돌아올 수 있게 기록을 남기고 부드럽게 내려갑니다. */
+    $$('.st-jump button', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-st-jump');
+        var el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        if (window.GGNav && window.GGNav.anchor) window.GGNav.anchor(id);
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { el.scrollIntoView(); }
+        try { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
+      });
+    });
 
     /* 첫 그림 */
     paintMoon();
