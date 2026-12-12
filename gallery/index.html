@@ -1,368 +1,65 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>바로 보는 보험자료 · 매일그대와🪷</title>
-<meta name="description" content="통합암·현대해상 수술·상해·자동차·네이버페이 커넥트·건강검진 웹툰 자료를 링크만 누르면 바로 크게 볼 수 있는 갤러리">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF9F3">
+<title>꽃길 생활 만능 쉼터</title>
+<style>
+  :root { --bg:#FFF9F3; --ink:#2F3A48; --sub:#5B6878; --line:#F0E4D8; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 75% at 50% 0%, #FFF3E6 0%, rgba(255,243,230,0) 62%),
+      radial-gradient(100% 60% at 50% 100%, #F3F0FF 0%, rgba(243,240,255,0) 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; text-align: center;
+  }
+  .card { width: 100%; max-width: 430px; }
+  .mark { display: block; margin: 0 auto 22px; width: 84px; height: 84px; }
+  h1 {
+    margin: 0 0 22px; font-family: "Jua", "Pretendard", system-ui, sans-serif;
+    font-size: 24px; font-weight: 400; letter-spacing: -.01em; color: #7A5A2E;
+  }
+  .notice {
+    margin: 0 0 18px; padding: 30px 22px; border-radius: 22px;
+    background: rgba(255,255,255,.82); border: 1.5px solid var(--line);
+    box-shadow: 0 10px 30px rgba(120, 90, 40, .07);
+    font-size: 22px; line-height: 1.62; font-weight: 800; letter-spacing: -.02em;
+  }
+  .notice span { display: block; }
+  .sub { margin: 0; font-size: 16.5px; line-height: 1.72; color: var(--sub); }
+</style>
 </head>
 <body>
-<header class="hero">
-  <p class="brand">매일그대와<span class="lotus">🪷</span></p>
-  <h1>바로 보는 보험자료</h1>
-  <p class="hero-sub">링크만 누르면 사진이 바로 크게 열립니다.<br>사진을 누르면 전체 화면으로 볼 수 있어요.</p>
-</header>
-
-<nav class="tabs" id="tabs" aria-label="자료 분류">
-  <div class="tabs-inner">
-    <button class="tab is-active" type="button" data-filter="all">전체<span class="cnt" data-count="all"></span></button>
-    <button class="tab" type="button" data-filter="cancer">통합암<span class="cnt" data-count="cancer"></span></button>
-    <button class="tab" type="button" data-filter="haesang">현대해상 수술<span class="cnt" data-count="haesang"></span></button>
-    <button class="tab" type="button" data-filter="injury">상해·자동차<span class="cnt" data-count="injury"></span></button>
-    <button class="tab" type="button" data-filter="connect">커넥트<span class="cnt" data-count="connect"></span></button>
-    <button class="tab" type="button" data-filter="health">건강검진 웹툰·영상<span class="cnt" data-count="health"></span></button>
-  </div>
-</nav>
-
-<main class="wrap">
-  <p class="hint" id="hint">사진을 누르면 크게 볼 수 있습니다 · 좌우로 넘겨 보세요</p>
-  <section class="grid" id="grid">
-      <button class="card card--image card--feature" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer01.webp" data-title="표지 · 통합암 전이암 핵심 구조 가이드" data-desc="5개 손해보험사 통합암 담보의 세부보장 구성과 전이암 판정 기준을 한 권으로 정리" data-dl="assets/img/dl/cancer01.png" data-fname="cancer01.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer01.webp" alt="표지 · 통합암 전이암 핵심 구조 가이드" width="1700" height="2405" loading="eager" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">표지 · 통합암 전이암 핵심 구조 가이드</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer02.webp" data-title="차례 · 이 자료를 펼치면" data-desc="다섯 회사 한눈 요약과 이 자료가 답하는 세 가지 질문" data-dl="assets/img/dl/cancer02.png" data-fname="cancer02.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer02.webp" alt="차례 · 이 자료를 펼치면" width="1700" height="2405" loading="eager" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">차례 · 이 자료를 펼치면</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer03.webp" data-title="세 가지 담보의 구조와 ‘암의 진단확정’" data-desc="일반암 · 유사암 · 전이암, 그리고 전이암 판정의 출발점" data-dl="assets/img/dl/cancer03.png" data-fname="cancer03.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer03.webp" alt="세 가지 담보의 구조와 ‘암의 진단확정’" width="1700" height="2405" loading="eager" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">세 가지 담보의 구조와 ‘암의 진단확정’</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer04.webp" data-title="갑상선암 보험금 지급 변천사" data-desc="2007년 이전부터 2024년 4월 이후까지 약관 시기별 차이" data-dl="assets/img/dl/cancer04.png" data-fname="cancer04.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer04.webp" alt="갑상선암 보험금 지급 변천사" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">갑상선암 보험금 지급 변천사</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer05.webp" data-title="2024년 4월 이후 약관의 유의사항" data-desc="모든 판정의 출발점이 되는 유의사항 조항" data-dl="assets/img/dl/cancer05.png" data-fname="cancer05.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer05.webp" alt="2024년 4월 이후 약관의 유의사항" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">2024년 4월 이후 약관의 유의사항</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer06.webp" data-title="원발암 · 전이암 · 동시진단 · 유사암 원발" data-desc="전이암이 어느 세부보장으로 가는지 가르는 네 가지 경우" data-dl="assets/img/dl/cancer06.png" data-fname="cancer06.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer06.webp" alt="원발암 · 전이암 · 동시진단 · 유사암 원발" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">원발암 · 전이암 · 동시진단 · 유사암 원발</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer07.webp" data-title="현대해상 — 13개 세부보장" data-desc="무배당 내삶앤(3N) 맞춤 간편건강보험(2608) 표기 그대로" data-dl="assets/img/dl/cancer07.png" data-fname="cancer07.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer07.webp" alt="현대해상 — 13개 세부보장" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">현대해상 — 13개 세부보장</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer08.webp" data-title="삼성화재 — 10개 세부보장" data-desc="무배당 3.10.5 새로고침(2607.4) 표기 그대로" data-dl="assets/img/dl/cancer08.png" data-fname="cancer08.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer08.webp" alt="삼성화재 — 10개 세부보장" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">삼성화재 — 10개 세부보장</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer09.webp" data-title="C77.0~C77.9 림프절 전이 코드" data-desc="림프절 전이 코드로 전이암 지급 여부를 가리는 지도" data-dl="assets/img/dl/cancer09.png" data-fname="cancer09.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer09.webp" alt="C77.0~C77.9 림프절 전이 코드" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">C77.0~C77.9 림프절 전이 코드</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer10.webp" data-title="현대 vs 삼성 — C77.1 · C77.2 · C77.3" data-desc="같은 코드, 다른 세부보장 — 두 회사 구성 차이" data-dl="assets/img/dl/cancer10.png" data-fname="cancer10.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer10.webp" alt="현대 vs 삼성 — C77.1 · C77.2 · C77.3" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">현대 vs 삼성 — C77.1 · C77.2 · C77.3</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer11.webp" data-title="대장점막내암 · 제자리암의 경계" data-desc="경계에 선 진단이 어느 담보로 들어가는지" data-dl="assets/img/dl/cancer11.png" data-fname="cancer11.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer11.webp" alt="대장점막내암 · 제자리암의 경계" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">대장점막내암 · 제자리암의 경계</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer12.webp" data-title="DB손해보험 — 10개 · 전이 9개" data-desc="프로미라이프 나에게 맞춘 간편건강보험 2607" data-dl="assets/img/dl/cancer12.png" data-fname="cancer12.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer12.webp" alt="DB손해보험 — 10개 · 전이 9개" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">DB손해보험 — 10개 · 전이 9개</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer13.webp" data-title="KB손해보험 — 9개 · 전이 9개" data-desc="KB 3.N.5 슬기로운 간편건강보험Plus(연만기갱신형)(무배당)(26.08)" data-dl="assets/img/dl/cancer13.png" data-fname="cancer13.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer13.webp" alt="KB손해보험 — 9개 · 전이 9개" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">KB손해보험 — 9개 · 전이 9개</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer14.webp" data-title="메리츠화재 — 5개 · 90일과 1년" data-desc="The가벼운 간편355 건강보험(세만기형) 2607" data-dl="assets/img/dl/cancer14.png" data-fname="cancer14.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer14.webp" alt="메리츠화재 — 5개 · 90일과 1년" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">메리츠화재 — 5개 · 90일과 1년</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer15.webp" data-title="회사별 사례 ① — 현대 · DB · KB" data-desc="같은 진단, 회사마다 다른 판정" data-dl="assets/img/dl/cancer15.png" data-fname="cancer15.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer15.webp" alt="회사별 사례 ① — 현대 · DB · KB" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">회사별 사례 ① — 현대 · DB · KB</span></span>
-      </button>
-      <button class="card card--image" data-cat="cancer" data-kind="image" data-src="assets/img/full/cancer16.webp" data-title="회사별 사례 ② — 동시진단 · 전이암" data-desc="동시진단과 전이암에서 갈리는 지급 결과" data-dl="assets/img/dl/cancer16.png" data-fname="cancer16.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/cancer16.webp" alt="회사별 사례 ② — 동시진단 · 전이암" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--cancer">통합암</span><span class="card-title">회사별 사례 ② — 동시진단 · 전이암</span></span>
-      </button>
-      <article class="card card--wide card--doc" data-cat="cancer">
-        <div class="doc-icon">PDF</div>
-        <div class="doc-body">
-          <span class="tag tag--cancer">통합암</span>
-          <h3 class="post-title">통합암 핵심가이드 안전판 (PDF)</h3>
-          <p class="post-desc">16장 전체를 한 파일로 — 인쇄·보관용</p>
-          <div class="post-actions">
-            <a class="btn" href="assets/doc/통합암_핵심가이드_안전판.pdf" target="_blank" rel="noopener">PDF 열기</a>
-            <a class="btn btn--ghost" href="assets/doc/통합암_핵심가이드_안전판.pdf" download>다운로드</a>
-          </div>
-        </div>
-      </article>
-      <button class="card card--image" data-cat="haesang" data-kind="image" data-src="assets/img/full/haesang1.webp" data-title="현대해상 질병수술 변천사" data-desc="질병수술 담보가 어떻게 바뀌어 왔는지 한 장으로" data-dl="assets/img/dl/haesang1.png" data-fname="haesang1.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/haesang1.webp" alt="현대해상 질병수술 변천사" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--haesang">현대해상 수술</span><span class="card-title">현대해상 질병수술 변천사</span></span>
-      </button>
-      <button class="card card--image" data-cat="haesang" data-kind="image" data-src="assets/img/full/haesang2.webp" data-title="현대해상 주요수술 변천 비교표" data-desc="시기별 주요수술 분류를 나란히 비교" data-dl="assets/img/dl/haesang2.png" data-fname="haesang2.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/haesang2.webp" alt="현대해상 주요수술 변천 비교표" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--haesang">현대해상 수술</span><span class="card-title">현대해상 주요수술 변천 비교표</span></span>
-      </button>
-      <button class="card card--image" data-cat="haesang" data-kind="image" data-src="assets/img/full/haesang3.webp" data-title="현대해상 질병수술 4종 분류표" data-desc="1~5종 수술 분류를 한눈에" data-dl="assets/img/dl/haesang3.png" data-fname="haesang3.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/haesang3.webp" alt="현대해상 질병수술 4종 분류표" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--haesang">현대해상 수술</span><span class="card-title">현대해상 질병수술 4종 분류표</span></span>
-      </button>
-      <button class="card card--image" data-cat="injury" data-kind="image" data-src="assets/img/full/injury1.webp" data-title="상해사고 후유장해 안내판" data-desc="실금 골절로 시작해 후유장해까지 — 확인 포인트" data-dl="assets/img/dl/injury1.png" data-fname="injury1.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/injury1.webp" alt="상해사고 후유장해 안내판" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--injury">상해·자동차</span><span class="card-title">상해사고 후유장해 안내판</span></span>
-      </button>
-      <button class="card card--image" data-cat="injury" data-kind="image" data-src="assets/img/full/injury2.webp" data-title="자동차사고 자손·자상 안내판" data-desc="정차·적재함 작업 중 사고의 자기신체사고와 자동차상해 기준" data-dl="assets/img/dl/injury2.png" data-fname="injury2.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/injury2.webp" alt="자동차사고 자손·자상 안내판" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--injury">상해·자동차</span><span class="card-title">자동차사고 자손·자상 안내판</span></span>
-      </button>
-      <article class="card card--wide card--post" data-cat="injury">
-        <div class="post-head">
-          <span class="tag tag--injury">블로그 글</span>
-          <h3 class="post-title">블로그 글 · 상해사고 편</h3>
-          <p class="post-desc">단순 실금인 줄 알았던 골절, 후유장해 확인 포인트</p>
-          <div class="post-actions">
-            <button class="btn btn--toggle" type="button" aria-expanded="false" data-target="post-injury1">펼쳐 보기</button>
-            <button class="btn btn--ghost btn--copy" type="button" data-copy="post-injury1">전체 복사</button>
-            <a class="btn btn--ghost" href="assets/doc/blog_injury.txt" download>txt 저장</a>
-          </div>
-        </div>
-        <div class="post-body" id="post-injury1" hidden><pre>단순 실금인 줄 알았던 골절, 후유장해 확인 포인트
-
-계단에서 넘어지거나 미끄러진 뒤 병원에 가면 &quot;뼈에 실금이 갔다&quot;는 말을 듣는 경우가 많습니다. 실금은 뼈의 연속성이 완전히 끊어지지 않고 금이 간 상태, 흔히 불완전 골절이라고 부르는 상태입니다. 깁스를 하고 몇 주 쉬면 대부분 회복되기 때문에 진단서에 '골절'이 적혀 있어도 별일 아니라고 생각하고 넘기기 쉽습니다.
-
-그런데 이 실금이 몇 달 뒤 허리나 손목, 발목의 모양과 움직임을 바꿔 놓는 경우가 있습니다. 그때 다시 찾아봐야 하는 담보가 골절진단비가 아니라 후유장해입니다. 같은 사고에서 나오는 보험금이지만, 두 담보는 성격도 판정 방식도 완전히 다릅니다.
-
-■ 사례 (실제 상담 내용을 각색한 예시입니다)
-
-50대 후반 남성분이 주차장에서 넘어져 허리를 다쳤습니다. 응급실 엑스레이에서 요추 압박골절, 그중에서도 뼈가 많이 눌리지 않은 '단순 실금' 소견이 나왔습니다. 통원 치료를 받고 골절진단비 20만 원을 받은 뒤, 본인도 &quot;이 정도면 끝났다&quot;고 생각했습니다.
-
-6개월쯤 지나 통증이 계속되고 허리가 굽어 앉았다 일어나기 힘들어졌습니다. 다시 찍은 영상에서 골절된 척추체가 눌린 정도가 확인됐고, 후유장해 진단서가 발급됐습니다. 골절진단비 20만 원으로 끝날 뻔했던 사고가, 남은 장해에 따라 수천만 원대 보험금으로 달라진 사례입니다.
-
-물론 모든 실금이 후유장해로 이어지는 것은 아닙니다. 다만 &quot;실금이니까&quot; 하고 끝내 버리면, 받을 수 있었던 보험금을 그대로 놓치게 됩니다.
-
-■ 골절진단비와 후유장해보험금은 무엇이 다른가
-
-첫째, 골절진단비는 정액 담보입니다. 약관 별표에 정한 골절 코드에 해당하는 진단을 받으면, 미리 정한 금액(상품에 따라 20만~50만 원 안팎이 흔합니다)을 지급합니다. 같은 사고로 여러 곳이 부러져도 1회만 지급하는 약관이 많고, 실제 치료비와는 상관없이 정해진 금액만 나옵니다. 골절 여부는 진단서의 상병코드와 엑스레이·CT 같은 영상검사 판독으로 확인합니다.
-
-둘째, 후유장해보험금은 남은 상태를 평가해서 계산합니다. 약관의 장해 정의는 &quot;상해 또는 질병에 대하여 치유된 후 신체에 남아 있는 영구적인 정신 또는 육체의 훼손상태 및 기능상실 상태&quot;입니다. 장해분류표에서 정한 지급률을 가입금액에 곱해서 지급합니다. 가입금액이 1억 원이고 지급률이 15%로 판정되면 1,500만 원이 됩니다(금액은 계산 방법을 보여 드리기 위한 예시입니다).
-
-셋째, 담보마다 시작점이 다릅니다. 후유장해 담보에는 &quot;지급률 3% 이상이면 지급&quot;하는 형태, &quot;20% 이상&quot;인 형태, &quot;80% 이상이면 가입금액 전액을 한 번&quot; 주는 형태가 있습니다. 내 계약이 어느 형태인지에 따라 같은 장해라도 지급 여부가 갈립니다.
-
-■ 판정 기준은 '수술을 했는가'가 아니라 '기능이 남았는가'
-
-대법원 2021. 10. 14. 선고 2018다279217 판결은 이 지점을 정확하게 보여 줍니다. 이 사건은 추간판(디스크)을 2마디 이상 수술했으니 '심한 추간판탈출증'에 해당한다며 후유장해 보험금을 청구한 사안이었습니다.
-
-대법원은 장해분류표의 '총칙'에 있는 장해의 정의와 판정기준 전체를 함께 읽어야 한다고 했습니다. 장해라면 육체의 훼손이나 기능상실이 남아 있어야 하는데, '심한 추간판탈출증' 조항은 &quot;추간판을 2마디 이상 수술하고 하지의 현저한 마비 또는 대소변의 장해가 있는 경우&quot;로 읽어야 한다는 것입니다. 다시 말해 수술 횟수만으로는 부족하고, 수술 뒤에도 남은 마비나 기능장해가 있어야 한다는 뜻입니다.
-
-이 판결에서 함께 기억할 법리는 두 가지입니다. 약관은 평균적 고객의 이해가능성을 기준으로, 조항 하나만이 아니라 전체 맥락에서 해석한다는 것. 그리고 그렇게 해석했을 때 뜻이 하나로 정해지면 &quot;고객에게 유리하게 해석한다&quot;는 원칙을 쓸 여지가 없다는 것입니다. 고객 입장에서는 억울하게 들릴 수 있지만, 그만큼 진단서에 남은 기능 상태가 구체적으로 적혀 있어야 한다는 뜻이기도 합니다.
-
-■ 180일 규칙 — 언제를 기준으로 판정하나
-
-후유장해는 치료가 끝나고 증상이 고정되어야 평가할 수 있습니다. 그래서 대부분의 약관이 &quot;사고일(질병은 진단확정일)부터 180일 안에 지급률이 확정되지 않으면, 180일이 되는 날의 의사 진단을 기준으로 고정될 것으로 인정되는 상태를 장해등급으로 정한다&quot;고 규정합니다. 그 뒤 보장을 받을 수 있는 기간 중에 상태가 더 나빠지면, 악화된 상태로 다시 등급을 정합니다.
-
-여기서 흔한 오해가 있습니다. 180일이 지나면 아예 청구할 수 없다고 생각하는 경우인데, 그렇지 않습니다. 180일은 &quot;어느 시점의 상태를 기준으로 볼 것인가&quot;를 정하는 기준일입니다. 다만 180일이 되는 날 무렵의 진단서와 영상자료가 판정의 출발점이 되므로, 그 시기에 병원 기록을 남겨 두는 것이 중요합니다.
-
-한 가지 더. 180일 규정이 소멸시효의 시작점을 늦춰 주지는 않습니다. 대법원 2019다214248 사건은 후유장해 약관의 180일 조항이 있어도 청구권 소멸시효가 180일이 지난 날이나 실제 진단일부터 시작되는 것은 아니라고 보았습니다.
-
-■ 2018년 4월 전에 가입했다면 표가 다릅니다
-
-후유장해는 가입한 계약의 약관에 붙은 장해분류표로 판정합니다. 장해분류표는 2005년 4월에 처음 통일되었고, 2018년 4월 1일부터 새로 체결되는 계약에는 전면 개정된 표가 적용됩니다. 즉 2018년 3월까지 가입한 계약과 2018년 4월 이후 가입한 계약은 같은 부상이라도 판정 기준이 다를 수 있습니다.
-
-개정 전과 현행 표에서 달라진 대표적인 부분은 이렇습니다.
-
-· 신경계 장해의 판정 시기가 6개월에서 12개월로, 정신행동 장해는 24개월에서 18개월로 바뀌었습니다.
-· 손가락과 발가락도 왼쪽·오른쪽을 각각 다른 신체부위로 봅니다.
-· 척추의 범위가 경추부터 제1천추까지로 정리되고, 제2천추 이하의 천골·미추는 체간골 장해로 평가합니다.
-· 척추 기형 장해에 압박률 기준이 명시되었습니다. 한 척추체의 압박률이 20% 이상이면 '약간의 기형'(15%), 40% 이상이면 '뚜렷한 기형'(30%), 60% 이상이면 '심한 기형'(50%)으로 봅니다.
-· 추간판탈출증은 '추간판탈출증으로 인한 신경 장해'로 정리되었습니다.
-· 흉·복부장기 장해가 3단계에서 5단계로 나뉘고, 심장 기능을 잃은 경우는 100%가 되었습니다.
-· 귀의 평형기능 장해가 새로 생겼습니다.
-
-그래서 같은 '허리 골절'이라도 2017년 계약과 2020년 계약의 판정 결과가 같다고 말할 수 없습니다. 내 증권의 가입일과 그때의 약관을 먼저 확인해야 하는 이유입니다.
-
-■ 청구할 수 있는 기간은 3년입니다
-
-상법 제662조는 보험금청구권을 3년간 행사하지 않으면 시효로 소멸한다고 정하고 있습니다. 2014년 3월 개정으로 2년에서 3년으로 늘어난 기간입니다. 소멸시효는 특별한 사정이 없으면 보험사고가 발생한 때, 즉 지급사유가 생긴 때부터 진행합니다.
-
-후유장해는 사고일과 장해가 확정된 날 사이에 시간 차이가 큽니다. 그래서 장해를 객관적으로 알 수 없었던 특별한 사정이 있으면 장해를 안 때부터 시효를 세는 판단이 나온 사례도 있습니다(금융감독원 분쟁조정 제2021-14호). 반대로 사고일 기준으로 3년이 지났다는 이유로 청구가 막힌 사례도 있습니다. 어느 쪽으로 판단될지는 기록에 달려 있으므로, 사고일로부터 3년이 가까워지면 그 전에 상담을 받아 두는 것이 안전합니다.
-
-■ 고객 체크리스트 6가지
-
-1. 사고일, 진단서의 상병코드, 엑스레이·CT 판독지를 한곳에 모아 두세요. 골절 여부와 압박률·운동범위 수치는 이 서류에서 나옵니다.
-
-2. 골절진단비를 받았다고 끝이 아닙니다. 치료가 끝난 뒤에도 통증이나 움직임 제한이 남아 있는지 6개월 시점에 확인하세요.
-
-3. 180일이 되는 날 무렵의 진단서를 확보하세요. 담당 의사에게 후유장해 진단서 또는 소견서를 요청하고, 남은 기능 상태를 수치로 적어 달라고 하세요.
-
-4. 내 증권의 가입일을 확인하세요. 2018년 4월 1일 전후로 적용되는 장해분류표가 다릅니다.
-
-5. 후유장해 담보의 지급률 범위를 확인하세요. 3%부터인지, 20%부터인지, 80% 이상 정액형인지에 따라 결과가 달라집니다.
-
-6. 같은 사고라도 부위가 다르면 지급률을 합산하고, 같은 부위에 장해가 여럿이면 높은 것 하나를 적용하는 것이 원칙입니다. 진단서에 부위를 빠뜨리지 마세요.
-
-7. 사고일로부터 3년이 다가오면 청구 가능 기간을 먼저 확인하세요. 상담 기록과 청구 이력이 남아 있으면 시효 다툼에서 도움이 됩니다.
-
-■ 마무리
-
-실금은 작게 시작하지만, 남는 것은 작지 않을 수 있습니다. 골절진단비 20만 원을 받았다는 사실이 후유장해가 없다는 뜻은 아닙니다. 치료가 끝난 뒤 남은 기능을 확인하는 일, 그리고 내가 가입한 시기의 장해분류표를 확인하는 일. 이 두 가지가 보험금의 크기를 가릅니다.
-
-본 자료는 일반적인 정보 안내이며, 개별 약관 및 심사 결과에 따라 달라질 수 있습니다. 특정 상품이나 보험회사를 권유하는 내용이 아니며, 실제 지급 여부와 금액은 가입하신 계약의 약관과 진단 내용에 따라 판단됩니다.
-
-매일그대와🪷</pre></div>
-      </article>
-      <article class="card card--wide card--post" data-cat="injury">
-        <div class="post-head">
-          <span class="tag tag--injury">블로그 글</span>
-          <h3 class="post-title">블로그 글 · 자동차사고 편</h3>
-          <p class="post-desc">정차·적재함 작업 중 다친 사고, 자동차보험 자손·자상 기준</p>
-          <div class="post-actions">
-            <button class="btn btn--toggle" type="button" aria-expanded="false" data-target="post-injury2">펼쳐 보기</button>
-            <button class="btn btn--ghost btn--copy" type="button" data-copy="post-injury2">전체 복사</button>
-            <a class="btn btn--ghost" href="assets/doc/blog_auto.txt" download>txt 저장</a>
-          </div>
-        </div>
-        <div class="post-body" id="post-injury2" hidden><pre>정차·적재함 작업 중 다친 사고, 자동차보험 자손·자상 기준
-
-차를 세우고 짐을 싣거나 덮개를 씌우다 다치는 사고는 매년 반복됩니다. 그런데 막상 보험금을 청구하면 &quot;운전 중에 다친 게 아니니 자동차 사고가 아니다&quot;라는 답을 듣는 경우가 적지 않습니다. 자동차보험의 자기신체사고(자손)와 자동차상해(자상)는 어디까지를 자동차의 사고로 보는지가 핵심이고, 여기에는 대법원 판결과 금융감독원 분쟁조정 결정이 쌓여 있습니다.
-
-같은 사고라도 어느 담보로, 어떤 문언으로 다투느냐에 따라 결과가 갈립니다. 오늘은 그 갈림길을 정리해 보겠습니다.
-
-■ 사례 (실제 판결 내용을 각색한 예시입니다)
-
-1톤 트럭으로 원단과 스펀지를 실어 나르던 기사분이 있었습니다. 주행 중 비가 내리자 화물이 젖을까 봐 차를 세우고, 시동을 켠 상태에서 운전석 지붕에 올라가 적재함에 방수비닐을 덮기 시작했습니다. 그 순간 발이 미끄러져 조수석 쪽 바닥으로 떨어졌고, 외상성 급성 경막하 출혈이라는 큰 부상을 입었습니다.
-
-보험사는 보험금을 지급하지 않았습니다. 이유는 &quot;차량 지붕에 올라가 덮개를 씌운 것은 차의 용법에 따른 사용이 아니고, 방수비닐은 차의 설비나 장치가 아니다&quot;라는 것이었습니다. 1심과 2심도 이 주장을 받아들였습니다. 그러나 대법원은 판단이 달랐습니다(대법원 2023. 2. 2. 선고 2022다266522 판결).
-
-■ 자손과 자상은 무엇이 다른가
-
-먼저 담보의 자리를 알아야 합니다. 자동차보험 표준약관은 보장종목을 남에게 준 손해를 배상하는 담보(대인배상, 대물배상)와 내 몸의 손해를 보상하는 담보로 나눕니다. 자기신체사고는 그중 &quot;피보험자가 죽거나 다친 경우&quot;를 맡는 기본 보장종목입니다. 자동차상해는 자손을 대신해 고르는 특별약관으로, 두 담보는 한 계약에서 동시에 가입하지 않고 하나를 선택합니다.
-
-보험금을 계산하는 방식이 다릅니다.
-
-· 자기신체사고(자손) — 부상은 상해급수(1~14급)별 가입금액 한도 안에서 실제 치료비를, 후유장해는 장해등급별 금액을 지급하는 정액 성격입니다. 사망·후유장해·부상의 한도가 따로 정해져 있고, 실제 손해가 한도를 넘어도 정해진 금액까지만 나옵니다. 대신 보험료가 상대적으로 낮습니다.
-
-· 자동차상해(자상) — 대인배상 지급기준에 따라 실제 손해를 계산합니다. 치료관계비뿐 아니라 휴업손해, 상실수익액, 위자료, 간병비까지 항목별로 산정해 가입금액 한도 안에서 지급합니다. 등급별 한도라는 상한이 없다는 점이 가장 큰 차이입니다.
-
-참고로 표준약관은 자손의 보험금 종류·한도·계산을 개별 보험회사 약관에 맡기고 있습니다. 그래서 &quot;자손이면 원래 이렇다&quot;는 일반론보다 내 증권과 내 약관의 금액표를 먼저 보는 것이 순서입니다. 자동차상해는 성질상 상해보험에 속하는 인보험으로 다뤄진 판결도 있습니다(대법원 2021다206691, 2003다29463).
-
-■ 어디까지가 '자동차의 사고'인가 — 대법원 2022다266522
-
-대법원은 자손의 보험사고를 이렇게 정의합니다. &quot;피보험자가 피보험자동차를 그 용법에 따라 소유·사용·관리하던 중 그 자동차에 기인하여 피보험자가 상해를 입은 경우&quot;입니다. 그리고 차를 용법에 따라 사용한다는 것은, 차의 용도에 따라 구조상 설비된 각종 장치를 각각의 장치 목적에 따라 사용하는 것을 말합니다.
-
-여기에 중요한 보충이 붙습니다. 차를 용법에 따라 쓰는 것 말고 사고의 다른 직접적인 원인이 있거나, 용법에 따른 사용 도중 일시적으로 본래 용법 밖의 용도로 쓴 경우에도, 전체적으로 보아 용법에 따른 사용이 사고 발생의 원인이 되었다고 평가할 수 있으면 자동차의 사고로 보아야 한다는 것입니다.
-
-그래서 화물을 적재함에 싣고 운송하던 중 일시 정차해, 적재함의 화물을 빗물로부터 보호하려고 방수비닐을 덮던 중 미끄러진 이 사고는 &quot;전체적으로 차량의 용법에 따른 사용이 원인이 된 사고&quot;로 인정됐습니다. 원심 판결은 파기되고 사건은 다시 심리하게 됐습니다.
-
-■ 반대로 거절된 사례 — 금융감독원 분쟁조정 제2009-45호
-
-모든 적재함 위 사고가 인정되는 것은 아닙니다. 금융감독원 분쟁조정 제2009-45호(2009. 4. 28.)는 창고 안에 시동을 켠 채 세워 둔 트럭의 적재함에서 200리터 드럼통을 내리다, 드럼통 사이에 손가락이 끼어 절단과 골절을 입은 사안이었습니다.
-
-위원회는 사고의 원인이 신청인의 부주의이고, 적재함이나 그 밖의 차량 장치가 사고에 기여했거나 관련된 사정이 없다고 보았습니다. 그래서 피보험자동차의 사고로 인한 손해에 해당하지 않는다며 기각했습니다. 청구액은 620만 원이었고, 당시 약관 기준의 결정입니다.
-
-두 사례를 나란히 놓으면 갈림길이 보입니다. 사고에 차량의 장치(적재함, 문, 리프트, 운전석 등)가 관여했는가. 그리고 사고 원인을 전체적으로 보았을 때 차의 용법에 따른 사용으로 평가할 수 있는가. 이 두 가지입니다. 같은 적재함 위 사고라도 화물끼리의 사고인지, 차의 장치를 쓰던 중의 사고인지에 따라 결론이 달라집니다.
-
-■ 정차 후 내리다 다친 사고는 어떻게 보나
-
-운행 중 충돌이 아니어도 인정된 사례가 있습니다. 대법원 2009. 2. 26. 선고 2008다59834 판결은 눈이 내려 빙판이 된 급경사지에 차를 정차한 뒤, 시동과 전조등이 켜진 상태에서 운전석 문을 열고 내리다 무언가에 걸려 넘어지며 머리를 크게 부딪친 사안입니다. 이 사고로 우반신마비, 언어장애 등이 남아 노동능력을 100% 상실했습니다.
-
-대법원은 차가 반드시 주행 상태에 있지 않더라도, 주행의 전후 단계인 주·정차 상태에서 문을 여닫는 등 각종 부수적인 장치를 사용하는 것도 용법에 따른 사용에 포함된다고 보았습니다. 그리고 주·정차한 곳에 내재된 위험요인이 하차에 따른 사고의 한 원인으로 겹쳤다면 자동차의 운행으로 인한 사고에 해당한다고 판단했습니다.
-
-금융감독원 분쟁조정 제2012-18호도 비슷한 방향입니다. 덤프트럭을 세운 뒤 높이 1.5미터 운전석에서 내리다 떨어져 숨진 사고를, 주·정차 상태에서 부수 장치를 쓰는 것도 용법에 따른 사용이라며 자기신체사고로 인정했습니다.
-
-반면 차의 장치가 사고의 원인이 되지 않았다면 결과가 달라집니다. 조수석에서 내리다 미끄러진 사고를 &quot;내리는 동작 자체는 용법에 따른 사용이지만 차의 장치가 원인을 주지 않았다&quot;며 기각한 결정도 있습니다(제2005-93호).
-
-■ 운전자보험은 같은 사고를 다르게 봅니다
-
-여기서 가장 많이 놓치는 부분입니다. 자동차보험의 자손과 운전자보험(교통상해)은 '자동차 사고'를 보는 눈이 다릅니다.
-
-대법원 2015. 8. 19. 선고 2015다15405 판결은 상차를 마친 25톤 화물차 적재함 위에서 덮개를 씌우고 끈으로 묶다 떨어진 사고에 대해, 운전자보험 약관의 &quot;하역작업을 하는 동안 생긴 사고는 교통사고로 보지 않는다&quot;는 면책 조항을 적용해 보험금을 지급하지 않았습니다. 하역작업에는 교통사고와는 별개의 고유한 위험이 내재되어 있다는 것이 그 이유였습니다.
-
-즉 2022다266522 사건과 사실관계가 비슷한데도, 자동차보험 자손에서는 보험사고로 인정되고 운전자보험에서는 면책이 인정될 수 있습니다. 담보마다 약관 문언이 다르기 때문입니다.
-
-운전자보험의 &quot;운전 중&quot;은 자동차손해배상보장법의 &quot;운행&quot;보다 좁습니다. 대법원 2009. 5. 28. 선고 2009다9294 판결은 주차장에 세워 둔 사다리차의 고가사다리에 올라가 작업하다 떨어진 사고를, 운전자상해보험의 &quot;운전 중&quot; 사고가 아니라고 보았습니다. 자동차손해배상보장법상 운행은 부수 장치 사용까지 넓게 포함하지만, 운전자보험은 그 개념을 그대로 끌어올 수 없다는 것입니다.
-
-■ 고객 체크리스트 6가지
-
-1. 거절 사유를 정확히 확인하세요. &quot;운행 중이 아니다&quot;, &quot;피보험자동차의 사고가 아니다&quot;, &quot;하역작업 중 면책이다&quot; 중 어느 문언으로 거절됐는지에 따라 다투는 방법이 달라집니다.
-
-2. 사고 당시 어느 장치가 관여했는지 정리하세요. 적재함, 문, 리프트, 운전석, 덮개를 씌우던 작업대까지. 차의 장치가 사고에 기여했다는 점이 자손 인정의 갈림길입니다.
-
-3. 시동 상태와 정차 상태를 기록하세요. 블랙박스, 현장 사진, 사고접수 녹취가 근거가 됩니다. 사고 직후의 첫 진료기록도 경위를 판단하는 자료가 됩니다.
-
-4. 내가 든 담보가 자손인지 자상인지 증권에서 확인하세요. 같은 사고라도 계산 방식과 한도가 다르고, 두 담보는 동시에 가입할 수 없습니다.
-
-5. 운전자보험·상해보험도 함께 확인하세요. 자동차보험에서 거절됐더라도 다른 담보에서 지급될 수 있고, 반대로 자동차보험에서 인정된 사고가 운전자보험에서는 하역작업 면책이 될 수 있습니다.
-
-6. 교통사고 처리 결과를 남겨 두세요. 경찰·보험사 처리 기록과 교통사고사실확인원은 담보별 판단이 갈릴 때 기준 자료가 됩니다.
-
-■ 마무리
-
-&quot;차 위에서 다쳤다&quot;는 사실만으로 결론이 나지는 않습니다. 차의 장치를 용법대로 쓰던 중이었는지, 그 사용이 사고의 원인이 되었는지가 기준입니다. 그리고 같은 사고를 자동차보험은 보상하고 운전자보험은 면책하는 일도 실제로 일어납니다. 내가 가진 담보가 무엇이고 그 약관이 어떤 문언으로 보상과 면책을 정했는지, 이 순서로 확인하시면 됩니다.
-
-본 자료는 일반적인 정보 안내이며, 개별 약관 및 심사 결과에 따라 달라질 수 있습니다. 특정 상품이나 보험회사를 권유하는 내용이 아니며, 인용한 판결과 분쟁조정 사례는 그 사건의 결론으로, 같은 쟁점이라도 약관 문언과 사실관계에 따라 결과가 달라질 수 있습니다.
-
-매일그대와🪷</pre></div>
-      </article>
-      <button class="card card--image" data-cat="connect" data-kind="image" data-src="assets/img/full/connect1.webp" data-title="네이버페이 커넥트 핵심 안내판" data-desc="한 장으로 보는 핵심 내용" data-dl="assets/img/dl/connect1.png" data-fname="connect1.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/connect1.webp" alt="네이버페이 커넥트 핵심 안내판" width="1700" height="2405" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--connect">커넥트</span><span class="card-title">네이버페이 커넥트 핵심 안내판</span></span>
-      </button>
-      <button class="card card--image" data-cat="health" data-kind="image" data-src="assets/img/full/webtoon1.webp" data-title="건강검진 웹툰 1화" data-desc="건강검진을 앞둔 사람의 이야기" data-dl="assets/img/dl/webtoon1.png" data-fname="webtoon1.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/webtoon1.webp" alt="건강검진 웹툰 1화" width="1054" height="1492" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--health">건강검진 웹툰·영상</span><span class="card-title">건강검진 웹툰 1화</span></span>
-      </button>
-      <button class="card card--image" data-cat="health" data-kind="image" data-src="assets/img/full/webtoon2.webp" data-title="건강검진 웹툰 2화" data-desc="건강검진을 앞둔 사람의 이야기" data-dl="assets/img/dl/webtoon2.png" data-fname="webtoon2.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/webtoon2.webp" alt="건강검진 웹툰 2화" width="1054" height="1492" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--health">건강검진 웹툰·영상</span><span class="card-title">건강검진 웹툰 2화</span></span>
-      </button>
-      <button class="card card--image" data-cat="health" data-kind="image" data-src="assets/img/full/webtoon3.webp" data-title="건강검진 웹툰 3화" data-desc="건강검진을 앞둔 사람의 이야기" data-dl="assets/img/dl/webtoon3.png" data-fname="webtoon3.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/webtoon3.webp" alt="건강검진 웹툰 3화" width="1054" height="1492" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--health">건강검진 웹툰·영상</span><span class="card-title">건강검진 웹툰 3화</span></span>
-      </button>
-      <button class="card card--image" data-cat="health" data-kind="image" data-src="assets/img/full/webtoon4.webp" data-title="건강검진 웹툰 4화" data-desc="건강검진을 앞둔 사람의 이야기" data-dl="assets/img/dl/webtoon4.png" data-fname="webtoon4.png" type="button">
-        <span class="thumb"><img src="assets/img/thumb/webtoon4.webp" alt="건강검진 웹툰 4화" width="1054" height="1492" loading="lazy" decoding="async"></span>
-        <span class="meta"><span class="tag tag--health">건강검진 웹툰·영상</span><span class="card-title">건강검진 웹툰 4화</span></span>
-      </button>
-      <article class="card card--wide card--video" data-cat="health">
-        <span class="tag tag--health">영상</span>
-        <h3 class="post-title">건강검진 감성웹툰 대화형 영상</h3>
-        <p class="post-desc">누르면 바로 재생됩니다 · 약 25MB</p>
-        <video controls playsinline preload="metadata" poster="assets/img/thumb/webtoon1.webp" src="assets/video/건강검진_감성웹툰_대화형영상.mp4">브라우저가 영상을 재생할 수 없습니다. <a href="assets/video/건강검진_감성웹툰_대화형영상.mp4">영상 내려받기</a></video>
-      </article>
-  </section>
-  <footer class="foot">
-    <p>매일그대와🪷</p>
-    <p class="foot-note">자료는 일반적인 보험 약관 구조 이해를 돕기 위한 교육·참고용입니다.<br>실제 지급 여부와 기준은 가입한 개별 상품의 약관과 계약 조건에 따릅니다.</p>
-  </footer>
-</main>
-
-<div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="사진 크게 보기">
-  <div class="lb-bar">
-    <span class="lb-count" id="lbCount"></span>
-    <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="닫기">✕</button>
-  </div>
-  <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="이전">‹</button>
-  <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="다음">›</button>
-  <figure class="lb-figure">
-    <img id="lbImg" alt="">
-    <figcaption class="lb-cap">
-      <strong id="lbTitle"></strong>
-      <span id="lbDesc"></span>
-      <a class="lb-dl" id="lbDl" href="#" download>이미지 저장</a>
-    </figcaption>
-  </figure>
-</div>
-
-<div class="toast" id="toast" hidden>복사되었습니다</div>
-<script src="assets/app.js?v=2"></script>
+  <main class="card">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#FFF1E2"/>
+      <g fill="#E9A7B4">
+        <ellipse cx="50" cy="30" rx="12" ry="20"/>
+        <ellipse cx="50" cy="70" rx="12" ry="20"/>
+        <ellipse cx="30" cy="50" rx="20" ry="12"/>
+        <ellipse cx="70" cy="50" rx="20" ry="12"/>
+        <ellipse cx="36" cy="36" rx="13" ry="10" transform="rotate(-45 36 36)"/>
+        <ellipse cx="64" cy="36" rx="13" ry="10" transform="rotate(45 64 36)"/>
+        <ellipse cx="36" cy="64" rx="13" ry="10" transform="rotate(45 36 64)"/>
+        <ellipse cx="64" cy="64" rx="13" ry="10" transform="rotate(-45 64 64)"/>
+      </g>
+      <circle cx="50" cy="50" r="13" fill="#F6CE7B"/>
+      <circle cx="50" cy="50" r="7" fill="#FFF6E3"/>
+    </svg>
+    <h1>꽃길 생활 만능 쉼터</h1>
+    <p class="notice"><span>비공개로 전환되어</span><span>열람할 수 없는 페이지입니다.</span></p>
+    <p class="sub">이 주소의 안내·자료·이미지는 모두 내려갔습니다.<br>이제 이 링크로는 아무 내용도 보이지 않습니다.</p>
+  </main>
 </body>
 </html>
