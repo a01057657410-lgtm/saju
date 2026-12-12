@@ -9129,6 +9129,309 @@ details.doc-1206 {
 .ip-toast span { display: block; margin-top: 4px; font-size: .86em; font-weight: 700; opacity: .92; }
 .ip-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+
+/* ==========================================================================
+   2026-12-12 — 🌌 별 보는 밤 (별 관측 코너)
+   큰 글씨 · 화사한 파스텔 카드 · 40~50대 눈높이
+   ========================================================================== */
+.tab[data-tab="star"] { --mc: 104, 108, 226; --pc: 236, 238, 255; --mt: #3F45B8; }
+.tab[data-tab="star"] .tab-tx b { color: #3438A8; font-weight: 900; }
+.tab[data-tab="star"] .tab-desc { color: #4A4F8E; }
+
+.ico-star {
+  display: grid; place-items: center; font-size: 42px; line-height: 1;
+  border-radius: 24px; background:
+    radial-gradient(circle at 32% 22%, #FFFFFF 0%, #EEF0FF 38%, #D8DCFF 70%, #BBC1FF 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -6px 12px -8px rgba(60, 60, 165, .45), 0 6px 14px -8px rgba(60, 60, 175, .5);
+}
+
+/* 홈 허브 타일 11번째 — 남색·금빛 */
+.hh-tiles .hh-tile:nth-child(11) { --tl-a: #F2F3FF; --tl-b: #E2E5FF; --tl-bd: rgba(104, 108, 226, .42); --tl-bd2: rgba(80, 84, 205, .7); --tl-em1: #EAECFF; --tl-em2: #CDD2FF; --tl-emb: rgba(104, 108, 226, .45); }
+
+/* 맛집·여행 코너에서 별 보러 가기 */
+.fd-star {
+  display: flex; align-items: center; gap: 11px; margin: 14px 0 0; padding: 14px 15px;
+  border-radius: 16px; text-decoration: none; color: #2F3480;
+  background: linear-gradient(150deg, #F4F5FF 0%, #E9ECFF 52%, #FFF8E6 100%);
+  border: 2px solid rgba(104, 108, 226, .38);
+  box-shadow: 0 16px 30px -26px rgba(60, 60, 160, .9), inset 0 1px 0 #fff;
+}
+.fd-star:hover { border-color: rgba(80, 84, 205, .7); }
+.fd-star-em { font-size: 34px; line-height: 1; flex: none; }
+.fd-star-tx { flex: 1 1 auto; min-width: 0; }
+.fd-star-tx b { display: block; font-size: 20px; font-weight: 900; letter-spacing: -.02em; }
+.fd-star-tx small { display: block; margin-top: 2px; font-size: 15.5px; color: #525A9E; }
+.fd-star-go { flex: none; font-size: 15.5px; font-weight: 900; padding: 9px 12px; border-radius: 999px; background: #3F45B8; color: #fff; }
+
+/* ---------- 코너 본문 ---------- */
+.st-wrap { --st-plus: var(--fs-add, 0px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.st-wrap > * { min-width: 0; }
+.st-card {
+  position: relative; border-radius: 22px; padding: 18px 15px 16px;
+  background: linear-gradient(168deg, #FFFFFF 0%, var(--st-tint, #F7F7FF) 100%);
+  border: 2px solid var(--st-bd, rgba(104, 108, 226, .25));
+  box-shadow: 0 22px 44px -38px rgba(40, 40, 90, .75), inset 0 1px 0 #fff;
+  border-top: 6px solid var(--st-ac, #5A5FD8);
+}
+.st-c1 { --st-ac: #4B54C9; --st-tint: #EFF1FF; --st-bd: rgba(75, 84, 201, .3); }
+.st-c2 { --st-ac: #7B5AD6; --st-tint: #F5F0FF; --st-bd: rgba(123, 90, 214, .28); }
+.st-c3 { --st-ac: #C58A22; --st-tint: #FFF8E8; --st-bd: rgba(197, 138, 34, .32); }
+.st-c4 { --st-ac: #159C7A; --st-tint: #EEFBF5; --st-bd: rgba(21, 156, 122, .3); }
+.st-c5 { --st-ac: #E15A47; --st-tint: #FFF1ED; --st-bd: rgba(225, 90, 71, .28); }
+.st-c6 { --st-ac: #1D84C6; --st-tint: #EDF8FF; --st-bd: rgba(29, 132, 198, .28); }
+.st-c7 { --st-ac: #9A4A8C; --st-tint: #FDF0FA; --st-bd: rgba(154, 74, 140, .26); }
+
+.st-card h3 {
+  margin: 0 0 6px; font-size: calc(23px + var(--st-plus)); line-height: 1.32;
+  font-weight: 900; letter-spacing: -.022em; color: #23243F;
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+}
+.st-chead-em {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; flex: none;
+  font-size: 26px; border-radius: 15px; background: rgba(255, 255, 255, .92);
+  border: 1.5px solid var(--st-bd, rgba(0, 0, 0, .1));
+  box-shadow: inset 0 1px 0 #fff, 0 6px 12px -10px rgba(40, 40, 80, .8);
+}
+.st-chead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.st-chead h3 { margin-bottom: 0; }
+
+.st-citybox { display: flex; align-items: center; gap: 7px; font-size: calc(15px + var(--st-plus)); font-weight: 800; color: #414A8E; }
+.st-selwrap { position: relative; display: inline-block; }
+.st-selwrap select {
+  font-size: calc(16.5px + var(--st-plus)); font-weight: 800; color: #2B3070;
+  padding: 9px 34px 9px 13px; border-radius: 13px; border: 2px solid var(--st-ac, #5A5FD8);
+  background: #fff; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #4B54C9 50%), linear-gradient(135deg, #4B54C9 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+.st-date { margin: 8px 0 12px; font-size: calc(16px + var(--st-plus)); font-weight: 800; color: #4A4C78; }
+.st-lead { margin: 2px 0 12px; font-size: calc(17px + var(--st-plus)); line-height: 1.62; color: #3D3F5A; }
+.st-note {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 13px;
+  background: rgba(255, 255, 255, .82); border: 1.5px dashed var(--st-bd, rgba(0, 0, 0, .12));
+  font-size: calc(15px + var(--st-plus)); line-height: 1.6; color: #4C4E68;
+}
+
+/* ① 오늘 밤 */
+.st-top-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .st-top-grid { grid-template-columns: 210px minmax(0, 1fr); } }
+.st-moon-box {
+  text-align: center; padding: 14px 10px 13px; border-radius: 20px; color: #fff;
+  background: radial-gradient(120% 90% at 50% 0%, #4A4F9E 0%, #2E3168 55%, #1E2049 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 18px 30px -26px rgba(20, 20, 70, .95);
+}
+.st-moon-halo {
+  width: 122px; height: 122px; margin: 0 auto; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(255, 236, 190, .34) 0%, rgba(255, 236, 190, 0) 70%);
+}
+.st-moon { width: 106px; height: 106px; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
+.st-moon-name { margin: 4px 0 0; font-size: calc(20px + var(--st-plus)); }
+.st-moon-sub { margin: 3px 0 0; font-size: calc(16px + var(--st-plus)); opacity: .94; }
+.st-moon-next { margin: 4px 0 0; font-size: calc(14.5px + var(--st-plus)); line-height: 1.5; opacity: .86; }
+.st-moon-next b { color: #FFE7A6; }
+
+.st-score-box { background: #fff; border: 2px solid rgba(75, 84, 201, .22); border-radius: 18px; padding: 13px 13px 12px; }
+.st-score-label { margin: 0; font-size: calc(16px + var(--st-plus)); font-weight: 900; color: #3B3F8E; }
+.st-score { margin: 0; display: flex; align-items: baseline; gap: 3px; }
+.st-score b { font-size: calc(52px + var(--st-plus)); line-height: 1.02; font-weight: 900; color: #2F35B0; letter-spacing: -.03em; }
+.st-score span { font-size: calc(18px + var(--st-plus)); font-weight: 800; color: #5A5F9E; }
+.st-score-msg { margin: 2px 0 11px; font-size: calc(17px + var(--st-plus)); font-weight: 800; color: #33355E; line-height: 1.45; }
+.st-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.st-facts li {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: #F3F2FF; border: 1px solid rgba(75, 84, 201, .16); border-radius: 11px; padding: 7px 9px;
+  font-size: calc(15.5px + var(--st-plus)); color: #4B4E7A;
+}
+.st-facts b { font-size: calc(16px + var(--st-plus)); color: #2C2F66; }
+.st-f-src { margin: 9px 0 0; font-size: calc(13px + var(--st-plus)); color: #6A6C88; }
+.st-moon-tip {
+  margin-top: 12px; padding: 10px 12px; border-radius: 14px; font-size: calc(16.5px + var(--st-plus)); line-height: 1.55;
+  background: #FFF7E3; border: 1.5px solid rgba(197, 138, 34, .38); color: #5C4410;
+}
+
+/* ② 어둠 시간대 */
+.st-times { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.st-time { background: #fff; border: 1.5px solid rgba(123, 90, 214, .26); border-radius: 15px; padding: 9px 11px; }
+.st-time span { display: block; font-size: calc(14.5px + var(--st-plus)); color: #5B4B86; line-height: 1.35; }
+.st-time b { font-size: calc(23px + var(--st-plus)); color: #3A2C69; letter-spacing: -.02em; }
+.st-time-dark { background: linear-gradient(158deg, #453382 0%, #2A1F58 100%); border-color: #2A1F58; }
+.st-time-dark span { color: #D9CFF7; }
+.st-time-dark b { color: #FFF1C4; }
+.st-bar { display: flex; height: 22px; border-radius: 11px; overflow: hidden; margin: 14px 0 6px; border: 1px solid rgba(60, 50, 110, .2); }
+.st-seg { display: block; height: 100%; }
+.st-seg-dusk { background: linear-gradient(90deg, #F7A65C, #B06BD8); }
+.st-seg-mid { background: linear-gradient(90deg, #8E5FD2, #4B3F9B); }
+.st-seg-dark {
+  background:
+    radial-gradient(1.6px 1.6px at 12% 34%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+    radial-gradient(1.4px 1.4px at 31% 72%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%),
+    radial-gradient(1.8px 1.8px at 47% 28%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(1.4px 1.4px at 63% 66%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%),
+    radial-gradient(1.7px 1.7px at 78% 38%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(1.3px 1.3px at 91% 62%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%),
+    linear-gradient(90deg, #2B2670, #131033);
+}
+.st-seg-dawn { background: linear-gradient(90deg, #C86FA8, #F7C08A); }
+.st-bar-lb { display: flex; justify-content: space-between; font-size: calc(13.5px + var(--st-plus)); color: #6A6588; }
+.st-dark-sum { margin: 10px 0 0; font-size: calc(17px + var(--st-plus)); font-weight: 800; color: #332C5E; line-height: 1.55; }
+
+/* ③ 지표 읽기 */
+.st-guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.st-guide > *, .st-spots > *, .st-checks > *, .st-safety > *, .st-season-grid > * { min-width: 0; }
+@media (min-width: 560px) { .st-guide { grid-template-columns: 1fr 1fr; } }
+.st-gcard { border-radius: 16px; padding: 12px 13px; border: 1.5px solid rgba(0, 0, 0, .07); }
+.st-gcard h4 { margin: 2px 0 4px; font-size: calc(18px + var(--st-plus)); color: #2A2A3E; }
+.st-gcard p { margin: 0; font-size: calc(16px + var(--st-plus)); line-height: 1.6; color: #3A3A50; }
+.st-gem { font-size: 27px; line-height: 1; }
+.st-g1 { background: #EAF3FF; }
+.st-g2 { background: #E9FBF4; }
+.st-g3 { background: #FFF4E0; }
+.st-g4 { background: #FBEEFF; }
+
+.st-ladder { margin-top: 13px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .8); border: 1.5px dashed rgba(197, 138, 34, .45); }
+.st-ladder-h { margin: 0 0 8px; font-size: calc(16px + var(--st-plus)); color: #5B4310; line-height: 1.5; }
+.st-ladder ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.st-ladder li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; font-size: calc(15.5px + var(--st-plus)); color: #3B3524; background: #FAF7EC; }
+.st-card .st-ladder li b { flex: none; min-width: 56px; text-align: center; font-size: calc(15px + var(--st-plus)); }
+.st-card .st-ladder .st-lv1 { background: #DDEBFF; }
+.st-card .st-ladder .st-lv3 { background: #E2F4FF; }
+.st-card .st-ladder .st-lv4 { background: #EAF8EE; }
+.st-card .st-ladder .st-lv5 { background: #FBF6D9; }
+.st-card .st-ladder .st-lv6 { background: #FDEED6; }
+.st-card .st-ladder .st-lv7 { background: #FBE4D6; }
+.st-card .st-ladder .st-lv9 { background: #F3DCE4; }
+.st-ladder-note { margin: 8px 0 0; font-size: calc(13px + var(--st-plus)); color: #7A7460; }
+
+.st-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+.st-links a {
+  display: flex; align-items: center; gap: 7px; padding: 10px 11px; border-radius: 13px;
+  background: #fff; border: 1.5px solid rgba(29, 132, 198, .3); text-decoration: none;
+  font-size: calc(15.5px + var(--st-plus)); font-weight: 800; color: #145C8A;
+}
+.st-links a:hover { background: #F1FAFF; border-color: rgba(29, 132, 198, .6); }
+
+/* ④ 명당 */
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.st-chip {
+  font-size: calc(16px + var(--st-plus)); font-weight: 900; padding: 9px 15px; border-radius: 999px;
+  border: 2px solid rgba(21, 156, 122, .38); background: #fff; color: #12674F; cursor: pointer;
+  font-family: inherit;
+}
+.st-chip.on { background: linear-gradient(158deg, #1FB08A 0%, #0E7A5A 100%); color: #fff; border-color: #0B6349; box-shadow: 0 10px 18px -14px rgba(8, 80, 60, .95); }
+.st-count { margin: 0 0 9px; font-size: calc(14.5px + var(--st-plus)); font-weight: 700; color: #4E6B60; }
+.st-spots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) { .st-spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-spot {
+  background: #fff; border: 2px solid rgba(21, 156, 122, .22); border-radius: 18px; padding: 13px 13px 12px;
+  box-shadow: 0 14px 28px -26px rgba(20, 70, 55, .9);
+}
+.st-spot-top { display: flex; align-items: flex-start; gap: 10px; }
+.st-spot-em { flex: none; font-size: 30px; line-height: 1.05; }
+.st-spot-tx { flex: 1 1 auto; min-width: 0; }
+.st-spot h4 { margin: 0; font-size: calc(20px + var(--st-plus)); color: #103F31; letter-spacing: -.02em; }
+.st-spot-sub { margin: 0; font-size: calc(15.5px + var(--st-plus)); color: #4F6B60; }
+.st-spot-lv { flex: none; font-size: calc(13.5px + var(--st-plus)); font-weight: 900; color: #8A5A00; background: #FFF1CC; border: 1px solid rgba(138, 90, 0, .2); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.st-spot-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+.st-bi { font-size: calc(15px + var(--st-plus)); max-width: 100%; overflow-wrap: anywhere; color: #1C5744; background: #F1FBF6; border: 1px solid rgba(21, 156, 122, .22); border-radius: 9px; padding: 4px 8px; }
+.st-bi i { font-style: normal; margin-right: 4px; }
+.st-spot-tip { margin: 9px 0 0; font-size: calc(16px + var(--st-plus)); line-height: 1.6; color: #2C3B36; }
+.st-spot-tip b { color: #0F7A5C; }
+.st-spot-care { margin: 7px 0 0; padding: 8px 10px; border-radius: 11px; background: #FFF3F0; font-size: calc(15px + var(--st-plus)); line-height: 1.55; color: #8A3524; }
+.st-map {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 9px 12px; border-radius: 12px;
+  background: #EAF6FF; border: 1.5px solid rgba(29, 132, 198, .3); text-decoration: none;
+  font-size: calc(16px + var(--st-plus)); font-weight: 900; color: #0B63A8;
+}
+.st-map:hover { background: #DBEEFF; }
+
+/* ⑤ 별자리 */
+.st-chip-season { border-color: rgba(225, 90, 71, .38); color: #9C3526; }
+.st-chip-season.on { background: linear-gradient(158deg, #F0705C 0%, #C23A29 100%); color: #fff; border-color: #A0301F; }
+.st-season-when { margin: 0 0 8px; font-size: calc(15px + var(--st-plus)); font-weight: 800; color: #8A3B2C; }
+.st-season-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 700px) { .st-season-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-const { background: #FFFDFB; border: 1.5px solid rgba(225, 90, 71, .22); border-radius: 16px; padding: 12px; }
+.st-const-head { display: flex; gap: 9px; }
+.st-const-em { flex: none; font-size: 26px; line-height: 1.1; }
+.st-const h4 { margin: 0; font-size: calc(18.5px + var(--st-plus)); color: #7A2E20; }
+.st-const-where { margin: 0; font-size: calc(15px + var(--st-plus)); color: #8B5B4E; }
+.st-steps { margin: 9px 0 0; padding-left: 22px; font-size: calc(16px + var(--st-plus)); line-height: 1.62; color: #332A26; }
+.st-steps li { margin: 3px 0; }
+.st-const-tip { margin: 9px 0 0; padding: 8px 10px; border-radius: 10px; background: #FFF4EE; font-size: calc(15px + var(--st-plus)); line-height: 1.55; color: #8A4432; }
+.st-star-tip { margin-top: 13px; padding: 11px 13px; border-radius: 14px; background: #F3F0FF; border: 1.5px solid rgba(123, 90, 214, .25); font-size: calc(16px + var(--st-plus)); line-height: 1.6; color: #3E3573; }
+
+/* ⑥ 준비물 */
+.st-check-prog { margin: 0 0 10px; font-size: calc(17px + var(--st-plus)); font-weight: 900; color: #155F8E; }
+.st-checks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 700px) { .st-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-check {
+  position: relative; display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+  background: #fff; border: 2px solid rgba(29, 132, 198, .22); border-radius: 15px; cursor: pointer;
+}
+.st-check:hover { border-color: rgba(29, 132, 198, .45); }
+.st-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.st-check-box {
+  flex: none; width: 30px; height: 30px; border-radius: 9px; border: 2.5px solid #2E8FD0; background: #fff;
+  display: grid; place-items: center; font-size: 19px; font-weight: 900; color: #fff; line-height: 1;
+}
+.st-check input:checked + .st-check-box { background: linear-gradient(158deg, #38B6E8, #1677B5); border-color: #12679B; }
+.st-check input:checked + .st-check-box::after { content: "✓"; }
+.st-check input:focus-visible + .st-check-box { outline: 3px solid #1A7FBF; outline-offset: 2px; }
+.st-check-em { flex: none; font-size: 24px; line-height: 1; }
+.st-check-tx { min-width: 0; }
+.st-check-tx b { display: block; font-size: calc(17px + var(--st-plus)); color: #123C57; }
+.st-check-tx small { display: block; font-size: calc(14.5px + var(--st-plus)); color: #5C7486; }
+.st-check input:checked ~ .st-check-tx b { color: #1677B5; }
+.st-reset { margin-top: 12px; padding: 10px 15px; border-radius: 13px; border: 2px solid rgba(29, 132, 198, .35); background: #fff; color: #155F8E; font-weight: 900; font-size: calc(16px + var(--st-plus)); cursor: pointer; font-family: inherit; }
+.st-reset:hover { background: #EFF9FF; }
+
+/* ⑦ 안전·예절 */
+.st-safety { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 700px) { .st-safety { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-safe { display: flex; gap: 10px; padding: 11px 12px; background: #fff; border: 1.5px solid rgba(154, 74, 140, .22); border-radius: 15px; }
+.st-safe-em { flex: none; font-size: 24px; line-height: 1.1; }
+.st-safe b { font-size: calc(17px + var(--st-plus)); color: #6E2463; }
+.st-safe p { margin: 3px 0 0; font-size: calc(15.5px + var(--st-plus)); line-height: 1.6; color: #3D2C39; }
+.panel-head .ico-star { font-size: 34px; }
+
+@media (min-width: 980px) {
+  .st-card h3 { font-size: calc(25px + var(--st-plus)); }
+  .st-card { padding: 20px 18px 18px; }
+}
+.st-spot-badges { gap: 7px; }
+.st-moon-box { padding: 12px 10px 12px; }
+
+/* 맛집·여행 코너 '별 보러 가기' — 좁은 화면에서는 단추를 아래 한 줄로 */
+@media (max-width: 559px) {
+  .fd-star { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; padding: 14px 13px; }
+  .fd-star-em { font-size: 26px; }
+  .fd-star-tx b { font-size: 17px; line-height: 1.34; }
+  .fd-star-tx small { font-size: 14.5px; line-height: 1.45; }
+  .fd-star-go { grid-column: 1 / -1; text-align: center; padding: 11px 12px; }
+}
+@media (min-width: 560px) {
+  .fd-star-tx b { font-size: 20px; }
+}
+
+/* 홈 허브 — 별 보는 밤 타일은 좁은 화면에서 한 줄 전체를 써서 눈에 띄게 */
+@media (max-width: 719px) {
+  .hh-tiles .hh-tile[data-hh-tab="star"] { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 14px 13px; }
+  .hh-tiles .hh-tile[data-hh-tab="star"] .hh-em { font-size: 27px; }
+  .hh-tiles .hh-tile[data-hh-tab="star"] .hh-tx b { font-size: 17px; }
+  .hh-tiles .hh-tile[data-hh-tab="star"] .hh-tx small { font-size: 13.5px; }
+}
+
+/* 명당 카드 — 지도·전화 단추 나란히 */
+.st-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.st-acts .st-map { margin-top: 0; }
+.st-tel {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 12px;
+  background: #F2FBF5; border: 1.5px solid rgba(21, 156, 122, .38); text-decoration: none;
+  font-size: calc(16px + var(--st-plus)); font-weight: 900; color: #0F6B4C; white-space: nowrap;
+}
+.st-tel:hover { background: #E4F7EC; }
 </style>
 </head>
 <body>
@@ -9259,6 +9562,10 @@ details.doc-1206 {
       <div class="hh-tile" role="button" tabindex="0" data-hh-go="#doc-hospital" data-hh-keys="위임장 동의서 진료기록 사본 병원 서류 자동차 등록 이전등록 신규등록 서식 양식 절차 팩스">
         <span class="hh-em" aria-hidden="true">📂</span>
         <span class="hh-tx"><b>서류·양식·절차</b><small>위임장 · 동의서 · 자동차 등록</small></span>
+      </div>
+      <div class="hh-tile" role="button" tabindex="0" data-hh-tab="star" data-hh-keys="별 별보기 별구경 별관측 별자리 은하수 천문대 달 보름달 초승달 월령 유성우 밤하늘 관측 명당 안반데기 만항재 벗고개 1100고지 비슬산 팔공산 조경철 반딧불이">
+        <span class="hh-em" aria-hidden="true">🌌</span>
+        <span class="hh-tx"><b>별 보는 밤</b><small>오늘 달 · 별자리 · 관측 명당</small></span>
       </div>
     </div>
   </section>
@@ -9612,6 +9919,7 @@ details.doc-1206 {
       <button class="tab" id="tab-kcd" role="tab" aria-selected="false" aria-controls="kcd-corner" data-jump-kcd="1" tabindex="0"><span class="ico ico-kcd" aria-hidden="true">🏥</span><span class="tab-tx"><span class="tab-title"><b>질병분류코드</b><span class="tab-new">NEW</span></span><span class="tab-desc">질병코드·병명으로 바로 찾기 (KCD 전체)</span></span></button>
       <button class="tab" id="tab-diet" role="tab" aria-selected="false" aria-controls="panel-diet" data-tab="diet"><span class="ico ico-diet" aria-hidden="true"></span><span class="tab-tx"><span class="tab-title"><b>건강·다이어트</b><span class="tab-new">NEW</span></span><small>健康百科</small><span class="tab-desc">BMI·칼로리·200가지 백과</span></span></button>
       <button class="tab" id="tab-trek" role="tab" aria-selected="false" aria-controls="panel-trek" data-tab="trek"><span class="ico ico-trek" aria-hidden="true"></span><span class="tab-tx"><span class="tab-title"><b>산행·트레킹</b><span class="tab-new">NEW</span></span><small>山行準備</small><span class="tab-desc">준비물·스트레칭·겨울 안전</span></span></button>
+      <button class="tab" id="tab-star" role="tab" aria-selected="false" aria-controls="panel-star" data-tab="star"><span class="ico ico-star" aria-hidden="true">🌌</span><span class="tab-tx"><span class="tab-title"><b>별 보는 밤</b><span class="tab-new">NEW</span></span><small>觀星</small><span class="tab-desc">오늘 달·별자리·전국 관측 명당</span></span></button>
     </nav>
 
     <noscript>
@@ -9934,6 +10242,14 @@ details.doc-1206 {
           <p>출발 전 준비물 체크표와 5분 스트레칭, 하산 무릎 보호법, 겨울 산행 안전 수칙을 챙깁니다.</p>
         </div>
         <div class="result trek-result" id="out-trek"></div>
+      </section>
+
+      <section class="panel" id="panel-star" role="tabpanel" aria-labelledby="tab-star" data-accent="star" hidden>
+        <div class="panel-head">
+          <h2><span class="ph-ico ico-star" aria-hidden="true">🌌</span>별 보는 밤</h2>
+          <p>오늘 밤 달이 얼마나 밝은지, 몇 시부터 하늘이 깜깜해지는지 바로 계산해 드립니다. 전국 별 관측 명당과 계절 별자리 찾는 법, 준비물 체크리스트까지 한곳에 모았습니다.</p>
+        </div>
+        <div class="result star-result" id="out-star"></div>
       </section>
 
       <!-- 💬 중간 카톡 상담 바 (2026-12-02) — 상단까지 올라가지 않아도 바로 상담 -->
@@ -10353,6 +10669,11 @@ details.doc-1206 {
           </div>
         </div>
       </div>
+      <a class="fd-star" href="#star" data-star-go="1">
+        <span class="fd-star-em" aria-hidden="true">🌌</span>
+        <span class="fd-star-tx"><b>오늘 밤 별 보러 갈까요?</b><small>달 밝기 · 어두워지는 시각 · 전국 관측 명당</small></span>
+        <span class="fd-star-go">별 보는 밤 <span aria-hidden="true">›</span></span>
+      </a>
       <p class="fd-note">버튼을 누르면 검색창에 채워지고 <b>네이버 지도</b>가 새 창에서 열립니다. 영업시간·주차·메뉴는 지도 앱의 최신 정보를 확인하세요.</p>
     </div>
     <p class="hub-notes-h"><span aria-hidden="true">📌</span> 알아 두면 좋은 생활 안내</p>
@@ -26469,6 +26790,17 @@ window.DH_DATA = {
       }
       return;
     }
+    if (name === 'star') {
+      if (!newReady.star) {
+        newReady.star = 1;
+        var stOut = document.getElementById('out-star');
+        if (stOut && window.STAR) {
+          stOut.innerHTML = STAR.shell();
+          STAR.bind(stOut);
+        }
+      }
+      return;
+    }
   }
 
   /* ---------- 탭 ---------- */
@@ -26669,7 +27001,7 @@ window.DH_DATA = {
 
     /* 탭 */
     var TAB_ORDER = ['saju', 'report', 'today', 'wealth', 'health', 'love', 'relation', 'year', 'daewoon', 'quote', 'move',
-      'lotto', 'tarot', 'dream', 'tojeong', 'numluck', 'zodiac', 'play', 'heal', 'tools', 'diet', 'trek'];
+      'lotto', 'tarot', 'dream', 'tojeong', 'numluck', 'zodiac', 'play', 'heal', 'tools', 'diet', 'trek', 'star'];
     $$('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
         var name = b.dataset.tab;
@@ -27295,6 +27627,7 @@ window.DH_DATA = {
     '시민안전보험': '보험 사고 보상 지자체',
     '건강검진': '검진 국가검진 짝수 홀수',
     '축제': '축제 행사 여행 나들이',
+    '별 보는 밤': '별 별보기 별구경 별관측 별자리 은하수 천문대 달 보름달 초승달 월령 유성우 밤하늘 관측 명당 안반데기 만항재 벗고개 1100고지 비슬산 팔공산 조경철 반딧불이 보현산 별마로',
     '경조사': '인사말 축하 조문 위로 부고',
     '생활 법률': '법률 법 상속 교통사고 보이스피싱',
     '병원·약국 찾기': '병원 약국 응급실',
@@ -27962,7 +28295,7 @@ window.DH_DATA = {
 
   var KEY = '__ggNav';
   var TABS = ['saju', 'report', 'today', 'wealth', 'health', 'love', 'relation', 'year', 'daewoon', 'quote',
-    'move', 'lotto', 'tarot', 'dream', 'tojeong', 'numluck', 'zodiac', 'play', 'heal', 'tools', 'diet', 'trek'];
+    'move', 'lotto', 'tarot', 'dream', 'tojeong', 'numluck', 'zodiac', 'play', 'heal', 'tools', 'diet', 'trek', 'star'];
 
   var ready = false;       /* 첫 화면 기록을 깔았는지 */
   var restoring = false;   /* popstate로 화면을 되돌리는 중 */
@@ -28362,6 +28695,878 @@ window.DH_DATA = {
   });
 })();
 
+
+
+/* ---- star.js ---- */
+/* ==========================================================================
+   2026-12-12 — 🌌 별 보는 밤 (별 관측 코너)
+   「꽃길 생활 만능 쉼터」 안에서 오늘 밤 별을 보러 갈지 결정하도록 돕습니다.
+   - 오늘 밤 달 위상(월령)과 달 밝기, 다음 보름·삭
+   - 해가 지고 완전히 어두워지는 시간(일몰·민간박명·천문박명) — 그 날짜로 계산
+   - 구름·시정·습도 같은 기상 지표(open-meteo 공개 자료, 못 받으면 기상청 링크)
+   - 전국 별 관측 명당(지역 필터), 계절 별자리 찾기, 준비물 체크리스트
+   계산은 모두 이 브라우저 안에서 하고, 고른 지역과 체크리스트만 이 기기에 남깁니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------- 지역 (계산 기준) ---------------- */
+  var CITIES = [
+    { k: 'daegu', n: '대구', lat: 35.8714, lon: 128.6014 },
+    { k: 'seoul', n: '서울', lat: 37.5665, lon: 126.9780 },
+    { k: 'busan', n: '부산', lat: 35.1796, lon: 129.0756 },
+    { k: 'daejeon', n: '대전', lat: 36.3504, lon: 127.3845 },
+    { k: 'gwangju', n: '광주', lat: 35.1595, lon: 126.8526 },
+    { k: 'gangneung', n: '강릉', lat: 37.7519, lon: 128.8761 },
+    { k: 'jeonju', n: '전주', lat: 35.8242, lon: 127.1480 },
+    { k: 'jeju', n: '제주', lat: 33.4996, lon: 126.5312 }
+  ];
+
+  /* ---------------- 별 관측 명당 ----------------
+     시설·요금·시간은 2026-12-12 확인한 공개 안내를 바탕으로 적었습니다.
+     바뀔 수 있으니 카드마다 '출발 전 확인'을 함께 보여 줍니다. */
+  var SPOTS = [
+    {
+      id: 'palgong', name: '팔공산 하늘정원', em: '⛰️', region: '대구·경북',
+      area: '대구 동구 · 팔공산', alt: '', bortle: '5~6', level: '아주 쉬움',
+      park: '하늘정원 제1주차장 (무료)', wc: '현장 확인', stay: '야영·취사 금지',
+      fee: '무료', hours: '밤에도 차로 오를 수 있어요',
+      tip: '주차장에 차를 대고 바로 하늘을 보면 됩니다. 가로등이 없어 밤길이 어두우니 쌍라이트를 켜고 천천히 오르세요.',
+      care: '팔공산은 국립공원이라 정상·탐방로는 밤에 오를 수 없어요. 주차장 주변에서만 보세요.',
+      query: '팔공산 하늘정원 주차장'
+    },
+    {
+      id: 'biseul', name: '비슬산 대견사', em: '🌄', region: '대구·경북',
+      area: '대구 달성군 유가읍 · 대견봉 아래', alt: '해발 약 1,000m', bortle: '5', level: '보통',
+      park: '비슬산 자연휴양림 공영주차장', wc: '휴양림 · 대견사 화장실', stay: '야영 금지',
+      fee: '주차·입장 무료 (셔틀 유료)', hours: '셔틀 09:20~17:30 (밤 운행 없음)',
+      tip: '대구 시내 불빛이 남서쪽으로 밝아요. 도심을 등지고 북쪽·동쪽 하늘이 잘 보이는 자리를 고르세요.',
+      care: '밤에 정상까지 오르는 길은 통제·안전을 먼저 확인하세요. 초보라면 휴양림 주차장 주변에서 짧게 보는 편이 안전합니다.',
+      query: '비슬산 자연휴양림 주차장'
+    },
+    {
+      id: 'anban', name: '강릉 안반데기', em: '🥬', region: '강원',
+      area: '강원 강릉시 왕산면', alt: '해발 약 1,100m', bortle: '3~4', level: '쉬움',
+      park: '공영주차장 (무료)', wc: '공중화장실 (겨울엔 닫을 수 있어요)', stay: '텐트·취사 금지',
+      fee: '무료', hours: '연중 (폭설 때 통제)',
+      tip: '넓은 배추밭 위로 하늘이 활짝 트여 있어요. 4~8월 달 없는 밤이면 은하수도 보입니다.',
+      care: '농사 짓는 밭과 농로예요. 길가·밭 입구에 세우지 말고 지정 주차장만 쓰세요. 겨울엔 결빙이 심합니다.',
+      query: '강릉 안반데기 공영주차장'
+    },
+    {
+      id: 'manhang', name: '만항재 (함백산)', em: '🚙', region: '강원',
+      area: '강원 정선 고한읍 · 태백 경계', alt: '해발 1,330m (포장도로 최고)', bortle: '2~3', level: '아주 쉬움',
+      park: '만항재 소공원 주차장 (무료)', wc: '만항재 휴게소 화장실', stay: '차박·취사·화기 금지',
+      fee: '무료', hours: '24시간 (폭설 때 통제)',
+      tip: '우리나라에서 차로 가장 높이 오를 수 있는 고갯길이에요. 차에서 내리면 바로 별이 쏟아집니다.',
+      care: '함백산 정상은 국립공원 입산시간제라 밤에 오르면 과태료가 나와요. 만항재 주차장·하늘숲공원 입구에서 보세요.',
+      query: '만항재 소공원 주차장'
+    },
+    {
+      id: 'jogyeong', name: '화천 조경철천문대', em: '🔭', region: '강원',
+      area: '강원 화천군 사내면 · 광덕산', alt: '해발 1,010m', bortle: '3', level: '아주 쉬움',
+      park: '천문대 주차장 (무료)', wc: '있음', stay: '숙박 시설 없음',
+      fee: '어른 3,000원 · 청소년 2,000원 · 어린이 1,000원', hours: '14:00~22:00 (표는 21:30까지)',
+      tip: '1,002mm 망원경으로 달·행성을 직접 봅니다. 설명해 주는 직원이 있어 처음 가도 어렵지 않아요.',
+      care: '월요일·1월 1일·설·추석 당일은 쉬어요. 겨울엔 도로 결빙으로 진입을 막을 수 있으니 전화로 확인하세요.',
+      tel: '033-818-1929',
+      query: '화천 조경철천문대'
+    },
+    {
+      id: 'bandi', name: '영양 반딧불이천문대', em: '✨', region: '대구·경북',
+      area: '경북 영양군 수비면 · 국제밤하늘보호공원', alt: '', bortle: '2 (보호공원)', level: '아주 쉬움',
+      park: '주차 가능', wc: '있음', stay: '숙박 시설 없음',
+      fee: '어른 4,000원 · 청소년 3,000원 (비 오면 2,000원)', hours: '야간 19:30~22:00',
+      tip: '아시아 첫 국제밤하늘보호공원이에요. 관측은 20:00·20:40·21:20 세 번, 30분씩 진행합니다.',
+      care: '인터넷 예약이 없어요. 현장에서 표를 사야 하고, 회차 시작 5분 전에 매표가 끝납니다. 월요일·공휴일 다음 날 휴무.',
+      tel: '054-680-5332',
+      query: '영양 반딧불이천문대'
+    },
+    {
+      id: 'bohyeon', name: '보현산천문과학관', em: '🔭', region: '대구·경북',
+      area: '경북 영천시 화북면', alt: '', bortle: '3', level: '쉬움',
+      park: '주차 가능', wc: '있음', stay: '숙박 시설 없음',
+      fee: '성인 4,000원 · 어린이·청소년 2,000원', hours: '화~일 14:00~22:00 (매표 20:40까지)',
+      tip: '밤에 망원경으로 별을 보려면 산 위 연구소가 아니라 이 과학관으로 가야 해요.',
+      care: '월요일 휴무. 홈페이지 예약이 기본이고 남은 자리만 현장에서 팝니다. 겨울엔 산길 결빙을 확인하세요.',
+      tel: '054-330-1000',
+      query: '보현산천문과학관'
+    },
+    {
+      id: 'byeolmaro', name: '영월 별마로천문대', em: '🌠', region: '강원',
+      area: '강원 영월읍 봉래산', alt: '해발 799.8m', bortle: '3', level: '쉬움',
+      park: '천문대 주차장 없음 → 하송리 셔틀 승강장', wc: '있음', stay: '숙박 시설 없음',
+      fee: '어른 7,000원 (셔틀 포함)', hours: '동절기 14:00~22:00 · 회차 15·20·21시',
+      tip: '800mm 망원경과 가상 별자리 체험을 함께 합니다. 회차마다 41명만 들어가요.',
+      care: '지금은 봉래산 공사로 예약자만 셔틀로 오를 수 있어요. 월요일·공휴일 다음 날 휴무.',
+      tel: '033-372-8445',
+      query: '영월 별마로천문대 셔틀 승강장'
+    },
+    {
+      id: 'jungang', name: '양구 국토정중앙천문대', em: '🗺️', region: '강원',
+      area: '강원 양구군 국토정중앙면', alt: '', bortle: '3', level: '아주 쉬움',
+      park: '주차 가능', wc: '있음', stay: '옆 야영장 (텐트 3,000원)',
+      fee: '성인 6,000원 · 군인·청소년·어린이 3,000원', hours: '동절기 14:00~22:00 (하절기 23:00)',
+      tip: '평지라 차로 편하게 닿고, 천문대 옆 야영장에서 별 보고 하룻밤 묵을 수도 있어요.',
+      care: '월요일 휴무(공휴일이면 운영). 야간 관측은 화~목·일 21시, 금·토 22시 — 30명 선착순.',
+      tel: '033-480-7257',
+      query: '양구 국토정중앙천문대'
+    },
+    {
+      id: 'beot', name: '양평 벗고개터널', em: '🌌', region: '수도권',
+      area: '경기 양평군 양동면 금왕리 187', alt: '', bortle: '4~5', level: '쉬움',
+      park: '전용 주차장 없음 (터널 앞 갓길)', wc: '없음 (미리 다녀오세요)', stay: '야영 금지',
+      fee: '무료', hours: '밤 10시~새벽 2시가 별이 가장 많아요',
+      tip: '터널 안으로 별이 담기는 사진 명소예요. 4~8월 은하수, 가을·겨울엔 별이 더 또렷합니다.',
+      care: '차가 다니는 도로예요. 터널 앞 갓길에 세우고 전조등·비상등을 끄세요. 야생동물과 통행 차량을 조심하세요.',
+      query: '양평 벗고개터널 금왕리'
+    },
+    {
+      id: 'goji1100', name: '제주 1100고지', em: '🌋', region: '제주',
+      area: '제주 서귀포시 1100로 1555', alt: '해발 약 1,100m', bortle: '4', level: '쉬움',
+      park: '휴게소 주차장 16면 (협소)', wc: '휴게소(GS25) 화장실', stay: '야영 금지',
+      fee: '무료', hours: '습지 데크 상시 개방',
+      tip: '휴게소 불빛을 등지고 습지 데크 쪽으로 가면 나무가 가로등을 가려 줍니다.',
+      care: '휴게소 앞뒤 6.4km는 주정차 금지예요. 대설·결빙 때는 1100도로가 통제되니 출발 전에 확인하세요.',
+      query: '1100고지 휴게소'
+    }
+  ];
+
+  var REGIONS = ['전체', '대구·경북', '강원', '수도권', '제주'];
+
+  /* ---------------- 계절 별자리 ---------------- */
+  var SEASONS = [
+    {
+      k: 'winter', n: '겨울', em: '❄️', when: '12월~2월 · 밤 8~10시',
+      items: [
+        {
+          name: '오리온자리', em: '🏹', where: '남쪽 하늘 한가운데 · 높이 40~55°',
+          steps: ['밤 9시쯤 남쪽을 봐요.', '비스듬히 나란한 별 세 개를 찾아요 — 사냥꾼의 허리띠예요.', '허리 위 왼쪽은 붉은 별 베텔게우스, 아래 오른쪽은 푸른 별 리겔이에요.'],
+          tip: '겨울 하늘의 길잡이예요. 오리온을 찾으면 나머지 별이 줄줄이 따라옵니다.'
+        },
+        {
+          name: '시리우스 (큰개자리)', em: '🐕', where: '남동쪽 낮은 하늘',
+          steps: ['오리온 허리 세 별을 왼쪽 아래로 곧게 따라가요.', '가장 밝게 반짝이는 별이 시리우스예요.', '밝아서 도시에서도 잘 보입니다.'],
+          tip: '밤하늘에서 가장 밝은 별이에요. 깜빡이는 색이 예쁘게 보입니다.'
+        },
+        {
+          name: '겨울 대삼각형', em: '🔺', where: '남쪽~남동쪽 넓게',
+          steps: ['베텔게우스(오리온) · 시리우스(큰개) · 프로키온(작은개)을 이어요.', '크고 반듯한 삼각형이 만들어집니다.'],
+          tip: '세 별만 기억해도 겨울 하늘의 절반을 아는 셈이에요.'
+        },
+        {
+          name: '플레이아데스 (좀생이별)', em: '✨', where: '오리온 오른쪽 위 · 높이 60°',
+          steps: ['오리온 허리에서 오른쪽 위로 눈을 옮겨요.', '작은 별들이 뭉쳐 흐릿하게 빛나는 덩어리가 보여요.'],
+          tip: '눈이 어둠에 익으면 일곱 개 넘게 세어집니다.'
+        }
+      ]
+    },
+    {
+      k: 'spring', n: '봄', em: '🌸', when: '3월~5월 · 밤 9~11시',
+      items: [
+        {
+          name: '북두칠성 → 북극성', em: '🥄', where: '북동쪽 하늘 · 높이 30~50°',
+          steps: ['국자 모양 별 일곱 개를 찾아요.', '국자 물을 담는 바깥쪽 두 별을 이어요.', '그 방향으로 다섯 배쯤 올라가면 북극성이에요.'],
+          tip: '북극성만 찾으면 어느 쪽이 북쪽인지 늘 알 수 있어요.'
+        },
+        {
+          name: '사자자리', em: '🦁', where: '남쪽 하늘 · 높이 50°',
+          steps: ['남쪽 하늘에서 거꾸로 된 물음표(낫) 모양을 찾아요.', '그 아래로 별이 삼각형으로 이어져요.'],
+          tip: '봄 하늘의 대표 별자리예요. 낫 모양이 사자의 갈기입니다.'
+        },
+        {
+          name: '아르크투루스 (목동자리)', em: '🧡', where: '동쪽~남동쪽 하늘',
+          steps: ['북두칠성 손잡이 곡선을 그대로 이어 내려가요.', '주황빛으로 크게 빛나는 별이 아르크투루스예요.'],
+          tip: '색이 살짝 주황이라 금방 알아볼 수 있어요.'
+        }
+      ]
+    },
+    {
+      k: 'summer', n: '여름', em: '🌊', when: '6월~8월 · 밤 10시~새벽 1시',
+      items: [
+        {
+          name: '여름 대삼각형', em: '🔺', where: '동쪽~남쪽 높은 하늘',
+          steps: ['머리 위 가까이 밝은 별 직녀성(베가)을 찾아요.', '오른쪽 아래 견우성(알타이르)', '왼쪽 아래 데네브(백조자리) — 셋을 이으면 큰 삼각형이에요.'],
+          tip: '여름 하늘의 지도예요. 이 셋 사이로 은하수가 지나갑니다.'
+        },
+        {
+          name: '은하수', em: '🌫️', where: '남쪽 하늘 · 지평선까지 길게',
+          steps: ['달이 없는 맑은 밤을 골라요.', '여름 대삼각형 사이로 흐릿한 띠가 보여요.', '도시 불빛을 등지고 20~30분 눈을 어둠에 익히면 더 또렷해집니다.'],
+          tip: '사진보다 눈으로 볼 때 더 은은해요. 대신 하늘이 어두운 곳이 꼭 필요합니다.'
+        },
+        {
+          name: '견우와 직녀', em: '💫', where: '머리 위 ~ 동쪽',
+          steps: ['직녀성(베가)은 거문고자리, 견우성(알타이르)은 독수리자리예요.', '은하수를 사이에 두고 마주 보고 있어요.'],
+          tip: '칠월 칠석 이야기가 이 두 별에서 나왔습니다.'
+        }
+      ]
+    },
+    {
+      k: 'autumn', n: '가을', em: '🍂', when: '9월~11월 · 밤 8~10시',
+      items: [
+        {
+          name: '카시오페이아 W자 → 북극성', em: '👑', where: '북쪽 하늘 · 높이 40~60°',
+          steps: ['북쪽 하늘에서 W(또는 M) 모양 다섯 별을 찾아요.', 'W의 가운데 별에서 바깥쪽으로 곧게 내려가요.', '북극성이 나옵니다.'],
+          tip: '북두칠성이 안 보이는 계절엔 카시오페이아가 북쪽 길잡이예요.'
+        },
+        {
+          name: '페가수스 대사각형', em: '🐎', where: '남동쪽 하늘 · 높이 50~70°',
+          steps: ['동쪽 하늘에서 큰 사각형 네 별을 찾아요.', '사각형 왼쪽 위가 안드로메다자리로 이어져요.'],
+          tip: '가을 하늘은 별이 적어 오히려 사각형이 잘 보입니다.'
+        },
+        {
+          name: '안드로메다 은하 (M31)', em: '🌀', where: '사각형 북동쪽 모서리에서 한 뼘',
+          steps: ['페가수스 사각형 북동쪽 모서리 별에서 위로 두 별을 따라가요.', '흐릿한 안개 같은 빛무리가 보이면 그게 안드로메다 은하예요.'],
+          tip: '눈으로 보면 아주 흐려요. 하늘이 어두운 곳에서만 보입니다.'
+        }
+      ]
+    }
+  ];
+
+  /* ---------------- 준비물 체크리스트 ---------------- */
+  var CHECK = [
+    ['coat', '🧥', '방한복 · 긴 겉옷', '여름 고지대도 밤엔 쌀쌀해요'],
+    ['glove', '🧤', '장갑 · 목도리 · 모자', '손발이 시리면 오래 못 봐요'],
+    ['hot', '🔥', '핫팩', '겨울엔 두 개 이상'],
+    ['red', '🔴', '빨간 셀로판지 · 빨간 손전등', '눈이 어둠에 익도록요'],
+    ['chair', '🪑', '접이식 의자', '서서 보면 금방 지쳐요'],
+    ['thermos', '☕', '보온병 · 따뜻한 물', '몸이 풀려야 별이 보여요'],
+    ['mat', '🧺', '돗자리 · 담요', '누워 보면 더 많이 보여요'],
+    ['tripod', '📷', '삼각대 · 휴대폰 거치대', '사진은 흔들리면 안 돼요'],
+    ['battery', '🔋', '보조배터리', '추위에 배터리가 빨리 닳아요'],
+    ['app', '📱', '별자리 앱', '스텔라리움 · 스타워크'],
+    ['water', '💧', '마실 물 · 간식', '멀리 가면 매점이 없어요'],
+    ['spray', '🦟', '벌레 기피제 (여름)', '물가·풀숲은 모기가 많아요'],
+    ['bag', '🗑️', '쓰레기 봉투', '쓰레기는 되가져와요'],
+    ['weather', '🌤️', '출발 전 날씨 · 달 확인', '이 페이지 첫 카드로 확인하세요']
+  ];
+
+  /* ---------------- 안전·예절 ---------------- */
+  var SAFETY = [
+    ['🔴', '불빛은 아래로, 빨간빛으로', '흰 손전등·전조등은 옆 사람의 눈을 30분쯤 멀게 만들어요. 손전등은 빨간 셀로판지를 씌우고 바닥만 비춰 주세요.'],
+    ['🚗', '차 세우면 불부터 끄기', '도착하면 전조등과 실내등을 끄고, 브레이크 페달도 밟지 마세요. 사진 찍는 사람에게 큰 방해가 됩니다.'],
+    ['🚫', '야영·취사 금지 구역', '국립공원·보호구역·농지는 텐트와 불이 금지예요. 차박이 되는 곳도 공식 야영장인지 꼭 확인하세요.'],
+    ['🥾', '밤 산행은 무리하지 않기', '국립공원은 야간 입산이 제한됩니다(과태료). 정상보다 차로 닿는 안전한 곳에서 보는 편이 낫습니다.'],
+    ['🌨️', '겨울 도로 결빙 확인', '1,000m가 넘는 고개는 눈·얼음으로 통제될 수 있어요. 출발 전 도로 상황과 기온을 확인하세요.'],
+    ['👥', '혼자보다 둘 이상', '밤 산길은 미끄럽고 조용해요. 가능하면 가족·친구와 함께, 휴대폰은 충전해 두세요.']
+  ];
+
+  /* ---------------- 천문 계산 ---------------- */
+  var RAD = Math.PI / 180;
+  var SYN = 29.530588853;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function hm(h) {
+    if (h == null || isNaN(h)) return '—';
+    var t = Math.round(h * 60) % 1440;
+    if (t < 0) t += 1440;
+    return pad2(Math.floor(t / 60)) + ':' + pad2(t % 60);
+  }
+
+  function dayOfYear(y, m, d) {
+    return Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+  }
+
+  /* 해의 위치(적위·균시차)로 일몰·박명 시각을 구합니다. 한국 표준시(UTC+9) 기준. */
+  function solarTimes(y, m, d, lat, lon) {
+    var N = dayOfYear(y, m, d);
+    var g = 2 * Math.PI / 365 * (N - 1 + 0.5);
+    var eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+      - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g)
+      - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+      - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var noon = 12 + 9 - lon / 15 - eqt / 60;
+    var out = {};
+    [[-0.833, 'sun'], [-6, 'civil'], [-12, 'naut'], [-18, 'astro']].forEach(function (p) {
+      var cosH = (Math.sin(p[0] * RAD) - Math.sin(lat * RAD) * Math.sin(dec))
+        / (Math.cos(lat * RAD) * Math.cos(dec));
+      if (cosH >= 1) { out[p[1]] = null; return; }
+      if (cosH <= -1) { out[p[1]] = [0, 24]; return; }
+      var H = Math.acos(cosH) / RAD / 15;
+      out[p[1]] = [noon - H, noon + H];
+    });
+    return out;
+  }
+
+  function moonInfo(now) {
+    var jd = now.getTime() / 86400000 + 2440587.5;
+    var age = ((jd - 2451550.26) % SYN + SYN) % SYN;
+    var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2;
+    var phase, em;
+    if (age < 1.85) { phase = '삭 (그믐달)'; em = '🌑'; }
+    else if (age < 5.5) { phase = '초승달'; em = '🌒'; }
+    else if (age < 9.2) { phase = '상현달 (반달)'; em = '🌓'; }
+    else if (age < 12.9) { phase = '차오르는 달'; em = '🌔'; }
+    else if (age < 16.6) { phase = '보름달'; em = '🌕'; }
+    else if (age < 20.3) { phase = '기우는 달'; em = '🌖'; }
+    else if (age < 24.0) { phase = '하현달 (반달)'; em = '🌗'; }
+    else if (age < 27.7) { phase = '그믐달'; em = '🌘'; }
+    else { phase = '삭 (그믐달)'; em = '🌑'; }
+    var toFull = (14.7653 - age + SYN) % SYN;
+    var toNew = (SYN - age) % SYN;
+    return {
+      age: age, illum: illum, waxing: age < SYN / 2,
+      phase: phase, em: em, toFull: toFull, toNew: toNew
+    };
+  }
+
+  function addDays(base, n) {
+    var d = new Date(base.getTime());
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function md(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+
+  /* 달의 밝은 부분 모양(SVG path). 북반구 기준 — 차오를 때 오른쪽이 밝습니다. */
+  function moonPath(illum, waxing) {
+    var f = Math.max(0, Math.min(1, illum));
+    var cx = 60, cy = 60, R = 51;
+    var rx = Math.abs(1 - 2 * f) * R;
+    var sweep = f < 0.5 ? 0 : 1;
+    var d = 'M ' + cx + ' ' + (cy - R)
+      + ' A ' + R + ' ' + R + ' 0 0 1 ' + cx + ' ' + (cy + R)
+      + ' A ' + rx.toFixed(2) + ' ' + R + ' 0 0 ' + sweep + ' ' + cx + ' ' + (cy - R) + ' Z';
+    return d;
+  }
+
+  /* ---------------- 기상 자료 (open-meteo) ---------------- */
+  /* 지금이 새벽 0~6시면 '어젯밤'을 보고 있는 셈이라 그 밤을 기준으로 삼습니다. */
+  function nightBase(now) {
+    return now.getHours() < 6 ? addDays(now, -1) : now;
+  }
+
+  function nightWindow(now) {
+    /* 그날 저녁 19시 ~ 다음 날 새벽 5시 (한국 시각) */
+    var base = nightBase(now);
+    var y = base.getFullYear(), m = base.getMonth(), d = base.getDate();
+    var out = [];
+    for (var h = 19; h <= 23; h++) out.push(y + '-' + pad2(m + 1) + '-' + pad2(d) + 'T' + pad2(h) + ':00');
+    var t = addDays(new Date(y, m, d), 1);
+    for (var h2 = 0; h2 <= 5; h2++) out.push(t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate()) + 'T' + pad2(h2) + ':00');
+    return out;
+  }
+
+  function fetchWeather(city, cb) {
+    var want = nightWindow(new Date());
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat
+      + '&longitude=' + city.lon
+      + '&hourly=cloud_cover,visibility,temperature_2m,relative_humidity_2m,precipitation_probability'
+      + '&timezone=Asia%2FSeoul&forecast_days=3';
+    var done = false;
+    function finish(err, data) {
+      if (done) return;
+      done = true;
+      cb(err, data);
+    }
+    var timer = setTimeout(function () { finish('timeout'); }, 9000);
+    function run() {
+      try {
+        fetch(url, { mode: 'cors', credentials: 'omit' }).then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        }).then(function (j) {
+          clearTimeout(timer);
+          var h = j && j.hourly;
+          if (!h || !h.time) { finish('empty'); return; }
+          var cloud = [], vis = [], hum = [], temp = [], rain = [], got = 0;
+          for (var i = 0; i < h.time.length; i++) {
+            if (want.indexOf(h.time[i]) < 0) continue;
+            got++;
+            if (typeof h.cloud_cover[i] === 'number') cloud.push(h.cloud_cover[i]);
+            if (typeof h.visibility[i] === 'number') vis.push(h.visibility[i] / 1000);
+            if (typeof h.relative_humidity_2m[i] === 'number') hum.push(h.relative_humidity_2m[i]);
+            if (typeof h.temperature_2m[i] === 'number') temp.push(h.temperature_2m[i]);
+            if (typeof h.precipitation_probability[i] === 'number') rain.push(h.precipitation_probability[i]);
+          }
+          if (!got) { finish('empty'); return; }
+          function avg(a) { if (!a.length) return null; var s = 0; for (var k = 0; k < a.length; k++) s += a[k]; return s / a.length; }
+          function max(a) { if (!a.length) return null; var m = a[0]; for (var k = 1; k < a.length; k++) if (a[k] > m) m = a[k]; return m; }
+          finish(null, {
+            cloud: avg(cloud), vis: avg(vis), hum: avg(hum), temp: avg(temp),
+            rain: max(rain), at: new Date()
+          });
+        }).catch(function (e) { clearTimeout(timer); finish('fail'); });
+      } catch (e) { clearTimeout(timer); finish('fail'); }
+    }
+    run();
+  }
+
+  function scoreOf(w, moon) {
+    if (!w) return null;
+    var s = 100;
+    if (w.cloud != null) s -= w.cloud * 0.85;
+    s -= moon.illum * 100 * 0.30;
+    if (w.vis != null) {
+      if (w.vis < 5) s -= 18;
+      else if (w.vis < 10) s -= 10;
+      else if (w.vis < 20) s -= 4;
+    }
+    if (w.hum != null && w.hum > 90) s -= 5;
+    if (w.rain != null && w.rain > 60) s -= 10;
+    s = Math.max(0, Math.min(100, Math.round(s)));
+    return s;
+  }
+
+  function scoreMsg(s) {
+    if (s == null) return '날씨를 받아 오면 알려 드릴게요.';
+    if (s >= 80) return '아주 좋아요 — 은하수도 노려볼 만한 밤이에요.';
+    if (s >= 60) return '좋아요 — 밝은 별과 별자리는 충분히 보여요.';
+    if (s >= 40) return '그럴듯해요 — 하늘이 트인 곳으로 가 보세요.';
+    if (s >= 20) return '아쉬워요 — 구름과 달빛을 한 번 더 확인하세요.';
+    return '오늘은 쉬어가는 편이 좋겠어요.';
+  }
+
+  /* ---------------- 그리기 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function spotCard(s) {
+    var badges = [];
+    if (s.park) badges.push(['🅿️', s.park]);
+    if (s.wc) badges.push(['🚻', s.wc]);
+    if (s.stay) badges.push(['⛺', s.stay]);
+    if (s.fee) badges.push(['🎫', s.fee + (s.hours ? ' · ' + s.hours : '')]);
+    return '<article class="st-spot" data-region="' + esc(s.region) + '">'
+      + '<div class="st-spot-top">'
+      + '<span class="st-spot-em" aria-hidden="true">' + s.em + '</span>'
+      + '<div class="st-spot-tx"><h4>' + esc(s.name) + '</h4>'
+      + '<p class="st-spot-sub">' + esc(s.area) + (s.alt ? ' · ' + esc(s.alt) : '') + '</p></div>'
+      + '<span class="st-spot-lv">' + esc(s.level) + '</span>'
+      + '</div>'
+      + '<div class="st-spot-badges">'
+      + badges.map(function (b) { return '<span class="st-bi"><i aria-hidden="true">' + b[0] + '</i>' + esc(b[1]) + '</span>'; }).join('')
+      + '</div>'
+      + '<p class="st-spot-tip"><b>이렇게 보세요</b> ' + esc(s.tip) + '</p>'
+      + '<p class="st-spot-care"><span aria-hidden="true">⚠️</span> ' + esc(s.care) + '</p>'
+      + '<div class="st-acts">'
+      + '<a class="st-map" href="https://map.naver.com/p/search/' + encodeURIComponent(s.query || s.name)
+      + '" target="_blank" rel="noopener">🗺️ 네이버 지도로 길 찾기 <span aria-hidden="true">↗</span></a>'
+      + (s.tel ? '<a class="st-tel" href="tel:' + s.tel.replace(/[^0-9]/g, '') + '">📞 ' + esc(s.tel) + '</a>' : '')
+      + '</div>'
+      + '</article>';
+  }
+
+  function seasonBlock(season, first) {
+    return '<div class="st-season' + (first ? ' on' : '') + '" data-season="' + season.k + '"' + (first ? '' : ' hidden') + '>'
+      + '<p class="st-season-when"><span aria-hidden="true">🕘</span> ' + esc(season.when) + '</p>'
+      + '<div class="st-season-grid">'
+      + season.items.map(function (it) {
+        return '<article class="st-const">'
+          + '<div class="st-const-head"><span class="st-const-em" aria-hidden="true">' + it.em + '</span>'
+          + '<div><h4>' + esc(it.name) + '</h4><p class="st-const-where">' + esc(it.where) + '</p></div></div>'
+          + '<ol class="st-steps">' + it.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>'
+          + '<p class="st-const-tip"><span aria-hidden="true">💡</span> ' + esc(it.tip) + '</p>'
+          + '</article>';
+      }).join('')
+      + '</div></div>';
+  }
+
+  function shell() {
+    var cityOpts = CITIES.map(function (c) {
+      return '<option value="' + c.k + '">' + c.n + '</option>';
+    }).join('');
+
+    return '<div class="st-wrap">'
+
+      /* ① 오늘 밤 */
+      + '<section class="st-card st-c1" aria-labelledby="st-t1">'
+      + '<div class="st-chead">'
+      + '<h3 id="st-t1"><span class="st-chead-em" aria-hidden="true">🌙</span> 오늘 밤, 별 보기 좋을까요?</h3>'
+      + '<div class="st-citybox"><label for="st-city">보는 곳</label>'
+      + '<span class="st-selwrap"><select id="st-city">' + cityOpts + '</select></span></div>'
+      + '</div>'
+      + '<p class="st-date" id="st-date">오늘 밤</p>'
+      + '<div class="st-top-grid">'
+      + '<div class="st-moon-box">'
+      + '<div class="st-moon-halo"><svg class="st-moon" viewBox="0 0 120 120" role="img" aria-label="오늘 밤 달 모양">'
+      + '<defs>'
+      + '<radialGradient id="stMoonDark" cx="38%" cy="32%" r="78%">'
+      + '<stop offset="0" stop-color="#3B3F7A"/><stop offset="1" stop-color="#232653"/>'
+      + '</radialGradient>'
+      + '<radialGradient id="stMoonLit" cx="36%" cy="30%" r="82%">'
+      + '<stop offset="0" stop-color="#FFFDF2"/><stop offset="0.55" stop-color="#FFEFC4"/><stop offset="1" stop-color="#F3D48C"/>'
+      + '</radialGradient>'
+      + '</defs>'
+      + '<circle cx="60" cy="60" r="51" fill="url(#stMoonDark)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>'
+      + '<path id="st-moon-lit" d="" fill="url(#stMoonLit)"/>'
+      + '<circle cx="60" cy="60" r="51" fill="none" stroke="rgba(80,70,120,.22)" stroke-width="1"/>'
+      + '</svg></div>'
+      + '<p class="st-moon-name"><span id="st-moon-em" aria-hidden="true">🌒</span> <b id="st-moon-name">초승달</b></p>'
+      + '<p class="st-moon-sub" id="st-moon-sub">달 나이 3.1일 · 밝기 10%</p>'
+      + '<p class="st-moon-next" id="st-moon-next"></p>'
+      + '</div>'
+      + '<div class="st-score-box">'
+      + '<p class="st-score-label">오늘 밤 별 보기 지수</p>'
+      + '<p class="st-score"><b id="st-score">–</b><span>점</span></p>'
+      + '<p class="st-score-msg" id="st-score-msg">날씨를 받아 오는 중이에요…</p>'
+      + '<ul class="st-facts" id="st-facts">'
+      + '<li><span>☁️ 구름</span><b id="st-f-cloud">–</b></li>'
+      + '<li><span>👁️ 시정</span><b id="st-f-vis">–</b></li>'
+      + '<li><span>💧 습도</span><b id="st-f-hum">–</b></li>'
+      + '<li><span>🌡️ 기온</span><b id="st-f-temp">–</b></li>'
+      + '</ul>'
+      + '<p class="st-f-src" id="st-f-src">오늘 저녁 7시 ~ 내일 새벽 5시 평균</p>'
+      + '</div>'
+      + '</div>'
+      + '<div class="st-moon-tip" id="st-moon-tip"></div>'
+      + '<p class="st-note"><span aria-hidden="true">💡</span> 달이 밝으면 별이 잘 안 보여요. 지수가 낮아도 <b>달·행성·밝은 별자리</b>는 볼 수 있으니, 아래 명당에서 짧게라도 한 번 올려다보세요.</p>'
+      + '</section>'
+
+      /* ② 어둠 시간대 */
+      + '<section class="st-card st-c2" aria-labelledby="st-t2">'
+      + '<h3 id="st-t2"><span class="st-chead-em" aria-hidden="true">🌆</span> 몇 시부터 깜깜해질까요?</h3>'
+      + '<p class="st-lead">해가 진 뒤에도 하늘은 한참 밝습니다. <b>천문박명이 끝나는 때</b>가 진짜 별을 볼 수 있는 시간이에요.</p>'
+      + '<div class="st-times" id="st-times">'
+      + '<div class="st-time"><span>🌇 해 짐</span><b id="st-t-sunset">–</b></div>'
+      + '<div class="st-time"><span>🌆 땅거미 (민간박명 끝)</span><b id="st-t-civil">–</b></div>'
+      + '<div class="st-time st-time-dark"><span>🌌 완전히 어두워짐</span><b id="st-t-astro">–</b></div>'
+      + '<div class="st-time"><span>🌅 밝아지기 시작</span><b id="st-t-dawn">–</b></div>'
+      + '</div>'
+      + '<div class="st-bar" aria-hidden="true">'
+      + '<span class="st-seg st-seg-dusk" id="st-seg-dusk"></span>'
+      + '<span class="st-seg st-seg-mid" id="st-seg-mid"></span>'
+      + '<span class="st-seg st-seg-dark" id="st-seg-dark"></span>'
+      + '<span class="st-seg st-seg-dawn" id="st-seg-dawn"></span>'
+      + '</div>'
+      + '<div class="st-bar-lb" aria-hidden="true"><span id="st-lb-sunset">해 짐</span><span id="st-lb-dawn">밝아짐</span></div>'
+      + '<p class="st-dark-sum" id="st-dark-sum"></p>'
+      + '<p class="st-note"><span aria-hidden="true">🕘</span> 시각은 그 날짜와 고른 지역으로 계산한 값이라 기상청 발표와 1~2분 차이가 날 수 있어요.</p>'
+      + '</section>'
+
+      /* ③ 기상·대기 지표 */
+      + '<section class="st-card st-c3" aria-labelledby="st-t3">'
+      + '<h3 id="st-t3"><span class="st-chead-em" aria-hidden="true">☁️</span> 기상·대기 지표, 이렇게 보세요</h3>'
+      + '<p class="st-lead">어렵게 느껴지는 숫자는 딱 네 가지만 보면 됩니다.</p>'
+      + '<div class="st-guide">'
+      + '<div class="st-gcard st-g1"><span class="st-gem" aria-hidden="true">☁️</span><h4>구름 양</h4><p>낮을수록 좋아요. <b>30% 아래</b>면 맑은 밤, 60%가 넘으면 별이 가려집니다.</p></div>'
+      + '<div class="st-gcard st-g2"><span class="st-gem" aria-hidden="true">👁️</span><h4>시정 (가시거리)</h4><p>멀리 얼마나 잘 보이나예요. <b>20km 넘으면</b> 깨끗, 10km 아래면 뿌옇습니다.</p></div>'
+      + '<div class="st-gcard st-g3"><span class="st-gem" aria-hidden="true">💡</span><h4>빛 공해 (보틀 등급)</h4><p>도시 불빛이 하늘을 밝히는 정도예요. <b>숫자가 작을수록</b> 별이 잘 보입니다.</p></div>'
+      + '<div class="st-gcard st-g4"><span class="st-gem" aria-hidden="true">🌕</span><h4>달 밝기</h4><p>보름달은 작은 손전등과 같아요. <b>달이 없거나 얇을 때</b> 은하수가 보입니다.</p></div>'
+      + '</div>'
+      + '<div class="st-ladder" id="st-ladder">'
+      + '<p class="st-ladder-h"><b>보틀(Bortle) 등급 한눈에</b> — 우리 동네는 몇 등급일까요?</p>'
+      + '<ul>'
+      + '<li class="st-lv1"><b>1~2</b><span>아주 어두운 밤 · 은하수가 길을 밝혀요</span></li>'
+      + '<li class="st-lv3"><b>3</b><span>시골 하늘 · 은하수 또렷 (안반데기·만항재)</span></li>'
+      + '<li class="st-lv4"><b>4</b><span>시골과 교외 사이 · 은하수 희미 (1100고지)</span></li>'
+      + '<li class="st-lv5"><b>5</b><span>교외 · 은하수 겨우 (비슬산·팔공산)</span></li>'
+      + '<li class="st-lv6"><b>6</b><span>밝은 교외 · 은하수 어려움</span></li>'
+      + '<li class="st-lv7"><b>7~8</b><span>도시 · 밝은 별만 보여요</span></li>'
+      + '<li class="st-lv9"><b>9</b><span>도심 한복판 · 달과 행성, 몇 개 별만</span></li>'
+      + '</ul>'
+      + '<p class="st-ladder-note">등급은 측정 시점과 자료에 따라 한 칸씩 달라질 수 있어요.</p>'
+      + '</div>'
+      + '<div class="st-links">'
+      + '<a href="https://www.weather.go.kr/w/weather/forecast/short-term.do" target="_blank" rel="noopener"><span aria-hidden="true">🌤️</span> 기상청 동네예보</a>'
+      + '<a href="https://www.weather.go.kr/w/weather/satellite.do" target="_blank" rel="noopener"><span aria-hidden="true">🛰️</span> 구름 위성영상</a>'
+      + '<a href="https://www.weather.go.kr/w/weather/radar.do" target="_blank" rel="noopener"><span aria-hidden="true">📡</span> 강수 레이더</a>'
+      + '<a href="https://www.windy.com/" target="_blank" rel="noopener"><span aria-hidden="true">💨</span> 바람·구름 지도</a>'
+      + '<a href="https://astro.kasi.re.kr/" target="_blank" rel="noopener"><span aria-hidden="true">🔭</span> 천문연구원 달력</a>'
+      + '<a href="https://www.lightpollutionmap.info/" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> 빛 공해 지도</a>'
+      + '</div>'
+      + '</section>'
+
+      /* ④ 관측 명당 */
+      + '<section class="st-card st-c4" aria-labelledby="st-t4">'
+      + '<h3 id="st-t4"><span class="st-chead-em" aria-hidden="true">📍</span> 전국 별 관측 명당</h3>'
+      + '<p class="st-lead">차로 닿는 곳부터 천문대까지 골랐어요. 지역을 눌러 좁혀 보세요.</p>'
+      + '<div class="st-chips" role="group" aria-label="지역 고르기">'
+      + REGIONS.map(function (r, i) {
+        return '<button type="button" class="st-chip' + (i === 0 ? ' on' : '') + '" data-st-region="' + esc(r) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(r) + '</button>';
+      }).join('')
+      + '</div>'
+      + '<p class="st-count" id="st-count"></p>'
+      + '<div class="st-spots" id="st-spots">' + SPOTS.map(spotCard).join('') + '</div>'
+      + '<p class="st-note"><span aria-hidden="true">📞</span> 천문대는 휴관일·회차·요금이 자주 바뀝니다. 출발 전에 시설로 전화해 확인하시면 헛걸음하지 않아요.</p>'
+      + '</section>'
+
+      /* ⑤ 별자리 찾기 */
+      + '<section class="st-card st-c5" aria-labelledby="st-t5">'
+      + '<h3 id="st-t5"><span class="st-chead-em" aria-hidden="true">✨</span> 초보자 별자리 찾기</h3>'
+      + '<p class="st-lead">계절마다 밝은 별이 길을 알려 줍니다. 계절을 눌러 보세요.</p>'
+      + '<div class="st-chips st-chips-season" role="group" aria-label="계절 고르기">'
+      + SEASONS.map(function (s, i) {
+        return '<button type="button" class="st-chip st-chip-season' + (i === 0 ? ' on' : '') + '" data-st-season="' + s.k + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span aria-hidden="true">' + s.em + '</span> ' + s.n + '</button>';
+      }).join('')
+      + '</div>'
+      + SEASONS.map(function (s, i) { return seasonBlock(s, i === 0); }).join('')
+      + '<div class="st-star-tip"><b>어둠에 눈 익히기</b> 밝은 화면을 보지 말고 20~30분 하늘만 보세요. 처음엔 별이 적어 보이다가 점점 늘어납니다.</div>'
+      + '</section>'
+
+      /* ⑥ 준비물 */
+      + '<section class="st-card st-c6" aria-labelledby="st-t6">'
+      + '<h3 id="st-t6"><span class="st-chead-em" aria-hidden="true">🎒</span> 별 보러 갈 때 준비물</h3>'
+      + '<p class="st-lead">누르면 체크됩니다. 다음에 열어도 그대로 남아 있어요.</p>'
+      + '<p class="st-check-prog"><span aria-hidden="true">🎒</span> <b id="st-check-n">0</b> / ' + CHECK.length + '개 챙겼어요</p>'
+      + '<div class="st-checks" id="st-checks">'
+      + CHECK.map(function (c) {
+        return '<label class="st-check"><input type="checkbox" data-st-check="' + c[0] + '">'
+          + '<span class="st-check-box" aria-hidden="true"></span>'
+          + '<span class="st-check-em" aria-hidden="true">' + c[1] + '</span>'
+          + '<span class="st-check-tx"><b>' + esc(c[2]) + '</b><small>' + esc(c[3]) + '</small></span></label>';
+      }).join('')
+      + '</div>'
+      + '<button type="button" class="st-reset" id="st-reset">↺ 체크 모두 지우기</button>'
+      + '</section>'
+
+      /* ⑦ 안전·예절 */
+      + '<section class="st-card st-c7" aria-labelledby="st-t7">'
+      + '<h3 id="st-t7"><span class="st-chead-em" aria-hidden="true">🛡️</span> 안전하고 착하게 별 보기</h3>'
+      + '<div class="st-safety">'
+      + SAFETY.map(function (s) {
+        return '<div class="st-safe"><span class="st-safe-em" aria-hidden="true">' + s[0] + '</span>'
+          + '<div><b>' + esc(s[1]) + '</b><p>' + esc(s[2]) + '</p></div></div>';
+      }).join('')
+      + '</div>'
+      + '</section>'
+
+      + '</div>';
+  }
+
+  /* ---------------- 연결 ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var CITY_KEY = 'gg-star-city';
+  var CHECK_KEY = 'gg-star-check';
+
+  function bind(root) {
+    if (!root || root.getAttribute('data-st-bound')) return;
+    root.setAttribute('data-st-bound', '1');
+
+    var cityKey = 'daegu';
+    try {
+      var saved = localStorage.getItem(CITY_KEY);
+      if (saved && CITIES.some(function (c) { return c.k === saved; })) cityKey = saved;
+    } catch (e) { /* 무시 */ }
+
+    var sel = $('#st-city', root);
+    if (sel) sel.value = cityKey;
+
+    var now = new Date();
+    var moon = moonInfo(now);
+
+    function paintAstro() {
+      var city = CITIES.filter(function (c) { return c.k === cityKey; })[0] || CITIES[0];
+      var base = nightBase(now);
+      var y = base.getFullYear(), m = base.getMonth(), d = base.getDate();
+      var t = solarTimes(y, m, d, city.lat, city.lon);
+
+      var dateEl = $('#st-date', root);
+      var wd = ['일', '월', '화', '수', '목', '금', '토'][base.getDay()];
+      if (dateEl) dateEl.textContent = (m + 1) + '월 ' + d + '일 (' + wd + ') 밤 · ' + city.n + ' 기준';
+
+      var sunset = t.sun ? t.sun[1] : null;
+      var civil = t.civil ? t.civil[1] : null;
+      var astroDusk = t.astro ? t.astro[1] : null;
+      var astroDawn = t.astro ? t.astro[0] : null;
+
+      function set(id, v) { var el = $(id, root); if (el) el.textContent = v; }
+      set('#st-t-sunset', hm(sunset));
+      set('#st-t-civil', hm(civil));
+      set('#st-t-astro', hm(astroDusk));
+      set('#st-t-dawn', hm(astroDawn));
+      set('#st-lb-sunset', hm(sunset));
+      set('#st-lb-dawn', hm(astroDawn));
+
+      /* 타임라인 — 해 진 때부터 다음 날 밝아질 때까지.
+         자정을 넘는 시각은 24를 더해 한 줄로 이어 붙입니다. */
+      var bar = $('.st-bar', root);
+      if (bar && sunset != null && astroDawn != null) {
+        function night(t) { return t < 12 ? t + 24 : t; }
+        var start = sunset;                                  /* 해 짐 */
+        var end = night(astroDawn) + 1.2;                     /* 밝아지는 것까지 조금 */
+        var span = end - start;
+        function w(a, b) { return Math.max(0, Math.min(100, (b - a) / span * 100)); }
+        var segDusk = $('#st-seg-dusk', root), segMid = $('#st-seg-mid', root);
+        var segDark = $('#st-seg-dark', root), segDawn = $('#st-seg-dawn', root);
+        if (segDusk) segDusk.style.width = w(sunset, civil) + '%';
+        if (segMid) segMid.style.width = w(civil, astroDusk) + '%';
+        if (segDark) segDark.style.width = w(astroDusk, night(astroDawn)) + '%';
+        if (segDawn) segDawn.style.width = w(night(astroDawn), end) + '%';
+        bar.setAttribute('title', '해 짐 ' + hm(sunset) + ' · 완전히 어두워짐 ' + hm(astroDusk) + ' · 밝아짐 ' + hm(astroDawn));
+      }
+
+      var darkH = (astroDawn != null && astroDusk != null) ? (astroDawn + 24 - astroDusk) % 24 : null;
+      var sum = $('#st-dark-sum', root);
+      if (sum) {
+        if (darkH != null) {
+          var hh = Math.floor(darkH), mm = Math.round((darkH - hh) * 60);
+          sum.innerHTML = '오늘 밤 완전히 어두운 시간은 <b>' + hh + '시간 ' + mm + '분</b> — '
+            + '<b>' + hm(astroDusk) + ' ~ ' + hm(astroDawn) + '</b> 이에요.'
+            + (moon.illum > 0.6 ? ' 달이 밝아 별은 조금 덜 보일 수 있어요.' : '');
+        } else {
+          sum.textContent = '';
+        }
+      }
+    }
+
+    function paintMoon() {
+      var path = $('#st-moon-lit', root);
+      if (path) {
+        var d = moonPath(moon.illum, moon.waxing);
+        path.setAttribute('d', d);
+        if (!moon.waxing) path.setAttribute('transform', 'translate(120,0) scale(-1,1)');
+        path.setAttribute('aria-label', '달 밝기 ' + Math.round(moon.illum * 100) + '%');
+      }
+      var em = $('#st-moon-em', root), nm = $('#st-moon-name', root);
+      if (em) em.textContent = moon.em;
+      if (nm) nm.textContent = moon.phase;
+      var sub = $('#st-moon-sub', root);
+      if (sub) sub.textContent = '달 나이 ' + moon.age.toFixed(1) + '일 · 밝기 ' + Math.round(moon.illum * 100) + '%';
+
+      var next = $('#st-moon-next', root);
+      if (next) {
+        var nb = nightBase(now);
+        var fullD = addDays(nb, Math.round(moon.toFull));
+        var newD = addDays(nb, Math.round(moon.toNew));
+        next.innerHTML = '다음 보름 <b>' + md(fullD) + '</b><br>다음 삭 <b>' + md(newD) + '</b>';
+      }
+
+      var tip = $('#st-moon-tip', root);
+      if (tip) {
+        var pct = Math.round(moon.illum * 100);
+        if (pct <= 15) tip.innerHTML = '<span aria-hidden="true">🌑</span> 달빛이 거의 없어요. <b>은하수 보기 가장 좋은 때</b>입니다.';
+        else if (pct <= 40) tip.innerHTML = '<span aria-hidden="true">🌒</span> 달빛이 은은해요. 밤 11시 이후 달이 지면 더 어두워집니다.';
+        else if (pct <= 70) tip.innerHTML = '<span aria-hidden="true">🌓</span> 달이 꽤 밝아요. <b>달을 등지고</b> 반대쪽 하늘을 보세요.';
+        else tip.innerHTML = '<span aria-hidden="true">🌕</span> 달빛이 아주 밝아요. 오늘은 <b>달·행성·밝은 별자리</b>를 보는 날이에요.';
+      }
+    }
+
+    function paintWeather() {
+      var city = CITIES.filter(function (c) { return c.k === cityKey; })[0] || CITIES[0];
+      var sc = $('#st-score', root), msg = $('#st-score-msg', root);
+      var fC = $('#st-f-cloud', root), fV = $('#st-f-vis', root);
+      var fH = $('#st-f-hum', root), fT = $('#st-f-temp', root);
+      var src = $('#st-f-src', root);
+      if (msg) msg.textContent = '날씨를 받아 오는 중이에요…';
+      fetchWeather(city, function (err, w) {
+        if (err || !w) {
+          if (sc) sc.textContent = '–';
+          if (msg) msg.textContent = '지금은 날씨를 못 받았어요. 아래 기상청 링크로 확인해 주세요.';
+          [fC, fV, fH, fT].forEach(function (el) { if (el) el.textContent = '—'; });
+          if (src) src.textContent = '날씨 자료를 받지 못했습니다';
+          return;
+        }
+        var s = scoreOf(w, moon);
+        if (sc) sc.textContent = (s == null ? '–' : s);
+        if (msg) msg.textContent = scoreMsg(s);
+        if (fC) fC.textContent = w.cloud == null ? '—' : Math.round(w.cloud) + '%';
+        if (fV) fV.textContent = w.vis == null ? '—' : Math.round(w.vis) + 'km';
+        if (fH) fH.textContent = w.hum == null ? '—' : Math.round(w.hum) + '%';
+        if (fT) fT.textContent = w.temp == null ? '—' : (w.temp < 0 ? w.temp.toFixed(0) : w.temp.toFixed(0)) + '℃';
+        if (src) {
+          var t = w.at;
+          src.textContent = '오늘 저녁 7시 ~ 내일 새벽 5시 평균 · ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ' 기준';
+        }
+      });
+    }
+
+    if (sel) {
+      sel.addEventListener('change', function () {
+        cityKey = sel.value;
+        try { localStorage.setItem(CITY_KEY, cityKey); } catch (e) { /* 무시 */ }
+        paintAstro();
+        paintWeather();
+      });
+    }
+
+    /* 지역 필터 */
+    function applyRegion(r) {
+      var n = 0;
+      $$('.st-spot', root).forEach(function (card) {
+        var show = (r === '전체') || card.getAttribute('data-region') === r;
+        card.hidden = !show;
+        if (show) n++;
+      });
+      var cnt = $('#st-count', root);
+      if (cnt) cnt.textContent = r + ' · ' + n + '곳';
+    }
+    $$('.st-chip[data-st-region]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.st-chip[data-st-region]', root).forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyRegion(b.getAttribute('data-st-region'));
+      });
+    });
+    applyRegion('전체');
+
+    /* 계절 */
+    $$('.st-chip[data-st-season]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-st-season');
+        $$('.st-chip[data-st-season]', root).forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $$('.st-season', root).forEach(function (blk) {
+          blk.hidden = blk.getAttribute('data-season') !== k;
+        });
+      });
+    });
+
+    /* 체크리스트 */
+    var checks = $$('input[data-st-check]', root);
+    var savedChecks = {};
+    try {
+      var raw = localStorage.getItem(CHECK_KEY);
+      if (raw) savedChecks = JSON.parse(raw) || {};
+    } catch (e) { savedChecks = {}; }
+
+    function saveChecks() {
+      var obj = {};
+      checks.forEach(function (c) { if (c.checked) obj[c.getAttribute('data-st-check')] = 1; });
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(obj)); } catch (e) { /* 무시 */ }
+    }
+    function countChecks() {
+      var n = 0;
+      checks.forEach(function (c) { if (c.checked) n++; });
+      var el = $('#st-check-n', root);
+      if (el) el.textContent = n;
+    }
+    checks.forEach(function (c) {
+      if (savedChecks[c.getAttribute('data-st-check')]) c.checked = true;
+      c.addEventListener('change', function () { saveChecks(); countChecks(); });
+    });
+    countChecks();
+
+    var reset = $('#st-reset', root);
+    if (reset) {
+      reset.addEventListener('click', function () {
+        checks.forEach(function (c) { c.checked = false; });
+        saveChecks();
+        countChecks();
+      });
+    }
+
+    /* 첫 그림 */
+    paintMoon();
+    paintAstro();
+    paintWeather();
+  }
+
+  /* 「맛집·여행·찜질방」 코너의 별 보러 가기 버튼 — 별 탭을 엽니다. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-star-go]') : null;
+    if (!a) return;
+    e.preventDefault();
+    if (typeof window.__ggShowTab === 'function') window.__ggShowTab('star', true);
+    else if (window.GGNav && window.GGNav.onTab) window.GGNav.onTab('star');
+    else { try { location.hash = '#star'; } catch (err) { /* 무시 */ } }
+  });
+
+  window.STAR = { shell: shell, bind: bind };
+})();
 
 </script>
 </body>
