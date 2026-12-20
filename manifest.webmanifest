@@ -1,7 +1,7 @@
 {
   "name": "꽃길 · 생활 만능 쉼터",
   "short_name": "꽃길",
-  "description": "사주·운세부터 병원·생활 도구·정부 혜택까지 한곳에 모은 꽃길 생활 만능 쉼터",
+  "description": "사주·운세부터 타로·꿈해몽·토정비결까지 한곳에 모은 꽃길 사주·운세 쉼터",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -11,8 +11,23 @@
   "background_color": "#FFF9F3",
   "theme_color": "#A07C33",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
